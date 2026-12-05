@@ -320,24 +320,26 @@ window.FAMILY_DATA = {
       gen: 4,
       monogram: 'GM',
       relationship: 'Generation IV · Maternal Great-Grandfather',
-      name: 'Gordon J. ("Jimmy") Morton',
+      name: 'Gordon James ("Jimmy") Morton',
       dates: 'b. Q2 1920',
-      place: 'Swansea, Glamorgan',
-      footnote: 'GRO 11a/2587 · mmn Newman',
+      place: 'St Thomas & Fforestfach, Swansea',
+      footnote: 'GRO 11a/2587 · 1921 & 1939 Reg',
       branch: 'maternal',
       tier: 'strong',
       tierLabel: 'Verified',
       parents: ['gordon_ll', 'marjorie'],
       spouse: 'violet',
       children: ['dayton'],
-      summary: 'The sole matching Gordon J. Morton birth in England and Wales (1911–1930). Known within the family as "Jimmy" to distinguish him from his WWI veteran father, Bombardier Gordon Llewellyn Morton.',
+      summary: 'The sole matching Gordon J. Morton birth in England and Wales (1911–1930), confirmed as "Gordon Jas" on the 1921 Census at 5 Miers Street, St Thomas, Swansea, and living at 7 Llwyn Derw, Fforestfach in 1939. Known as "Jimmy" to distinguish him from his WWI veteran father.',
       facts: [
         ['GRO Birth Index', 'Jun Q 1920, Swansea · Vol 11a, Page 2587 · Mother: Newman'],
+        ['1921 & 1939 Residences', '5 Miers St, St Thomas (1921) → 7 Llwyn Derw, Fforestfach, Swansea (1939)'],
+        ['Siblings', 'Hilda (b. 1919), Jean (b. 1930), plus one closed 1939 Register sibling'],
         ['GRO Marriage', 'Dec Q 1946, Swansea · Vol 8b, Page 1577 (aged ~26)'],
         ['Spouse', 'Violet B. Skyrme (b. Q1 1922, Swansea)'],
         ['Parents', 'Bdr. Gordon Llewellyn Morton (1891–1967) & Marjorie Newman']
       ],
-      sources: ['GRO Birth Index Jun 1920 (11a/2587)', 'GRO Marriage Index Dec 1946 (8b/1577)']
+      sources: ['GRO Birth Index Jun 1920 (11a/2587)', '1921 Census (5 Miers St, Swansea)', '1939 England & Wales Register (7 Llwyn Derw, Swansea)', 'GRO Marriage Index Dec 1946 (8b/1577)']
     },
 
     violet: {
@@ -420,23 +422,26 @@ window.FAMILY_DATA = {
       monogram: 'GL',
       relationship: 'Generation V · Maternal 2× Great-Grandfather',
       name: 'Bdr. Gordon Llewellyn Morton',
-      dates: 'Q4 1891 – 1967',
-      place: 'Swansea, Glamorgan',
-      footnote: '1914 WWI Photo · 5th Row, 2nd Left',
+      dates: '18 Nov 1891 – 5 Nov 1967',
+      place: 'St Thomas & Fforestfach, Swansea',
+      footnote: 'Master Motor Body Builder · WWI',
       branch: 'maternal',
       tier: 'strong',
       tierLabel: 'Verified · WWI',
       parents: ['henry_morton', 'helen_morton'],
       spouse: 'marjorie',
       children: ['gordon_jimmy'],
-      summary: 'Early 1914 Swansea volunteer and Bombardier in the 1st Welsh (Howitzer) Brigade, Royal Field Artillery. Photographed in the 9 December 1914 Cambria Daily Leader (5th Row, 2nd from left: "Gr. G. L. Morton") on the morning his draft departed Swansea.',
+      summary: 'Born 18 November 1891 in Swansea; Coachbuilder turned Master Motor Body Builder and WWI Bombardier in the 1st Welsh (Howitzer) Brigade, Royal Field Artillery. Photographed in the 9 December 1914 Cambria Daily Leader (5th Row, 2nd from left: "Gr. G. L. Morton") before passing away aged 75 at 7 Llwyn Derw, Fforestfach.',
       facts: [
-        ['GRO Birth Index', 'Dec Q 1891, Swansea · Vol 11a, Page 930 · Mother’s Maiden Surname: KEY'],
-        ['WWI Service', 'Bombardier (Bdr), 1st Welsh (Howitzer) Brigade, RFA (53rd Welsh Div; renamed 265th Bde RFA May 1916)'],
+        ['Exact Birth & Baptism', 'Born 18 Nov 1891 (GRO Dec 1891, Swansea 11a/930, mmn KEY) · Baptised 6 Jan 1892, St Thomas, Swansea (39 Sebastopol St)'],
+        ['Career', 'Coachbuilder / Carriage Builder (1911) → Motor Body Builder, Jacket Bros, Swansea (1921) → Master Motor Body Builder (1939)'],
+        ['WWI Service', 'Enlisted 1914 · Bombardier, 1st Welsh (Howitzer) Brigade RFA (53rd Welsh Div). No WO 372 Medal Card found at TNA — points to UK Home Defence (2/1st or 3/1st Reserve) or corps transfer; check 1918 Swansea Absent Voters List'],
         ['1914 Photograph', 'Cambria Daily Leader, 9 Dec 1914 — Seated 5th Row, 2nd from Left ("Gr. G. L. Morton")'],
-        ['Marriage', '24 June 1917, Swansea (GRO 11a/1664 · Address: Langley Park)'],
-        ['Death', '1967, Glamorgan, Wales (aged ~75)'],
-        ['Parents', 'Henry Morton (Polesworth, Warks) & Helen Virtue Key (Polwarth, Scotland)']
+        ['Marriage', '24 June 1917, Christ Church, Swansea (GRO 11a/1664 · Occ: Bombardier · Address: Langley Park)'],
+        ['Swansea Residences', '39 Sebastopol St (1892) → 5 Miers St, St Thomas (1901, 1911, 1921) → 7 Llwyn Derw, Fforestfach (1939–1967)'],
+        ['Children', 'Hilda (b. 1919), Gordon James ("Jimmy", b. 1920), one closed 1939 Register child, and Jean (b. 1930)'],
+        ['Exact Death', '5 November 1967, 7 Llwyn Derw, Fforestfach, Swansea (aged 75 · Probate: Effects to Children)'],
+        ['Parents', 'Henry ("Henry Champion") Morton & Helen / Ellen Virtue Key']
       ],
       media: [
         {
@@ -465,12 +470,12 @@ window.FAMILY_DATA = {
         }
       ],
       links: [
-        { label: '1st Welsh Howitzers Roll', url: 'https://1st-welsh-hwtzrs.co.uk/home/the-men/soldiers-without-confirmed-service-numbers' },
+        { label: 'Gordon’s WWI Profile (smid=7047)', url: 'https://1st-welsh-hwtzrs.co.uk/home/the-men/personal-page?smid=7047' },
         { label: '1914 Brigade History', url: 'https://1st-welsh-hwtzrs.co.uk/home/history/brigade-history-1914' },
         { label: 'Contact Site Historian', url: 'https://1st-welsh-hwtzrs.co.uk/home/contact-2' }
       ],
       history: '<strong>The Send-Off Through Swansea (Dec 1914):</strong> On Saturday 5 December 1914, the Mayor of Swansea paraded the 1st Welsh Howitzer Reserve at the New Drill Hall and presented every man with a pipe and tobacco, urging them to remember <em>"they were Swansea boys."</em> On Wednesday 9 December, headed by the Swansea Temperance Band, the men marched through Oxford Street and High Street past cheering crowds to catch the 10:15 a.m. train for Northampton — the exact day the <em>Cambria Daily Leader</em> printed Gordon’s group portrait.',
-      sources: ['Official GRO Birth Index Dec 1891 (11a/930, mmn KEY)', 'Cambria Daily Leader, 7–9 Dec 1914 (Welsh Newspapers Online / 1st-welsh-hwtzrs.co.uk)', 'Glamorgan Parish Marriage (24 Jun 1917)', '1901 & 1911 Censuses', 'GRO Death 1967']
+      sources: ['Official GRO Birth Index Dec 1891 (11a/930, mmn KEY)', 'St Thomas Swansea Baptism (6 Jan 1892)', '1901, 1911 & 1921 Censuses · 1939 Register', 'Christ Church Swansea Marriage (24 Jun 1917)', 'Cambria Daily Leader (9 Dec 1914)', 'National Probate Calendar (d. 5 Nov 1967)', 'TNA Discovery WO 372 Check']
     },
 
     marjorie: {
@@ -554,21 +559,24 @@ window.FAMILY_DATA = {
       monogram: 'HM',
       relationship: 'Generation VI · Maternal 3× Great-Grandfather',
       name: 'Henry Morton',
+      aka: 'bapt. record: Henry Champion Morton',
       dates: 'b. Q3 1846 · chr. 11 Oct 1846',
-      place: 'Polesworth, Warks → Swansea',
-      footnote: 'Railway Joiner · GRO 16/240',
+      place: 'Polesworth, Warks → St Thomas, Swansea',
+      footnote: 'Railway Joiner · 5 Miers St',
       branch: 'maternal',
       tier: 'strong',
       tierLabel: 'Verified · 1846',
       parents: ['henry_sarah'],
       spouse: 'helen_morton',
       children: ['gordon_ll'],
-      summary: 'Born in Polesworth, North Warwickshire (Atherstone RD) in Q3 1846 and christened 11 October 1846. Worked as a Railway Joiner and moved to St Thomas, Swansea, raising seven children with Scottish bride Helen Virtue Key.',
+      summary: 'Born in Polesworth, North Warwickshire (Atherstone RD) in Q3 1846 and christened 11 October 1846. Worked as a Railway Joiner in St Thomas, Swansea (39 Sebastopol St → 5 Miers St), raising seven children with Scottish bride Helen/Ellen Virtue Key.',
       facts: [
         ['GRO Birth Index', 'Sep Q 1846, Atherstone · Vol 16, Page 240 · Mother: ATKINS (unique 1846–1850 match)'],
         ['Parish Christening', '11 October 1846, Polesworth, Warwickshire (parents: Henry Morton & Sarah)'],
-        ['Occupation', 'Joiner — Railway Industry (1911 Census, St Thomas, Swansea)'],
-        ['Marriage', 'c. 1873 (married 38 years in 1911) to Helen Virtue Key'],
+        ['New Middle-Name Clue', 'Recorded as "Henry Champion" at Gordon’s St Thomas Swansea baptism (6 Jan 1892) — high-value lead to verify on marriage / census records!'],
+        ['Swansea Addresses', '39 Sebastopol Street, St Thomas (1892) → 5 Miers Street, St Thomas, Swansea (1901 & 1911)'],
+        ['Occupation', 'Joiner (1892) · Joiner — Railway Industry (1911 Census, St Thomas, Swansea)'],
+        ['Marriage', 'c. 1873 (married 38 years in 1911) to Helen / Ellen Virtue Key'],
         ['7 Children', 'George H., James, William J., Gordon Llewellyn, Sarah H., Hilda M., Elsie Virtue Morton']
       ],
       media: [
