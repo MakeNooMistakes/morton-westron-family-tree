@@ -415,6 +415,12 @@ window.FAMILY_DATA = {
           clipping: true,
           title: '14th Army Crossing the Irrawaddy River, Burma (January 1945)',
           caption: 'Imperial War Museum (IWM SE 1908, Public Domain): British 14th Army troops ferrying jeeps and supplies across the Irrawaddy beneath the steep hills of the far bank — the exact terrain Gareth called “a bit ticklish.”'
+        },
+        {
+          src: 'assets/mandalay-1945-19th-div-cossack.jpg',
+          clipping: true,
+          title: '19th (“Dagger”) Division & M3 Lee “Cossack” Entering Mandalay (10 Mar 1945)',
+          caption: 'M3 Lee tanks of “C” Squadron, 150th RAC (254th Indian Tank Brigade) carrying 19th Indian Division infantry toward Fort Dufferin, Mandalay — the exact combined-arms spearhead Gareth’s divisional artillery supported after crossing the Irrawaddy.'
         }
       ],
       history: '<strong>Two Generations of Welsh Gunners:</strong> Alongside WWI Bombardier <strong>Gordon Llewellyn Morton</strong> (1st Welsh Howitzer Brigade, RFA) on Dayton’s side, Carol’s father <strong>L/Bdr. Gareth Davies</strong> served as a WWII Royal Artillery gunner in the brutal Burma Campaign — calling the night crossing of the Irrawaddy under steep Japanese-held cliffs <em>“a bit ticklish.”</em>',
@@ -1114,6 +1120,12 @@ window.FAMILY_DATA = {
           clipping: true,
           title: 'Crossing the Irrawaddy River, Burma (January 1945)',
           caption: 'Imperial War Museum (IWM SE 1908, Public Domain): 14th Army troops crossing the Irrawaddy toward the steep enemy-held hills Gareth called “a bit ticklish.”'
+        },
+        {
+          src: 'assets/mandalay-1945-19th-div-cossack.jpg',
+          clipping: true,
+          title: '19th Division & M3 Lee “Cossack” Advancing on Mandalay (10 Mar 1945)',
+          caption: 'M3 Lee tanks of “C” Squadron, 150th RAC carrying 19th Indian Division infantry toward Fort Dufferin — the exact combined-arms spearhead Gareth’s divisional artillery supported.'
         }
       ],
       people: ['gareth_davies', 'thomas_arthur_davies', 'carol'],
