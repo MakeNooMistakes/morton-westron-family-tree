@@ -8,9 +8,9 @@ window.FAMILY_DATA = {
     { gen: 1, roman: 'GEN I',   title: 'Present Anchor',      era: 'Living' },
     { gen: 2, roman: 'GEN II',  title: 'Parents',             era: 'Swansea' },
     { gen: 3, roman: 'GEN III', title: 'Grandparents',        era: '1925 – 2024' },
-    { gen: 4, roman: 'GEN IV',  title: 'Great-Grandparents',  era: '1884 – 1955' },
+    { gen: 4, roman: 'GEN IV',  title: 'Great-Grandparents',  era: '1884 – 1995' },
     { gen: 5, roman: 'GEN V',   title: '2× Great-Grandparents', era: '1853 – 1967' },
-    { gen: 6, roman: 'GEN VI',  title: '3× Great-Grandparents', era: '1846 – 1911+' },
+    { gen: 6, roman: 'GEN VI',  title: '3× Great-Grandparents', era: '1844 – 1922' },
     { gen: 7, roman: 'GEN VII', title: '4× Great-Grandparents', era: 'c. 1815 – 1846' }
   ],
 
@@ -31,12 +31,12 @@ window.FAMILY_DATA = {
       parents: ['andrew', 'jayne'],
       spouse: null,
       children: [],
-      summary: 'Direct research anchor uniting the Swansea Morton, Skyrme, Westron, Ledster, and Davies lines with 19th-century origins in Polesworth (Warwickshire) and Polwarth (Scottish Borders).',
+      summary: 'Direct research anchor uniting the Swansea & Pontardulais Morton, Skyrme, Westron, Ledster, Davies, Roberts, Isaac, Rees, and Roach lines with 19th-century origins in Polesworth (Warwickshire), Polwarth (Scottish Borders), and Pembrey (Carmarthenshire).',
       facts: [
         ['Status', 'Living (exact birth date & address withheld under Privacy Mode)'],
         ['Father', 'Andrew Westron (Living)'],
         ['Mother', 'Jayne Morton (Living)'],
-        ['Verified Depth', '7 Generations back to Q3 1846 (Polesworth, Warwickshire)']
+        ['Verified Depth', '7 Generations back to Q4 1840 (Burton upon Trent / Polesworth) & Q1 1844 (Pembrey, Carmarthenshire)']
       ],
       sources: ['Direct family report']
     },
@@ -152,14 +152,14 @@ window.FAMILY_DATA = {
       parents: ['dayton', 'carol'],
       spouse: null,
       children: [],
-      summary: 'Firstborn son of Dayton Stuart Morton and Janet Carol ("Carol") Davies, born in West Glamorgan in Q2 1968 (six months after their Q4 1967 marriage) and tragically passed away in infancy in Q3 1968. Carrying Dayton’s middle name "Stuart," his memory lived on in the St Christopher medal his mother Carol wore every day — now worn by James.',
+      summary: 'Firstborn son of Dayton Stuart Morton and Janet Carol ("Carol") Davies, born in West Glamorgan in Q2 1968 (six months after their Q4 1967 marriage) and tragically passed away in infancy in Q3 1968. Carrying Dayton’s middle name "Stuart," he was remembered in the St Christopher medal his mother Carol wore for him; James wears his own St Christopher bought for him.',
       facts: [
         ['GRO Birth Index', 'Jun Q 1968, West Glamorgan · Vol 8B, Page 2652 · Mother: DAVIES'],
         ['GRO Death Index', 'Sep Q 1968, West Glamorgan · Vol 8B, Page 686 · Age: 0'],
         ['Parents', 'Dayton Stuart Morton (1947–2024) & Janet Carol ("Carol") Davies (m. Q4 1967)'],
         ['Siblings', 'Jayne Morton, Stuart Morton, Claire Morton']
       ],
-      history: '<strong>The St Christopher Legacy:</strong> In memory of baby Christopher Stuart Morton, his mother Carol wore a St Christopher pendant throughout her life — a keepsake still worn today by her grandson James Morton.',
+      history: '<strong>The St Christopher Legacy:</strong> In memory of baby Christopher Stuart Morton, his mother Carol wore a St Christopher pendant for her son — a personal echo reflected in her grandson James Morton wearing his own St Christopher bought for him.',
       sources: ['FreeBMD / GRO Birth Index Jun 1968 (W Glamorgan 8B/2652, mmn DAVIES)', 'FreeBMD / GRO Death Index Sep 1968 (W Glamorgan 8B/686, age 0)']
     },
 
@@ -247,25 +247,99 @@ window.FAMILY_DATA = {
       relationship: 'Generation III · Maternal Grandmother',
       name: 'Janet Carol ("Carol") Davies',
       aka: 'married Morton (Q4 1967)',
-      dates: 'm. Q4 1967 – d. bef. 2024',
+      dates: 'Q1 1949 – d. bef. 2024',
       place: 'Pontardulais & Swansea, Wales',
-      footnote: 'GRO 8B/1496 · Dau. of L/Bdr. Gareth',
+      footnote: 'GRO b. 8b/1072 · m. 8B/1496',
       branch: 'maternal',
       tier: 'strong',
       tierLabel: 'Verified',
-      parents: ['gareth_davies'],
+      parents: ['gareth_davies', 'joan_isaac'],
       spouse: 'dayton',
       children: ['jayne', 'stuart', 'claire', 'christian'],
-      summary: 'Registered as Janet C. Davies on her Q4 1967 Swansea marriage to Dayton Stuart Morton (GRO 8B/1496) and known as Carol. Daughter of WWII Burma Campaign gunner Lance-Bombardier Gareth Davies of Pontardulais.',
+      summary: 'Born Janet Carol Davies in West Glamorgan in Q1 1949 (GRO 8b/1072, Mother: Isaac), daughter of WWII Burma Campaign gunner L/Bdr. David Gareth ("Gareth" / "Dats") Davies and Joan Rosemary Isaac of Pontardulais. Married Dayton Stuart Morton in Swansea in Q4 1967 (GRO 8B/1496) aged 18.',
       facts: [
-        ['GRO Marriage Index', 'Dec Q 1967, Swansea · Vol 8B, Page 1496 — DAVIES, JANET C ↔ MORTON, DAYTON S'],
-        ['Father', 'L/Bdr. Gareth Davies (WWII Royal Artillery · 14th Army, Burma — Irrawaddy & Mandalay)'],
-        ['Paternal Grandparents', 'Mr. & Mrs. Thomas Arthur Davies of 15 Glynhir Road, Pontardulais'],
+        ['GRO Birth Index', 'Mar Q 1949, West Glamorgan · Vol 8b, Page 1072 — DAVIES, JANET C · Mother: ISAAC'],
+        ['GRO Marriage Index', 'Dec Q 1967, Swansea · Vol 8B, Page 1496 — DAVIES, JANET C ↔ MORTON, DAYTON S (aged 18)'],
+        ['Death', 'Predeceased husband Dayton Stuart Morton prior to 1 January 2024 ("the late Carol")'],
+        ['Parents', 'L/Bdr. David Gareth ("Gareth" / "Dats") Davies (1922–1995) & Joan Rosemary Isaac (1924–1984)'],
+        ['Grandparents', 'Thomas Arthur Davies & Agnes Roberts (15 Glynhir Rd, Pontardulais) · Arthur Isaac & Sarah J. Rees (Pontardulais)'],
         ['Spouse', 'Dayton Stuart Morton (1947–2024)'],
-        ['Siblings', 'Andrew, Craig, Brian, and Elaine Davies'],
+        ['Siblings', 'Brian Davies, Elaine Davies, and Rosemary Davies'],
         ['Children', 'Christopher Stuart Morton (Q2–Q3 1968), Jayne, Stuart, and Claire Morton']
       ],
-      sources: ['GRO Marriage Index Dec 1967 (Swansea 8B/1496)', 'Dayton Stuart Morton notice (20 Jan 2024)', 'Family newspaper archive (June 1945 Pontardulais clipping)', 'Direct family confirmation (Jayne Morton)']
+      sources: ['FreeBMD / GRO Birth Index Mar 1949 (W.Glamorgan 8b/1072, mmn ISAAC)', 'GRO Marriage Index Dec 1967 (Swansea 8B/1496)', 'Dayton Stuart Morton notice (20 Jan 2024)', 'Family newspaper archive (June 1945 Pontardulais clipping)', 'Direct family confirmation (James & Jayne Morton)']
+    },
+
+    brian_davies: {
+      id: 'brian_davies',
+      gen: 3,
+      monogram: 'BD',
+      relationship: 'Generation III · Maternal Great-Uncle',
+      name: 'Brian Davies',
+      dates: 'Living',
+      place: 'Pontardulais / Swansea, Wales',
+      footnote: 'Brother of Carol, Elaine & Rosemary',
+      branch: 'maternal',
+      tier: 'strong',
+      tierLabel: 'Family Confirmed',
+      parents: ['gareth_davies', 'joan_isaac'],
+      spouse: null,
+      children: [],
+      summary: 'Son of WWII Burma veteran L/Bdr. David Gareth ("Gareth" / "Dats") Davies and Joan Rosemary Isaac, and brother of Janet Carol ("Carol"), Elaine, and Rosemary Davies.',
+      facts: [
+        ['Status', 'Living / Private (exact birth date & address withheld under Privacy Mode)'],
+        ['Parents', 'L/Bdr. David Gareth Davies (1922–1995) & Joan Rosemary Isaac (1924–1984)'],
+        ['Siblings', 'Janet Carol ("Carol") Davies (1949–bef. 2024), Elaine Davies, Rosemary Davies']
+      ],
+      sources: ['Direct family confirmation (James & Jayne Morton)']
+    },
+
+    elaine_davies: {
+      id: 'elaine_davies',
+      gen: 3,
+      monogram: 'ED',
+      relationship: 'Generation III · Maternal Great-Aunt',
+      name: 'Elaine Davies',
+      dates: 'Living',
+      place: 'Pontardulais / Swansea, Wales',
+      footnote: 'Sister of Carol, Brian & Rosemary',
+      branch: 'maternal',
+      tier: 'strong',
+      tierLabel: 'Family Confirmed',
+      parents: ['gareth_davies', 'joan_isaac'],
+      spouse: null,
+      children: [],
+      summary: 'Daughter of WWII Burma veteran L/Bdr. David Gareth ("Gareth" / "Dats") Davies and Joan Rosemary Isaac, and sister of Janet Carol ("Carol"), Brian, and Rosemary Davies.',
+      facts: [
+        ['Status', 'Living / Private (exact birth date & address withheld under Privacy Mode)'],
+        ['Parents', 'L/Bdr. David Gareth Davies (1922–1995) & Joan Rosemary Isaac (1924–1984)'],
+        ['Siblings', 'Janet Carol ("Carol") Davies (1949–bef. 2024), Brian Davies, Rosemary Davies']
+      ],
+      sources: ['Direct family confirmation (James & Jayne Morton)']
+    },
+
+    rosemary_davies: {
+      id: 'rosemary_davies',
+      gen: 3,
+      monogram: 'RD',
+      relationship: 'Generation III · Maternal Great-Aunt',
+      name: 'Rosemary Davies',
+      dates: 'Living',
+      place: 'Pontardulais / Swansea, Wales',
+      footnote: 'Sister of Carol, Brian & Elaine',
+      branch: 'maternal',
+      tier: 'strong',
+      tierLabel: 'Family Confirmed',
+      parents: ['gareth_davies', 'joan_isaac'],
+      spouse: null,
+      children: [],
+      summary: 'Daughter of WWII Burma veteran L/Bdr. David Gareth ("Gareth" / "Dats") Davies and Joan Rosemary Isaac — echoing her mother Joan Rosemary’s middle name — and sister of Janet Carol ("Carol"), Brian, and Elaine Davies.',
+      facts: [
+        ['Status', 'Living / Private (exact birth date & address withheld under Privacy Mode)'],
+        ['Parents', 'L/Bdr. David Gareth Davies (1922–1995) & Joan Rosemary Isaac (1924–1984)'],
+        ['Siblings', 'Janet Carol ("Carol") Davies (1949–bef. 2024), Brian Davies, Elaine Davies']
+      ],
+      sources: ['Direct family confirmation (James & Jayne Morton)']
     },
 
     arthur: {
@@ -341,7 +415,7 @@ window.FAMILY_DATA = {
         ['Exact Death', '1984, Swansea (aged 64 · GRO Vol 27, Page 2268 · DoB: 19AP1920)'],
         ['WWII Service', 'Served in Burma during WWII (aged 19–25 across 1939–45) · Died >25 yrs ago → eligible for full MOD/TNA WWII Service File with no next-of-kin gate'],
         ['1921 & 1939 Residences', '5 Miers St, St Thomas (1921) → 7 Llwyn Derw, Fforestfach, Swansea (1939)'],
-        ['Siblings', 'Hilda (b. 1919), Jean (b. 1930), plus one closed 1939 Register sibling'],
+        ['Siblings', 'Hilda M. (Q1 1919, GRO 11a/1823), John D. (Q3 1927, GRO 11a/1524 — unlocked 1939 Register child), Jean C. (Q1 1931, GRO 11a/1428)'],
         ['GRO Marriage', 'Dec Q 1946, Swansea · Vol 8b, Page 1577 (aged 26)'],
         ['Spouse', 'Violet B. Skyrme (b. Q1 1922, Swansea)'],
         ['Parents', 'Bdr. Gordon Llewellyn Morton (1891–1967) & Marjorie Newman']
@@ -380,23 +454,26 @@ window.FAMILY_DATA = {
       gen: 4,
       monogram: 'GD',
       relationship: 'Generation IV · Maternal Great-Grandfather',
-      name: 'L/Bdr. Gareth Davies',
-      dates: 'fl. 1945 (WWII)',
-      place: 'Pontardulais, Swansea',
-      footnote: 'WWII 14th Army · Burma Gunner',
+      name: 'L/Bdr. David Gareth ("Gareth") Davies',
+      aka: 'known as "Gareth" / "Dats"',
+      dates: '20 May 1922 – 1995',
+      place: '15 Glynhir Rd, Pontardulais',
+      footnote: 'RA #1131493 · TNA WO 428/207887',
       branch: 'maternal',
       tier: 'strong',
       tierLabel: 'Verified · WWII',
-      parents: ['thomas_arthur_davies'],
-      spouse: null,
-      children: ['carol'],
-      summary: 'Royal Artillery Lance-Bombardier from 15 Glynhir Road, Pontardulais who fought in General Slim’s 14th Army ("Forgotten Army") in Burma — crossing the Irrawaddy River by night in January 1945 after a 400-mile march across 18 battle-fronts on the drive to Mandalay.',
+      parents: ['thomas_arthur_davies', 'agnes_roberts'],
+      spouse: 'joan_isaac',
+      children: ['carol', 'brian_davies', 'elaine_davies', 'rosemary_davies'],
+      summary: 'Born 20 May 1922 in Pontardulais (Swansea RD, GRO 11a/1960, Mother: Roberts) to Thomas Arthur Davies and Agnes Roberts of 15 Glynhir Road. Served as Royal Artillery Lance-Bombardier (#1131493, TNA WO 428/207887) in General Slim’s 14th Army ("Forgotten Army") in Burma — crossing the Irrawaddy River by night in January 1945 on the drive to Mandalay — before marrying Joan Rosemary Isaac in Q4 1946.',
       facts: [
-        ['WWII Rank & Corps', 'Lance-Bombardier (L/Bdr), Royal Artillery — British 14th Army (Burma Campaign)'],
-        ['Exact Campaign Match', '19th Indian Infantry Division ("The Dagger Division", commanded by Welshman Maj.-Gen. T. W. "Pete" Rees) — 400-mile march in 6–7 weeks, 18 battles against 3 Japanese divisions, night crossing of the Irrawaddy River (Jan 1945) & capture of Mandalay (Mar 1945)'],
-        ['Likely RA Regiments', '115th (North Midland) Field Regiment RA, 33rd Anti-Tank Regiment RA, or 134th Medium Regiment RA (19th Division Royal Artillery)'],
-        ['Parents & Home', 'Son of Mr. & Mrs. Thomas Arthur Davies, 15 Glynhir Road, Pontardulais, Swansea'],
-        ['Children', 'Carol (m. Dayton Morton), Andrew, Craig, Brian, and Elaine Davies']
+        ['Exact Birth', '20 May 1922, Pontardulais (GRO Sep Q 1922, Swansea · Vol 11a, Page 1960 · DAVIES, DAVID G · Mother: ROBERTS · unique Swansea 1922 match)'],
+        ['WWII Service File', 'TNA WO 428/207887 (Catalogue ID C19744313, former ref ARF000059171) — Name: D G Davies · Royal Artillery Service No. 1131493 · DOB: 20 May 1922 (died >25 yrs ago → eligible for immediate TNA FOI release!)'],
+        ['WWII Campaign & Diaries', '19th Indian Infantry Division ("The Dagger Division", Maj.-Gen. T. W. "Pete" Rees) — 400-mile march, 18 battles, Irrawaddy night crossing (Jan 1945) & Mandalay (Mar 1945). Verified TNA War Diaries: HQ RA (WO 172/4311, 6998), 115th Field Regt RA (WO 172/4650, 7416; CAB 106/159), 134th Medium Regt RA (WO 172/4745, 7487), 33rd Anti-Tank Regt RA (WO 172/4616, 7379)'],
+        ['GRO Marriage', 'Dec Q 1946, West Glamorgan · Vol 8b, Page 1806 — DAVIES, DAVID G ↔ ISAAC, JOAN R (same postwar quarter Jimmy Morton & Violet Skyrme wed!)'],
+        ['Exact Death', '1995, Swansea (aged 72/73 · GRO Reg 8971A, Entry 107 · DAVIES, DAVID GARETH · DOB: 20MY1922)'],
+        ['Parents & Home', 'Thomas Arthur Davies & Agnes Roberts (m. Sep Q 1917 Swansea 11a/1785), 15 Glynhir Road, Pontardulais, Swansea SA4'],
+        ['Children', 'Janet Carol ("Carol", 1949–bef. 2024), Brian, Elaine, and Rosemary Davies']
       ],
       media: [
         {
@@ -424,8 +501,40 @@ window.FAMILY_DATA = {
           caption: 'M3 Lee tanks of “C” Squadron, 150th RAC (254th Indian Tank Brigade) carrying 19th Indian Division infantry toward Fort Dufferin, Mandalay — the exact combined-arms spearhead Gareth’s divisional artillery supported after crossing the Irrawaddy.'
         }
       ],
-      history: '<strong>Two Generations of Welsh Gunners:</strong> Alongside WWI Bombardier <strong>Gordon Llewellyn Morton</strong> (1st Welsh Howitzer Brigade, RFA) on Dayton’s side, Carol’s father <strong>L/Bdr. Gareth Davies</strong> served as a WWII Royal Artillery gunner in the brutal Burma Campaign — calling the night crossing of the Irrawaddy under steep Japanese-held cliffs <em>“a bit ticklish.”</em>',
-      sources: ['Original family newspaper clipping: "Pontardulais Gunner’s Story" (June 1945)', 'Direct family confirmation (Jayne Morton)', '19th Indian Infantry Division ("Dagger Division") Battle History (1944–45)']
+      links: [
+        { label: 'TNA Service File WO 428/207887', url: 'https://discovery.nationalarchives.gov.uk/details/r/C19744313' }
+      ],
+      history: '<strong>7-Way Archival Convergence & Two Generations of Welsh Gunners:</strong> Just like daughter <em>Janet Carol ("Carol")</em>, Gareth used his middle name professionally and in family life — unlocking his full legal identity <strong>David Gareth Davies</strong>, exact DOB (20 May 1922), and official WWII Royal Artillery file (<strong>TNA WO 428/207887, Service No. 1131493</strong>). He turned 23 in Burma just weeks before the June 1945 Pontardulais clipping appeared in the local press.',
+      sources: ['GRO Birth Index Sep 1922 (Swansea 11a/1960, mmn ROBERTS)', 'TNA Discovery WO 428/207887 (C19744313, RA #1131493, DOB 20 May 1922)', 'TNA WO 172 & CAB 106/159 (19th Indian Div RA War Diaries)', 'GRO Marriage Index Dec 1946 (W.Glamorgan 8b/1806)', 'GRO Death Index 1995 (Swansea Reg 8971A, Entry 107)', 'Original family newspaper clipping: "Pontardulais Gunner’s Story" (June 1945)']
+    },
+
+    joan_isaac: {
+      id: 'joan_isaac',
+      gen: 4,
+      monogram: 'JI',
+      relationship: 'Generation IV · Maternal Great-Grandmother',
+      name: 'Joan Rosemary Isaac',
+      aka: 'married Davies (Q4 1946)',
+      dates: '8 Feb 1924 – 1984',
+      place: 'Pontardulais & Swansea, Wales',
+      footnote: 'GRO b. 11a/1989 · m. 8b/1806',
+      branch: 'maternal',
+      tier: 'strong',
+      tierLabel: 'Verified',
+      parents: ['arthur_isaac', 'sarah_rees'],
+      spouse: 'gareth_davies',
+      children: ['carol', 'brian_davies', 'elaine_davies', 'rosemary_davies'],
+      summary: 'Born 8 February 1924 in Swansea RD (GRO 11a/1989, Mother: Rees) to Pontardulais-born Arthur Isaac and Sarah J. Rees. Married returning Burma Campaign gunner David Gareth ("Gareth" / "Dats") Davies in West Glamorgan in Q4 1946 (GRO 8b/1806) and passed away in Swansea in 1984 aged 60.',
+      facts: [
+        ['Exact Birth', '8 February 1924, Swansea RD (GRO Mar Q 1924, Vol 11a, Page 1989 · ISAAC, JOAN R · Mother: REES · unique Glamorgan/Carmarthenshire match 1915–30)'],
+        ['GRO Marriage', 'Dec Q 1946, West Glamorgan · Vol 8b, Page 1806 — ISAAC, JOAN R ↔ DAVIES, DAVID G'],
+        ['Exact Death', '1984, Swansea (aged 60 · GRO Vol 27, Page 2475 · DAVIES, JOAN ROSEMARY · DOB: 8FE1924)'],
+        ['Parents', 'Arthur Isaac (1882–1960, Pontardulais) & Sarah J. Rees (m. Jun Q 1922, Swansea 11a/2162)'],
+        ['Siblings', 'Ivor Isaac (8 Jan 1923 – Q1 1992, Swansea 27/1878, aged 69), Richard J. Isaac, and Elizabeth Isaac'],
+        ['Children', 'Janet Carol ("Carol", 1949–bef. 2024), Brian, Elaine, and Rosemary Davies (echoing Joan’s middle name)']
+      ],
+      history: '<strong>Pontardulais Roots on Both Sides:</strong> Both Joan Rosemary Isaac’s father <strong>Arthur Isaac</strong> (raised on Oakfield Road, Llandeilo Talybont) and her husband <strong>David Gareth Davies</strong> (of 15 Glynhir Road) grew up in Pontardulais — uniting two deep South Wales tinworks & railway-town families.',
+      sources: ['FreeBMD / GRO Birth Index Mar 1924 (Swansea 11a/1989, mmn REES)', 'GRO Marriage Index Dec 1946 (W.Glamorgan 8b/1806)', 'GRO Death Index 1984 (Swansea 27/2475, DOB 8 Feb 1924)']
     },
 
     cornwall_westron: {
@@ -500,7 +609,7 @@ window.FAMILY_DATA = {
         ['1914 Photograph', 'Cambria Daily Leader, 9 Dec 1914 — Seated 5th Row, 2nd from Left ("Gr. G. L. Morton")'],
         ['Marriage', '24 June 1917, Christ Church, Swansea (GRO 11a/1664 · Occ: Bombardier · Address: Langley Park)'],
         ['Swansea Residences', '39 Sebastopol St (1892) → 5 Miers St, St Thomas (1901, 1911, 1921) → 7 Llwyn Derw, Fforestfach (1939–1967)'],
-        ['Children', 'Hilda (b. 1919), Gordon James ("Jimmy", b. 1920), one closed 1939 Register child, and Jean (b. 1930)'],
+        ['Children (All 4 Verified)', 'Hilda M. (Q1 1919, 11a/1823), Gordon James ("Jimmy", 19 Apr 1920, 11a/2587), John D. (Q3 1927, 11a/1524 — unlocked 1939 Register child), and Jean C. (Q1 1931, 11a/1428)'],
         ['Exact Death', '5 November 1967, 7 Llwyn Derw, Fforestfach, Swansea (aged 75 · Probate: Effects to Children)'],
         ['Parents', 'Henry ("Henry Champion") Morton & Helen / Ellen Virtue Key']
       ],
@@ -554,11 +663,11 @@ window.FAMILY_DATA = {
       parents: [],
       spouse: 'gordon_ll',
       children: ['gordon_jimmy'],
-      summary: 'Married Bombardier Gordon Llewellyn Morton on 24 June 1917 in Swansea during the First World War; mother of Gordon J. ("Jimmy") Morton (b. Q2 1920).',
+      summary: 'Married Bombardier Gordon Llewellyn Morton on 24 June 1917 in Swansea during the First World War; mother of four verified Swansea children: Hilda M. (1919), Gordon James ("Jimmy", 1920), John D. (1927), and Jean C. (1931).',
       facts: [
         ['Marriage', '24 June 1917, Glamorgan / Swansea · GRO Jun 1917 Vol 11a, Page 1664'],
         ['Address Recorded', 'Langley Park, Swansea'],
-        ['Known Child', 'Gordon J. ("Jimmy") Morton (b. Q2 1920, Swansea)']
+        ['Children (All 4 Verified)', 'Hilda M. (Q1 1919, 11a/1823), Gordon James ("Jimmy", 19 Apr 1920, 11a/2587), John D. (Q3 1927, 11a/1524), and Jean C. (Q1 1931, 11a/1428)']
       ],
       sources: ['Glamorgan Parish Registers (24 Jun 1917)', 'GRO Marriage Index Jun 1917 (11a/1664)']
     },
@@ -618,22 +727,24 @@ window.FAMILY_DATA = {
       id: 'thomas_arthur_davies',
       gen: 5,
       monogram: 'TD',
-      relationship: 'Generation V · Maternal 2× Great-Grandparents',
-      name: 'Mr. & Mrs. Thomas Arthur Davies',
-      dates: 'fl. 1945',
-      place: '15 Glynhir Road, Pontardulais',
-      footnote: 'Parents of L/Bdr. Gareth Davies',
+      relationship: 'Generation V · Maternal 2× Great-Grandfather',
+      name: 'Thomas Arthur Davies',
+      dates: 'm. Q3 1917 · fl. 1945',
+      place: '15 Glynhir Rd, Pontardulais',
+      footnote: 'GRO m. 11a/1785 · Father of Gareth',
       branch: 'maternal',
       tier: 'strong',
-      tierLabel: 'Verified · 1945',
+      tierLabel: 'Verified · 1917',
       parents: [],
-      spouse: null,
+      spouse: 'agnes_roberts',
       children: ['gareth_davies'],
-      summary: 'Parents of WWII 14th Army gunner Lance-Bombardier Gareth Davies, residing at 15 Glynhir Road, Pontardulais (Swansea) when Gareth wrote home from Burma in June 1945 describing the crossing of the Irrawaddy River.',
+      summary: 'Married Agnes Roberts in Swansea RD in Q3 1917 (GRO 11a/1785 — unique South-West Wales match) and resided with her at 15 Glynhir Road, Pontardulais when their son L/Bdr. David Gareth ("Gareth") Davies wrote home from the Irrawaddy front in Burma in June 1945.',
       facts: [
-        ['Residence (1945)', '15 Glynhir Road, Pontardulais, Swansea SA4'],
-        ['Known Son', 'L/Bdr. Gareth Davies (WWII Royal Artillery, 14th Army — Burma Campaign)'],
-        ['Primary Proof', 'Original June 1945 newspaper clipping ("Pontardulais Gunner’s Story")']
+        ['GRO Marriage Verified', 'Sep Q 1917, Swansea RD · Vol 11a, Page 1785 — DAVIES, THOMAS A ↔ ROBERTS, AGNES (full page verified; unique Swansea/Glamorgan/Carmarthenshire match 1900–1927)'],
+        ['Residence (1945)', '15 Glynhir Road, Pontardulais, Swansea SA4 8LY (moved into #15 after ~1919–21 and by June 1945)'],
+        ['Verified Son', 'L/Bdr. David Gareth ("Gareth" / "Dats") Davies (20 May 1922 – 1995, GRO Swansea 11a/1960, mmn Roberts)'],
+        ['Birth Shortlist (Pending Cert)', 'Swansea RD births: Jun 1893 (11a/997), Jun 1894 (11a/841), Jun 1896 (11a/965) · 72-yr HMCTS Probate sweep ruled out 3 local false positives (Goat Rock Farm b. 1912, Penfilia Rd b. 1909, and Sir Harry Secombe’s grandfather m. 1897)'],
+        ['Next Jump (Gen 6)', 'Order GRO Marriage PDF Sep 1917 Swansea 11a/1785 → unlocks exact age, occupation & father’s name + check 1939 Register at 15 Glynhir Rd for any siblings of Gareth']
       ],
       media: [
         {
@@ -643,7 +754,88 @@ window.FAMILY_DATA = {
           caption: 'Explicitly names "Mr. and Mrs. Thomas Arthur Davies, of 15, Glynhir-road, Pontardulais" as Gareth’s parents.'
         }
       ],
-      sources: ['Original family newspaper clipping: "Pontardulais Gunner’s Story" (June 1945)']
+      sources: ['FreeBMD / GRO Marriage Index Sep 1917 (Swansea 11a/1785, full page verified)', 'GRO Birth Index Sep 1922 (Swansea 11a/1960, mmn ROBERTS)', 'Original family newspaper clipping: "Pontardulais Gunner’s Story" (June 1945)', 'HMCTS Probate Calendar 1925–1996 Elimination Sweep']
+    },
+
+    agnes_roberts: {
+      id: 'agnes_roberts',
+      gen: 5,
+      monogram: 'AR',
+      relationship: 'Generation V · Maternal 2× Great-Grandmother',
+      name: 'Agnes Roberts',
+      aka: 'Mrs. Thomas Arthur Davies',
+      dates: 'm. Q3 1917 · fl. 1945',
+      place: '15 Glynhir Rd, Pontardulais',
+      footnote: 'GRO m. 11a/1785 · Mother of Gareth',
+      branch: 'maternal',
+      tier: 'strong',
+      tierLabel: 'Verified · 1917',
+      parents: [],
+      spouse: 'thomas_arthur_davies',
+      children: ['gareth_davies'],
+      summary: 'Previously known only as "Mrs. Thomas Arthur Davies" in the June 1945 Pontardulais newspaper clipping, her maiden identity was unlocked via son David Gareth Davies’s Q3 1922 Swansea birth (MMN Roberts) and her unique Q3 1917 Swansea marriage to Thomas A. Davies (GRO 11a/1785).',
+      facts: [
+        ['GRO Marriage Verified', 'Sep Q 1917, Swansea RD · Vol 11a, Page 1785 — ROBERTS, AGNES ↔ DAVIES, THOMAS A (full page verified)'],
+        ['Residence (1945)', '15 Glynhir Road, Pontardulais, Swansea SA4 8LY'],
+        ['Verified Son', 'L/Bdr. David Gareth ("Gareth" / "Dats") Davies (20 May 1922 – 1995, GRO Swansea 11a/1960, mmn ROBERTS)'],
+        ['Birth Shortlist (Pending Cert)', 'Neighboring Llanelly RD (which covers Llanedi/Hendy across the river from Pontardulais) has only 2 plain Agnes Roberts births: Sep 1892 (11a/954) and Mar 1896 (11a/1035)'],
+        ['Next Jump (Gen 6)', 'GRO Marriage PDF Sep 1917 Swansea 11a/1785 reveals Agnes’s exact age, residence, and father’s name & occupation']
+      ],
+      sources: ['FreeBMD / GRO Marriage Index Sep 1917 (Swansea 11a/1785)', 'GRO Birth Index Sep 1922 (Swansea 11a/1960, mmn ROBERTS)', 'Original family newspaper clipping: "Pontardulais Gunner’s Story" (June 1945)']
+    },
+
+    arthur_isaac: {
+      id: 'arthur_isaac',
+      gen: 5,
+      monogram: 'AI',
+      relationship: 'Generation V · Maternal 2× Great-Grandfather',
+      name: 'Arthur Isaac',
+      dates: 'Q3 1882 – Q4 1960',
+      place: 'Oakfield Rd, Pontardulais',
+      footnote: 'GRO b. 11a/656 · m. 11a/2162',
+      branch: 'maternal',
+      tier: 'strong',
+      tierLabel: 'Verified · 1882',
+      parents: ['edward_isaac', 'sarah_roach'],
+      spouse: 'sarah_rees',
+      children: ['joan_isaac'],
+      summary: 'Born in Llandeilo Talybont (Pontardulais, Swansea RD) in Q3 1882 (GRO 11a/656) to bilingual Welsh/English tinworks-assorter Edward Isaac and Sarah Roach of Oakfield Road. Married Sarah J. Rees in Swansea in Q2 1922 (GRO 11a/2162) and lived in West Glamorgan / Pontardulais until his death in Q4 1960 aged 78.',
+      facts: [
+        ['GRO Birth Index', 'Sep Q 1882, Swansea RD (Llandeilo Talybont / Pontardulais) · Vol 11a, Page 656 — ISAAC, ARTHUR'],
+        ['1891 Census (FreeCEN)', 'RG12/4470, Fol 24, p. 18, Sched 107 — Oakfield Rd., Llandeilo Talybont (Pontardulais): Arthur ISAAC, son, age 8, scholar, b. Llandeilo Talybont, bilingual Welsh & English'],
+        ['GRO Marriage Verified', 'Jun Q 1922, Swansea RD · Vol 11a, Page 2162 — ISAAC, ARTHUR ↔ REES, SARAH J (unique male Isaac↔Rees marriage in Swansea/W.Glam/Llanelly 1910–1947; full page verified)'],
+        ['GRO Death Index', 'Dec Q 1960, West Glamorgan (Pontardulais) · Vol 8b, Page 815 — ISAAC, ARTHUR, Age: 78 (1960 − 78 = 1882 exact match)'],
+        ['Parents', 'Edward Isaac (1844–1914, Pembrey → Pontardulais) & Sarah Roach (c. 1848/49–1922, Llanelly → Pontardulais)'],
+        ['Siblings (1891 Census)', 'Sarah Ann (b. 1873), Elizabeth (b. 1877), Ivor (b. 1879), Rosetta (b. 1885), Sophia (b. 1890)'],
+        ['Children (All 4 Verified)', 'Ivor Isaac (8 Jan 1923 – Q1 1992, Swansea 27/1878), Joan Rosemary Isaac (8 Feb 1924 – 1984), Richard J. Isaac, and Elizabeth Isaac']
+      ],
+      sources: ['FreeBMD / GRO Birth Index Sep 1882 (Swansea 11a/656)', '1891 England & Wales Census (RG12/4470, Fol 24, p. 18 — Oakfield Rd, Pontardulais)', 'GRO Marriage Index Jun 1922 (Swansea 11a/2162)', 'GRO Death Index Dec 1960 (W.Glamorgan 8b/815, age 78)']
+    },
+
+    sarah_rees: {
+      id: 'sarah_rees',
+      gen: 5,
+      monogram: 'SR',
+      relationship: 'Generation V · Maternal 2× Great-Grandmother',
+      name: 'Sarah J. Rees',
+      aka: 'married Isaac (Q2 1922)',
+      dates: 'm. Q2 1922 (prob. c. 1886–1947)',
+      place: 'Swansea & Pontardulais, Wales',
+      footnote: 'GRO m. 11a/2162 · Mother of Joan',
+      branch: 'maternal',
+      tier: 'strong',
+      tierLabel: 'Verified · 1922',
+      parents: [],
+      spouse: 'arthur_isaac',
+      children: ['joan_isaac'],
+      summary: 'Married Pontardulais-born Arthur Isaac in Swansea RD in Q2 1922 (GRO 11a/2162 — unique male Isaac↔Rees marriage in Swansea/West Glamorgan/Llanelly 1910–1947), mother of four children including Joan Rosemary Isaac (1924–1984).',
+      facts: [
+        ['GRO Marriage Verified', 'Jun Q 1922, Swansea RD · Vol 11a, Page 2162 — REES, SARAH J ↔ ISAAC, ARTHUR (full page verified)'],
+        ['Probable Death', 'Dec Q 1947, Swansea · Vol 8b, Page 684 — ISAAC, SARAH J, Age: 61 (b. c. 1886; sole Sarah J. Isaac death in Swansea/W.Glam 1924–1999)'],
+        ['Children (All 4 Verified)', 'Ivor Isaac (8 Jan 1923 – Q1 1992), Joan Rosemary Isaac (8 Feb 1924 – 1984), Richard J. Isaac, and Elizabeth Isaac'],
+        ['Next Jump (Gen 6)', 'Order GRO Marriage PDF Jun 1922 Swansea 11a/2162 to unlock Sarah J. Rees’s exact father & origin']
+      ],
+      sources: ['FreeBMD / GRO Marriage Index Jun 1922 (Swansea 11a/2162)', 'GRO Birth Index Mar 1924 (Swansea 11a/1989, mmn REES)', 'GRO Death Index Dec 1947 (Swansea 8b/684, age 61 — probable)']
     },
 
     henry_morton: {
@@ -661,10 +853,11 @@ window.FAMILY_DATA = {
       parents: ['henry_sarah'],
       spouse: 'helen_morton',
       children: ['gordon_ll'],
-      summary: 'Born in Polesworth, North Warwickshire (Atherstone RD) in Q3 1846 and christened 11 October 1846. Worked as a Carpenter & Railway Joiner in St Thomas, Swansea from at least February 1875 (39 Sebastopol St → 5 Miers St), raising eight known children with Scottish bride Helen/Ellen Virtue Key.',
+      summary: 'Born in Polesworth, North Warwickshire (Atherstone RD) in Q3 1846 and christened 11 October 1846, younger brother to Thomas Morton (bapt. 9 Jan 1842 at St Editha, Polesworth, abode Dordon). Worked as a Carpenter & Railway Joiner in St Thomas, Swansea from at least February 1875 (39 Sebastopol St → 5 Miers St), raising eight known children with Scottish bride Helen/Ellen Virtue Key.',
       facts: [
         ['GRO Birth Index', 'Sep Q 1846, Atherstone · Vol 16, Page 240 · Mother: ATKINS (unique 1846–1850 match)'],
         ['Parish Christening', '11 October 1846, Polesworth, Warwickshire (parents: Henry Morton & Sarah)'],
+        ['Verified Older Sibling', 'Thomas Morton — baptised 9 January 1842, St Editha, Polesworth (Entry #14; Abode: Dordon; Father: Henry Morton, Labourer; Mother: Sarah)'],
         ['Swansea Baptisms (FreeREG)', 'All 7 Swansea parish baptisms (St Mary & St Thomas, 1875–1894) record him strictly as "Henry Morton" (Joiner / Carpenter) — settling the "Henry Champion" note on smid=7047'],
         ['Swansea Addresses', 'St Thomas (1875–1884) → 39 Sebastopol Street (1889–1894) → 5 Miers Street, St Thomas, Swansea (1901 & 1911)'],
         ['Occupation', 'Carpenter / Joiner (1875–1894) · Joiner — Railway Industry (1911 Census)'],
@@ -675,7 +868,7 @@ window.FAMILY_DATA = {
         {
           src: 'assets/polesworth-abbey.jpg',
           title: 'Polesworth Abbey Church (St Editha), Warwickshire',
-          caption: 'The ancient parish church of Polesworth where Henry Morton was christened on 11 October 1846. Photo: David Rogers (CC BY-SA 2.0).'
+          caption: 'The ancient parish church of Polesworth where Henry Morton was christened on 11 October 1846 (and older brother Thomas on 9 January 1842). Photo: David Rogers (CC BY-SA 2.0).'
         },
         {
           src: 'assets/polesworth-railway.jpg',
@@ -690,7 +883,7 @@ window.FAMILY_DATA = {
         }
       ],
       history: '<strong>Born on the Trent Valley Railway Boom:</strong> Construction through Polesworth began Nov 1845; the London & North Western Railway (LNWR) bought the line in <strong>July 1846</strong> — the exact quarter Henry was born! Navvies cutting the railway in 1846–47 uncovered the medieval ruins of St Leonard’s Chapel on Hoo Hill. Growing up beside the LNWR mainline directly explains his Railway Joiner trade and eventual move to LNWR-linked Swansea by February 1875.',
-      sources: ['Official GRO Birth Index Sep 1846 (Atherstone 16/240, mmn ATKINS)', 'Polesworth Parish Christening (11 Oct 1846)', 'FreeREG St Mary & St Thomas Swansea Baptisms (1875–1894)', '1901 & 1911 England & Wales Censuses (St Thomas, Swansea)']
+      sources: ['Official GRO Birth Index Sep 1846 (Atherstone 16/240, mmn ATKINS)', 'Polesworth Parish Registers (Thomas bapt. 9 Jan 1842 Entry #14; Henry chr. 11 Oct 1846)', 'FreeREG St Mary & St Thomas Swansea Baptisms (1875–1894)', '1901 & 1911 England & Wales Censuses (St Thomas, Swansea)']
     },
 
     helen_morton: {
@@ -733,36 +926,92 @@ window.FAMILY_DATA = {
       sources: ['Official GRO Birth Index Dec 1891 (11a/930, mmn KEY)', 'FreeREG Swansea Baptisms (1875–1894)', '1901 & 1911 Censuses (St Thomas, Swansea)', 'FamilySearch Portrait Tree (Elsie Virtue Morton)']
     },
 
+    edward_isaac: {
+      id: 'edward_isaac',
+      gen: 6,
+      monogram: 'EI',
+      relationship: 'Generation VI · Maternal 3× Great-Grandfather',
+      name: 'Edward Isaac',
+      dates: 'Q1 1844 – Q1 1914',
+      place: 'Pembrey → Hendy → Pontardulais',
+      footnote: 'GRO b. 26/603 · Tinworks Assorter',
+      branch: 'maternal',
+      tier: 'strong',
+      tierLabel: 'Verified · 1844',
+      parents: [],
+      spouse: 'sarah_roach',
+      children: ['arthur_isaac'],
+      summary: 'Born in Pembrey, Carmarthenshire (Llanelly RD) in Q1 1844 (GRO 26/603). Worked as a Tinman (1871, 10 Hendy Row, Llanedy) and Tinworks-Assorter (1891, Oakfield Rd, Pontardulais) — part of South Wales’s famed tinplate industry — raising six bilingual Welsh/English children with Llanelly-born wife Sarah Roach.',
+      facts: [
+        ['GRO Birth Index', 'Mar Q 1844, Llanelly RD (Pembrey, Carmarthenshire) · Vol 26, Page 603 — ISAAC, EDWARD (unique Carmarthenshire match 1840–1846)'],
+        ['GRO Marriage Verified', 'Sep Q 1869, Llanelly RD · Vol 11a, Page 839 — ISAAC, EDWARD ↔ ROACH, SARAH (unique CMN/GLA match 1865–1872; full page verified)'],
+        ['1871 Census (FreeCEN)', 'RG10/5472, Fol 61, p. 22, Sched 104 — 10 Hendy Row, Llanedy (Hendy, Pontardulais): Edward ISAAC, Head, 27, Tinman, b. Pembrey, Carmarthenshire'],
+        ['1891 Census (FreeCEN)', 'RG12/4470, Fol 24, p. 18, Sched 107 — Oakfield Rd., Llandeilo Talybont (Pontardulais): Edward ISAAC, Head, 48, Tinworks-Assorter, b. Pembrey (bilingual Welsh & English)'],
+        ['GRO Death Index', 'Mar Q 1914, Swansea RD · Vol 11a, Page 1341 — ISAAC, EDWARD, Age: 70 (1914 − 70 = 1844 exact match)'],
+        ['6 Verified Children', 'Sarah Ann (Q4 1873, tinworks-rubber), Elizabeth (Q1 1877), Ivor (Q4 1879), Arthur (Q3 1882, 11a/656), Rosetta (Q3 1885), Sophia (Q2 1890)'],
+        ['Next Jump (Gen 7)', 'Order GRO Marriage PDF Sep 1869 Llanelly 11a/839 → unlocks both Edward Isaac’s and Sarah Roach’s Carmarthenshire fathers (~1810–1825)!']
+      ],
+      history: '<strong>Welsh Tinplate Capital of the World:</strong> Pontardulais and Llanelli were the heart of the 19th-century global tinplate trade. Both Edward Isaac (<em>Tinman → Tinworks-Assorter</em>) and his eldest daughter Sarah Ann (<em>Tinworks-Rubber</em>, age 17 in 1891) worked in the local Pontardulais / Hendy tinworks.',
+      sources: ['FreeBMD / GRO Birth Index Mar 1844 (Llanelly 26/603)', 'GRO Marriage Index Sep 1869 (Llanelly 11a/839)', '1871 Census (RG10/5472, Fol 61, p. 22 — 10 Hendy Row)', '1891 Census (RG12/4470, Fol 24, p. 18 — Oakfield Rd, Pontardulais)', 'GRO Death Index Mar 1914 (Swansea 11a/1341, age 70)']
+    },
+
+    sarah_roach: {
+      id: 'sarah_roach',
+      gen: 6,
+      monogram: 'SR',
+      relationship: 'Generation VI · Maternal 3× Great-Grandmother',
+      name: 'Sarah Roach',
+      aka: 'married Isaac (Q3 1869)',
+      dates: 'c. 1848/49 – Q2 1922',
+      place: 'Llanelly → Hendy → Pontardulais',
+      footnote: 'GRO m. 11a/839 · d. 11a/959',
+      branch: 'maternal',
+      tier: 'strong',
+      tierLabel: 'Verified · 1869',
+      parents: [],
+      spouse: 'edward_isaac',
+      children: ['arthur_isaac'],
+      summary: 'Born in Llanelly, Carmarthenshire around 1848–49. Married Pembrey-born tinman Edward Isaac in Llanelly RD in Q3 1869 (GRO 11a/839), lived at 10 Hendy Row (1871) and Oakfield Road, Pontardulais (1891), and passed away in Swansea RD in Q2 1922 aged 73 — the very quarter her son Arthur wed Sarah J. Rees.',
+      facts: [
+        ['Birthplace & Candidates', 'Llanelly, Carmarthenshire (b. c. 1848/49; Llanelly RD GRO candidates: Sep 1848 26/643 or Sep 1849 26/619)'],
+        ['GRO Marriage Verified', 'Sep Q 1869, Llanelly RD · Vol 11a, Page 839 — ROACH, SARAH ↔ ISAAC, EDWARD (sole Sarah on verified 2-couple page!)'],
+        ['1871 & 1891 Censuses', '10 Hendy Row, Llanedy (1871, age 22, b. Llanelly) → Oakfield Rd., Llandeilo Talybont / Pontardulais (1891, age 42, bilingual Welsh & English)'],
+        ['GRO Death Index', 'Jun Q 1922, Swansea RD · Vol 11a, Page 959 — ISAAC, SARAH, Age: 73 (1922 − 73 = 1849 exact match; died the exact quarter son Arthur married Sarah J. Rees)'],
+        ['6 Verified Children', 'Sarah Ann (1873), Elizabeth (1877), Ivor (1879), Arthur (1882–1960), Rosetta (1885), Sophia (1890)']
+      ],
+      sources: ['FreeBMD / GRO Marriage Index Sep 1869 (Llanelly 11a/839, full page verified)', '1871 Census (RG10/5472, Fol 61, p. 22)', '1891 Census (RG12/4470, Fol 24, p. 18)', 'GRO Death Index Jun 1922 (Swansea 11a/959, age 73)']
+    },
+
     henry_sarah: {
       id: 'henry_sarah',
       gen: 7,
       monogram: 'HS',
       relationship: 'Generation VII · Maternal 4× Great-Grandparents',
       name: 'Henry Morton & Sarah Atkins',
-      dates: 'm. Q4 1840 · fl. 1846',
-      place: 'Burton upon Trent & Polesworth',
-      footnote: 'GRO m. 17/53 · b. 16/240',
+      dates: 'm. Q4 1840 · fl. 1842–46',
+      place: 'Burton upon Trent & Dordon / Polesworth',
+      footnote: 'GRO m. 17/53 · Labourer (Dordon)',
       branch: 'maternal',
       tier: 'strong',
       tierLabel: 'Verified · 1840',
       parents: [],
       spouse: null,
       children: ['henry_morton'],
-      summary: 'Verified Generation 7 ancestors! Married in Q4 1840 in Burton upon Trent (FreeBMD Vol 17, Page 53 — both Henry Morton and Sarah Atkins confirmed on page 53!), twelve miles north of Polesworth, Warwickshire, where they registered and christened son Henry Morton in 1846.',
+      summary: 'Verified Generation 7 ancestors! Married in Q4 1840 in Burton upon Trent (FreeBMD Vol 17, Page 53 — both Henry Morton and Sarah Atkins confirmed on page 53!), twelve miles north of Polesworth, Warwickshire. Resided at Dordon, Polesworth (Henry’s occupation: Labourer) where they baptised sons Thomas (9 Jan 1842) and Henry Morton (11 Oct 1846) at St Editha, Polesworth.',
       facts: [
         ['GRO Marriage Verified!', 'Dec Q 1840, Burton upon Trent · Vol 17, Page 53 — MORTON, HENRY ↔ ATKINS, SARAH (verified on page 53!)'],
-        ['GRO Birth Proof (Son)', 'MORTON, HENRY · Sep Q 1846, Atherstone · Vol 16, Page 240 · Mother: ATKINS (sole match 1846–1850)'],
-        ['Christening Record', '11 October 1846, Polesworth, Warwickshire — Father: Henry Morton (MJJK-YVG) · Mother: Sarah (MJJK-YKQ)'],
+        ['Abode & Occupation (1842)', 'Dordon, Polesworth, Warwickshire · Occupation: Labourer (St Editha Polesworth Baptism Register, Entry #14, 9 Jan 1842)'],
+        ['Verified Children', 'Thomas Morton (bapt. 9 Jan 1842, St Editha, Polesworth, Entry #14) & Henry Morton (GRO Sep Q 1846 Atherstone 16/240, mmn ATKINS; chr. 11 Oct 1846, Polesworth)'],
         ['Next Jump (Gen 8)', 'Ordering the £8 GRO PDF of the Dec 1840 Burton upon Trent marriage (17/53) reveals BOTH fathers’ full names & occupations (~1790–1815)!']
       ],
       media: [
         {
           src: 'assets/polesworth-abbey.jpg',
           title: 'Polesworth Abbey Church (St Editha), Warwickshire',
-          caption: 'Parish church where Henry Morton & Sarah Atkins christened their son Henry on 11 October 1846. Photo: David Rogers (CC BY-SA 2.0).'
+          caption: 'Parish church where Henry Morton (Labourer of Dordon) & Sarah Atkins baptised sons Thomas (9 Jan 1842) and Henry (11 Oct 1846). Photo: David Rogers (CC BY-SA 2.0).'
         }
       ],
-      sources: ['FreeBMD Marriages Dec 1840 (Burton on Trent Vol 17, Page 53 — Henry Morton & Sarah Atkins)', 'Official GRO Birth Index Sep 1846 (Atherstone 16/240, mmn ATKINS)', 'England, Births and Christenings, 1538–1975 (FamilySearch)']
+      sources: ['FreeBMD Marriages Dec 1840 (Burton on Trent Vol 17, Page 53 — Henry Morton & Sarah Atkins)', 'St Editha Polesworth Baptism Register (Thomas Morton, 9 Jan 1842, Entry #14, Abode: Dordon)', 'Official GRO Birth Index Sep 1846 (Atherstone 16/240, mmn ATKINS)', 'England, Births and Christenings, 1538–1975 (FamilySearch)']
     },
 
     key_parents: {
@@ -791,48 +1040,57 @@ window.FAMILY_DATA = {
     }
   },
 
-  /* Pedigree coordinates in a 2060px virtual canvas (Gen VII canopy to Gen I anchor) */
+  /* Pedigree coordinates in a 2900px virtual canvas (Gen VII canopy to Gen I anchor) */
   layout: {
-    width: 2060,
+    width: 2900,
     rowStart: 42,
     rowGap: 176,
     cardW: 236,
     cardH: 140,
     /* Exact X coordinates (left edge of each 236px card) tuned for zero overlap and balanced symmetry */
     positions: {
-      // Gen 1
-      james:                { x: 550 },
-      // Gen 2 (Andrew & Jayne + Jayne's siblings Stuart, Claire & Christian)
-      andrew:               { x: 340 },
-      jayne:                { x: 760 },
-      stuart:               { x: 1020 },
-      claire:               { x: 1280 },
-      christian:            { x: 1540 },
-      // Gen 3 (two couples)
-      fred:                 { x: 160 },
-      betty:                { x: 420 },
-      dayton:               { x: 960 },
-      carol:                { x: 1220 },
-      // Gen 4 (Arthur+Annie above Fred; Jimmy+Violet above Dayton; Gareth Davies above Carol)
+      // Gen 1 (centered under Andrew+Jayne unionX = 808)
+      james:                { x: 690 },
+      // Gen 2 (Andrew & Jayne + Jayne's siblings Stuart, Claire & Christopher centered under Dayton+Carol unionX = 1428)
+      andrew:               { x: 460 },
+      jayne:                { x: 920 },
+      stuart:               { x: 1180 },
+      claire:               { x: 1440 },
+      christian:            { x: 1700 },
+      // Gen 3 (Fred+Betty; Dayton+Carol; Carol's siblings Brian, Elaine & Rosemary fanning cleanly from Gareth+Joan unionX = 2302)
+      fred:                 { x: 278 },
+      betty:                { x: 538 },
+      dayton:               { x: 1180 },
+      carol:                { x: 1440 },
+      brian_davies:         { x: 1920 },
+      elaine_davies:        { x: 2184 },
+      rosemary_davies:      { x: 2448 },
+      // Gen 4 (Arthur+Annie; Jimmy+Violet unionX = 1210; Gareth+Joan unionX = 2302)
       arthur:               { x: 148 },
       annie:                { x: 408 },
-      gordon_jimmy:         { x: 840 },
-      violet:               { x: 1100 },
-      gareth_davies:        { x: 1380 },
-      // Gen 5 (Cornwall above Arthur; Ledster above Annie; Gordon+Marjorie above Jimmy; Trevor+Gladys above Violet; Thomas Arthur Davies above Gareth)
+      gordon_jimmy:         { x: 962 },
+      violet:               { x: 1222 },
+      gareth_davies:        { x: 2054 },
+      joan_isaac:           { x: 2314 },
+      // Gen 5 (10 cards cleanly spaced: Cornwall, Ledster, Gordon+Marjorie, Trevor+Gladys, Thomas Arthur+Agnes, Arthur Isaac+Sarah Rees)
       cornwall_westron:     { x: 148 },
       ledster_parents:      { x: 408 },
-      gordon_ll:            { x: 684 },
-      marjorie:             { x: 944 },
-      trevor_skyrme:        { x: 1208 },
-      gladys_tucker:        { x: 1468 },
-      thomas_arthur_davies: { x: 1744 },
-      // Gen 6 (Henry+Helen above Gordon Llewellyn)
-      henry_morton:         { x: 606 },
-      helen_morton:         { x: 880 },
-      // Gen 7 (Henry&Sarah above Henry; Key&Virtue above Helen)
-      henry_sarah:          { x: 606 },
-      key_parents:          { x: 880 }
+      gordon_ll:            { x: 692 },
+      marjorie:             { x: 952 },
+      trevor_skyrme:        { x: 1232 },
+      gladys_tucker:        { x: 1492 },
+      thomas_arthur_davies: { x: 1784 },
+      agnes_roberts:        { x: 2044 },
+      arthur_isaac:         { x: 2324 },
+      sarah_rees:           { x: 2584 },
+      // Gen 6 (Henry+Helen unionX = 810 directly over Gordon Ll; Edward+Sarah unionX = 2442 directly over Arthur Isaac)
+      henry_morton:         { x: 562 },
+      helen_morton:         { x: 822 },
+      edward_isaac:         { x: 2194 },
+      sarah_roach:          { x: 2454 },
+      // Gen 7 (Henry&Sarah directly over Henry; Key&Virtue directly over Helen)
+      henry_sarah:          { x: 562 },
+      key_parents:          { x: 822 }
     },
     marriages: [
       ['andrew', 'jayne', ['james']],
@@ -840,15 +1098,17 @@ window.FAMILY_DATA = {
       ['dayton', 'carol', ['jayne', 'stuart', 'claire', 'christian']],
       ['arthur', 'annie', ['fred']],
       ['gordon_jimmy', 'violet', ['dayton']],
+      ['gareth_davies', 'joan_isaac', ['carol', 'brian_davies', 'elaine_davies', 'rosemary_davies']],
       ['gordon_ll', 'marjorie', ['gordon_jimmy']],
       ['trevor_skyrme', 'gladys_tucker', ['violet']],
-      ['henry_morton', 'helen_morton', ['gordon_ll']]
+      ['thomas_arthur_davies', 'agnes_roberts', ['gareth_davies']],
+      ['arthur_isaac', 'sarah_rees', ['joan_isaac']],
+      ['henry_morton', 'helen_morton', ['gordon_ll']],
+      ['edward_isaac', 'sarah_roach', ['arthur_isaac']]
     ],
     singleLinks: [
       ['cornwall_westron', 'arthur', true],
       ['ledster_parents', 'annie', false],
-      ['gareth_davies', 'carol', false],
-      ['thomas_arthur_davies', 'gareth_davies', false],
       ['henry_sarah', 'henry_morton', false],
       ['key_parents', 'helen_morton', true]
     ]
@@ -864,12 +1124,20 @@ window.FAMILY_DATA = {
       people: ['cornwall_westron', 'arthur']
     },
     {
-      year: 'Q4 1840',
+      year: 'Q4 1840 – 1842',
       tier: 'strong',
-      title: 'Henry Morton & Sarah Atkins Marry in Burton upon Trent',
-      desc: 'Verified on FreeBMD Marriages Dec Q 1840 (Burton upon Trent, Vol 17, Page 53) — both Henry Morton and Sarah Atkins appear on page 53, just 12 miles north of Polesworth, Warwickshire.',
+      title: 'Henry Morton & Sarah Atkins Marry in Burton upon Trent & Settle in Dordon',
+      desc: 'Verified on FreeBMD Marriages Dec Q 1840 (Burton upon Trent, Vol 17, Page 53) — both Henry Morton and Sarah Atkins confirmed on page 53. By January 1842 they reside at Dordon, Polesworth (Henry working as a Labourer), where son Thomas Morton is baptised at St Editha, Polesworth on 9 January 1842 (Entry #14).',
       context: 'Ordering the £8 GRO PDF of Dec 1840 Burton upon Trent (17/53) reveals BOTH Generation 8 fathers’ names and occupations (~1790–1815).',
-      people: ['henry_sarah']
+      people: ['henry_sarah', 'henry_morton']
+    },
+    {
+      year: 'Q1 1844 – 1891',
+      tier: 'strong',
+      title: 'Edward Isaac & Sarah Roach: From Pembrey & Llanelly to Pontardulais Tinworks',
+      desc: 'Edward Isaac is born in Pembrey, Carmarthenshire in Q1 1844 (GRO Llanelly 26/603) and marries Llanelly-born Sarah Roach in Q3 1869 (GRO 11a/839). Working as a Tinman at 10 Hendy Row (1871) and Tinworks-Assorter on Oakfield Road, Pontardulais (1891), Edward and Sarah raise six bilingual Welsh/English children including Arthur Isaac (b. Q3 1882, Swansea 11a/656).',
+      context: 'Pontardulais and Llanelli formed the global heart of 19th-century Welsh tinplate manufacturing — both Edward and eldest daughter Sarah Ann worked in the local tinworks.',
+      people: ['edward_isaac', 'sarah_roach', 'arthur_isaac']
     },
     {
       year: 'Q3 1846',
@@ -936,20 +1204,20 @@ window.FAMILY_DATA = {
       people: ['gordon_ll']
     },
     {
-      year: '24 Jun 1917',
+      year: 'Jun & Sep 1917',
       tier: 'strong',
-      title: 'Wartime Wedding: Gordon Llewellyn Morton & Marjorie Newman',
-      desc: 'Married at Christ Church, Swansea (GRO Jun 1917 Vol 11a, Page 1664; Occ: Bombardier; Address: Langley Park) while the Great War continued.',
+      title: 'Wartime Swansea Weddings: Gordon Morton & Marjorie Newman · Thomas Arthur Davies & Agnes Roberts',
+      desc: 'On 24 June 1917, Bombardier Gordon Llewellyn Morton marries Marjorie Newman at Christ Church, Swansea (GRO 11a/1664). The very next quarter (Sep Q 1917, Swansea 11a/1785), Thomas Arthur Davies marries Agnes Roberts — later of 15 Glynhir Road, Pontardulais.',
       context: null,
-      people: ['gordon_ll', 'marjorie']
+      people: ['gordon_ll', 'marjorie', 'thomas_arthur_davies', 'agnes_roberts']
     },
     {
-      year: '1920 – 1922',
+      year: '1920 – 1924',
       tier: 'strong',
-      title: 'Gordon James ("Jimmy") Morton & Violet B. Skyrme Born',
-      desc: 'Jimmy is born Q2 1920 in Swansea (GRO 11a/2587, mother Newman). That autumn, Trevor Rowland Skyrme marries Gladys M. Tucker in Swansea (Q3 1920, 11a/2732); daughter Violet B. Skyrme arrives Q1 1922 (11a/2305).',
+      title: 'Generation IV Born in Swansea & Pontardulais: Jimmy, Violet, Gareth & Joan',
+      desc: 'Gordon James ("Jimmy") Morton arrives 19 April 1920 (Swansea 11a/2587, mmn Newman) and Violet B. Skyrme in Q1 1922 (11a/2305, mmn Tucker). In Pontardulais, David Gareth ("Gareth" / "Dats") Davies is born 20 May 1922 (Swansea 11a/1960, mmn Roberts) to Thomas Arthur & Agnes; Arthur Isaac marries Sarah J. Rees in Q2 1922 (11a/2162), welcoming Joan Rosemary Isaac on 8 February 1924 (11a/1989).',
       context: null,
-      people: ['gordon_jimmy', 'violet', 'trevor_skyrme', 'gladys_tucker']
+      people: ['gordon_jimmy', 'violet', 'gareth_davies', 'joan_isaac', 'arthur_isaac', 'sarah_rees']
     },
     {
       year: '1925 – 1983',
@@ -962,26 +1230,34 @@ window.FAMILY_DATA = {
     {
       year: 'Jan – Jun 1945',
       tier: 'strong',
-      title: '“Pontardulais Gunner’s Story”: L/Bdr. Gareth Davies Crosses the Irrawaddy',
-      desc: 'After marching 400 miles in six weeks and fighting three Japanese divisions on 18 battle-fronts with 14th Army’s 19th ("Dagger") Division, Lance-Bombardier Gareth Davies (son of Mr. & Mrs. Thomas Arthur Davies of 15 Glynhir Road, Pontardulais) helps establish the vital Irrawaddy River bridgehead for the capture of Mandalay.',
-      context: 'Calling the night crossing under sheer enemy-held banks "a bit ticklish," Gareth’s letter home was published in the Swansea/Pontardulais press in June 1945.',
-      people: ['gareth_davies', 'thomas_arthur_davies', 'carol']
+      title: '“Pontardulais Gunner’s Story”: L/Bdr. David Gareth Davies Crosses the Irrawaddy',
+      desc: 'Royal Artillery Lance-Bombardier David Gareth Davies (Service No. 1131493, TNA WO 428/207887) — turning 23 in Burma on 20 May 1945 — marches 400 miles in six weeks and fights three Japanese divisions on 18 fronts with 14th Army’s 19th ("Dagger") Division, establishing the Irrawaddy River bridgehead for Mandalay.',
+      context: 'Calling the night crossing under sheer enemy-held banks "a bit ticklish," Gareth’s letter home to Thomas Arthur & Agnes Davies at 15 Glynhir Road, Pontardulais was printed in the local press in June 1945. Fellow maternal great-grandfather Jimmy Morton also served in Burma.',
+      people: ['gareth_davies', 'thomas_arthur_davies', 'agnes_roberts', 'gordon_jimmy']
     },
     {
-      year: '1946 – 1947',
+      year: 'Q4 1946 – Q1 1949',
       tier: 'strong',
-      title: 'Post-War Wedding & Birth of Dayton Stuart Morton',
-      desc: 'Gordon James ("Jimmy") Morton marries Violet B. Skyrme in Swansea in Q4 1946 (GRO 8b/1577). Their son Dayton Stuart Morton is born one year later in Q4 1947 (GRO 8b/1020).',
+      title: 'Double Post-War Weddings (Q4 1946) & Births of Dayton & Carol',
+      desc: 'In the exact same post-war quarter (Dec Q 1946), BOTH pairs of maternal great-grandparents marry: Gordon James ("Jimmy") Morton weds Violet B. Skyrme in Swansea (GRO 8b/1577), while David Gareth Davies weds Joan Rosemary Isaac in West Glamorgan (GRO 8b/1806). Dayton Stuart Morton arrives in Q4 1947 (8b/1020), followed by Janet Carol ("Carol") Davies in Q1 1949 (W.Glamorgan 8b/1072).',
       context: null,
-      people: ['gordon_jimmy', 'violet', 'dayton']
+      people: ['gordon_jimmy', 'violet', 'gareth_davies', 'joan_isaac', 'dayton', 'carol']
     },
     {
       year: 'Nov & Dec 1967',
       tier: 'strong',
       title: 'Passing of Bdr. Gordon L. Morton & Wedding of Dayton & Carol',
-      desc: 'Bombardier Gordon Llewellyn Morton passes away at 7 Llwyn Derw, Fforestfach on 5 November 1967 (aged 75). That same quarter (Dec Q 1967, Swansea 8B/1496), his grandson Dayton Stuart Morton marries Janet Carol ("Carol") Davies.',
+      desc: 'Bombardier Gordon Llewellyn Morton passes away at 7 Llwyn Derw, Fforestfach on 5 November 1967 (aged 75). That same quarter (Dec Q 1967, Swansea 8B/1496), his grandson Dayton Stuart Morton marries 18-year-old Janet Carol ("Carol") Davies.',
       context: null,
       people: ['gordon_ll', 'dayton', 'carol']
+    },
+    {
+      year: '1984 – 1995',
+      tier: 'strong',
+      title: 'Passing of the WWII Generation in Swansea',
+      desc: 'Both Gordon James ("Jimmy") Morton (aged 64, GRO 27/2268) and Joan Rosemary Davies née Isaac (aged 60, GRO 27/2475) pass away in Swansea in 1984. WWII Irrawaddy gunner L/Bdr. David Gareth ("Gareth" / "Dats") Davies passes away in Swansea in 1995 aged 72/73 (Reg 8971A, Entry 107).',
+      context: null,
+      people: ['gordon_jimmy', 'joan_isaac', 'gareth_davies']
     },
     {
       year: '1 Jan 2024',
@@ -995,51 +1271,71 @@ window.FAMILY_DATA = {
 
   citations: [
     { ref: 'GRO 17/53', date: 'Dec Q 1840', type: 'GRO Marriage Index', personId: 'henry_sarah', detail: 'MORTON, HENRY ↔ ATKINS, SARAH · Burton upon Trent (12 miles from Polesworth)', tier: 'strong' },
+    { ref: 'Parish #14', date: '9 Jan 1842', type: 'Parish Baptism', personId: 'henry_sarah', detail: 'Thomas Morton baptised St Editha, Polesworth (Entry #14) · Abode: Dordon · Father: Henry Morton (Labourer) & Sarah', tier: 'strong' },
+    { ref: 'GRO 26/603', date: 'Mar Q 1844', type: 'GRO Birth Index', personId: 'edward_isaac', detail: 'ISAAC, EDWARD · Llanelly RD (Pembrey, Carmarthenshire) · unique 1840–1846 match', tier: 'strong' },
     { ref: 'GRO 16/240', date: 'Sep Q 1846', type: 'Official GRO Birth', personId: 'henry_morton', detail: 'MORTON, HENRY · Atherstone RD (Polesworth) · Mother: ATKINS (unique 1846–50)', tier: 'strong' },
     { ref: 'FS MJJK-YVQ', date: '11 Oct 1846', type: 'Parish Christening', personId: 'henry_sarah', detail: 'Henry Morton christened Polesworth, Warks · Parents: Henry Morton & Sarah', tier: 'strong' },
+    { ref: 'GRO 11a/839', date: 'Sep Q 1869', type: 'GRO Marriage Index', personId: 'edward_isaac', detail: 'ISAAC, EDWARD ↔ ROACH, SARAH · Llanelly RD (full 2-couple page verified)', tier: 'strong' },
+    { ref: 'RG10/5472', date: '1871 Census', type: 'UK Census (FreeCEN)', personId: 'edward_isaac', detail: '10 Hendy Row, Llanedy (Pontardulais) · Edward Isaac (27, Tinman, b. Pembrey) & Sarah (22, b. Llanelly)', tier: 'strong' },
     { ref: 'FreeREG #365', date: '1875 – 1894', type: 'Swansea Parish Baptisms', personId: 'henry_morton', detail: '7 St Mary & St Thomas Swansea baptisms for Henry Morton & Helen/Ellen Virtue (incl. Gordon 6 Jan 1892)', tier: 'strong' },
+    { ref: 'GRO 11a/656', date: 'Sep Q 1882', type: 'GRO Birth Index', personId: 'arthur_isaac', detail: 'ISAAC, ARTHUR · Swansea RD (Llandeilo Talybont / Pontardulais)', tier: 'strong' },
+    { ref: 'RG12/4470', date: '1891 Census', type: 'UK Census (FreeCEN)', personId: 'arthur_isaac', detail: 'Oakfield Rd, Llandeilo Talybont (Pontardulais) · Edward Isaac (48, Tinworks-Assorter), Sarah (42) & 6 children incl. Arthur (8)', tier: 'strong' },
     { ref: 'GRO 11a/930', date: '18 Nov 1891', type: 'Official GRO Birth', personId: 'gordon_ll', detail: 'MORTON, GORDON LLEWELLYN · Swansea · Mother’s Maiden Surname: KEY', tier: 'strong' },
     { ref: 'GRO 11a/1002', date: 'Jun Q 1897', type: 'GRO Birth Index', personId: 'trevor_skyrme', detail: 'SKYRME, TREVOR ROWLAND · Swansea', tier: 'strong' },
     { ref: 'Census 1901–39', date: '1901 – 1939', type: 'UK Censuses & 1939 Reg', personId: 'gordon_ll', detail: '5 Miers St, St Thomas (1901/11/21) → 7 Llwyn Derw, Fforestfach (1939–67) · Master Motor Body Builder', tier: 'strong' },
+    { ref: 'GRO 11a/1341', date: 'Mar Q 1914', type: 'GRO Death Index', personId: 'edward_isaac', detail: 'ISAAC, EDWARD · Swansea RD · Age: 70 (1914 − 70 = 1844 exact match)', tier: 'strong' },
     { ref: 'CDL 9 Dec 1914', date: '9 Dec 1914', type: 'WWI Newspaper Photo', personId: 'gordon_ll', detail: 'Cambria Daily Leader group photo · Bdr. G. L. Morton, 1st Welsh (Howitzer) Brigade RFA (5th Row, 2nd Left)', tier: 'strong' },
     { ref: 'GRO 11a/1664', date: '24 Jun 1917', type: 'Parish & GRO Marriage', personId: 'marjorie', detail: 'Gordon Llewellyn Morton & Marjorie Newman · Christ Church, Swansea (Langley Park)', tier: 'strong' },
-    { ref: 'GRO 11a/2587', date: 'Jun Q 1920', type: 'GRO Birth Index', personId: 'gordon_jimmy', detail: 'MORTON, GORDON J. ("Gordon Jas" 1921) · Swansea · Mother: Newman', tier: 'strong' },
+    { ref: 'GRO 11a/1785', date: 'Sep Q 1917', type: 'GRO Marriage Index', personId: 'thomas_arthur_davies', detail: 'DAVIES, THOMAS A ↔ ROBERTS, AGNES · Swansea RD (unique South-West Wales match; full page verified)', tier: 'strong' },
+    { ref: 'GRO 11a/1823–1428', date: '1919 – 1931', type: 'GRO Birth Indexes (4)', personId: 'gordon_ll', detail: 'All 4 Morton/Newman children verified in Swansea: Hilda M. (11a/1823), Gordon J. (11a/2587), John D. (Q3 1927, 11a/1524), Jean C. (Q1 1931, 11a/1428)', tier: 'strong' },
+    { ref: 'GRO 11a/2587', date: '19 Apr 1920', type: 'GRO Birth Index', personId: 'gordon_jimmy', detail: 'MORTON, GORDON J. ("Gordon Jas" 1921) · Swansea · Mother: Newman', tier: 'strong' },
     { ref: 'GRO 11a/2732', date: 'Sep Q 1920', type: 'GRO Marriage Index', personId: 'trevor_skyrme', detail: 'Trevor Rowland Skyrme & Gladys M. Tucker · Swansea', tier: 'strong' },
     { ref: 'GRO 11a/2305', date: 'Mar Q 1922', type: 'GRO Birth Index', personId: 'violet', detail: 'SKYRME, VIOLET B. · Swansea · Mother: Tucker (unique UK match)', tier: 'strong' },
+    { ref: 'GRO 11a/959', date: 'Jun Q 1922', type: 'GRO Death Index', personId: 'sarah_roach', detail: 'ISAAC, SARAH (née Roach) · Swansea RD · Age: 73 (b. c. 1849)', tier: 'strong' },
+    { ref: 'GRO 11a/2162', date: 'Jun Q 1922', type: 'GRO Marriage Index', personId: 'arthur_isaac', detail: 'ISAAC, ARTHUR ↔ REES, SARAH J · Swansea RD (unique male Isaac↔Rees marriage 1910–1947)', tier: 'strong' },
+    { ref: 'GRO 11a/1960', date: '20 May 1922', type: 'GRO Birth Index', personId: 'gareth_davies', detail: 'DAVIES, DAVID G ("Gareth" / "Dats") · Swansea RD (Pontardulais) · Mother: ROBERTS (unique Swansea 1922)', tier: 'strong' },
+    { ref: 'GRO 11a/1989', date: '8 Feb 1924', type: 'GRO Birth Index', personId: 'joan_isaac', detail: 'ISAAC, JOAN R (Joan Rosemary) · Swansea RD · Mother: REES (unique Glamorgan/CMN 1915–30)', tier: 'strong' },
+    { ref: 'TNA WO 428/207887', date: '1939 – 1963', type: 'WWII Service Record', personId: 'gareth_davies', detail: 'Royal Artillery Other Ranks (C19744313) · D G Davies · Service No. 1131493 · DOB: 20 May 1922', tier: 'strong' },
+    { ref: 'TNA WO 172', date: '1943 – 1946', type: 'WWII War Diaries', personId: 'gareth_davies', detail: '19th Indian ("Dagger") Div RA Diaries: HQ RA (WO 172/4311, 6998), 115th Field (4650, 7416; CAB 106/159), 134th Med (4745, 7487), 33rd A-Tk (4616, 7379)', tier: 'strong' },
     { ref: 'Clipping Jun 1945', date: 'June 1945', type: 'WWII Newspaper Clipping', personId: 'gareth_davies', detail: '“Pontardulais Gunner’s Story” · L/Bdr. Gareth Davies (14th Army, Irrawaddy/Mandalay) · Parents: Thomas Arthur Davies, 15 Glynhir Rd', tier: 'strong' },
     { ref: 'GRO 8b/1577', date: 'Dec Q 1946', type: 'GRO Marriage Index', personId: 'gordon_jimmy', detail: 'Gordon J. Morton & Violet B. Skyrme · Swansea', tier: 'strong' },
+    { ref: 'GRO 8b/1806', date: 'Dec Q 1946', type: 'GRO Marriage Index', personId: 'joan_isaac', detail: 'DAVIES, DAVID G ↔ ISAAC, JOAN R · West Glamorgan RD (Pontardulais)', tier: 'strong' },
     { ref: 'GRO 8b/1020', date: 'Dec Q 1947', type: 'GRO Birth Index', personId: 'dayton', detail: 'MORTON, DAYTON S. · Swansea · Mother: Skyrme', tier: 'strong' },
+    { ref: 'GRO 8b/1072', date: 'Mar Q 1949', type: 'GRO Birth Index', personId: 'carol', detail: 'DAVIES, JANET C ("Carol") · West Glamorgan RD · Mother: ISAAC', tier: 'strong' },
+    { ref: 'GRO 8b/815', date: 'Dec Q 1960', type: 'GRO Death Index', personId: 'arthur_isaac', detail: 'ISAAC, ARTHUR · West Glamorgan RD (Pontardulais) · Age: 78 (b. 1882)', tier: 'strong' },
     { ref: 'GRO 8B/1496', date: 'Dec Q 1967', type: 'GRO Marriage Index', personId: 'carol', detail: 'MORTON, DAYTON S ↔ DAVIES, JANET C ("Carol") · Swansea', tier: 'strong' },
     { ref: 'GRO 8B/2652', date: 'Jun Q 1968', type: 'GRO Birth Index', personId: 'christian', detail: 'MORTON, CHRISTOPHER STUART · West Glamorgan · Mother: DAVIES', tier: 'strong' },
     { ref: 'GRO 8B/686', date: 'Sep Q 1968', type: 'GRO Death Index', personId: 'christian', detail: 'MORTON, CHRISTOPHER S · West Glamorgan · Age: 0', tier: 'strong' },
     { ref: 'GRO 27/2268', date: '1984', type: 'GRO Death Index', personId: 'gordon_jimmy', detail: 'MORTON, GORDON JAMES · Swansea · Exact DoB: 19 April 1920 (aged 64)', tier: 'strong' },
+    { ref: 'GRO 27/2475', date: '1984', type: 'GRO Death Index', personId: 'joan_isaac', detail: 'DAVIES, JOAN ROSEMARY (née Isaac) · Swansea · Exact DoB: 8 February 1924 (aged 60)', tier: 'strong' },
+    { ref: 'GRO 8971A/107', date: '1995', type: 'GRO Death Index', personId: 'gareth_davies', detail: 'DAVIES, DAVID GARETH · Swansea · Exact DoB: 20 May 1922 (aged 72/73)', tier: 'strong' },
     { ref: 'FS G84Y-V1H', date: '1884 – 1983', type: 'Census & Index Cluster', personId: 'fred', detail: 'Frederick Westron (1925–83) ← Arthur Alexander Westron & Annie Louisa Ledster (m. 1910)', tier: 'moderate' }
   ],
 
   frontier: [
     {
       num: 'Priority 01',
-      title: 'Jump to Generation 8 (~1790–1815) via the Dec 1840 Marriage Certificate',
-      query: 'GRO Online (£8 PDF) → Marriages Dec 1840 · Burton on Trent · Vol 17, Page 53 (Henry Morton & Sarah Atkins) + 1851 Polesworth Census on FamilySearch',
-      why: 'Now that Sarah Atkins is confirmed on Vol 17 Page 53, the marriage certificate gives BOTH fathers’ full names & occupations, immediately pushing Morton into Generation 8!'
+      title: 'Immediate TNA FOI Request for L/Bdr. David Gareth Davies’s WWII Service File',
+      query: 'The National Archives FOI → WO 428/207887 (Catalogue ID C19744313, ref ARF000059171) · D G Davies · RA Service No. 1131493 · DOB 20 May 1922 (died 1995)',
+      why: 'Because David Gareth Davies died over 25 years ago (1995), his full WWII Royal Artillery service record is eligible for FOI release with NO next-of-kin gate — locking his exact 19th Indian Div RA regiment (115th Field / 134th Medium / 33rd A-Tk) and medals!'
     },
     {
       num: 'Priority 02',
-      title: 'Pull Henry Morton & Helen Virtue Key’s Scottish Wedding (c. 1873)',
-      query: 'ScotlandsPeople → Statutory Marriages: Morton + Key (1870–1875, Berwickshire / Polwarth)',
-      why: 'FreeBMD confirmed 0 England & Wales matches (1868–1878), pointing directly to a Scottish Statutory Marriage — which in Scotland lists BOTH parents’ full names including mothers’ maiden names!'
+      title: 'Unlock Gen 6–7 Pontardulais & Carmarthenshire Fathers via 3 GRO Marriage PDFs',
+      query: 'GRO Online (£8 PDFs) → Sep 1917 Swansea 11a/1785 (Thomas A. Davies ↔ Agnes Roberts) · Jun 1922 Swansea 11a/2162 (Arthur Isaac ↔ Sarah J. Rees) · Sep 1869 Llanelly 11a/839 (Edward Isaac ↔ Sarah Roach)',
+      why: 'These three verified marriage certificates unlock BOTH Gen 6 Davies/Roberts & Rees fathers and push Edward Isaac & Sarah Roach into Gen 7 Carmarthenshire (~1810–1825)!'
     },
     {
       num: 'Priority 03',
-      title: 'Confirm Bdr. Gordon Morton’s WWI Service Number & L/Bdr. Gareth Davies’s WWII Battery',
-      query: 'Email westglam.archives@swansea.gov.uk (1918 Swansea Absent Voters List: 5 Miers St / Langley Park) · Request MOD WWII Royal Artillery service record for L/Bdr. Gareth Davies',
-      why: 'Unlocks Gordon’s missing 1st Welsh Howitzers service number (closing the smid=7047 mystery) and confirms Gareth’s exact 19th Division RA regiment (115th Field / 33rd A-Tk / 134th Medium).'
+      title: 'Jump Morton to Generation 8 (~1790–1815) & Pull Scottish Key Marriage (c. 1873)',
+      query: 'GRO Online (£8 PDF) → Dec 1840 Burton upon Trent 17/53 (Henry Morton ↔ Sarah Atkins) · ScotlandsPeople → Statutory Marriages: Morton + Key (1870–1875, Berwickshire)',
+      why: 'Reveals both Gen 8 Morton & Atkins fathers (~1790–1815) and Helen Virtue Key’s Scottish Borders parents (confirming both Key father & Virtue mother!).'
     },
     {
       num: 'Priority 04',
-      title: 'Verify Fred Westron’s Spelling Variant & Trace Thomas Arthur Davies',
-      query: 'FreeBMD → Marriages: Frederick Weston / Westran (Swansea, 1942–1968) · 1921 Census / 1939 Register: Thomas Arthur Davies, 15 Glynhir Road, Pontardulais',
-      why: 'Locks Betty’s maiden surname (upgrading the entire paternal Westron/Ledster line to Verified) and traces the Pontardulais Davies gunners back into the 1800s.'
+      title: 'Bdr. Gordon Morton’s 1918 Absent Voters List & Fred Westron’s Marriage Variant',
+      query: 'Email westglam.archives@swansea.gov.uk (1918 Swansea Absent Voters List: 5 Miers St / Langley Park) · 1939 Register: 15 Glynhir Rd, Pontardulais · FreeBMD: Frederick Weston/Westran (1942–68)',
+      why: 'Unlocks Gordon’s WWI service number (smid=7047), lists any siblings of David Gareth Davies at 15 Glynhir Rd, and confirms Betty Westron’s maiden surname.'
     }
   ],
 
@@ -1091,20 +1387,20 @@ window.FAMILY_DATA = {
       ]
     },
     {
-      kicker: 'Pontardulais → Irrawaddy River, Burma · June 1945 · Family Newspaper Clipping',
+      kicker: 'Pontardulais → Irrawaddy River, Burma · 1922 – 1995 · TNA WO 428/207887 & Family Clipping',
       tier: 'strong',
-      tierLabel: 'Verified Family Clipping',
-      title: '“Pontardulais Gunner’s Story” — L/Bdr. Gareth Davies & the Crossing of the Irrawaddy',
+      tierLabel: 'Verified Archive + Clipping',
+      title: '“Pontardulais Gunner’s Story” — L/Bdr. David Gareth Davies (#1131493) & the Pontardulais Isaac Line',
       hero: {
         src: 'assets/pontardulais-gunner-1945-gareth-davies.jpg',
         clipping: true,
         title: '“Pontardulais Gunner’s Story” — Original Newspaper Clipping (Dated June 1945 in Ink)',
-        caption: 'Original family clipping from Jayne Morton’s mother’s side recounting Lance-Bombardier Gareth Davies’s letter home to Mr. & Mrs. Thomas Arthur Davies of 15 Glynhir Road, Pontardulais.'
+        caption: 'Original family clipping from Jayne Morton’s mother’s side recounting Lance-Bombardier David Gareth ("Gareth" / "Dats") Davies’s letter home to Thomas Arthur & Agnes Davies (née Roberts) of 15 Glynhir Road, Pontardulais.'
       },
       paragraphs: [
-        'On both sides of James’s maternal line stand Welsh Royal Artillery Bombardiers across both World Wars. Thirty years after WWI Bombardier <strong>Gordon Llewellyn Morton</strong> marched out of Swansea with the 1st Welsh Howitzers, Carol Davies’s father — <strong>Lance-Bombardier Gareth Davies</strong> of <strong>15 Glynhir Road, Pontardulais</strong> — was firing in support of General Slim’s famed <strong>14th Army (“The Forgotten Army”)</strong> in the brutal Burma Campaign.',
-        'The clipping’s exact statistics — <strong>a 400-mile march in six to seven weeks fighting three Japanese divisions across 18 battles</strong> before crossing the <strong>Irrawaddy River at night</strong> to establish the bridgehead for <strong>Mandalay</strong> — match the exact battle record of the <strong>19th Indian Infantry Division (“The Dagger Division”)</strong>, famously commanded by fellow South Walian <strong>Major-General Thomas Wynford “Pete” Rees</strong> (and fighting alongside the 2nd Battalion, Welch Regiment). Their British Royal Artillery support included the 115th (North Midland) Field Regiment RA, 33rd Anti-Tank Regiment RA, and 134th Medium Regiment RA.',
-        'In January 1945, the Dagger Division slipped across the Irrawaddy under cover of darkness beneath steep Japanese-held banks at Thabeikkyin and Kyaukmyaung, held the bridgehead through weeks of ferocious counterattacks, and broke out in late February to capture Mandalay and Fort Dufferin on 20 March 1945.'
+        'On both sides of James’s maternal line stand Welsh Royal Artillery Bombardiers across both World Wars. Thirty years after WWI Bombardier <strong>Gordon Llewellyn Morton</strong> marched out of Swansea with the 1st Welsh Howitzers, Carol Davies’s father — <strong>Lance-Bombardier David Gareth (“Gareth” / “Dats”) Davies</strong> (born <strong>20 May 1922</strong>, GRO Swansea 11a/1960; son of <strong>Thomas Arthur Davies &amp; Agnes Roberts</strong> of <strong>15 Glynhir Road, Pontardulais</strong>) — was serving as Royal Artillery <strong>Service No. 1131493</strong> (verified in The National Archives, <strong>WO 428/207887</strong>) in General Slim’s famed <strong>14th Army (“The Forgotten Army”)</strong> in Burma.',
+        'Turning 23 on 20 May 1945 just weeks before the clipping appeared in print, Gareth’s exact battle record — <strong>a 400-mile march in six to seven weeks fighting three Japanese divisions across 18 battles</strong> before crossing the <strong>Irrawaddy River at night</strong> to establish the bridgehead for <strong>Mandalay</strong> — matches the <strong>19th Indian Infantry Division (“The Dagger Division”)</strong> under South Walian <strong>Major-General Thomas Wynford “Pete” Rees</strong>. Their verified TNA <code>WO 172</code> War Diaries cover HQ RA (<code>WO 172/4311, 6998</code>), 115th Field Regt RA (<code>WO 172/4650, 7416; CAB 106/159</code>), 134th Medium Regt RA (<code>WO 172/4745, 7487</code>), and 33rd Anti-Tank Regt RA (<code>WO 172/4616, 7379</code>).',
+        'Returning home to Pontardulais after the war, Gareth married fellow Pontardulais native <strong>Joan Rosemary Isaac</strong> (8 Feb 1924 – 1984) in <strong>Q4 1946</strong> (GRO W.Glamorgan 8b/1806) — the exact same post-war quarter that fellow Burma veteran <strong>Gordon James (“Jimmy”) Morton</strong> married Violet B. Skyrme! Joan’s own line traces directly through Pontardulais tinworks ancestors <strong>Arthur Isaac</strong> (1882–1960) &amp; <strong>Sarah J. Rees</strong> back to Pembrey-born tinworks-assorter <strong>Edward Isaac (1844–1914)</strong> and Llanelly-born <strong>Sarah Roach (c. 1849–1922)</strong> of 10 Hendy Row and Oakfield Road, Pontardulais.'
       ],
       quote: {
         source: '“Pontardulais Gunner’s Story” — June 1945 Family Newspaper Clipping',
@@ -1130,8 +1426,9 @@ window.FAMILY_DATA = {
           caption: 'M3 Lee tanks of “C” Squadron, 150th RAC carrying 19th Indian Division infantry toward Fort Dufferin — the exact combined-arms spearhead Gareth’s divisional artillery supported.'
         }
       ],
-      people: ['gareth_davies', 'thomas_arthur_davies', 'carol'],
+      people: ['gareth_davies', 'joan_isaac', 'thomas_arthur_davies', 'agnes_roberts', 'arthur_isaac', 'edward_isaac', 'carol'],
       links: [
+        { label: 'TNA Service Record WO 428/207887', url: 'https://discovery.nationalarchives.gov.uk/details/r/C19744313' },
         { label: '19th (“Dagger”) Division History', url: 'https://en.wikipedia.org/wiki/19th_Infantry_Division_(India)' },
         { label: '115th Field Regiment RA (Burma)', url: 'https://en.wikipedia.org/wiki/115th_(North_Midland)_Field_Regiment,_Royal_Artillery' }
       ]

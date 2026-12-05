@@ -354,7 +354,7 @@
 
     const scaleX = (vw - padX * 2) / LAYOUT.width;
     const scaleY = (vh - padY * 2) / stageH;
-    const targetScale = Math.max(0.34, Math.min(1.0, Math.min(scaleX, scaleY)));
+    const targetScale = Math.max(0.22, Math.min(1.0, Math.min(scaleX, scaleY)));
 
     state.scale = targetScale;
     state.tx = (vw - LAYOUT.width * targetScale) / 2;
@@ -382,7 +382,7 @@
     const py = pivotY ?? vh / 2;
 
     const oldScale = state.scale;
-    const newScale = Math.max(0.32, Math.min(1.65, oldScale * delta));
+    const newScale = Math.max(0.22, Math.min(1.65, oldScale * delta));
     const ratio = newScale / oldScale;
 
     state.tx = px - (px - state.tx) * ratio;
@@ -796,6 +796,8 @@
   });
 
   /* ---------- Init ---------- */
+  const hudCit = document.getElementById('hud-citations-count');
+  if (hudCit && DATA.citations) hudCit.textContent = String(DATA.citations.length);
   renderTree();
   renderStories();
   renderChronicle();
