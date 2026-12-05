@@ -440,10 +440,16 @@ window.FAMILY_DATA = {
       ],
       media: [
         {
-          src: 'assets/cdl-1914-12-09-gordon-morton.jpg',
+          src: 'assets/cdl-1914-12-09-gordon-morton-marked.jpg',
           clipping: true,
-          title: 'Departure From Swansea of 1st Welsh Howitzers — 9 Dec 1914',
-          caption: 'Cambria Daily Leader (Photo by S. P. Chapman). Look at 5th Row, 2nd from left: "Gr. G. L. Morton". Click to zoom full resolution.'
+          title: 'Departure From Swansea of 1st Welsh Howitzers — 9 Dec 1914 (Gordon Circled)',
+          caption: 'Cambria Daily Leader (Photo by S. P. Chapman). Gordon Llewellyn Morton (age 23) is circled in crimson at 5th Row, 2nd from left — verified by counting #1 through #15 directly to the centre officers (#9 Sergt.-Inst. Sayer → #14 Major W. A. Ford) — with his printed caption highlighted below. Click to zoom full resolution.'
+        },
+        {
+          src: 'assets/gordon-morton-1914-closeup.jpg',
+          clipping: true,
+          title: 'Zoomed View: Gr. G. L. Morton (Age 23 · 5th Row, 2nd from Left)',
+          caption: '2× close-up crop from the 9 December 1914 Cambria Daily Leader photograph showing Gordon Llewellyn Morton in Royal Field Artillery uniform, seated directly beside #1 Gr. T. Gibson (far left).'
         },
         {
           src: 'assets/cdl-1914-12-08-departure.jpg',
@@ -908,10 +914,10 @@ window.FAMILY_DATA = {
       tierLabel: 'Verified Primary Clipping',
       title: '“Departure From Swansea of 1st Welsh Howitzers” — Finding Bdr. Gordon Llewellyn Morton',
       hero: {
-        src: 'assets/cdl-1914-12-09-gordon-morton.jpg',
+        src: 'assets/cdl-1914-12-09-gordon-morton-marked.jpg',
         clipping: true,
-        title: 'Cambria Daily Leader, Wednesday 9 December 1914 (Photo by S. P. Chapman, Swansea)',
-        caption: 'Look at 5th Row, 2nd from Left: "Gr. G. L. Morton" — Gordon Llewellyn Morton at age 23, photographed right before his unit marched through Swansea.'
+        title: 'Cambria Daily Leader, Wednesday 9 December 1914 — Bdr. Gordon L. Morton Circled (Photo by S. P. Chapman)',
+        caption: 'Circled in crimson at 5th Row, 2nd from Left: "Gr. G. L. Morton" at age 23 (verified by counting left-to-right #1 through #15 directly to the centre officers, #9 Sergt.-Inst. Sayer → #14 Major W. A. Ford), with his original printed caption highlighted below.'
       },
       paragraphs: [
         'In August and September 1914, 150 Swansea men volunteered for the <strong>1st Welsh (Howitzer) Brigade, Royal Field Artillery</strong> (part of the 53rd Welsh Division, later renumbered the 265th Brigade RFA in May 1916). Among those early 1914 recruits was 23-year-old <strong>Gordon Llewellyn Morton</strong> — son of Railway Joiner Henry Morton and Helen Virtue Key of St Thomas, Swansea.',
@@ -922,6 +928,12 @@ window.FAMILY_DATA = {
         text: '“106 men of the 1st Welsh Howitzer Brigade Reserve were at their Swansea headquarters presented with pipes and tobacco by the Mayor of Swansea… He hoped they would always remember that they were Swansea boys… Marching through Oxford-street and High-street, along which were admiring crowds, the men looked a particularly fit and powerful lot, headed by the Swansea Temperance Band.”'
       },
       gallery: [
+        {
+          src: 'assets/gordon-morton-1914-closeup.jpg',
+          clipping: true,
+          title: 'Zoomed View — Gr. G. L. Morton (Age 23)',
+          caption: 'Close-up crop from 5th Row, 2nd from left in the 9 December 1914 photograph showing Gordon Llewellyn Morton in RFA uniform.'
+        },
         {
           src: 'assets/cdl-1914-12-08-departure.jpg',
           clipping: true,
