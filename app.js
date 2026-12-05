@@ -249,7 +249,6 @@
       if (viewName === 'map') {
         requestAnimationFrame(() => {
           renderMigrationMap();
-          setTimeout(() => { if (leafletMap) leafletMap.invalidateSize(); }, 90);
         });
       }
       return;
@@ -1209,137 +1208,375 @@
   }
 
   /* ------------------------------------------------------------------------
-     VIEW 3: REAL ANTIQUE-BRASS INTERACTIVE CARTOGRAPHY MAP (LEAFLET)
+     VIEW 3: INTERACTIVE 3D ANTIQUE-BRASS HERITAGE GLOBE (50m NATURAL EARTH)
+     Zero API keys ever — 60fps Retina Canvas 3D Sphere + Animated Geodesic Arcs
      ------------------------------------------------------------------------ */
-  let leafletMap = null;
-  let leafletTileLayer = null;
-  let leafletOverlayGroup = null;
+  const globe = {
+    ready: false,
+    loading: false,
+    canvas: null,
+    ctx: null,
+    countries: null,
+    borders: null,
+    graticule: null,
+    // Current & spring target rotation [lambda, phi] + zoom multiplier
+    rot: [3.2, -52.8],
+    targetRot: [3.2, -52.8],
+    zoom: 3.6,
+    targetZoom: 3.6,
+    dragging: false,
+    dragStart: null,
+    rotStart: null,
+    moved: false,
+    hitTargets: [],
+    rafRunning: false
+  };
 
-  function tileUrlForTheme(theme) {
-    return theme === 'linen'
-      ? 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png'
-      : 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png';
+  function loadGlobeGeo() {
+    if (globe.ready || globe.loading || typeof window.d3 === 'undefined' || typeof window.topojson === 'undefined') return;
+    globe.loading = true;
+    fetch('assets/world-50m.json')
+      .then(r => r.json())
+      .then(topo => {
+        globe.countries = window.topojson.feature(topo, topo.objects.countries);
+        globe.borders = window.topojson.mesh(topo, topo.objects.countries, (a, b) => a !== b);
+        globe.graticule = window.d3.geoGraticule10();
+        globe.ready = true;
+        globe.loading = false;
+      })
+      .catch(() => { globe.loading = false; });
   }
 
-  function curvedLatLngs(a, b, steps = 36) {
-    const pts = [];
-    const midLat = (a.lat + b.lat) / 2;
-    const midLng = (a.lng + b.lng) / 2;
-    const dLat = b.lat - a.lat;
-    const dLng = b.lng - a.lng;
-    const dist = Math.hypot(dLat, dLng);
-    const lift = Math.min(10, dist * 0.22);
-    const ctrlLat = midLat + lift * 0.65;
-    const ctrlLng = midLng - dLat * 0.14;
-    for (let i = 0; i <= steps; i++) {
-      const t = i / steps;
-      const omt = 1 - t;
-      const lat = omt * omt * a.lat + 2 * omt * t * ctrlLat + t * t * b.lat;
-      const lng = omt * omt * a.lng + 2 * omt * t * ctrlLng + t * t * b.lng;
-      pts.push([lat, lng]);
+  function initGlobeCanvas() {
+    if (globe.canvas) return;
+    globe.canvas = $('#heritage-globe');
+    if (!globe.canvas) return;
+    globe.ctx = globe.canvas.getContext('2d');
+
+    globe.canvas.addEventListener('pointerdown', e => {
+      globe.dragging = true;
+      globe.moved = false;
+      globe.dragStart = [e.clientX, e.clientY];
+      globe.rotStart = [...globe.rot];
+      globe.canvas.setPointerCapture(e.pointerId);
+    });
+
+    globe.canvas.addEventListener('pointermove', e => {
+      if (!globe.dragging) {
+        const rect = globe.canvas.getBoundingClientRect();
+        const mx = e.clientX - rect.left;
+        const my = e.clientY - rect.top;
+        const over = globe.hitTargets.some(t => Math.hypot(mx - t.x, my - t.y) < 18);
+        globe.canvas.style.cursor = over ? 'pointer' : 'grab';
+        return;
+      }
+      const dx = e.clientX - globe.dragStart[0];
+      const dy = e.clientY - globe.dragStart[1];
+      if (Math.hypot(dx, dy) > 4) globe.moved = true;
+      const sens = 0.28 / Math.max(0.8, globe.zoom * 0.65);
+      globe.rot[0] = globe.targetRot[0] = globe.rotStart[0] + dx * sens;
+      globe.rot[1] = globe.targetRot[1] = Math.max(-80, Math.min(80, globe.rotStart[1] - dy * sens));
+    });
+
+    globe.canvas.addEventListener('pointerup', e => {
+      const wasClick = !globe.moved;
+      globe.dragging = false;
+      if (wasClick) {
+        const rect = globe.canvas.getBoundingClientRect();
+        const mx = e.clientX - rect.left;
+        const my = e.clientY - rect.top;
+        let best = null, bestDist = 24;
+        globe.hitTargets.forEach(t => {
+          const d = Math.hypot(mx - t.x, my - t.y);
+          if (d < bestDist) { bestDist = d; best = t; }
+        });
+        if (best) {
+          state.activeMapPlace = best.place.id;
+          renderMapDossier();
+          globe.targetRot = [-best.place.lng, -best.place.lat];
+          globe.targetZoom = Math.max(globe.targetZoom, best.place.id === 'burma' ? 3.2 : 5.4);
+        }
+      }
+    });
+    globe.canvas.addEventListener('pointercancel', () => { globe.dragging = false; });
+
+    globe.canvas.addEventListener('wheel', e => {
+      e.preventDefault();
+      const factor = Math.exp(-e.deltaY * 0.0014);
+      globe.targetZoom = Math.max(0.88, Math.min(16, globe.targetZoom * factor));
+    }, { passive: false });
+
+    const zin = $('#globe-zoom-in');
+    const zout = $('#globe-zoom-out');
+    if (zin) zin.addEventListener('click', () => { globe.targetZoom = Math.min(16, globe.targetZoom * 1.38); });
+    if (zout) zout.addEventListener('click', () => { globe.targetZoom = Math.max(0.88, globe.targetZoom * 0.72); });
+
+    if (!globe.rafRunning) {
+      globe.rafRunning = true;
+      let prev = performance.now();
+      const loop = now => {
+        const dt = Math.min(0.05, Math.max(0.001, (now - prev) / 1000));
+        prev = now;
+        if (state.view === 'map') {
+          const damp = 1 - Math.exp(-dt * 6.5);
+          if (!globe.dragging) {
+            globe.rot[0] += (globe.targetRot[0] - globe.rot[0]) * damp;
+            globe.rot[1] += (globe.targetRot[1] - globe.rot[1]) * damp;
+          }
+          globe.zoom += (globe.targetZoom - globe.zoom) * damp;
+          drawGlobeFrame(now);
+        }
+        requestAnimationFrame(loop);
+      };
+      requestAnimationFrame(loop);
     }
-    return pts;
   }
 
-  function ensureLeafletMap() {
-    const container = $('#migration-map');
-    if (!container || typeof window.L === 'undefined') return false;
-    if (!leafletMap) {
-      leafletMap = window.L.map(container, {
-        center: [52.9, -2.9],
-        zoom: 6,
-        minZoom: 3,
-        maxZoom: 14,
-        zoomControl: false,
-        attributionControl: true
-      });
-      window.L.control.zoom({ position: 'topright' }).addTo(leafletMap);
-      leafletTileLayer = window.L.tileLayer(tileUrlForTheme(state.theme), {
-        subdomains: 'abcd',
-        maxZoom: 19,
-        attribution: '&copy; OpenStreetMap &copy; CARTO'
-      }).addTo(leafletMap);
-      leafletOverlayGroup = window.L.layerGroup().addTo(leafletMap);
+  function drawGlobeFrame(now) {
+    if (!globe.canvas || !globe.ctx || typeof window.d3 === 'undefined') return;
+    const wrap = $('#globe-wrap');
+    if (!wrap) return;
+    const w = wrap.clientWidth;
+    const h = wrap.clientHeight;
+    if (w < 10 || h < 10) return;
+
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    if (globe.canvas.width !== Math.round(w * dpr) || globe.canvas.height !== Math.round(h * dpr)) {
+      globe.canvas.width = Math.round(w * dpr);
+      globe.canvas.height = Math.round(h * dpr);
     }
-    return true;
-  }
 
-  function syncLeafletTheme() {
-    if (leafletMap && leafletTileLayer) {
-      leafletTileLayer.setUrl(tileUrlForTheme(state.theme));
-      renderMigrationMap();
-    }
-  }
-
-  function flyMapRegion(mode) {
-    if (!ensureLeafletMap()) return;
-    $$('.map-jump-btn').forEach(b => b.classList.toggle('is-active', b.dataset.fly === mode));
-    if (mode === 'uk') {
-      leafletMap.flyTo([53.1, -2.9], 6, { duration: 1.1 });
-    } else if (mode === 'wales') {
-      leafletMap.flyTo([51.68, -4.08], 11, { duration: 1.2 });
-    } else if (mode === 'burma') {
-      state.activeMapPlace = 'burma';
-      renderMigrationMap();
-      leafletMap.flyTo([21.975, 96.085], 7, { duration: 1.5 });
-    } else if (mode === 'world') {
-      leafletMap.fitBounds([[18, -7], [57, 99]], { padding: [46, 46], animate: true, duration: 1.3 });
-    }
-  }
-
-  function renderMigrationMap() {
-    renderMapDossier();
-    if (!ensureLeafletMap()) return;
-    leafletOverlayGroup.clearLayers();
-
-    const placesById = {};
-    MIGRATIONS.places.forEach(p => { placesById[p.id] = p; });
+    const ctx = globe.ctx;
+    ctx.save();
+    ctx.scale(dpr, dpr);
+    ctx.clearRect(0, 0, w, h);
 
     const isLinen = state.theme === 'linen';
-    const arcBaseColor = isLinen ? '#8E6E3B' : '#C9A86A';
-    const arcActiveColor = isLinen ? '#6B4E1F' : '#EAD097';
+    const baseRadius = Math.min(w, h) * 0.41;
+    const radius = baseRadius * globe.zoom;
+    const cx = w * 0.5;
+    const cy = h * 0.5;
 
-    // Draw smooth curved migration arcs
-    MIGRATIONS.routes.forEach(rt => {
+    const proj = window.d3.geoOrthographic()
+      .scale(radius)
+      .translate([cx, cy])
+      .rotate([globe.rot[0], globe.rot[1], 0])
+      .clipAngle(90);
+
+    const path = window.d3.geoPath(proj, ctx);
+
+    // 1. Atmospheric Outer Brass Halo
+    const haloGrad = ctx.createRadialGradient(cx, cy, radius * 0.88, cx, cy, radius * 1.16);
+    if (isLinen) {
+      haloGrad.addColorStop(0, 'rgba(142, 110, 59, 0.14)');
+      haloGrad.addColorStop(1, 'rgba(245, 239, 228, 0)');
+    } else {
+      haloGrad.addColorStop(0, 'rgba(201, 168, 106, 0.22)');
+      haloGrad.addColorStop(1, 'rgba(13, 12, 10, 0)');
+    }
+    ctx.fillStyle = haloGrad;
+    ctx.beginPath();
+    ctx.arc(cx, cy, radius * 1.16, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 2. Ocean Sphere with 3D Museum Spotlight Shading
+    const oceanGrad = ctx.createRadialGradient(cx - radius * 0.28, cy - radius * 0.28, radius * 0.1, cx, cy, radius);
+    if (isLinen) {
+      oceanGrad.addColorStop(0, '#FBF7EE');
+      oceanGrad.addColorStop(0.72, '#EDE4D2');
+      oceanGrad.addColorStop(1, '#DDD0B8');
+    } else {
+      oceanGrad.addColorStop(0, '#1B1814');
+      oceanGrad.addColorStop(0.68, '#100E0C');
+      oceanGrad.addColorStop(1, '#070605');
+    }
+    ctx.beginPath();
+    path({ type: 'Sphere' });
+    ctx.fillStyle = oceanGrad;
+    ctx.fill();
+
+    // 3. Antique Brass Graticule Meridians
+    if (globe.graticule) {
+      ctx.beginPath();
+      path(globe.graticule);
+      ctx.strokeStyle = isLinen ? 'rgba(142, 110, 59, 0.18)' : 'rgba(201, 168, 106, 0.11)';
+      ctx.lineWidth = 0.65;
+      ctx.stroke();
+    }
+
+    // 4. Real 50m Natural Earth Continents & Highlighted Heritage Nations (UK 826, Myanmar 104)
+    if (globe.ready && globe.countries) {
+      globe.countries.features.forEach(feat => {
+        const isHeritage = feat.id === '826' || feat.id === '104';
+        ctx.beginPath();
+        path(feat);
+        if (isLinen) {
+          ctx.fillStyle = isHeritage ? 'rgba(168, 129, 66, 0.30)' : '#E5DAC5';
+        } else {
+          ctx.fillStyle = isHeritage ? 'rgba(201, 168, 106, 0.22)' : '#1E1A15';
+        }
+        ctx.fill();
+        ctx.strokeStyle = isHeritage
+          ? (isLinen ? '#7D5B26' : '#E0BF7D')
+          : (isLinen ? 'rgba(142, 110, 59, 0.42)' : 'rgba(201, 168, 106, 0.32)');
+        ctx.lineWidth = isHeritage ? 1.15 : 0.7;
+        ctx.stroke();
+      });
+    } else {
+      ctx.fillStyle = isLinen ? '#8E6E3B' : '#C9A86A';
+      ctx.font = 'italic 16px "Cormorant Garamond", serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('Loading 50m Earth Cartography…', cx, cy);
+    }
+
+    // Sphere brass armillary rim
+    ctx.beginPath();
+    path({ type: 'Sphere' });
+    ctx.strokeStyle = isLinen ? 'rgba(142, 110, 59, 0.55)' : 'rgba(201, 168, 106, 0.42)';
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+
+    // 5. Luminous Animated 3D Great-Circle Migration Arcs + Travelling Golden Sparks
+    const placesById = {};
+    MIGRATIONS.places.forEach(p => { placesById[p.id] = p; });
+    const pulseT = (now * 0.00022) % 1;
+
+    MIGRATIONS.routes.forEach((rt, idx) => {
       const a = placesById[rt.from];
       const b = placesById[rt.to];
       if (!a || !b) return;
       const inRegion = state.activeMapRegion === 'all' || state.activeMapRegion === rt.region;
       const isSelected = state.activeMapPlace === rt.from || state.activeMapPlace === rt.to;
-      const poly = window.L.polyline(curvedLatLngs(a, b), {
-        color: isSelected && inRegion ? arcActiveColor : arcBaseColor,
-        weight: isSelected && inRegion ? 2.6 : 1.7,
-        opacity: inRegion ? (isSelected ? 0.95 : 0.65) : 0.14,
-        dashArray: rt.dashed ? '4 7' : '7 5'
-      });
-      poly.addTo(leafletOverlayGroup);
+
+      const interp = window.d3.geoInterpolate([a.lng, a.lat], [b.lng, b.lat]);
+      const coords = [];
+      for (let i = 0; i <= 60; i++) coords.push(interp(i / 60));
+
+      ctx.save();
+      ctx.beginPath();
+      path({ type: 'LineString', coordinates: coords });
+      ctx.strokeStyle = isLinen
+        ? (isSelected && inRegion ? '#6B4E1F' : 'rgba(142, 110, 59, 0.65)')
+        : (isSelected && inRegion ? '#F0D59B' : 'rgba(201, 168, 106, 0.68)');
+      ctx.globalAlpha = inRegion ? (isSelected ? 1 : 0.72) : 0.14;
+      ctx.lineWidth = isSelected && inRegion ? 2.4 : 1.5;
+      if (rt.dashed) ctx.setLineDash([4, 6]);
+      if (!isLinen && isSelected && inRegion) {
+        ctx.shadowColor = 'rgba(234, 208, 151, 0.85)';
+        ctx.shadowBlur = 10;
+      }
+      ctx.stroke();
+
+      // Travelling luminous golden spark gliding along each active great-circle route!
+      if (inRegion) {
+        const sparkPos = interp((pulseT + idx * 0.17) % 1);
+        const visDist = window.d3.geoDistance(sparkPos, [-globe.rot[0], -globe.rot[1]]);
+        if (visDist < Math.PI / 2) {
+          const sp = proj(sparkPos);
+          if (sp) {
+            ctx.setLineDash([]);
+            ctx.beginPath();
+            ctx.arc(sp[0], sp[1], 3.2, 0, Math.PI * 2);
+            ctx.fillStyle = isLinen ? '#6B4E1F' : '#FFF4D4';
+            ctx.fill();
+          }
+        }
+      }
+      ctx.restore();
     });
 
-    // Draw custom glowing brass pins
+    // 6. Glowing Burnished-Brass City Beacons & Crisp Labels (horizon-culled!)
+    globe.hitTargets = [];
+    const pulseRing = 1 + 0.35 * Math.sin(now * 0.004);
+    const labelOffsets = {
+      pontardulais: { dx: -14, dy: -16, align: 'right' },
+      pembrey:      { dx: -14, dy: 14,  align: 'right' },
+      swansea:      { dx: 14,  dy: 14,  align: 'left' },
+      cornwall:     { dx: -14, dy: 6,   align: 'right' },
+      midlands:     { dx: 14,  dy: 4,   align: 'left' },
+      polwarth:     { dx: 14,  dy: 4,   align: 'left' },
+      burma:        { dx: 14,  dy: 4,   align: 'left' }
+    };
+
     MIGRATIONS.places.forEach(pl => {
+      const dist = window.d3.geoDistance([pl.lng, pl.lat], [-globe.rot[0], -globe.rot[1]]);
+      if (dist >= Math.PI / 2 - 0.04) return; // behind horizon
+      const pt = proj([pl.lng, pl.lat]);
+      if (!pt) return;
+
+      const [px, py] = pt;
+      globe.hitTargets.push({ x: px, y: py, place: pl });
+
       const isSel = pl.id === state.activeMapPlace;
-      const icon = window.L.divIcon({
-        className: 'brass-pin-marker',
-        html: `
-          <div class="bp-wrap ${isSel ? 'is-active' : ''}">
-            <span class="bp-dot"></span>
-            <span class="bp-tag">
-              <span class="bp-name">${esc(pl.name.split(' (')[0])}</span>
-              <span class="bp-era">${esc(pl.era)}</span>
-            </span>
-          </div>
-        `,
-        iconSize: [18, 18],
-        iconAnchor: [9, 9]
-      });
-      const marker = window.L.marker([pl.lat, pl.lng], { icon });
-      marker.on('click', () => {
-        state.activeMapPlace = pl.id;
-        renderMigrationMap();
-        leafletMap.flyTo([pl.lat, pl.lng], pl.zoom || 9, { duration: 1.15 });
-      });
-      marker.addTo(leafletOverlayGroup);
+      const haloR = (isSel ? 13 : 8) * pulseRing;
+
+      // Pulsing halo
+      ctx.beginPath();
+      ctx.arc(px, py, haloR, 0, Math.PI * 2);
+      ctx.fillStyle = isLinen ? 'rgba(142, 110, 59, 0.24)' : 'rgba(234, 208, 151, 0.26)';
+      ctx.fill();
+
+      // Core brass beacon
+      ctx.beginPath();
+      ctx.arc(px, py, isSel ? 5.5 : 4, 0, Math.PI * 2);
+      ctx.fillStyle = isLinen ? '#7D5B26' : '#F3DBA4';
+      ctx.fill();
+      ctx.strokeStyle = isLinen ? '#FAF6EE' : '#0D0C0A';
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+
+      // Only show tight South Wales neighbors cleanly when zoomed in or selected
+      const tightNeighbor = (pl.id === 'pembrey' || pl.id === 'pontardulais') && globe.zoom < 2.1 && !isSel;
+      if (!tightNeighbor) {
+        const off = labelOffsets[pl.id] || { dx: 14, dy: 4, align: 'left' };
+        const label = pl.name.split(' (')[0];
+        ctx.font = `${isSel ? '600 15px' : '500 13.5px'} "Cormorant Garamond", Georgia, serif`;
+        ctx.textAlign = off.align;
+        ctx.fillStyle = isLinen ? '#1C1814' : '#F2ECE1';
+        if (!isLinen) { ctx.shadowColor = 'rgba(0,0,0,0.9)'; ctx.shadowBlur = 6; }
+        ctx.fillText(label, px + off.dx, py + off.dy);
+
+        ctx.font = '400 9.5px "JetBrains Mono", monospace';
+        ctx.fillStyle = isLinen ? '#8E6E3B' : '#C9A86A';
+        ctx.fillText(pl.era, px + off.dx, py + off.dy + 13);
+        ctx.shadowBlur = 0;
+      }
     });
+
+    ctx.restore();
+  }
+
+  function syncLeafletTheme() {
+    // 3D Globe reads state.theme dynamically on every frame — zero tile reload needed!
+  }
+
+  function flyMapRegion(mode) {
+    loadGlobeGeo();
+    initGlobeCanvas();
+    $$('.map-jump-btn').forEach(b => b.classList.toggle('is-active', b.dataset.fly === mode));
+    if (mode === 'uk') {
+      globe.targetRot = [3.2, -52.8];
+      globe.targetZoom = 3.8;
+    } else if (mode === 'wales') {
+      state.activeMapPlace = 'pontardulais';
+      renderMapDossier();
+      globe.targetRot = [4.04, -51.68];
+      globe.targetZoom = 9.5;
+    } else if (mode === 'burma') {
+      state.activeMapPlace = 'burma';
+      renderMapDossier();
+      globe.targetRot = [-96.08, -21.97];
+      globe.targetZoom = 3.2;
+    } else if (mode === 'world') {
+      globe.targetRot = [-46, -38];
+      globe.targetZoom = 1.05;
+    }
+  }
+
+  function renderMigrationMap() {
+    loadGlobeGeo();
+    initGlobeCanvas();
+    renderMapDossier();
   }
 
   function renderMapDossier() {
