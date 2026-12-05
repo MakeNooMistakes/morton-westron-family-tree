@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -189,14 +190,22 @@
     </section>
 
     <!-- ================================================================
-         VIEW 3: INTERACTIVE ANTIQUE-BRASS MIGRATION MAP
+         VIEW 3: INTERACTIVE REAL ANTIQUE-BRASS CARTOGRAPHY MAP (LEAFLET)
          ================================================================ -->
     <section id="view-map" class="view" aria-label="Interactive Migration Map">
       <div class="map-shell">
         <div class="map-canvas-wrap">
-          <svg id="migration-svg" class="migration-svg" viewBox="0 0 1000 640" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Migration map of Wales, Britain, and Burma"></svg>
+          <div id="migration-map" class="migration-map" role="region" aria-label="Interactive Heritage Map of Britain and Burma"></div>
 
-          <!-- Bottom-left route filter bar (matches mockup!) -->
+          <!-- Top-left quick cinematic region jumps -->
+          <div class="map-quick-jumps" role="group" aria-label="Jump camera to region">
+            <button type="button" class="map-jump-btn is-active" data-fly="uk">Great Britain</button>
+            <button type="button" class="map-jump-btn" data-fly="wales">Swansea &amp; Pontardulais</button>
+            <button type="button" class="map-jump-btn" data-fly="burma">Burma 1945</button>
+            <button type="button" class="map-jump-btn" data-fly="world">Full Route</button>
+          </div>
+
+          <!-- Bottom-left route filter bar -->
           <div class="map-filters" role="group" aria-label="Filter migration routes">
             <button type="button" class="map-filter-btn is-active" data-region="all">All Routes</button>
             <span class="mf-dot" aria-hidden="true">·</span>
@@ -273,6 +282,7 @@
     </figure>
   </div>
 
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script src="data.js"></script>
   <script src="app.js"></script>
 </body>

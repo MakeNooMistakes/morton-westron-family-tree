@@ -1142,7 +1142,7 @@ window.FAMILY_DATA = {
     ]
   },
 
-  /* Interactive Antique-Brass Cartography Locations & Migration Arcs (SVG 1000x640 viewport) */
+  /* Interactive Antique-Brass Cartography Locations & Migration Arcs (Real Geo Coordinates) */
   migrations: {
     places: [
       {
@@ -1150,7 +1150,7 @@ window.FAMILY_DATA = {
         name: 'Pontardulais & Hendy',
         era: '1871 – 1960s',
         region: 'wales',
-        x: 344, y: 454,
+        lat: 51.7165, lng: -4.0412, zoom: 12,
         kicker: 'Glamorgan · Carmarthenshire Border',
         summary: 'Heart of the Davies, Roberts, Isaac, and Rees families. Edward Isaac worked as a tinman at 10 Hendy Row (1871) and Oakfield Road (1891), while Thomas Arthur & Agnes Davies raised L/Bdr. David Gareth ("Dats") Davies just down the road at 15 Glynhir Road.',
         people: ['gareth_davies', 'joan_isaac', 'thomas_arthur_davies', 'agnes_roberts', 'arthur_isaac', 'edward_isaac', 'carol']
@@ -1160,7 +1160,7 @@ window.FAMILY_DATA = {
         name: 'Pembrey & Llanelly',
         era: '1844 – 1877',
         region: 'wales',
-        x: 316, y: 462,
+        lat: 51.6865, lng: -4.2740, zoom: 11,
         kicker: 'Carmarthenshire Tinplate Coast',
         summary: 'Birthplace of Edward Isaac (Q1 1844, Llanelly 26/603) and Sarah Roach (c. 1849), who married in Llanelly in Sep 1869 (11a/839) before moving inland along the Loughor estuary to the Hendy and Pontardulais tinworks.',
         people: ['edward_isaac', 'sarah_roach']
@@ -1170,7 +1170,7 @@ window.FAMILY_DATA = {
         name: 'Swansea (St Thomas, Fforestfach & Cockett)',
         era: '1875 – Present',
         region: 'wales',
-        x: 356, y: 472,
+        lat: 51.6214, lng: -3.9436, zoom: 12,
         kicker: 'West Glamorgan · Convergence Hub',
         summary: 'Where every branch of the family converges: Henry Morton & Helen Virtue Key arrived by Feb 1875 (Sebastopol St → 5 Miers St); Bdr. Gordon Llewellyn Morton mobilised with the 1st Welsh Howitzers (1914) and lived at 7 Llwyn Derw, Fforestfach; Jimmy Morton, Violet Skyrme, Dayton & Carol, and the Westron & Ledster lines all anchored here.',
         people: ['james', 'jayne', 'dayton', 'gordon_jimmy', 'violet', 'gordon_ll', 'marjorie', 'trevor_skyrme', 'henry_morton', 'helen_morton', 'fred', 'arthur', 'annie']
@@ -1180,7 +1180,7 @@ window.FAMILY_DATA = {
         name: 'Burton upon Trent & Polesworth',
         era: '1840 – 1846',
         region: 'midlands',
-        x: 470, y: 404,
+        lat: 52.6200, lng: -1.6130, zoom: 10,
         kicker: 'Staffordshire / Derbyshire / Warwickshire',
         summary: 'Oldest proven anchor on the Morton line: Henry Morton & Sarah Atkins married Q4 1840 (Burton upon Trent 17/53) and lived at Dordon & Atherstone, baptising sons Thomas (9 Jan 1842) and Henry (11 Oct 1846) at St Editha, Polesworth as the Trent Valley Railway cut through the parish.',
         people: ['henry_sarah', 'henry_morton']
@@ -1190,7 +1190,7 @@ window.FAMILY_DATA = {
         name: 'Polwarth, Berwickshire',
         era: 'c. 1853 – 1873',
         region: 'midlands',
-        x: 432, y: 202,
+        lat: 55.7478, lng: -2.3822, zoom: 10,
         kicker: 'Scottish Borders',
         summary: 'Berwickshire’s second-smallest parish (~251 residents), famed for the 300-year Polwarth Thorn wedding dance. Birthplace of Helen ("Ellen") Virtue Key, who married Henry Morton (~1873) before migrating south to Swansea.',
         people: ['helen_morton', 'key_parents']
@@ -1200,7 +1200,7 @@ window.FAMILY_DATA = {
         name: 'Falmouth, Cornwall',
         era: '1821 – 1885',
         region: 'cornwall',
-        x: 294, y: 558,
+        lat: 50.1526, lng: -5.0663, zoom: 10,
         kicker: 'Candidate Paternal Origin',
         summary: 'Home of Richard Westron & Susanna Turner (m. 1821) and Falmouth painter Richard Alexander Westron (1825–1872), sharing the ultra-rare "Alexander Westron" naming signature carried by Arthur Alexander Westron in Swansea.',
         people: ['cornwall_westron', 'arthur']
@@ -1210,7 +1210,7 @@ window.FAMILY_DATA = {
         name: 'Irrawaddy & Mandalay, Burma',
         era: '1944 – 1945',
         region: 'burma',
-        x: 816, y: 224,
+        lat: 21.9750, lng: 96.0850, zoom: 7,
         kicker: 'British 14th Army · WWII Theatre',
         summary: 'Two maternal great-grandfathers served in the Burma Campaign: L/Bdr. David Gareth ("Dats") Davies (#1131493, TNA WO 428/207887) fought 400 miles across 18 fronts and crossed the Irrawaddy by night with 19th Indian ("Dagger") Division for Mandalay; Gordon James ("Jimmy") Morton (1920–1984) also served in Burma.',
         people: ['gareth_davies', 'gordon_jimmy']
@@ -1512,7 +1512,7 @@ window.FAMILY_DATA = {
       paragraphs: [
         'On both sides of James’s maternal line stand Welsh Royal Artillery Bombardiers across both World Wars. Thirty years after WWI Bombardier <strong>Gordon Llewellyn Morton</strong> marched out of Swansea with the 1st Welsh Howitzers, Carol Davies’s father — <strong>Lance-Bombardier David Gareth (“Gareth” / “Dats”) Davies</strong> (born <strong>20 May 1922</strong>, GRO Swansea 11a/1960; son of <strong>Thomas Arthur Davies &amp; Agnes Roberts</strong> of <strong>15 Glynhir Road, Pontardulais</strong>) — was serving as Royal Artillery <strong>Service No. 1131493</strong> (verified in The National Archives, <strong>WO 428/207887</strong>) in General Slim’s famed <strong>14th Army (“The Forgotten Army”)</strong> in Burma.',
         'Turning 23 on 20 May 1945 just weeks before the clipping appeared in print, Gareth’s exact battle record — <strong>a 400-mile march in six to seven weeks fighting three Japanese divisions across 18 battles</strong> before crossing the <strong>Irrawaddy River at night</strong> to establish the bridgehead for <strong>Mandalay</strong> — matches the <strong>19th Indian Infantry Division (“The Dagger Division”)</strong> under South Walian <strong>Major-General Thomas Wynford “Pete” Rees</strong>. Their verified TNA <code>WO 172</code> War Diaries cover HQ RA (<code>WO 172/4311, 6998</code>), 115th Field Regt RA (<code>WO 172/4650, 7416; CAB 106/159</code>), 134th Medium Regt RA (<code>WO 172/4745, 7487</code>), and 33rd Anti-Tank Regt RA (<code>WO 172/4616, 7379</code>).',
-        'Returning home to Pontardulais after the war, Gareth married fellow Pontardulais native <strong>Joan Rosemary Isaac</strong> (8 Feb 1924 – 1984) in <strong>Q4 1946</strong> (GRO W.Glamorgan 8b/1806) — the exact same post-war quarter that fellow Burma veteran <strong>Gordon James (“Jimmy”) Morton</strong> married Violet B. Skyrme! Joan’s own line traces directly through Pontardulais tinworks ancestors <strong>Arthur Isaac</strong> (1882–1960) &amp; <strong>Sarah J. Rees</strong> back to Pembrey-born tinworks-assorter <strong>Edward Isaac (1844–1914)</strong> and Llanelly-born <strong>Sarah Roach (c. 1849–1922)</strong> of 10 Hendy Row and Oakfield Road, Pontardulais.'
+        'Returning home to Pontardulais after the war, Gareth married fellow Pontardulais native <strong>Joan Rosemary (“Rosemary”) Isaac</strong> (8 Feb 1924 – 1984) in <strong>Q4 1946</strong> (GRO W.Glamorgan 8b/1806) — the exact same post-war quarter that fellow Burma veteran <strong>Gordon James (“Jimmy”) Morton</strong> married Violet B. Skyrme! Rosemary’s own line traces directly through Pontardulais tinworks ancestors <strong>Arthur Isaac</strong> (1882–1960) &amp; <strong>Sarah J. Rees</strong> back to Pembrey-born tinworks-assorter <strong>Edward Isaac (1844–1914)</strong> and Llanelly-born <strong>Sarah Roach (c. 1849–1922)</strong> of 10 Hendy Row and Oakfield Road, Pontardulais.'
       ],
       quote: {
         source: '“Pontardulais Gunner’s Story” — June 1945 Family Newspaper Clipping',

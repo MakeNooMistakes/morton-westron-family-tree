@@ -217,6 +217,7 @@
     if (els.themeLabel) {
       els.themeLabel.textContent = state.theme === 'darkroom' ? 'Linen' : 'Darkroom';
     }
+    if (typeof syncLeafletTheme === 'function') syncLeafletTheme();
   }
 
   /* ------------------------------------------------------------------------
@@ -238,10 +239,14 @@
         } else if (opts.mode === 'climb') {
           setTreeMode('climb', { gen: opts.gen || 1 });
         } else {
-          // Default cleanly to current mode
           if (state.treeMode === 'climb') focusGeneration(state.activeGen, true);
           else fitTreeToViewport(true);
         }
+      });
+    } else if (viewName === 'map') {
+      requestAnimationFrame(() => {
+        renderMigrationMap();
+        setTimeout(() => { if (leafletMap) leafletMap.invalidateSize(); }, 90);
       });
     }
   }
@@ -477,9 +482,12 @@
     state.activeGen = Math.max(1, Math.min(7, gen));
     const vw = els.viewport.clientWidth || window.innerWidth;
     const vh = els.viewport.clientHeight || (window.innerHeight - 64);
-    const folioOffset = els.folioDrawer.classList.contains('is-open') ? 210 : 0;
+    const folioOpen = els.folioDrawer.classList.contains('is-open');
+    const rightSafe = folioOpen ? 456 : 112;
+    const leftSafe = 48;
+    const topSafe = 152;
+    const bottomSafe = 118;
 
-    // Collect all visible people in this generation (respecting branch filter)
     const members = Object.values(PEOPLE).filter(p => p.gen === state.activeGen);
     if (!members.length) return;
 
@@ -492,15 +500,16 @@
       sumY += r.cy;
     });
 
-    const spanW = Math.max(460, (maxX - minX) + 180);
-    const availW = Math.max(320, vw - folioOffset * 2 - 120);
-    const targetScale = Math.max(0.46, Math.min(0.96, availW / spanW));
+    const spanW = Math.max(460, (maxX - minX) + 120);
+    const availW = Math.max(300, vw - leftSafe - rightSafe);
+    const availH = Math.max(240, vh - topSafe - bottomSafe);
+    const targetScale = Math.max(0.42, Math.min(0.92, availW / spanW));
     const centerX = (minX + maxX) / 2;
     const centerY = sumY / members.length;
 
     state.scale = targetScale;
-    state.tx = (vw - folioOffset) / 2 - centerX * state.scale;
-    state.ty = vh * 0.52 - centerY * state.scale;
+    state.tx = leftSafe + availW / 2 - centerX * state.scale;
+    state.ty = topSafe + availH / 2 - centerY * state.scale;
 
     applyStageTransform(glide);
     updateEraBanner(state.activeGen);
@@ -512,12 +521,15 @@
     if (!r) return;
     const vw = els.viewport.clientWidth || window.innerWidth;
     const vh = els.viewport.clientHeight || (window.innerHeight - 64);
-    const folioOffset = els.folioDrawer.classList.contains('is-open') ? 215 : 0;
+    const folioOpen = els.folioDrawer.classList.contains('is-open');
+    const rightSafe = folioOpen ? 456 : 112;
+    const leftSafe = 48;
+    const availW = Math.max(300, vw - leftSafe - rightSafe);
 
     state.activeGen = PEOPLE[id].gen;
-    state.scale = Math.max(state.scale, 0.86);
-    state.tx = (vw - folioOffset) / 2 - r.cx * state.scale;
-    state.ty = vh * 0.48 - r.cy * state.scale;
+    state.scale = Math.max(0.76, Math.min(1.02, state.scale));
+    state.tx = leftSafe + availW / 2 - r.cx * state.scale;
+    state.ty = vh * 0.50 - r.cy * state.scale;
 
     applyStageTransform(glide);
     updateEraBanner(state.activeGen);
@@ -529,12 +541,16 @@
     const vh = els.viewport.clientHeight || (window.innerHeight - 64);
     const totalH = LAYOUT.rowStart * 2 + 6 * LAYOUT.rowGap + LAYOUT.cardH + 60;
     const totalW = LAYOUT.width;
+    const topSafe = 132;
+    const bottomSafe = 104;
+    const rightSafe = 104;
+    const leftSafe = 44;
 
-    const sx = (vw - 100) / totalW;
-    const sy = (vh - 140) / totalH;
+    const sx = (vw - leftSafe - rightSafe) / totalW;
+    const sy = (vh - topSafe - bottomSafe) / totalH;
     state.scale = Math.max(0.24, Math.min(0.85, Math.min(sx, sy)));
-    state.tx = (vw - totalW * state.scale) / 2;
-    state.ty = (vh - totalH * state.scale) / 2 + 12;
+    state.tx = leftSafe + (vw - leftSafe - rightSafe - totalW * state.scale) / 2;
+    state.ty = topSafe + (vh - topSafe - bottomSafe - totalH * state.scale) / 2;
 
     applyStageTransform(glide);
     updateTreeHighlights();
@@ -592,7 +608,6 @@
         if (now < state.wheelLockUntil) return;
         if (Math.abs(e.deltaY) < 12) return;
         state.wheelLockUntil = now + 480;
-        // Scrolling down or up naturally climbs up the generations: deltaY > 0 climbs UP (Gen 1 -> Gen 7), deltaY < 0 descends back to Today
         const dir = e.deltaY > 0 ? 1 : -1;
         const nextGen = Math.max(1, Math.min(7, state.activeGen + dir));
         if (nextGen !== state.activeGen) {
@@ -707,7 +722,7 @@
       p.media.forEach(m => {
         html += `
           <button type="button" class="folio-thumb" data-lb-src="${esc(m.src)}" data-lb-title="${esc(m.title)}" data-lb-cap="${esc(m.caption || '')}">
-            <img src="${esc(m.src)}" alt="${esc(m.title)}" loading="lazy" />
+            <img src="${esc(m.src)}" alt="${esc(m.title)}" />
           </button>
         `;
       });
@@ -762,7 +777,7 @@
   /* ------------------------------------------------------------------------
      VIEW 2: DARKROOM DOCUMENTARY STORIES + BRASS MAGNIFYING LOUPE
      ------------------------------------------------------------------------ */
-  const STORY_YEARS = ['1914', '1945', '1846', '1853', '1968'];
+  const STORY_YEARS = ['1914', '1945', '1846', '1853', '1310'];
 
   function renderStoriesShell() {
     els.storiesRail.innerHTML = STORIES.map((st, idx) => `
@@ -804,7 +819,6 @@
     let burmaClipping = null;
 
     if (isBurma && gallery.length >= 2) {
-      // Show dramatic Mandalay gunners full-bleed with authentic angled Pontardulais newspaper clipping overlapping!
       mainImg = gallery[1];
       burmaClipping = gallery[0];
     }
@@ -839,9 +853,9 @@
 
     const thumbsHtml = (!isGunners && gallery.length > 1)
       ? `<div class="exhibit-thumbs">
-          ${gallery.map((g, i) => `
+          ${gallery.map(g => `
             <button type="button" class="ex-thumb ${g.src === activeSrc ? 'is-active' : ''}" data-swap-src="${esc(g.src)}" data-swap-title="${esc(g.title)}" data-swap-cap="${esc(g.caption || '')}">
-              <img src="${esc(g.src)}" alt="${esc(g.title)}" loading="lazy" />
+              <img src="${esc(g.src)}" alt="${esc(g.title)}" />
             </button>
           `).join('')}
         </div>`
@@ -851,6 +865,13 @@
       ? `<div class="clipping-inset" data-lb-src="${esc(burmaClipping.src)}" data-lb-title="${esc(burmaClipping.title)}" data-lb-cap="${esc(burmaClipping.caption || '')}" title="Click to read original 1945 Pontardulais clipping">
            <img src="${esc(burmaClipping.src)}" alt="Pontardulais Gunner's Story 1945 Clipping" />
          </div>`
+      : '';
+
+    const quoteHtml = st.quote
+      ? `<blockquote class="story-quote">
+           <p>${esc(st.quote.text)}</p>
+           <cite>— ${esc(st.quote.source)}</cite>
+         </blockquote>`
       : '';
 
     const peopleBtns = (st.people || []).filter(pid => PEOPLE[pid]).map(pid => `
@@ -875,8 +896,9 @@
         <div class="story-kicker">Chapter ${ROMAN[state.activeStoryIdx + 1] || (state.activeStoryIdx + 1)} · ${esc(st.kicker)}</div>
         <h2 class="story-headline">${esc(st.title)}</h2>
         <div class="story-prose">
-          ${(st.paragraphs || []).map(para => `<p>${esc(para)}</p>`).join('')}
+          ${(st.paragraphs || []).map(para => `<p>${para}</p>`).join('')}
         </div>
+        ${quoteHtml}
         <div class="story-cite-strip">${esc(st.tierLabel || 'Primary Archive')} · ${esc(activeTitle)}</div>
         <div class="story-people-links">${peopleBtns}</div>
       </article>
@@ -952,82 +974,137 @@
   }
 
   /* ------------------------------------------------------------------------
-     VIEW 3: INTERACTIVE ANTIQUE-BRASS MIGRATION MAP
+     VIEW 3: REAL ANTIQUE-BRASS INTERACTIVE CARTOGRAPHY MAP (LEAFLET)
      ------------------------------------------------------------------------ */
+  let leafletMap = null;
+  let leafletTileLayer = null;
+  let leafletOverlayGroup = null;
+
+  function tileUrlForTheme(theme) {
+    return theme === 'linen'
+      ? 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png'
+      : 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png';
+  }
+
+  function curvedLatLngs(a, b, steps = 36) {
+    const pts = [];
+    const midLat = (a.lat + b.lat) / 2;
+    const midLng = (a.lng + b.lng) / 2;
+    const dLat = b.lat - a.lat;
+    const dLng = b.lng - a.lng;
+    const dist = Math.hypot(dLat, dLng);
+    const lift = Math.min(10, dist * 0.22);
+    const ctrlLat = midLat + lift * 0.65;
+    const ctrlLng = midLng - dLat * 0.14;
+    for (let i = 0; i <= steps; i++) {
+      const t = i / steps;
+      const omt = 1 - t;
+      const lat = omt * omt * a.lat + 2 * omt * t * ctrlLat + t * t * b.lat;
+      const lng = omt * omt * a.lng + 2 * omt * t * ctrlLng + t * t * b.lng;
+      pts.push([lat, lng]);
+    }
+    return pts;
+  }
+
+  function ensureLeafletMap() {
+    const container = $('#migration-map');
+    if (!container || typeof window.L === 'undefined') return false;
+    if (!leafletMap) {
+      leafletMap = window.L.map(container, {
+        center: [52.9, -2.9],
+        zoom: 6,
+        minZoom: 3,
+        maxZoom: 14,
+        zoomControl: false,
+        attributionControl: true
+      });
+      window.L.control.zoom({ position: 'topright' }).addTo(leafletMap);
+      leafletTileLayer = window.L.tileLayer(tileUrlForTheme(state.theme), {
+        subdomains: 'abcd',
+        maxZoom: 19,
+        attribution: '&copy; OpenStreetMap &copy; CARTO'
+      }).addTo(leafletMap);
+      leafletOverlayGroup = window.L.layerGroup().addTo(leafletMap);
+    }
+    return true;
+  }
+
+  function syncLeafletTheme() {
+    if (leafletMap && leafletTileLayer) {
+      leafletTileLayer.setUrl(tileUrlForTheme(state.theme));
+      renderMigrationMap();
+    }
+  }
+
+  function flyMapRegion(mode) {
+    if (!ensureLeafletMap()) return;
+    $$('.map-jump-btn').forEach(b => b.classList.toggle('is-active', b.dataset.fly === mode));
+    if (mode === 'uk') {
+      leafletMap.flyTo([53.1, -2.9], 6, { duration: 1.1 });
+    } else if (mode === 'wales') {
+      leafletMap.flyTo([51.68, -4.08], 11, { duration: 1.2 });
+    } else if (mode === 'burma') {
+      state.activeMapPlace = 'burma';
+      renderMigrationMap();
+      leafletMap.flyTo([21.975, 96.085], 7, { duration: 1.5 });
+    } else if (mode === 'world') {
+      leafletMap.fitBounds([[18, -7], [57, 99]], { padding: [46, 46], animate: true, duration: 1.3 });
+    }
+  }
+
   function renderMigrationMap() {
+    renderMapDossier();
+    if (!ensureLeafletMap()) return;
+    leafletOverlayGroup.clearLayers();
+
     const placesById = {};
     MIGRATIONS.places.forEach(p => { placesById[p.id] = p; });
 
-    // Hand-crafted stylized archival coastlines of Great Britain, Ireland & Burma inset
-    const graticule = `
-      <g aria-hidden="true">
-        ${[160, 320, 480, 640, 800].map(x => `<line class="map-grid-line" x1="${x}" y1="0" x2="${x}" y2="640" />`).join('')}
-        ${[120, 240, 360, 480].map(y => `<line class="map-grid-line" x1="0" y1="${y}" x2="1000" y2="${y}" />`).join('')}
-      </g>
-    `;
+    const isLinen = state.theme === 'linen';
+    const arcBaseColor = isLinen ? '#8E6E3B' : '#C9A86A';
+    const arcActiveColor = isLinen ? '#6B4E1F' : '#EAD097';
 
-    const coastlines = `
-      <!-- Ireland -->
-      <path class="map-land" d="M 122 252 C 148 228, 198 225, 224 252 C 238 278, 232 332, 214 374 C 194 405, 148 424, 114 410 C 86 396, 84 345, 98 304 C 106 280, 110 264, 122 252 Z"/>
-      <!-- Great Britain (Scotland, England & Wales) -->
-      <path class="map-land" d="M 358 46 C 392 38, 434 52, 444 76 C 452 96, 436 122, 444 146 C 456 178, 446 208, 456 234 C 474 268, 514 304, 540 348 C 562 384, 598 402, 594 438 C 590 468, 558 486, 566 508 C 574 528, 524 544, 466 544 C 422 544, 382 554, 344 574 C 314 588, 286 588, 278 574 C 272 560, 304 532, 336 516 C 362 504, 396 494, 404 478 C 392 478, 366 484, 346 476 C 324 468, 306 462, 308 446 C 310 426, 334 414, 338 392 C 342 372, 326 356, 348 346 C 370 338, 386 346, 388 326 C 390 296, 362 276, 356 246 C 348 214, 332 186, 324 144 C 318 106, 334 60, 358 46 Z"/>
-      <!-- Burma / Irrawaddy Inset Cartouche -->
-      <g>
-        <path class="map-inset-box" d="M 656 24 L 976 24 L 976 340 L 656 340 C 656 220, 656 120, 656 24 Z" opacity="0.72"/>
-        <text x="676" y="50" font-family="JetBrains Mono, monospace" font-size="9.5" letter-spacing="2.4" fill="#C9A86A">WWII THEATRE INSET · BURMA (1944–1945)</text>
-        <!-- Stylized Burma & Irrawaddy River -->
-        <path class="map-land" d="M 762 72 C 804 68, 846 84, 876 126 C 900 162, 898 212, 872 250 C 848 286, 858 312, 844 334 L 826 334 C 824 298, 804 282, 784 288 C 760 294, 742 268, 738 228 C 734 186, 742 114, 762 72 Z"/>
-        <path d="M 818 92 C 824 142, 814 184, 816 224 C 818 258, 796 276, 788 296" fill="none" stroke="rgba(201,168,106,0.45)" stroke-width="1.2" stroke-dasharray="3 3"/>
-        <text x="830" y="168" font-family="Cormorant Garamond, serif" font-style="italic" font-size="12" fill="rgba(201,168,106,0.7)">Irrawaddy River</text>
-      </g>
-      <!-- Subtle Compass Rose -->
-      <g transform="translate(888, 540)" opacity="0.55">
-        <circle cx="0" cy="0" r="34" fill="none" stroke="#C9A86A" stroke-width="0.7"/>
-        <path d="M 0 -42 L 5 -6 L 0 -10 L -5 -6 Z" fill="#C9A86A"/>
-        <path d="M 0 42 L 4 6 L 0 10 L -4 6 Z" fill="none" stroke="#C9A86A" stroke-width="0.8"/>
-        <line x1="-40" y1="0" x2="40" y2="0" stroke="#C9A86A" stroke-width="0.6"/>
-        <text x="-4" y="-48" font-family="Cormorant Garamond, serif" font-size="12" fill="#C9A86A">N</text>
-      </g>
-    `;
-
-    // Animated golden-brass curved Bezier migration arcs
-    const arcsHtml = MIGRATIONS.routes.map(rt => {
+    // Draw smooth curved migration arcs
+    MIGRATIONS.routes.forEach(rt => {
       const a = placesById[rt.from];
       const b = placesById[rt.to];
-      if (!a || !b) return '';
-      const mx = (a.x + b.x) / 2;
-      const my = (a.y + b.y) / 2 - Math.min(115, Math.hypot(b.x - a.x, b.y - a.y) * 0.28);
-      const active = state.activeMapRegion === 'all' || state.activeMapRegion === rt.region;
+      if (!a || !b) return;
+      const inRegion = state.activeMapRegion === 'all' || state.activeMapRegion === rt.region;
       const isSelected = state.activeMapPlace === rt.from || state.activeMapPlace === rt.to;
-      return `<path class="map-arc ${active ? '' : 'is-dimmed'} ${isSelected && active ? 'is-active' : ''}" d="M ${a.x} ${a.y} Q ${mx} ${my}, ${b.x} ${b.y}" />`;
-    }).join('');
-
-    // Clickable glowing brass city pins
-    const pinsHtml = MIGRATIONS.places.map(pl => {
-      const isSel = pl.id === state.activeMapPlace;
-      const dx = pl.id === 'pembrey' ? -14 : (pl.id === 'cornwall' ? -14 : 14);
-      const anchor = pl.id === 'pembrey' || pl.id === 'cornwall' ? 'end' : 'start';
-      const dy = pl.id === 'swansea' ? 16 : (pl.id === 'pontardulais' ? -10 : 4);
-      return `
-        <g class="map-pin ${isSel ? 'is-active' : ''}" data-place-id="${esc(pl.id)}">
-          <circle class="map-pin-halo" cx="${pl.x}" cy="${pl.y}" r="${isSel ? 18 : 11}" opacity="${isSel ? 0.65 : 0.35}" />
-          <circle class="map-pin-core" cx="${pl.x}" cy="${pl.y}" r="${isSel ? 6.5 : 4.5}" />
-          <text class="map-pin-label" x="${pl.x + dx}" y="${pl.y + dy}" text-anchor="${anchor}">${esc(pl.name.split(' (')[0])}</text>
-          <text class="map-pin-era" x="${pl.x + dx}" y="${pl.y + dy + 13}" text-anchor="${anchor}">${esc(pl.era)}</text>
-        </g>
-      `;
-    }).join('');
-
-    els.migrationSvg.innerHTML = graticule + coastlines + arcsHtml + pinsHtml;
-
-    $$('.map-pin', els.migrationSvg).forEach(pin => {
-      pin.addEventListener('click', () => {
-        state.activeMapPlace = pin.dataset.placeId;
-        renderMigrationMap();
+      const poly = window.L.polyline(curvedLatLngs(a, b), {
+        color: isSelected && inRegion ? arcActiveColor : arcBaseColor,
+        weight: isSelected && inRegion ? 2.6 : 1.7,
+        opacity: inRegion ? (isSelected ? 0.95 : 0.65) : 0.14,
+        dashArray: rt.dashed ? '4 7' : '7 5'
       });
+      poly.addTo(leafletOverlayGroup);
     });
 
-    renderMapDossier();
+    // Draw custom glowing brass pins
+    MIGRATIONS.places.forEach(pl => {
+      const isSel = pl.id === state.activeMapPlace;
+      const icon = window.L.divIcon({
+        className: 'brass-pin-marker',
+        html: `
+          <div class="bp-wrap ${isSel ? 'is-active' : ''}">
+            <span class="bp-dot"></span>
+            <span class="bp-tag">
+              <span class="bp-name">${esc(pl.name.split(' (')[0])}</span>
+              <span class="bp-era">${esc(pl.era)}</span>
+            </span>
+          </div>
+        `,
+        iconSize: [18, 18],
+        iconAnchor: [9, 9]
+      });
+      const marker = window.L.marker([pl.lat, pl.lng], { icon });
+      marker.on('click', () => {
+        state.activeMapPlace = pl.id;
+        renderMigrationMap();
+        leafletMap.flyTo([pl.lat, pl.lng], pl.zoom || 9, { duration: 1.15 });
+      });
+      marker.addTo(leafletOverlayGroup);
+    });
   }
 
   function renderMapDossier() {
@@ -1212,12 +1289,20 @@
     // Folio close
     els.folioClose.addEventListener('click', closeFolio);
 
+    // Map quick camera jumps
+    $$('.map-jump-btn').forEach(btn => {
+      btn.addEventListener('click', () => flyMapRegion(btn.dataset.fly));
+    });
+
     // Map route filters
     $$('.map-filter-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         state.activeMapRegion = btn.dataset.region;
         $$('.map-filter-btn').forEach(b => b.classList.toggle('is-active', b === btn));
         renderMigrationMap();
+        if (state.activeMapRegion === 'burma') flyMapRegion('world');
+        else if (state.activeMapRegion === 'wales') flyMapRegion('wales');
+        else if (state.activeMapRegion === 'all') flyMapRegion('uk');
       });
     });
 
@@ -1266,6 +1351,15 @@
     });
   }
 
+  function preloadArchivalImages() {
+    const urls = new Set();
+    STORIES.forEach(st => {
+      if (st.hero && st.hero.src) urls.add(st.hero.src);
+      (st.gallery || []).forEach(g => { if (g.src) urls.add(g.src); });
+    });
+    urls.forEach(src => { const img = new Image(); img.src = src; });
+  }
+
   function boot() {
     applyTheme(state.theme);
     initCurtain();
@@ -1275,6 +1369,7 @@
     renderMigrationMap();
     renderLedger();
     bindGlobal();
+    setTimeout(preloadArchivalImages, 350);
   }
 
   boot();
