@@ -422,24 +422,49 @@ window.FAMILY_DATA = {
       name: 'Bdr. Gordon Llewellyn Morton',
       dates: 'Q4 1891 – 1967',
       place: 'Swansea, Glamorgan',
-      footnote: 'WWI 1st Welsh Howitzers',
+      footnote: '1914 WWI Photo · 5th Row, 2nd Left',
       branch: 'maternal',
       tier: 'strong',
       tierLabel: 'Verified · WWI',
       parents: ['henry_morton', 'helen_morton'],
       spouse: 'marjorie',
       children: ['gordon_jimmy'],
-      summary: 'Early 1914 Swansea volunteer and Bombardier in the 1st Welsh (Howitzer) Brigade, Royal Field Artillery. His official 1891 GRO birth record proved his mother’s true maiden surname was KEY.',
+      summary: 'Early 1914 Swansea volunteer and Bombardier in the 1st Welsh (Howitzer) Brigade, Royal Field Artillery. Photographed in the 9 December 1914 Cambria Daily Leader (5th Row, 2nd from left: "Gr. G. L. Morton") on the morning his draft departed Swansea.',
       facts: [
         ['GRO Birth Index', 'Dec Q 1891, Swansea · Vol 11a, Page 930 · Mother’s Maiden Surname: KEY'],
         ['WWI Service', 'Bombardier (Bdr), 1st Welsh (Howitzer) Brigade, RFA (53rd Welsh Div; renamed 265th Bde RFA May 1916)'],
-        ['1914 Photograph', 'Cambria Daily Leader, 9 Dec 1914 group photo (1st-welsh-hwtzrs.co.uk)'],
+        ['1914 Photograph', 'Cambria Daily Leader, 9 Dec 1914 — Seated 5th Row, 2nd from Left ("Gr. G. L. Morton")'],
         ['Marriage', '24 June 1917, Swansea (GRO 11a/1664 · Address: Langley Park)'],
         ['Death', '1967, Glamorgan, Wales (aged ~75)'],
         ['Parents', 'Henry Morton (Polesworth, Warks) & Helen Virtue Key (Polwarth, Scotland)']
       ],
-      history: '<strong>Swansea Roll of Honour Opportunity:</strong> The 1st Welsh (Howitzer) Brigade mobilised in Swansea on 4 August 1914 (~150 Swansea recruits in Aug–Sep 1914) and served across Home Defence, France, Egypt, Mesopotamia, and the Balkans. On <a href="https://1st-welsh-hwtzrs.co.uk/" target="_blank" rel="noopener">1st-welsh-hwtzrs.co.uk</a>, Gordon is still listed as <em>"Poss Gordon Llewellyn Morton"</em> — family confirmation can permanently lock his profile on the Swansea memorial.',
-      sources: ['Official GRO Birth Index Dec 1891 (11a/930, mmn KEY)', '1st Welsh Howitzers Archive & 9 Dec 1914 Photo', 'Glamorgan Parish Marriage (24 Jun 1917)', '1901 & 1911 Censuses', 'GRO Death 1967']
+      media: [
+        {
+          src: 'assets/cdl-1914-12-09-gordon-morton.jpg',
+          clipping: true,
+          title: 'Departure From Swansea of 1st Welsh Howitzers — 9 Dec 1914',
+          caption: 'Cambria Daily Leader (Photo by S. P. Chapman). Look at 5th Row, 2nd from left: "Gr. G. L. Morton". Click to zoom full resolution.'
+        },
+        {
+          src: 'assets/cdl-1914-12-08-departure.jpg',
+          clipping: true,
+          title: '“Howitzers Leave To-Morrow” — Cambria Daily Leader, 8 Dec 1914',
+          caption: 'Contemporary Swansea notice announcing the 10:15 a.m. Wednesday departure train.'
+        },
+        {
+          src: 'assets/gunners-swansea-1914.jpg',
+          clipping: true,
+          title: 'Gunners, 1st Welsh Howitzers R.F.A., Swansea (1914)',
+          caption: 'Original S. P. Chapman Swansea postcard from the R. J. Williams Album (1st-welsh-hwtzrs.co.uk).'
+        }
+      ],
+      links: [
+        { label: '1st Welsh Howitzers Roll', url: 'https://1st-welsh-hwtzrs.co.uk/home/the-men/soldiers-without-confirmed-service-numbers' },
+        { label: '1914 Brigade History', url: 'https://1st-welsh-hwtzrs.co.uk/home/history/brigade-history-1914' },
+        { label: 'Contact Site Historian', url: 'https://1st-welsh-hwtzrs.co.uk/home/contact-2' }
+      ],
+      history: '<strong>The Send-Off Through Swansea (Dec 1914):</strong> On Saturday 5 December 1914, the Mayor of Swansea paraded the 1st Welsh Howitzer Reserve at the New Drill Hall and presented every man with a pipe and tobacco, urging them to remember <em>"they were Swansea boys."</em> On Wednesday 9 December, headed by the Swansea Temperance Band, the men marched through Oxford Street and High Street past cheering crowds to catch the 10:15 a.m. train for Northampton — the exact day the <em>Cambria Daily Leader</em> printed Gordon’s group portrait.',
+      sources: ['Official GRO Birth Index Dec 1891 (11a/930, mmn KEY)', 'Cambria Daily Leader, 7–9 Dec 1914 (Welsh Newspapers Online / 1st-welsh-hwtzrs.co.uk)', 'Glamorgan Parish Marriage (24 Jun 1917)', '1901 & 1911 Censuses', 'GRO Death 1967']
     },
 
     marjorie: {
@@ -481,12 +506,15 @@ window.FAMILY_DATA = {
       parents: [],
       spouse: 'gladys_tucker',
       children: ['violet'],
-      summary: 'Married Gladys M. Tucker in Swansea in Q3 1920, eighteen months before the birth of daughter Violet B. Skyrme. Because Skyrme is exceptionally rare, his ancestry is ready to trace straight into medieval Herefordshire.',
+      summary: 'Married Gladys M. Tucker in Swansea in Q3 1920, eighteen months before the birth of daughter Violet B. Skyrme. Because Skyrme is exceptionally rare, his ancestry connects directly into the Skyrme One-Name Study.',
       facts: [
         ['GRO Marriage', 'Sep Q 1920, Swansea · Vol 11a, Page 2732'],
         ['Spouse', 'Gladys M. Tucker'],
         ['Known Child', 'Violet B. Skyrme (b. Q1 1922, Swansea)'],
         ['Next Record', 'FreeBMD Births: Skyrme, Trevor (1880–1904)']
+      ],
+      links: [
+        { label: 'Skyrme One-Name Study', url: 'https://www.skyrme.info/' }
       ],
       sources: ['GRO Marriage Index Sep 1920 (11a/2732)', 'GRO Birth Index Mar 1922 (11a/2305)']
     },
@@ -537,6 +565,24 @@ window.FAMILY_DATA = {
         ['Marriage', 'c. 1873 (married 38 years in 1911) to Helen Virtue Key'],
         ['7 Children', 'George H., James, William J., Gordon Llewellyn, Sarah H., Hilda M., Elsie Virtue Morton']
       ],
+      media: [
+        {
+          src: 'assets/polesworth-abbey.jpg',
+          title: 'Polesworth Abbey Church (St Editha), Warwickshire',
+          caption: 'The ancient parish church of Polesworth where Henry Morton was christened on 11 October 1846. Photo: David Rogers (CC BY-SA 2.0).'
+        },
+        {
+          src: 'assets/polesworth-railway.jpg',
+          title: 'Trent Valley Railway at Polesworth',
+          caption: 'Acquired by the LNWR in July 1846 — the exact quarter Henry was born — and opened Sept 1847. Photo: Angella Streluk (CC BY-SA 2.0).'
+        },
+        {
+          src: 'assets/swansea-docks-1904.jpg',
+          clipping: true,
+          title: 'Swansea Docks Railway (20 July 1904)',
+          caption: 'Swansea’s booming dockside railway network during Henry’s years as a Railway Joiner in St Thomas. Public Domain (The Locomotive Magazine, 1904).'
+        }
+      ],
       history: '<strong>Born on the Trent Valley Railway Boom:</strong> Construction through Polesworth began Nov 1845; the London & North Western Railway (LNWR) bought the line in <strong>July 1846</strong> — the exact quarter Henry was born! Navvies cutting the railway in 1846–47 uncovered the medieval ruins of St Leonard’s Chapel on Hoo Hill. Growing up beside the LNWR mainline directly explains his Railway Joiner trade and eventual move to LNWR-linked Swansea.',
       sources: ['Official GRO Birth Index Sep 1846 (Atherstone 16/240, mmn ATKINS)', 'Polesworth Parish Christening (11 Oct 1846)', '1901 & 1911 England & Wales Censuses (St Thomas, Swansea)']
     },
@@ -565,7 +611,19 @@ window.FAMILY_DATA = {
         ['Ruled Out Candidate', 'Hellen Virtue (chr. 26 Feb 1854, dau. of Robert Virtue & Margaret Marshall) ruled out by GRO maiden surname KEY'],
         ['Marriage', 'c. 1873 (married 38 years in 1911) · Next search: Morton + Key (1870–1876)']
       ],
-      history: '<strong>Polwarth on the Green:</strong> Berwickshire’s second-smallest parish (~50 families in 1861), famed for the 300-year wedding custom of dancing around the ancient <em>Polwarth Thorn</em>, Lady Grizel Baillie’s 1684 vault escape beneath Polwarth Church, being County Town for a single night, and having 2¼ miles of railway right through the parish.',
+      media: [
+        {
+          src: 'assets/polwarth-thorn.jpg',
+          title: 'The 300-Year-Old Polwarth Thorn, Berwickshire',
+          caption: 'Famous wedding-dance hawthorn trees on the village green of Polwarth ("Polwarth on the Green"). Photo: Ewen Rennie (CC BY-SA 2.0).'
+        },
+        {
+          src: 'assets/grizel-baillie-lantern.jpg',
+          title: 'Lady Grizel Baillie’s 1684 Lantern (Polwarth Kirk)',
+          caption: 'Carried nightly in 1684 when 12-year-old Grizel smuggled food to her father hidden in the vault beneath Polwarth Kirk. National Museum of Scotland · Kim Traynor (CC BY-SA 3.0).'
+        }
+      ],
+      history: '<strong>The Great Surname Twist & Polwarth on the Green:</strong> Family lore expected <em>Morton</em> to be the Scottish side — instead, GRO civil records proved <em>Morton</em> hailed from Warwickshire while <em>Key</em> came from Berwickshire’s second-smallest parish (~50 families in 1861), famed for the 300-year "Polwarth Thorn" wedding dance, being County Town for a single night, and having 2¼ miles of railway right through the estate parish.',
       sources: ['Official GRO Birth Index Dec 1891 (11a/930, mmn KEY)', '1901 & 1911 Censuses (St Thomas, Swansea)', 'FamilySearch Portrait Tree (Elsie Virtue Morton)', 'FreeREG Swansea Index']
     },
 
@@ -588,8 +646,15 @@ window.FAMILY_DATA = {
       facts: [
         ['GRO Birth Proof', 'MORTON, HENRY · Sep Q 1846, Atherstone · Vol 16, Page 240 · Mother: ATKINS (sole match 1846–1850)'],
         ['Christening Record', '11 October 1846, Polesworth, Warwickshire — Father: Henry Morton (MJJK-YVG) · Mother: Sarah (MJJK-YKQ)'],
-        ['Active Marriage Lead', 'FreeBMD Dec Q 1840, Burton on Trent (12 miles from Polesworth), Vol 17, Page 53 — verify Sarah Atkins on page 53!'],
+        ['Active Marriage Lead', 'FreeBMD Dec Q 1840, Burton on Trent (12 miles from Polesworth), Vol 17, Page 53 — verify Sarah Atkins on page 53'],
         ['Naming Echo', 'Son Henry & wife Helen Virtue Key named a Swansea daughter Sarah H. Morton']
+      ],
+      media: [
+        {
+          src: 'assets/polesworth-abbey.jpg',
+          title: 'Polesworth Abbey Church (St Editha), Warwickshire',
+          caption: 'Parish church where Henry Morton & Sarah Atkins christened their son Henry on 11 October 1846. Photo: David Rogers (CC BY-SA 2.0).'
+        }
       ],
       sources: ['Official GRO Birth Index Sep 1846 (Atherstone 16/240, mmn ATKINS)', 'England, Births and Christenings, 1538–1975 (FamilySearch)', 'FreeBMD Marriage Lead Dec 1840 (Burton on T. 17/53)']
     },
@@ -833,6 +898,124 @@ window.FAMILY_DATA = {
       title: 'Trace Trevor R. Skyrme & Carol Davies’s 5-Sibling Cluster',
       query: 'FreeBMD Births → Skyrme, Trevor (1880–1904) · Craig Davies + Elaine Davies (Swansea, 1940–1960)',
       why: 'Links Trevor straight into the Skyrme One-Name Study (back to 1310) and isolates Carol Davies’s Swansea parents via shared mother’s maiden name.'
+    }
+  ],
+
+  stories: [
+    {
+      kicker: 'Swansea · 9 December 1914 · Original Newspaper Photograph',
+      tier: 'strong',
+      tierLabel: 'Verified Primary Clipping',
+      title: '“Departure From Swansea of 1st Welsh Howitzers” — Finding Bdr. Gordon Llewellyn Morton',
+      hero: {
+        src: 'assets/cdl-1914-12-09-gordon-morton.jpg',
+        clipping: true,
+        title: 'Cambria Daily Leader, Wednesday 9 December 1914 (Photo by S. P. Chapman, Swansea)',
+        caption: 'Look at 5th Row, 2nd from Left: "Gr. G. L. Morton" — Gordon Llewellyn Morton at age 23, photographed right before his unit marched through Swansea.'
+      },
+      paragraphs: [
+        'In August and September 1914, 150 Swansea men volunteered for the <strong>1st Welsh (Howitzer) Brigade, Royal Field Artillery</strong> (part of the 53rd Welsh Division, later renumbered the 265th Brigade RFA in May 1916). Among those early 1914 recruits was 23-year-old <strong>Gordon Llewellyn Morton</strong> — son of Railway Joiner Henry Morton and Helen Virtue Key of St Thomas, Swansea.',
+        'On <strong>Wednesday, 9 December 1914</strong>, the <em>Cambria Daily Leader</em> printed this full-width group photograph by Swansea photographer S. P. Chapman capturing the Reserve draft on the morning they departed Swansea on the 10:15 a.m. train for training in Northampton and Cambridge. Printed right in the original caption — <strong>5th Row, 2nd from the left</strong> — is <strong>“Gr. G. L. Morton.”</strong>'
+      ],
+      quote: {
+        source: 'Cambria Daily Leader (7 Dec 1914) & Mid Glamorgan Herald (12 Dec 1914)',
+        text: '“106 men of the 1st Welsh Howitzer Brigade Reserve were at their Swansea headquarters presented with pipes and tobacco by the Mayor of Swansea… He hoped they would always remember that they were Swansea boys… Marching through Oxford-street and High-street, along which were admiring crowds, the men looked a particularly fit and powerful lot, headed by the Swansea Temperance Band.”'
+      },
+      gallery: [
+        {
+          src: 'assets/cdl-1914-12-08-departure.jpg',
+          clipping: true,
+          title: 'Cambria Daily Leader — 8 December 1914',
+          caption: '“HOWITZERS LEAVE TO-MORROW… arranged that the men are to leave Swansea to-morrow (Wednesday) morning by the 10.15 a.m. train.”'
+        },
+        {
+          src: 'assets/gunners-swansea-1914.jpg',
+          clipping: true,
+          title: 'Gunners, 1st Welsh Howitzers R.F.A., Swansea (1914)',
+          caption: 'Original S. P. Chapman Swansea postcard from the R. J. Williams Album showing 1914 brigade gunners in early uniform.'
+        }
+      ],
+      people: ['gordon_ll', 'marjorie', 'gordon_jimmy'],
+      links: [
+        { label: '1914 Brigade History', url: 'https://1st-welsh-hwtzrs.co.uk/home/history/brigade-history-1914' },
+        { label: 'Gordon’s Roll of Honour Entry', url: 'https://1st-welsh-hwtzrs.co.uk/home/the-men/soldiers-without-confirmed-service-numbers' },
+        { label: 'Search Welsh Newspapers Online', url: 'https://newspapers.library.wales/' }
+      ]
+    },
+    {
+      kicker: 'Polesworth, Warwickshire → St Thomas, Swansea · 1846 – 1911',
+      tier: 'strong',
+      tierLabel: 'GRO 16/240 & Census',
+      title: 'Born on Top of the Railway Boom: Henry Morton & the Trent Valley Line',
+      hero: {
+        src: 'assets/swansea-docks-1904.jpg',
+        clipping: true,
+        title: 'Swansea Docks Railway, 20 July 1904 — Public Domain (The Locomotive Magazine)',
+        caption: 'The industrial Swansea docks & rail corridor where Warwickshire-born Railway Joiner Henry Morton raised his seven children in St Thomas.'
+      },
+      paragraphs: [
+        'Official GRO civil birth indexes (<strong>Sep Q 1846, Atherstone Vol 16 Page 240, Mother: ATKINS</strong>) and the 11 October 1846 Polesworth parish register anchor <strong>Henry Morton</strong> — son of <strong>Henry Morton &amp; Sarah Atkins</strong> — to the North Warwickshire village of <strong>Polesworth</strong>.',
+        'The historical timing is extraordinary: construction of the <strong>Trent Valley Railway</strong> (today the West Coast Main Line) directly through Polesworth began in November 1845. The <strong>London &amp; North Western Railway (LNWR)</strong> acquired the line in <strong>July 1846</strong> — the exact quarter Henry was born — and opened Polesworth station in September 1847 when he was one year old. While navvies cut the tracks past Polesworth in 1846–47, they uncovered the buried medieval ruins of St Leonard’s Chapel on Hoo Hill.',
+        'Growing up alongside the booming LNWR mainline explains Henry’s lifetime trade recorded on the 1911 Census — <strong>Joiner (Railway Industry)</strong> — and how the LNWR’s Central Wales / Swansea Valley rail expansion carried a Warwickshire railway craftsman directly into <strong>St Thomas, Swansea</strong>.'
+      ],
+      gallery: [
+        {
+          src: 'assets/polesworth-abbey.jpg',
+          title: 'Polesworth Abbey Church (St Editha)',
+          caption: 'Where Henry Morton was christened on 11 October 1846. Photo: David Rogers (CC BY-SA 2.0).'
+        },
+        {
+          src: 'assets/polesworth-railway.jpg',
+          title: 'Trent Valley Railway at Polesworth',
+          caption: 'The LNWR line through Henry’s boyhood village. Photo: Angella Streluk (CC BY-SA 2.0).'
+        }
+      ],
+      people: ['henry_morton', 'henry_sarah'],
+      links: []
+    },
+    {
+      kicker: 'Polwarth, Berwickshire · Scottish Borders · c. 1853',
+      tier: 'strong',
+      tierLabel: 'GRO 11a/930 · KEY',
+      title: 'The Great Surname Twist: Helen Virtue Key & “Polwarth on the Green”',
+      hero: {
+        src: 'assets/polwarth-thorn.jpg',
+        title: 'The 300-Year-Old Polwarth Thorn, Berwickshire — Photo: Ewen Rennie (CC BY-SA 2.0)',
+        caption: 'For over three centuries, newlyweds in Helen’s tiny 251-person village danced around the ancient thorn trees on Polwarth Green.'
+      },
+      paragraphs: [
+        'Family expectations naturally assumed <strong>Morton</strong> was the Scottish branch — yet official GRO civil records delivered a classic genealogy plot twist: <strong>Morton</strong> came from the English Midlands, while <strong>Helen Virtue Key</strong> brought the genuine Scottish Borders heritage from tiny <strong>Polwarth, Berwickshire</strong> (population just 251 in 1861 — around fifty families total!).',
+        'Son Gordon Llewellyn Morton’s 1891 Swansea GRO birth registration proved Helen’s legal maiden surname was <strong>KEY</strong> — meaning <strong>“Virtue”</strong> (which she passed down to daughter <strong>Elsie Virtue Morton</strong>) was her middle name, following the classic Scottish Borders custom of giving a child their mother’s maiden surname.',
+        'Despite its tiny size, Polwarth is steeped in Scottish folklore: the 300-year wedding-dance tradition immortalized in Allan Ramsay’s song <em>“Polwarth on the Green”</em>; the daring 1684 rescue in which 12-year-old <strong>Lady Grizel Baillie</strong> crept nightly by lantern to smuggle food to her fugitive father hidden in the burial vault beneath Polwarth Kirk; and the local legend that Polwarth was technically the County Town of Berwickshire for a single night when the county charter coach stopped overnight. Best of all, Polwarth parish also had 2¼ miles of railway — hinting at how a Warwickshire Railway Joiner met a Scottish Borders bride.'
+      ],
+      quote: {
+        source: 'Allan Ramsay’s Traditional Borders Song — “Polwarth on the Green”',
+        text: '“At Polwarth on the Green, if you’ll meet me in the morn, where lads and lasses do convene, to dance around the thorn.”'
+      },
+      gallery: [
+        {
+          src: 'assets/grizel-baillie-lantern.jpg',
+          title: 'Lady Grizel Baillie’s 1684 Lantern',
+          caption: 'Preserved at the National Museum of Scotland — carried during the 1684 Polwarth Kirk vault escape. Photo: Kim Traynor (CC BY-SA 3.0).'
+        }
+      ],
+      people: ['helen_morton', 'key_parents', 'gordon_ll'],
+      links: []
+    },
+    {
+      kicker: 'Swansea, Herefordshire & Cornwall · Rare Surname Trails',
+      tier: 'moderate',
+      tierLabel: 'One-Name & Archival Context',
+      title: 'Skyrme (1310 → Swansea) & the Cornish Westron Artist Mystery',
+      paragraphs: [
+        '<strong>The Rare Skyrme Line:</strong> Great-grandmother <strong>Violet B. Skyrme</strong> (b. Q1 1922, Swansea, GRO 11a/2305) and her father <strong>Trevor R. Skyrme</strong> carry one of Britain’s rarest surnames, traced by the dedicated <em>Skyrme One-Name Study</em> from Lugwardine, Herefordshire (1310) through Pembrokeshire (1640s) directly into Swansea’s SA6 district.',
+        '<strong>The Swansea Westron &amp; Falmouth Connection:</strong> On the paternal line, <strong>Arthur Alexander Westron</strong> (1885–1939, Cockett, Swansea) shares the ultra-rare <em>“Alexander Westron”</em> naming signature with Falmouth painter <strong>Richard Alexander Westron (1825–1872)</strong> of Cornwall — matching the historic 19th-century Cornish migration across the Bristol Channel into Swansea’s copper and shipping industries.'
+      ],
+      people: ['violet', 'trevor_skyrme', 'arthur', 'cornwall_westron', 'dayton'],
+      links: [
+        { label: 'Skyrme One-Name Study', url: 'https://www.skyrme.info/' },
+        { label: 'Dayton Stuart Morton Swansea Notice', url: 'https://www.walesonline.co.uk/news/wales-news/swansea-death-notices-funeral-january-28469993' }
+      ]
     }
   ]
 };

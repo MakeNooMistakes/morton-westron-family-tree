@@ -35,6 +35,7 @@
 
         <nav class="nav-segment" role="tablist" aria-label="Views">
           <button type="button" class="nav-btn is-active" data-view="tree" role="tab">Pedigree Tree</button>
+          <button type="button" class="nav-btn" data-view="stories" role="tab">Stories &amp; Clippings</button>
           <button type="button" class="nav-btn" data-view="chronicle" role="tab">Chronicle</button>
           <button type="button" class="nav-btn" data-view="ledger" role="tab">Archival Ledger</button>
         </nav>
@@ -131,7 +132,21 @@
       </div>
     </section>
 
-    <!-- VIEW 2: Heritage Chronicle -->
+    <!-- VIEW 2: Stories, Newspaper Clippings & Photographs -->
+    <section id="view-stories" class="view-panel" aria-label="Stories and Archival Clippings">
+      <div class="editorial-container">
+        <header class="editorial-hero">
+          <p class="editorial-kicker">Editorial Archive · Clippings &amp; Photographs</p>
+          <h2 class="editorial-h1">Stories, 1914 Clippings &amp; Ancestral Places</h2>
+          <p class="editorial-lead">
+            Original 1914 Swansea newspaper photography of Bombardier Gordon Llewellyn Morton, contemporary WWI send-off reports, and verified historical photography from Polesworth, Swansea Docks, and Polwarth in the Scottish Borders. Click any photograph or clipping to inspect at full resolution.
+          </p>
+        </header>
+        <div id="stories-stack" class="stories-stack"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: Heritage Chronicle -->
     <section id="view-chronicle" class="view-panel" aria-label="Family Chronicle">
       <div class="editorial-container">
         <header class="editorial-hero">
@@ -145,7 +160,7 @@
       </div>
     </section>
 
-    <!-- VIEW 3: Archival Ledger & Research Frontier -->
+    <!-- VIEW 4: Archival Ledger & Research Frontier -->
     <section id="view-ledger" class="view-panel" aria-label="Archival Ledger">
       <div class="editorial-container">
         <header class="editorial-hero">
@@ -203,6 +218,20 @@
     </div>
     <div id="dossier-body" class="dossier-body"></div>
   </aside>
+
+  <!-- Full-Screen Archival Lightbox -->
+  <div id="archival-lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Archival image viewer">
+    <button id="lightbox-close" type="button" class="lightbox-close">Close ✕</button>
+    <div class="lightbox-inner">
+      <div class="lightbox-img-wrap">
+        <img id="lightbox-img" src="" alt="" />
+      </div>
+      <div class="lightbox-meta">
+        <h3 id="lightbox-title" class="lightbox-title"></h3>
+        <p id="lightbox-credit" class="lightbox-credit"></p>
+      </div>
+    </div>
+  </div>
 
   <script src="data.js"></script>
   <script src="app.js"></script>

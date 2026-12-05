@@ -40,6 +40,7 @@
     themeBtn: document.getElementById('theme-toggle'),
     searchInput: document.getElementById('ancestor-search'),
     searchDropdown: document.getElementById('search-dropdown'),
+    storiesStack: document.getElementById('stories-stack'),
     chronicleList: document.getElementById('chronicle-list'),
     ledgerBody: document.getElementById('ledger-body'),
     frontierGrid: document.getElementById('frontier-grid'),
@@ -50,7 +51,12 @@
     drawerGen: document.getElementById('dossier-gen'),
     drawerName: document.getElementById('dossier-name'),
     drawerAka: document.getElementById('dossier-aka'),
-    drawerBody: document.getElementById('dossier-body')
+    drawerBody: document.getElementById('dossier-body'),
+    lightbox: document.getElementById('archival-lightbox'),
+    lightboxImg: document.getElementById('lightbox-img'),
+    lightboxTitle: document.getElementById('lightbox-title'),
+    lightboxCredit: document.getElementById('lightbox-credit'),
+    lightboxClose: document.getElementById('lightbox-close')
   };
 
   /* ---------- Helpers ---------- */
@@ -471,6 +477,23 @@
 
       <p class="dossier-summary">${p.summary}</p>
 
+      ${p.media && p.media.length ? `
+        <div>
+          <h4 class="dossier-section-title">Archival Clippings &amp; Photographs</h4>
+          <div class="dossier-media-list">
+            ${p.media.map(m => `
+              <figure class="media-figure ${m.clipping ? 'is-clipping' : ''}" data-lightbox-src="${m.src}" data-lightbox-title="${m.title.replace(/"/g, '&quot;')}" data-lightbox-caption="${m.caption.replace(/"/g, '&quot;')}">
+                <img src="${m.src}" alt="${m.title.replace(/"/g, '&quot;')}" loading="lazy" />
+                <figcaption class="media-caption">
+                  <span class="media-caption-title">${m.title}</span>
+                  <span class="media-caption-sub">${m.caption}</span>
+                </figcaption>
+              </figure>
+            `).join('')}
+          </div>
+        </div>
+      ` : ''}
+
       ${p.history ? `<div class="dossier-history-box">${p.history}</div>` : ''}
 
       <div>
@@ -484,6 +507,17 @@
           `).join('')}
         </div>
       </div>
+
+      ${p.links && p.links.length ? `
+        <div>
+          <h4 class="dossier-section-title">External Archives &amp; Records</h4>
+          <div class="archive-links">
+            ${p.links.map(l => `
+              <a class="archive-link-btn" href="${l.url}" target="_blank" rel="noopener noreferrer">${l.label} ↗</a>
+            `).join('')}
+          </div>
+        </div>
+      ` : ''}
 
       ${relationChips.length ? `
         <div>
@@ -513,6 +547,8 @@
       });
     });
 
+    bindLightboxTriggers(els.drawerBody);
+
     els.drawerBackdrop.classList.add('is-open');
     els.drawer.classList.add('is-open');
 
@@ -530,6 +566,94 @@
 
   els.drawerClose.addEventListener('click', closeDossier);
   els.drawerBackdrop.addEventListener('click', closeDossier);
+
+  /* ---------- Full-Screen Archival Lightbox ---------- */
+  function openLightbox(src, title, credit) {
+    els.lightboxImg.src = src;
+    els.lightboxImg.alt = title || '';
+    els.lightboxTitle.textContent = title || '';
+    els.lightboxCredit.textContent = credit || '';
+    els.lightbox.classList.add('is-open');
+  }
+
+  function closeLightbox() {
+    els.lightbox.classList.remove('is-open');
+  }
+
+  function bindLightboxTriggers(root) {
+    root.querySelectorAll('[data-lightbox-src]').forEach(el => {
+      el.addEventListener('click', () => {
+        openLightbox(el.dataset.lightboxSrc, el.dataset.lightboxTitle, el.dataset.lightboxCaption);
+      });
+    });
+  }
+
+  els.lightboxClose.addEventListener('click', closeLightbox);
+  els.lightbox.addEventListener('click', (e) => {
+    if (e.target === els.lightbox) closeLightbox();
+  });
+
+  /* ---------- Render Stories & Clippings ---------- */
+  function renderStories() {
+    if (!els.storiesStack || !DATA.stories) return;
+    els.storiesStack.innerHTML = DATA.stories.map(st => `
+      <article class="story-article">
+        ${st.hero ? `
+          <div class="story-hero-media ${st.hero.clipping ? 'is-clipping' : ''}" data-lightbox-src="${st.hero.src}" data-lightbox-title="${st.hero.title.replace(/"/g, '&quot;')}" data-lightbox-caption="${st.hero.caption.replace(/"/g, '&quot;')}">
+            <img src="${st.hero.src}" alt="${st.hero.title.replace(/"/g, '&quot;')}" loading="lazy" />
+            <span class="story-zoom-badge">Click to inspect full resolution ⤢</span>
+          </div>
+        ` : ''}
+        <div class="story-content">
+          <div class="story-kicker-row">
+            <span class="story-kicker">${st.kicker}</span>
+            ${tierBadgeHTML(st.tier, st.tierLabel)}
+          </div>
+          <h3 class="story-title">${st.title}</h3>
+          ${st.paragraphs.map(para => `<p class="story-prose">${para}</p>`).join('')}
+
+          ${st.quote ? `
+            <blockquote class="newspaper-quote">
+              <div class="newspaper-quote-head">${st.quote.source}</div>
+              <p>${st.quote.text}</p>
+            </blockquote>
+          ` : ''}
+
+          ${st.gallery && st.gallery.length ? `
+            <div class="story-gallery">
+              ${st.gallery.map(g => `
+                <figure class="media-figure ${g.clipping ? 'is-clipping' : ''}" data-lightbox-src="${g.src}" data-lightbox-title="${g.title.replace(/"/g, '&quot;')}" data-lightbox-caption="${g.caption.replace(/"/g, '&quot;')}">
+                  <img src="${g.src}" alt="${g.title.replace(/"/g, '&quot;')}" loading="lazy" />
+                  <figcaption class="media-caption">
+                    <span class="media-caption-title">${g.title}</span>
+                    <span class="media-caption-sub">${g.caption}</span>
+                  </figcaption>
+                </figure>
+              `).join('')}
+            </div>
+          ` : ''}
+
+          <div class="story-footer">
+            <div class="chronicle-links">
+              ${(st.people || []).filter(id => PEOPLE[id]).map(id => `
+                <button type="button" class="person-chip" data-open="${id}">${PEOPLE[id].name} →</button>
+              `).join('')}
+            </div>
+            ${st.links && st.links.length ? `
+              <div class="archive-links">
+                ${st.links.map(l => `<a class="archive-link-btn" href="${l.url}" target="_blank" rel="noopener noreferrer">${l.label} ↗</a>`).join('')}
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      </article>
+    `).join('');
+
+    els.storiesStack.querySelectorAll('[data-open]').forEach(btn => {
+      btn.addEventListener('click', () => openDossier(btn.dataset.open));
+    });
+    bindLightboxTriggers(els.storiesStack);
+  }
 
   /* ---------- Render Chronicle & Archival Ledger ---------- */
   function renderChronicle() {
@@ -650,6 +774,7 @@
       e.preventDefault();
       els.searchInput.focus();
     } else if (e.key === 'Escape') {
+      closeLightbox();
       closeDossier();
       els.searchDropdown.classList.remove('is-open');
     }
@@ -672,6 +797,7 @@
 
   /* ---------- Init ---------- */
   renderTree();
+  renderStories();
   renderChronicle();
   renderLedger();
   window.addEventListener('resize', () => {
