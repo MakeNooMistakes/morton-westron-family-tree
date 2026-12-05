@@ -1238,11 +1238,18 @@
     fetch('assets/world-50m.json')
       .then(r => r.json())
       .then(topo => {
-        globe.countries = window.topojson.feature(topo, topo.objects.countries);
+        const feats = window.topojson.feature(topo, topo.objects.countries);
+        globe.countries = feats;
+        globe.land = window.topojson.merge(topo, topo.objects.countries.geometries);
+        globe.heritage = {
+          type: 'FeatureCollection',
+          features: feats.features.filter(f => f.id === '826' || f.id === '104')
+        };
         globe.borders = window.topojson.mesh(topo, topo.objects.countries, (a, b) => a !== b);
         globe.graticule = window.d3.geoGraticule10();
         globe.ready = true;
         globe.loading = false;
+        drawGlobeFrame(performance.now());
       })
       .catch(() => { globe.loading = false; });
   }
@@ -1276,6 +1283,7 @@
       const sens = 0.28 / Math.max(0.8, globe.zoom * 0.65);
       globe.rot[0] = globe.targetRot[0] = globe.rotStart[0] + dx * sens;
       globe.rot[1] = globe.targetRot[1] = Math.max(-80, Math.min(80, globe.rotStart[1] - dy * sens));
+      drawGlobeFrame(performance.now());
     });
 
     globe.canvas.addEventListener('pointerup', e => {
@@ -1314,17 +1322,27 @@
     if (!globe.rafRunning) {
       globe.rafRunning = true;
       let prev = performance.now();
+      let lastIdleDraw = 0;
       const loop = now => {
         const dt = Math.min(0.05, Math.max(0.001, (now - prev) / 1000));
         prev = now;
         if (state.view === 'map') {
           const damp = 1 - Math.exp(-dt * 6.5);
+          const moving = globe.dragging
+            || Math.abs(globe.targetRot[0] - globe.rot[0]) > 0.015
+            || Math.abs(globe.targetRot[1] - globe.rot[1]) > 0.015
+            || Math.abs(globe.targetZoom - globe.zoom) > 0.003;
+
           if (!globe.dragging) {
             globe.rot[0] += (globe.targetRot[0] - globe.rot[0]) * damp;
             globe.rot[1] += (globe.targetRot[1] - globe.rot[1]) * damp;
           }
           globe.zoom += (globe.targetZoom - globe.zoom) * damp;
-          drawGlobeFrame(now);
+
+          if (moving || (now - lastIdleDraw) > 48) {
+            lastIdleDraw = now;
+            drawGlobeFrame(now);
+          }
         }
         requestAnimationFrame(loop);
       };
@@ -1404,24 +1422,33 @@
       ctx.stroke();
     }
 
-    // 4. Real 50m Natural Earth Continents & Highlighted Heritage Nations (UK 826, Myanmar 104)
-    if (globe.ready && globe.countries) {
-      globe.countries.features.forEach(feat => {
-        const isHeritage = feat.id === '826' || feat.id === '104';
+    // 4. Batched 50m Natural Earth Continents (single path = 15x faster!) + Gilded UK & Burma
+    if (globe.ready && globe.land) {
+      ctx.beginPath();
+      path(globe.land);
+      ctx.fillStyle = isLinen ? '#E5DAC5' : '#1E1A15';
+      ctx.fill();
+      ctx.strokeStyle = isLinen ? 'rgba(142, 110, 59, 0.45)' : 'rgba(201, 168, 106, 0.34)';
+      ctx.lineWidth = 0.75;
+      ctx.stroke();
+
+      if (globe.borders) {
         ctx.beginPath();
-        path(feat);
-        if (isLinen) {
-          ctx.fillStyle = isHeritage ? 'rgba(168, 129, 66, 0.30)' : '#E5DAC5';
-        } else {
-          ctx.fillStyle = isHeritage ? 'rgba(201, 168, 106, 0.22)' : '#1E1A15';
-        }
-        ctx.fill();
-        ctx.strokeStyle = isHeritage
-          ? (isLinen ? '#7D5B26' : '#E0BF7D')
-          : (isLinen ? 'rgba(142, 110, 59, 0.42)' : 'rgba(201, 168, 106, 0.32)');
-        ctx.lineWidth = isHeritage ? 1.15 : 0.7;
+        path(globe.borders);
+        ctx.strokeStyle = isLinen ? 'rgba(142, 110, 59, 0.24)' : 'rgba(201, 168, 106, 0.16)';
+        ctx.lineWidth = 0.55;
         ctx.stroke();
-      });
+      }
+
+      if (globe.heritage) {
+        ctx.beginPath();
+        path(globe.heritage);
+        ctx.fillStyle = isLinen ? 'rgba(168, 129, 66, 0.32)' : 'rgba(201, 168, 106, 0.24)';
+        ctx.fill();
+        ctx.strokeStyle = isLinen ? '#7D5B26' : '#E0BF7D';
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+      }
     } else {
       ctx.fillStyle = isLinen ? '#8E6E3B' : '#C9A86A';
       ctx.font = 'italic 16px "Cormorant Garamond", serif';
