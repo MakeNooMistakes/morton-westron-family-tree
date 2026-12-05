@@ -1,0 +1,838 @@
+/* ==========================================================================
+   Morton & Westron — Verified Genealogy Dataset & Tree Geometry
+   Privacy Mode Active: Zero living birth dates, addresses, or private data.
+   ========================================================================== */
+
+window.FAMILY_DATA = {
+  generations: [
+    { gen: 1, roman: 'GEN I',   title: 'Present Anchor',      era: 'Living' },
+    { gen: 2, roman: 'GEN II',  title: 'Parents',             era: 'Swansea' },
+    { gen: 3, roman: 'GEN III', title: 'Grandparents',        era: '1925 – 2024' },
+    { gen: 4, roman: 'GEN IV',  title: 'Great-Grandparents',  era: '1884 – 1955' },
+    { gen: 5, roman: 'GEN V',   title: '2× Great-Grandparents', era: '1853 – 1967' },
+    { gen: 6, roman: 'GEN VI',  title: '3× Great-Grandparents', era: '1846 – 1911+' },
+    { gen: 7, roman: 'GEN VII', title: '4× Great-Grandparents', era: 'c. 1815 – 1846' }
+  ],
+
+  people: {
+    james: {
+      id: 'james',
+      gen: 1,
+      monogram: 'JM',
+      relationship: 'Generation I · Direct Anchor',
+      name: 'James Morton',
+      aka: 'formerly Andrew James Westron',
+      dates: 'Living',
+      place: 'United Kingdom',
+      footnote: '7 Verified Generations',
+      branch: 'self',
+      tier: 'strong',
+      tierLabel: 'Verified',
+      parents: ['andrew', 'jayne'],
+      spouse: null,
+      children: [],
+      summary: 'Direct research anchor uniting the Swansea Morton, Skyrme, Westron, Ledster, and Davies lines with 19th-century origins in Polesworth (Warwickshire) and Polwarth (Scottish Borders).',
+      facts: [
+        ['Status', 'Living (exact birth date & address withheld under Privacy Mode)'],
+        ['Father', 'Andrew Westron (Living)'],
+        ['Mother', 'Jayne Morton (Living)'],
+        ['Verified Depth', '7 Generations back to Q3 1846 (Polesworth, Warwickshire)']
+      ],
+      sources: ['Direct family report']
+    },
+
+    andrew: {
+      id: 'andrew',
+      gen: 2,
+      monogram: 'AW',
+      relationship: 'Generation II · Father',
+      name: 'Andrew Westron',
+      dates: 'Living',
+      place: 'Swansea Area, Wales',
+      footnote: 'Paternal Westron Line',
+      branch: 'paternal',
+      tier: 'moderate',
+      tierLabel: 'Family Report',
+      parents: ['fred', 'betty'],
+      spouse: 'jayne',
+      children: ['james'],
+      summary: 'Paternal father. Raised in the Swansea Westron family alongside siblings Royston, David, one unnamed brother, and sister Gloria (residing in Norway).',
+      facts: [
+        ['Status', 'Living (Privacy Mode)'],
+        ['Parents', 'Frederick ("Fred") Westron & Betty Westron'],
+        ['Siblings', 'Royston, David, one brother, and Gloria (Norway)']
+      ],
+      sources: ['Direct family report']
+    },
+
+    jayne: {
+      id: 'jayne',
+      gen: 2,
+      monogram: 'JM',
+      relationship: 'Generation II · Mother',
+      name: 'Jayne Morton',
+      dates: 'Living',
+      place: 'Swansea, Wales',
+      footnote: 'Maternal Morton Line',
+      branch: 'maternal',
+      tier: 'strong',
+      tierLabel: 'Verified',
+      parents: ['dayton', 'carol'],
+      spouse: 'andrew',
+      children: ['james'],
+      summary: 'Maternal mother. Named alongside siblings Stuart and Claire Morton in Dayton Stuart Morton’s January 2024 Swansea family notice, and sister to Christian Morton.',
+      facts: [
+        ['Status', 'Living (Privacy Mode)'],
+        ['Parents', 'Dayton Stuart Morton (1947–2024) & Carol Davies'],
+        ['Siblings', 'Stuart Morton (Living), Claire Morton (Living), Christian Morton (passed away early in life)']
+      ],
+      sources: ['Direct family report', 'WalesOnline / Funeral-notices.co.uk (20 Jan 2024)']
+    },
+
+    stuart: {
+      id: 'stuart',
+      gen: 2,
+      monogram: 'SM',
+      relationship: 'Generation II · Maternal Uncle',
+      name: 'Stuart Morton',
+      dates: 'Living',
+      place: 'Swansea, Wales',
+      footnote: 'Brother of Jayne, Claire & Christian',
+      branch: 'maternal',
+      tier: 'strong',
+      tierLabel: 'Verified',
+      parents: ['dayton', 'carol'],
+      spouse: null,
+      children: [],
+      summary: 'Son of Dayton Stuart Morton and Carol Davies. Named alongside sisters Jayne and Claire in Dayton’s January 2024 Swansea family notice.',
+      facts: [
+        ['Status', 'Living (Privacy Mode)'],
+        ['Parents', 'Dayton Stuart Morton (1947–2024) & Carol Davies'],
+        ['Siblings', 'Jayne Morton (Living), Claire Morton (Living), Christian Morton (passed away early in life)']
+      ],
+      sources: ['Direct family report', 'WalesOnline / Funeral-notices.co.uk (20 Jan 2024)']
+    },
+
+    claire: {
+      id: 'claire',
+      gen: 2,
+      monogram: 'CM',
+      relationship: 'Generation II · Maternal Aunt',
+      name: 'Claire Morton',
+      dates: 'Living',
+      place: 'Swansea, Wales',
+      footnote: 'Sister of Jayne, Stuart & Christian',
+      branch: 'maternal',
+      tier: 'strong',
+      tierLabel: 'Verified',
+      parents: ['dayton', 'carol'],
+      spouse: null,
+      children: [],
+      summary: 'Daughter of Dayton Stuart Morton and Carol Davies. Named alongside siblings Jayne and Stuart in Dayton’s January 2024 Swansea family notice.',
+      facts: [
+        ['Status', 'Living (Privacy Mode)'],
+        ['Parents', 'Dayton Stuart Morton (1947–2024) & Carol Davies'],
+        ['Siblings', 'Jayne Morton (Living), Stuart Morton (Living), Christian Morton (passed away early in life)']
+      ],
+      sources: ['Direct family report', 'WalesOnline / Funeral-notices.co.uk (20 Jan 2024)']
+    },
+
+    christian: {
+      id: 'christian',
+      gen: 2,
+      monogram: 'CM',
+      relationship: 'Generation II · Maternal Uncle',
+      name: 'Christian Morton',
+      dates: 'Passed away early in life',
+      place: 'Swansea, Wales',
+      footnote: 'Remembered · Son of Dayton & Carol',
+      branch: 'maternal',
+      tier: 'moderate',
+      tierLabel: 'Remembered',
+      parents: ['dayton', 'carol'],
+      spouse: null,
+      children: [],
+      summary: 'Younger brother of Jayne, Stuart, and Claire Morton, and son of Dayton Stuart Morton and Carol Davies, who sadly passed away early in life.',
+      facts: [
+        ['Parents', 'Dayton Stuart Morton (1947–2024) & Carol Davies'],
+        ['Siblings', 'Jayne Morton, Stuart Morton, Claire Morton'],
+        ['Note', 'Recorded from family memory; exact civil dates can be added if wished']
+      ],
+      sources: ['Family oral history']
+    },
+
+    fred: {
+      id: 'fred',
+      gen: 3,
+      monogram: 'FW',
+      relationship: 'Generation III · Paternal Grandfather',
+      name: 'Frederick ("Fred") Westron',
+      dates: '1925 – 1983',
+      place: 'Swansea, Glamorgan',
+      footnote: 'FamilySearch G84Y-V1H',
+      branch: 'paternal',
+      tier: 'moderate',
+      tierLabel: 'Converged',
+      parents: ['arthur', 'annie'],
+      spouse: 'betty',
+      children: ['andrew'],
+      summary: 'Independently surfaced in public Swansea records (FamilySearch G84Y-V1H) as the son of Arthur Alexander Westron and Annie Louisa Ledster before family oral history confirmed "Fred & Betty".',
+      facts: [
+        ['Lifespan', '1925 – 1983, Swansea, Glamorgan'],
+        ['Spouse', 'Betty Westron (maiden surname pending FreeBMD marriage lookup)'],
+        ['Parents', 'Arthur Alexander Westron (1885–1939) & Annie Louisa Ledster (1884–1955)'],
+        ['Children', 'Andrew, Royston, David, one brother, and Gloria (Norway)'],
+        ['Upgrade Path', 'FreeBMD Marriages: Westron, Frederick (1942–1968)']
+      ],
+      sources: ['FamilySearch Record G84Y-V1H', 'Independent family oral history convergence']
+    },
+
+    betty: {
+      id: 'betty',
+      gen: 3,
+      monogram: 'BW',
+      relationship: 'Generation III · Paternal Grandmother',
+      name: 'Betty Westron',
+      dates: 'Swansea',
+      place: 'Swansea, Glamorgan',
+      footnote: 'Maiden Name TBC',
+      branch: 'paternal',
+      tier: 'moderate',
+      tierLabel: 'Family Report',
+      parents: [],
+      spouse: 'fred',
+      children: ['andrew'],
+      summary: 'Paternal grandmother. Likely registered in civil marriage records under either Betty or Elizabeth; her maiden surname will unlock immediately upon matching Frederick Westron’s marriage index.',
+      facts: [
+        ['Spouse', 'Frederick ("Fred") Westron (1925–1983)'],
+        ['Children', 'Andrew, Royston, David, one brother, and Gloria'],
+        ['Next Record', 'FreeBMD Marriages: Frederick Westron (1942–1968)']
+      ],
+      sources: ['Family oral history']
+    },
+
+    dayton: {
+      id: 'dayton',
+      gen: 3,
+      monogram: 'DM',
+      relationship: 'Generation III · Maternal Grandfather',
+      name: 'Dayton Stuart Morton',
+      dates: 'Q4 1947 – 1 Jan 2024',
+      place: 'Swansea, Wales',
+      footnote: 'GRO 8b/1020 · Age 76',
+      branch: 'maternal',
+      tier: 'strong',
+      tierLabel: 'Verified',
+      parents: ['gordon_jimmy', 'violet'],
+      spouse: 'carol',
+      children: ['jayne', 'stuart', 'claire', 'christian'],
+      summary: 'Born in Swansea in the final quarter of 1947 to Gordon J. ("Jimmy") Morton and Violet B. Skyrme. Passed away on 1 January 2024 aged 76; remembered at Ty-Hedd Chapel, Morriston.',
+      facts: [
+        ['GRO Birth Index', 'Dec Q 1947, Swansea · Vol 8b, Page 1020 · Mother: Skyrme'],
+        ['Death', '1 January 2024, Swansea (aged 76)'],
+        ['Funeral', '18 January 2024, Ty-Hedd Chapel, Morriston, Swansea SA6 7QG'],
+        ['Spouse', 'Carol Davies ("the late Carol")'],
+        ['Children', 'Jayne, Stuart, Claire, and Christian Morton (passed away early in life)']
+      ],
+      sources: ['GRO Birth Index Dec 1947 (Swansea 8b/1020)', 'WalesOnline / Funeral-notices.co.uk (20 Jan 2024)']
+    },
+
+    carol: {
+      id: 'carol',
+      gen: 3,
+      monogram: 'CD',
+      relationship: 'Generation III · Maternal Grandmother',
+      name: 'Carol Davies',
+      aka: 'married Morton',
+      dates: 'Deceased (bef. 2024)',
+      place: 'Swansea, Wales',
+      footnote: '5-Sibling Davies Cluster',
+      branch: 'maternal',
+      tier: 'moderate',
+      tierLabel: 'Moderate',
+      parents: [],
+      spouse: 'dayton',
+      children: ['jayne', 'stuart', 'claire', 'christian'],
+      summary: 'Predeceased Dayton ("the late Carol"). Her distinctive five-sibling cluster (Carol, Andrew, Craig, Brian, and Elaine Davies) makes her Swansea parents uniquely identifiable via FreeBMD.',
+      facts: [
+        ['Spouse', 'Dayton Stuart Morton (1947–2024)'],
+        ['Siblings', 'Andrew, Craig, Brian, and Elaine Davies'],
+        ['Children', 'Jayne, Stuart, Claire, and Christian Morton (passed away early in life)'],
+        ['Next Record', 'FreeBMD Births intersection: Craig Davies + Elaine Davies (Swansea)']
+      ],
+      sources: ['Dayton Stuart Morton notice (20 Jan 2024)', 'Family oral history']
+    },
+
+    arthur: {
+      id: 'arthur',
+      gen: 4,
+      monogram: 'AW',
+      relationship: 'Generation IV · Paternal Great-Grandfather',
+      name: 'Arthur Alexander Westron',
+      dates: '1885 – 1939',
+      place: 'Cockett, Swansea',
+      footnote: 'm. 1 Aug 1910 · Swansea',
+      branch: 'paternal',
+      tier: 'moderate',
+      tierLabel: 'Converged',
+      parents: ['cornwall_westron'],
+      spouse: 'annie',
+      children: ['fred'],
+      summary: 'Married Annie Louisa Ledster on 1 August 1910 in Swansea and resided in Cockett on the 1911 Census. His distinctive "Alexander Westron" middle-and-surname pairing strongly echoes the Falmouth, Cornwall Westron family.',
+      facts: [
+        ['Lifespan', '1885 – 1939'],
+        ['Marriage', '1 August 1910, Swansea, Glamorgan'],
+        ['1911 Census', 'Cockett, Swansea (indexed "Arther Westron")'],
+        ['Known Child', 'Frederick ("Fred") Westron (1925–1983)']
+      ],
+      history: '<strong>Cornish Connection Lead:</strong> The rare middle name <em>Alexander</em> combined with <em>Westron</em> appears earlier in Falmouth, Cornwall (artist Richard Alexander Westron, 1825–1872). Checking Arthur’s 1885 birth record will confirm whether the Swansea Westrons migrated across the Bristol Channel from Cornwall.',
+      sources: ['FamilySearch G84Y-V1H', '1910 Swansea Marriage Index', '1911 England & Wales Census']
+    },
+
+    annie: {
+      id: 'annie',
+      gen: 4,
+      monogram: 'AL',
+      relationship: 'Generation IV · Paternal Great-Grandmother',
+      name: 'Annie Louisa Ledster',
+      dates: '1884 – 1955',
+      place: 'Swansea, Glamorgan',
+      footnote: '1 of 9 Ledster Children',
+      branch: 'paternal',
+      tier: 'moderate',
+      tierLabel: 'Converged',
+      parents: ['ledster_parents'],
+      spouse: 'arthur',
+      children: ['fred'],
+      summary: 'Born in Swansea in 1884 as one of nine children in the household of John and Elizabeth Ledster of Swansea Town. Married Arthur Alexander Westron in August 1910 and lived to age 71.',
+      facts: [
+        ['Lifespan', '1884, Swansea – 1955 (aged 71)'],
+        ['Marriage', '1 August 1910, Swansea, Glamorgan'],
+        ['Parents', 'John Ledster (b. c. 1853) & Elizabeth Ledster (b. c. 1853)'],
+        ['Known Siblings', 'Rebecca, Elizabeth, Mary Hannah, Sarah J., plus four others']
+      ],
+      history: '<strong>Rare Surname Origin:</strong> <em>Ledster</em> is a historic spelling of <em>Lister</em> (meaning "dyer"). Swansea records also include WWI soldier Pte. William Ledster (3rd Welsh) from Fforestfach, directly adjacent to Cockett.',
+      sources: ['FamilySearch G84Y-V1H', '1891 & 1911 England & Wales Censuses (Swansea)']
+    },
+
+    gordon_jimmy: {
+      id: 'gordon_jimmy',
+      gen: 4,
+      monogram: 'GM',
+      relationship: 'Generation IV · Maternal Great-Grandfather',
+      name: 'Gordon J. ("Jimmy") Morton',
+      dates: 'b. Q2 1920',
+      place: 'Swansea, Glamorgan',
+      footnote: 'GRO 11a/2587 · mmn Newman',
+      branch: 'maternal',
+      tier: 'strong',
+      tierLabel: 'Verified',
+      parents: ['gordon_ll', 'marjorie'],
+      spouse: 'violet',
+      children: ['dayton'],
+      summary: 'The sole matching Gordon J. Morton birth in England and Wales (1911–1930). Known within the family as "Jimmy" to distinguish him from his WWI veteran father, Bombardier Gordon Llewellyn Morton.',
+      facts: [
+        ['GRO Birth Index', 'Jun Q 1920, Swansea · Vol 11a, Page 2587 · Mother: Newman'],
+        ['GRO Marriage', 'Dec Q 1946, Swansea · Vol 8b, Page 1577 (aged ~26)'],
+        ['Spouse', 'Violet B. Skyrme (b. Q1 1922, Swansea)'],
+        ['Parents', 'Bdr. Gordon Llewellyn Morton (1891–1967) & Marjorie Newman']
+      ],
+      sources: ['GRO Birth Index Jun 1920 (11a/2587)', 'GRO Marriage Index Dec 1946 (8b/1577)']
+    },
+
+    violet: {
+      id: 'violet',
+      gen: 4,
+      monogram: 'VS',
+      relationship: 'Generation IV · Maternal Great-Grandmother',
+      name: 'Violet B. Skyrme',
+      dates: 'b. Q1 1922',
+      place: 'Swansea, Glamorgan',
+      footnote: 'GRO 11a/2305 · Rare Skyrme',
+      branch: 'maternal',
+      tier: 'strong',
+      tierLabel: 'Verified',
+      parents: ['trevor_skyrme', 'gladys_tucker'],
+      spouse: 'gordon_jimmy',
+      children: ['dayton'],
+      summary: 'The only Violet B. Skyrme registered in England and Wales. Married Gordon J. ("Jimmy") Morton in Swansea in late 1946, uniting the Morton and historic Skyrme families.',
+      facts: [
+        ['GRO Birth Index', 'Mar Q 1922, Swansea · Vol 11a, Page 2305 · Mother: Tucker'],
+        ['GRO Marriage', 'Dec Q 1946, Swansea · Vol 8b, Page 1577 (aged ~24)'],
+        ['Parents', 'Trevor R. Skyrme & Gladys M. Tucker (m. Q3 1920, Swansea)']
+      ],
+      history: '<strong>The Skyrme Surname:</strong> One of Britain’s rarest surnames, tracked by the <a href="https://www.skyrme.info/" target="_blank" rel="noopener">Skyrme One-Name Study</a> from Lugwardine, Herefordshire (1310) through Pembrokeshire (1640s) into Swansea (SA6).',
+      sources: ['GRO Birth Index Mar 1922 (11a/2305)', 'GRO Marriage Index Dec 1946 (8b/1577)', 'Skyrme One-Name Study (skyrme.info)']
+    },
+
+    cornwall_westron: {
+      id: 'cornwall_westron',
+      gen: 5,
+      monogram: 'RW',
+      relationship: 'Earlier Candidate Origin · Falmouth, Cornwall',
+      name: 'Richard Westron & Susanna Turner',
+      dates: '1795–1872 · 1799–1877',
+      place: 'Falmouth & Talland, Cornwall',
+      footnote: 'Son: Artist R. A. Westron',
+      branch: 'paternal',
+      tier: 'speculative',
+      tierLabel: 'Candidate',
+      parents: [],
+      spouse: null,
+      children: ['arthur'],
+      summary: 'Married 26 August 1821 in Falmouth, Cornwall. Parents of Falmouth painter Richard Alexander Westron (1825–1872), sharing the ultra-rare "Alexander Westron" naming signature found in Swansea.',
+      facts: [
+        ['Marriage', '26 August 1821, Falmouth, Cornwall'],
+        ['Notable Son', 'Richard Alexander Westron (1825–1872), Artist at Downing’s Yard, Falmouth'],
+        ['Susanna’s Parents', 'John Turner (b. c. 1771) & Susanna Lower (b. c. 1778, Talland)'],
+        ['Bridge Needed', 'Verify Arthur Alexander Westron’s 1885 birth / 1891 census household']
+      ],
+      sources: ['FamilySearch M4KB-CFP', '1851 England & Wales Census (Falmouth)', 'Cornwall Artists Index']
+    },
+
+    ledster_parents: {
+      id: 'ledster_parents',
+      gen: 5,
+      monogram: 'JL',
+      relationship: 'Generation V · Paternal 2× Great-Grandparents',
+      name: 'John & Elizabeth Ledster',
+      dates: 'both b. c. 1853',
+      place: 'Swansea Town, Glamorgan',
+      footnote: '1891 Census · 9 Children',
+      branch: 'paternal',
+      tier: 'moderate',
+      tierLabel: 'Converged',
+      parents: [],
+      spouse: null,
+      children: ['annie'],
+      summary: 'Recorded in Swansea Town on the 1891 England & Wales Census raising a household of nine children, including paternal great-grandmother Annie Louisa Ledster (1884–1955).',
+      facts: [
+        ['Estimated Births', 'c. 1853 (both John and Elizabeth)'],
+        ['1891 Census', 'Swansea Town, Glamorgan'],
+        ['Children', 'Annie Louisa (1884–1955), Rebecca, Elizabeth, Mary Hannah, Sarah J., + 4 others']
+      ],
+      sources: ['1891 England & Wales Census (Swansea Town)', 'FamilySearch G84Y-V1H']
+    },
+
+    gordon_ll: {
+      id: 'gordon_ll',
+      gen: 5,
+      monogram: 'GL',
+      relationship: 'Generation V · Maternal 2× Great-Grandfather',
+      name: 'Bdr. Gordon Llewellyn Morton',
+      dates: 'Q4 1891 – 1967',
+      place: 'Swansea, Glamorgan',
+      footnote: 'WWI 1st Welsh Howitzers',
+      branch: 'maternal',
+      tier: 'strong',
+      tierLabel: 'Verified · WWI',
+      parents: ['henry_morton', 'helen_morton'],
+      spouse: 'marjorie',
+      children: ['gordon_jimmy'],
+      summary: 'Early 1914 Swansea volunteer and Bombardier in the 1st Welsh (Howitzer) Brigade, Royal Field Artillery. His official 1891 GRO birth record proved his mother’s true maiden surname was KEY.',
+      facts: [
+        ['GRO Birth Index', 'Dec Q 1891, Swansea · Vol 11a, Page 930 · Mother’s Maiden Surname: KEY'],
+        ['WWI Service', 'Bombardier (Bdr), 1st Welsh (Howitzer) Brigade, RFA (53rd Welsh Div; renamed 265th Bde RFA May 1916)'],
+        ['1914 Photograph', 'Cambria Daily Leader, 9 Dec 1914 group photo (1st-welsh-hwtzrs.co.uk)'],
+        ['Marriage', '24 June 1917, Swansea (GRO 11a/1664 · Address: Langley Park)'],
+        ['Death', '1967, Glamorgan, Wales (aged ~75)'],
+        ['Parents', 'Henry Morton (Polesworth, Warks) & Helen Virtue Key (Polwarth, Scotland)']
+      ],
+      history: '<strong>Swansea Roll of Honour Opportunity:</strong> The 1st Welsh (Howitzer) Brigade mobilised in Swansea on 4 August 1914 (~150 Swansea recruits in Aug–Sep 1914) and served across Home Defence, France, Egypt, Mesopotamia, and the Balkans. On <a href="https://1st-welsh-hwtzrs.co.uk/" target="_blank" rel="noopener">1st-welsh-hwtzrs.co.uk</a>, Gordon is still listed as <em>"Poss Gordon Llewellyn Morton"</em> — family confirmation can permanently lock his profile on the Swansea memorial.',
+      sources: ['Official GRO Birth Index Dec 1891 (11a/930, mmn KEY)', '1st Welsh Howitzers Archive & 9 Dec 1914 Photo', 'Glamorgan Parish Marriage (24 Jun 1917)', '1901 & 1911 Censuses', 'GRO Death 1967']
+    },
+
+    marjorie: {
+      id: 'marjorie',
+      gen: 5,
+      monogram: 'MN',
+      relationship: 'Generation V · Maternal 2× Great-Grandmother',
+      name: 'Marjorie Newman',
+      dates: 'm. 24 Jun 1917',
+      place: 'Swansea, Glamorgan',
+      footnote: 'GRO 11a/1664 · Langley Park',
+      branch: 'maternal',
+      tier: 'strong',
+      tierLabel: 'Verified',
+      parents: [],
+      spouse: 'gordon_ll',
+      children: ['gordon_jimmy'],
+      summary: 'Married Bombardier Gordon Llewellyn Morton on 24 June 1917 in Swansea during the First World War; mother of Gordon J. ("Jimmy") Morton (b. Q2 1920).',
+      facts: [
+        ['Marriage', '24 June 1917, Glamorgan / Swansea · GRO Jun 1917 Vol 11a, Page 1664'],
+        ['Address Recorded', 'Langley Park, Swansea'],
+        ['Known Child', 'Gordon J. ("Jimmy") Morton (b. Q2 1920, Swansea)']
+      ],
+      sources: ['Glamorgan Parish Registers (24 Jun 1917)', 'GRO Marriage Index Jun 1917 (11a/1664)']
+    },
+
+    trevor_skyrme: {
+      id: 'trevor_skyrme',
+      gen: 5,
+      monogram: 'TS',
+      relationship: 'Generation V · Maternal 2× Great-Grandfather',
+      name: 'Trevor R. Skyrme',
+      dates: 'm. Q3 1920',
+      place: 'Swansea, Glamorgan',
+      footnote: 'GRO 11a/2732 · Skyrme Line',
+      branch: 'maternal',
+      tier: 'strong',
+      tierLabel: 'Verified',
+      parents: [],
+      spouse: 'gladys_tucker',
+      children: ['violet'],
+      summary: 'Married Gladys M. Tucker in Swansea in Q3 1920, eighteen months before the birth of daughter Violet B. Skyrme. Because Skyrme is exceptionally rare, his ancestry is ready to trace straight into medieval Herefordshire.',
+      facts: [
+        ['GRO Marriage', 'Sep Q 1920, Swansea · Vol 11a, Page 2732'],
+        ['Spouse', 'Gladys M. Tucker'],
+        ['Known Child', 'Violet B. Skyrme (b. Q1 1922, Swansea)'],
+        ['Next Record', 'FreeBMD Births: Skyrme, Trevor (1880–1904)']
+      ],
+      sources: ['GRO Marriage Index Sep 1920 (11a/2732)', 'GRO Birth Index Mar 1922 (11a/2305)']
+    },
+
+    gladys_tucker: {
+      id: 'gladys_tucker',
+      gen: 5,
+      monogram: 'GT',
+      relationship: 'Generation V · Maternal 2× Great-Grandmother',
+      name: 'Gladys M. Tucker',
+      dates: 'm. Q3 1920',
+      place: 'Swansea, Glamorgan',
+      footnote: 'GRO 11a/2732',
+      branch: 'maternal',
+      tier: 'strong',
+      tierLabel: 'Verified',
+      parents: [],
+      spouse: 'trevor_skyrme',
+      children: ['violet'],
+      summary: 'Married Trevor R. Skyrme in Swansea in the third quarter of 1920; mother of Violet B. Skyrme (b. Q1 1922, Swansea).',
+      facts: [
+        ['GRO Marriage', 'Sep Q 1920, Swansea · Vol 11a, Page 2732'],
+        ['Known Child', 'Violet B. Skyrme (b. Q1 1922, Swansea)']
+      ],
+      sources: ['GRO Marriage Index Sep 1920 (11a/2732)']
+    },
+
+    henry_morton: {
+      id: 'henry_morton',
+      gen: 6,
+      monogram: 'HM',
+      relationship: 'Generation VI · Maternal 3× Great-Grandfather',
+      name: 'Henry Morton',
+      dates: 'b. Q3 1846 · chr. 11 Oct 1846',
+      place: 'Polesworth, Warks → Swansea',
+      footnote: 'Railway Joiner · GRO 16/240',
+      branch: 'maternal',
+      tier: 'strong',
+      tierLabel: 'Verified · 1846',
+      parents: ['henry_sarah'],
+      spouse: 'helen_morton',
+      children: ['gordon_ll'],
+      summary: 'Born in Polesworth, North Warwickshire (Atherstone RD) in Q3 1846 and christened 11 October 1846. Worked as a Railway Joiner and moved to St Thomas, Swansea, raising seven children with Scottish bride Helen Virtue Key.',
+      facts: [
+        ['GRO Birth Index', 'Sep Q 1846, Atherstone · Vol 16, Page 240 · Mother: ATKINS (unique 1846–1850 match)'],
+        ['Parish Christening', '11 October 1846, Polesworth, Warwickshire (parents: Henry Morton & Sarah)'],
+        ['Occupation', 'Joiner — Railway Industry (1911 Census, St Thomas, Swansea)'],
+        ['Marriage', 'c. 1873 (married 38 years in 1911) to Helen Virtue Key'],
+        ['7 Children', 'George H., James, William J., Gordon Llewellyn, Sarah H., Hilda M., Elsie Virtue Morton']
+      ],
+      history: '<strong>Born on the Trent Valley Railway Boom:</strong> Construction through Polesworth began Nov 1845; the London & North Western Railway (LNWR) bought the line in <strong>July 1846</strong> — the exact quarter Henry was born! Navvies cutting the railway in 1846–47 uncovered the medieval ruins of St Leonard’s Chapel on Hoo Hill. Growing up beside the LNWR mainline directly explains his Railway Joiner trade and eventual move to LNWR-linked Swansea.',
+      sources: ['Official GRO Birth Index Sep 1846 (Atherstone 16/240, mmn ATKINS)', 'Polesworth Parish Christening (11 Oct 1846)', '1901 & 1911 England & Wales Censuses (St Thomas, Swansea)']
+    },
+
+    helen_morton: {
+      id: 'helen_morton',
+      gen: 6,
+      monogram: 'HK',
+      relationship: 'Generation VI · Maternal 3× Great-Grandmother',
+      name: 'Helen Virtue Morton',
+      aka: 'née Key · Polwarth, Scotland',
+      dates: 'b. c. 1853',
+      place: 'Polwarth, Berwickshire → Swansea',
+      footnote: 'Maiden Name KEY (GRO)',
+      branch: 'scottish',
+      tier: 'strong',
+      tierLabel: 'Verified · KEY',
+      parents: ['key_parents'],
+      spouse: 'henry_morton',
+      children: ['gordon_ll'],
+      summary: 'Born around 1853 in the tiny Scottish Borders village of Polwarth, Berwickshire (pop. ~251) — just six miles from Gordon, Berwickshire. Son Gordon’s official 1891 GRO birth record proved her maiden surname was KEY, revealing "Virtue" as her middle name.',
+      facts: [
+        ['Verified Maiden Name', 'KEY — proven via Gordon Llewellyn Morton’s 1891 GRO Birth Index (11a/930)'],
+        ['Birthplace', 'Polwarth, Berwickshire, Scotland (1911 Census: age 58)'],
+        ['Middle Name Pattern', '1901: Helen V. · FreeREG: Helen Virtue · Daughter: Elsie Virtue Morton (classic Scottish custom: Key father + Virtue mother)'],
+        ['Ruled Out Candidate', 'Hellen Virtue (chr. 26 Feb 1854, dau. of Robert Virtue & Margaret Marshall) ruled out by GRO maiden surname KEY'],
+        ['Marriage', 'c. 1873 (married 38 years in 1911) · Next search: Morton + Key (1870–1876)']
+      ],
+      history: '<strong>Polwarth on the Green:</strong> Berwickshire’s second-smallest parish (~50 families in 1861), famed for the 300-year wedding custom of dancing around the ancient <em>Polwarth Thorn</em>, Lady Grizel Baillie’s 1684 vault escape beneath Polwarth Church, being County Town for a single night, and having 2¼ miles of railway right through the parish.',
+      sources: ['Official GRO Birth Index Dec 1891 (11a/930, mmn KEY)', '1901 & 1911 Censuses (St Thomas, Swansea)', 'FamilySearch Portrait Tree (Elsie Virtue Morton)', 'FreeREG Swansea Index']
+    },
+
+    henry_sarah: {
+      id: 'henry_sarah',
+      gen: 7,
+      monogram: 'HS',
+      relationship: 'Generation VII · Maternal 4× Great-Grandparents',
+      name: 'Henry Morton & Sarah Atkins',
+      dates: 'fl. 1840 – 1846',
+      place: 'Polesworth, Warwickshire',
+      footnote: 'GRO 16/240 · Gen 7 Verified',
+      branch: 'maternal',
+      tier: 'strong',
+      tierLabel: 'Verified · Gen 7',
+      parents: [],
+      spouse: null,
+      children: ['henry_morton'],
+      summary: 'Verified Generation 7 ancestors! Locked in by combining the unique Q3 1846 Atherstone GRO birth record (Vol 16, Page 240, Mother: ATKINS) with the 11 October 1846 Polesworth christening of Henry Morton to Henry and Sarah.',
+      facts: [
+        ['GRO Birth Proof', 'MORTON, HENRY · Sep Q 1846, Atherstone · Vol 16, Page 240 · Mother: ATKINS (sole match 1846–1850)'],
+        ['Christening Record', '11 October 1846, Polesworth, Warwickshire — Father: Henry Morton (MJJK-YVG) · Mother: Sarah (MJJK-YKQ)'],
+        ['Active Marriage Lead', 'FreeBMD Dec Q 1840, Burton on Trent (12 miles from Polesworth), Vol 17, Page 53 — verify Sarah Atkins on page 53!'],
+        ['Naming Echo', 'Son Henry & wife Helen Virtue Key named a Swansea daughter Sarah H. Morton']
+      ],
+      sources: ['Official GRO Birth Index Sep 1846 (Atherstone 16/240, mmn ATKINS)', 'England, Births and Christenings, 1538–1975 (FamilySearch)', 'FreeBMD Marriage Lead Dec 1840 (Burton on T. 17/53)']
+    },
+
+    key_parents: {
+      id: 'key_parents',
+      gen: 7,
+      monogram: 'KV',
+      relationship: 'Generation VII · Maternal 4× Great-Grandparents (Lead)',
+      name: '[?] Key & [?] Virtue',
+      dates: 'fl. c. 1853',
+      place: 'Polwarth, Berwickshire, Scotland',
+      footnote: 'GRO KEY + Virtue Middle Name',
+      branch: 'scottish',
+      tier: 'speculative',
+      tierLabel: 'Open Lead',
+      parents: [],
+      spouse: null,
+      children: ['helen_morton'],
+      summary: 'Helen’s verified 1891 GRO maiden surname KEY combined with her middle name "Virtue" and Polwarth birthplace point directly to a Key father and a Polwarth Virtue mother.',
+      facts: [
+        ['Primary Proof', 'GRO Dec 1891 Swansea birth index (11a/930) proves Helen’s maiden surname was KEY'],
+        ['Scottish Naming Custom', 'Using the mother’s maiden surname ("Virtue") as a child’s middle name was standard practice across the Scottish Borders'],
+        ['Ruled Out', 'Robert Virtue & Margaret Marshall (their 1854 daughter was born Virtue, not Key)'],
+        ['Next Record', 'FreeBMD / ScotlandsPeople Marriages: Morton + Key (1870–1876) & Helen Key (Berwickshire, 1851–1855)']
+      ],
+      sources: ['Official GRO Birth Index Dec 1891 (11a/930, mmn KEY)', '1911 Census (Polwarth, Berwickshire)']
+    }
+  },
+
+  /* Pedigree coordinates in an 1820px virtual canvas (Gen VII canopy to Gen I anchor) */
+  layout: {
+    width: 1820,
+    rowStart: 42,
+    rowGap: 176,
+    cardW: 236,
+    cardH: 140,
+    /* Exact X coordinates (left edge of each 236px card) tuned for zero overlap and balanced symmetry */
+    positions: {
+      // Gen 1
+      james:            { x: 550 },
+      // Gen 2 (Andrew & Jayne + Jayne's siblings Stuart, Claire & Christian)
+      andrew:           { x: 340 },
+      jayne:            { x: 760 },
+      stuart:           { x: 1020 },
+      claire:           { x: 1280 },
+      christian:        { x: 1540 },
+      // Gen 3 (two couples)
+      fred:             { x: 160 },
+      betty:            { x: 420 },
+      dayton:           { x: 960 },
+      carol:            { x: 1220 },
+      // Gen 4 (two couples: Arthur+Annie above Fred; Jimmy+Violet above Dayton)
+      arthur:           { x: 148 },
+      annie:            { x: 408 },
+      gordon_jimmy:     { x: 840 },
+      violet:           { x: 1100 },
+      // Gen 5 (Cornwall Lead above Arthur; Ledster above Annie; Gordon+Marjorie above Jimmy; Trevor+Gladys above Violet)
+      cornwall_westron: { x: 148 },
+      ledster_parents:  { x: 408 },
+      gordon_ll:        { x: 684 },
+      marjorie:         { x: 944 },
+      trevor_skyrme:    { x: 1208 },
+      gladys_tucker:    { x: 1468 },
+      // Gen 6 (Henry+Helen above Gordon Llewellyn)
+      henry_morton:     { x: 606 },
+      helen_morton:     { x: 880 },
+      // Gen 7 (Henry&Sarah above Henry; Key&Virtue above Helen)
+      henry_sarah:      { x: 606 },
+      key_parents:      { x: 880 }
+    },
+    marriages: [
+      ['andrew', 'jayne', ['james']],
+      ['fred', 'betty', ['andrew']],
+      ['dayton', 'carol', ['jayne', 'stuart', 'claire', 'christian']],
+      ['arthur', 'annie', ['fred']],
+      ['gordon_jimmy', 'violet', ['dayton']],
+      ['gordon_ll', 'marjorie', ['gordon_jimmy']],
+      ['trevor_skyrme', 'gladys_tucker', ['violet']],
+      ['henry_morton', 'helen_morton', ['gordon_ll']]
+    ],
+    singleLinks: [
+      ['cornwall_westron', 'arthur', true],
+      ['ledster_parents', 'annie', false],
+      ['henry_sarah', 'henry_morton', false],
+      ['key_parents', 'helen_morton', true]
+    ]
+  },
+
+  chronicle: [
+    {
+      year: '1795 – 1825',
+      tier: 'speculative',
+      title: 'Candidate Cornish Westron Origins in Falmouth',
+      desc: 'Richard Westron (1795–1872) marries Susanna Turner (1799–1877) in Falmouth on 26 August 1821. Their son Richard Alexander Westron (1825–1872) becomes a documented Falmouth artist — sharing the ultra-rare "Alexander Westron" name later carried in Swansea.',
+      context: 'Verification bridge needed: locate Arthur Alexander Westron’s 1885 birth record to confirm the exact Cornwall-to-Swansea parent link.',
+      people: ['cornwall_westron', 'arthur']
+    },
+    {
+      year: 'Dec 1840 (Lead)',
+      tier: 'moderate',
+      title: 'Burton upon Trent Marriage Lead for Henry Morton',
+      desc: 'FreeBMD records a Henry Morton marriage in Q4 1840 in Burton upon Trent (Vol 17, Page 53) — just 12 miles north of Polesworth, Warwickshire. Confirming Sarah Atkins on page 53 will lock in Generation 7’s wedding date.',
+      context: null,
+      people: ['henry_sarah']
+    },
+    {
+      year: 'Q3 1846',
+      tier: 'strong',
+      title: 'Henry Morton Born in Polesworth, Warwickshire',
+      desc: 'Registered in Atherstone RD (Vol 16, Page 240, Mother’s Maiden Surname: ATKINS) — the unique Henry Morton birth in Atherstone from 1846 to 1850 — and christened 11 October 1846 in Polesworth to Henry Morton & Sarah Atkins.',
+      context: 'Historical Sync: The London & North Western Railway (LNWR) acquired the Trent Valley Railway through Polesworth in July 1846 — the exact quarter Henry was born. Navvies cutting the line in 1846–47 even uncovered the buried medieval Chapel of St Leonard on Hoo Hill.',
+      people: ['henry_morton', 'henry_sarah']
+    },
+    {
+      year: 'c. 1853',
+      tier: 'strong',
+      title: 'Helen Virtue Key Born in Polwarth, Berwickshire',
+      desc: 'Born in Polwarth, Scotland — Berwickshire’s second-smallest parish (~251 residents in 1861), located six miles from Gordon, Berwickshire. Official 1891 GRO records proved her maiden surname was KEY, establishing "Virtue" as her middle name.',
+      context: 'Scottish Borders Folklore: Polwarth is famed for the 300-year "Polwarth Thorn" wedding dance, Lady Grizel Baillie’s 1684 church vault rescue, and its 2¼-mile railway link through the estate parish.',
+      people: ['helen_morton', 'key_parents']
+    },
+    {
+      year: 'c. 1853',
+      tier: 'moderate',
+      title: 'John & Elizabeth Ledster Born (Swansea Town)',
+      desc: 'Paternal 2× great-grandparents John and Elizabeth Ledster settle in Swansea Town, where the 1891 Census records them raising nine children including Annie Louisa Ledster.',
+      context: null,
+      people: ['ledster_parents', 'annie']
+    },
+    {
+      year: 'c. 1873',
+      tier: 'strong',
+      title: 'Henry Morton & Helen Virtue Key Marry',
+      desc: 'Recorded as married 38 years on the 1911 St Thomas, Swansea Census. Henry’s career as a Railway Joiner bridges Warwickshire, the Scottish Borders railway corridor, and Swansea’s docks and railway terminals.',
+      context: null,
+      people: ['henry_morton', 'helen_morton']
+    },
+    {
+      year: '1884 – 1910',
+      tier: 'moderate',
+      title: 'Arthur Alexander Westron & Annie Louisa Ledster Unite in Swansea',
+      desc: 'Born 1885 and 1884 respectively, Arthur and Annie marry in Swansea on 1 August 1910 and establish their household in Cockett, Swansea (1911 Census).',
+      context: null,
+      people: ['arthur', 'annie']
+    },
+    {
+      year: 'Q4 1891',
+      tier: 'strong',
+      title: 'Gordon Llewellyn Morton Born in Swansea',
+      desc: 'Registered Dec Q 1891 in Swansea (GRO Vol 11a, Page 930, Mother: KEY). Raised in St Thomas, Swansea alongside siblings George H., James, William J., Sarah H., Hilda M., and Elsie Virtue Morton.',
+      context: null,
+      people: ['gordon_ll', 'henry_morton', 'helen_morton']
+    },
+    {
+      year: 'Dec 1914',
+      tier: 'strong',
+      title: 'Bombardier Gordon L. Morton Photographed in WWI Swansea',
+      desc: 'Having volunteered in 1914 for the 1st Welsh (Howitzer) Brigade, RFA (53rd Welsh Division; later 265th Brigade RFA), Gordon appears in the 9 December 1914 Cambria Daily Leader group photograph.',
+      context: 'The 1st Welsh Howitzer Brigade mobilised at Swansea on 4 August 1914 with 150 local recruits in the first two months alone, later serving across Home Defence, France, Egypt, Mesopotamia, and the Balkans.',
+      people: ['gordon_ll']
+    },
+    {
+      year: '24 Jun 1917',
+      tier: 'strong',
+      title: 'Wartime Wedding: Gordon Llewellyn Morton & Marjorie Newman',
+      desc: 'Married in Swansea (GRO Jun 1917 Vol 11a, Page 1664; recorded address: Langley Park) while the Great War continued overseas.',
+      context: null,
+      people: ['gordon_ll', 'marjorie']
+    },
+    {
+      year: '1920 – 1922',
+      tier: 'strong',
+      title: 'Gordon J. ("Jimmy") Morton & Violet B. Skyrme Born',
+      desc: 'Jimmy is born Q2 1920 in Swansea (GRO 11a/2587, mother Newman). That autumn, Trevor R. Skyrme marries Gladys M. Tucker in Swansea (Q3 1920, 11a/2732); daughter Violet B. Skyrme arrives Q1 1922 (11a/2305).',
+      context: null,
+      people: ['gordon_jimmy', 'violet', 'trevor_skyrme', 'gladys_tucker']
+    },
+    {
+      year: '1925 – 1983',
+      tier: 'moderate',
+      title: 'Frederick ("Fred") Westron of Swansea',
+      desc: 'Born 1925 in Swansea to Arthur Alexander Westron and Annie Louisa Ledster; married Betty and raised Andrew, Royston, David, one brother, and Gloria.',
+      context: null,
+      people: ['fred', 'betty', 'andrew']
+    },
+    {
+      year: '1946 – 1947',
+      tier: 'strong',
+      title: 'Post-War Wedding & Birth of Dayton Stuart Morton',
+      desc: 'Gordon J. ("Jimmy") Morton marries Violet B. Skyrme in Swansea in Q4 1946 (GRO 8b/1577). Their son Dayton Stuart Morton is born one year later in Q4 1947 (GRO 8b/1020).',
+      context: null,
+      people: ['gordon_jimmy', 'violet', 'dayton']
+    },
+    {
+      year: '1967 & 2024',
+      tier: 'strong',
+      title: 'Legacy in Swansea',
+      desc: 'Bombardier Gordon Llewellyn Morton passes away in Glamorgan in 1967 (aged ~75). His grandson Dayton Stuart Morton passes away in Swansea on 1 January 2024 (aged 76), survived by children Jayne, Stuart, and Claire.',
+      context: null,
+      people: ['gordon_ll', 'dayton', 'jayne']
+    }
+  ],
+
+  citations: [
+    { ref: 'GRO 16/240', date: 'Sep Q 1846', type: 'Official GRO Birth', personId: 'henry_morton', detail: 'MORTON, HENRY · Atherstone RD (Polesworth) · Mother: ATKINS (unique 1846–50)', tier: 'strong' },
+    { ref: 'FS MJJK-YVQ', date: '11 Oct 1846', type: 'Parish Christening', personId: 'henry_sarah', detail: 'Henry Morton christened Polesworth, Warks · Parents: Henry Morton & Sarah', tier: 'strong' },
+    { ref: 'GRO 11a/930', date: 'Dec Q 1891', type: 'Official GRO Birth', personId: 'gordon_ll', detail: 'MORTON, GORDON LLEWELLYN · Swansea · Mother’s Maiden Surname: KEY', tier: 'strong' },
+    { ref: 'Census 1901/11', date: '1901 & 1911', type: 'UK Census', personId: 'helen_morton', detail: 'St Thomas, Swansea · Henry (Polesworth, Railway Joiner) & Helen (Polwarth, Berwickshire), m. 38 yrs', tier: 'strong' },
+    { ref: 'CDL 9 Dec 1914', date: '9 Dec 1914', type: 'WWI Newspaper Photo', personId: 'gordon_ll', detail: 'Cambria Daily Leader group photo · Bdr. G. L. Morton, 1st Welsh (Howitzer) Brigade RFA', tier: 'strong' },
+    { ref: 'GRO 11a/1664', date: '24 Jun 1917', type: 'Parish & GRO Marriage', personId: 'marjorie', detail: 'Gordon Llewellyn Morton & Marjorie Newman · Swansea (Langley Park)', tier: 'strong' },
+    { ref: 'GRO 11a/2587', date: 'Jun Q 1920', type: 'GRO Birth Index', personId: 'gordon_jimmy', detail: 'MORTON, GORDON J. · Swansea · Mother: Newman (unique UK match 1911–1930)', tier: 'strong' },
+    { ref: 'GRO 11a/2732', date: 'Sep Q 1920', type: 'GRO Marriage Index', personId: 'trevor_skyrme', detail: 'Trevor R. Skyrme & Gladys M. Tucker · Swansea', tier: 'strong' },
+    { ref: 'GRO 11a/2305', date: 'Mar Q 1922', type: 'GRO Birth Index', personId: 'violet', detail: 'SKYRME, VIOLET B. · Swansea · Mother: Tucker (unique UK match)', tier: 'strong' },
+    { ref: 'GRO 8b/1577', date: 'Dec Q 1946', type: 'GRO Marriage Index', personId: 'gordon_jimmy', detail: 'Gordon J. Morton & Violet B. Skyrme · Swansea', tier: 'strong' },
+    { ref: 'GRO 8b/1020', date: 'Dec Q 1947', type: 'GRO Birth Index', personId: 'dayton', detail: 'MORTON, DAYTON S. · Swansea · Mother: Skyrme', tier: 'strong' },
+    { ref: 'FS G84Y-V1H', date: '1884 – 1983', type: 'Census & Index Cluster', personId: 'fred', detail: 'Frederick Westron (1925–83) ← Arthur Alexander Westron & Annie Louisa Ledster (m. 1910)', tier: 'moderate' }
+  ],
+
+  frontier: [
+    {
+      num: 'Priority 01',
+      title: 'Confirm Sarah Atkins on Burton-on-Trent Dec 1840 Page 53',
+      query: 'FreeBMD → Marriages Dec 1840 · Burton on T. · Vol 17 · Click Page "53"',
+      why: 'Burton upon Trent sits just 12 miles from Polesworth. Clicking page 53 confirms whether Sarah Atkins is listed opposite Henry Morton — locking in Gen 7’s exact wedding quarter and enabling a jump to Gen 8 (~1800–1820).'
+    },
+    {
+      num: 'Priority 02',
+      title: 'Unlock Henry Morton & Helen Virtue Key’s 1873 Wedding',
+      query: 'FreeBMD & ScotlandsPeople → Marriages: Morton + Key (1870–1876) · FamilySearch: Helen Key, Berwickshire (1851–1855)',
+      why: 'With Helen’s maiden surname proven as KEY by GRO, searching Morton + Key directly solves their 1873 marriage and identifies her Polwarth Key + Virtue parents.'
+    },
+    {
+      num: 'Priority 03',
+      title: 'Upgrade the Entire Westron & Ledster Line to Verified',
+      query: 'FreeBMD → Marriages: Surname Westron, First Frederick (1942–1968)',
+      why: 'Confirms Betty’s maiden surname and locks Frederick → Arthur Alexander Westron → John & Elizabeth Ledster (1853) from Moderate to Verified.'
+    },
+    {
+      num: 'Priority 04',
+      title: 'Trace Trevor R. Skyrme & Carol Davies’s 5-Sibling Cluster',
+      query: 'FreeBMD Births → Skyrme, Trevor (1880–1904) · Craig Davies + Elaine Davies (Swansea, 1940–1960)',
+      why: 'Links Trevor straight into the Skyrme One-Name Study (back to 1310) and isolates Carol Davies’s Swansea parents via shared mother’s maiden name.'
+    }
+  ]
+};

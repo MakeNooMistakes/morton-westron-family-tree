@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Morton &amp; Westron — Archival Family Tree (1846–Present)</title>
+  <meta name="description" content="Interactive 7-generation archival pedigree tree tracing the Morton, Key, Atkins, Skyrme, Westron, and Ledster lines across Swansea, Warwickshire, the Scottish Borders, and Cornwall." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+
+    <!-- Primary Editorial Header -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-crest" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 21V9" />
+              <path d="M12 14C12 10.5 9 8.5 5.5 8.5" />
+              <path d="M12 12C12 8.5 15 6.5 18.5 6.5" />
+              <circle cx="12" cy="5.5" r="2.2" />
+              <circle cx="5" cy="8.5" r="1.8" />
+              <circle cx="19" cy="6.5" r="1.8" />
+            </svg>
+          </div>
+          <div class="brand-text">
+            <h1 class="brand-title">Morton &amp; Westron</h1>
+            <p class="brand-subtitle">Family Chronicle · Verified to 1846</p>
+          </div>
+        </div>
+
+        <nav class="nav-segment" role="tablist" aria-label="Views">
+          <button type="button" class="nav-btn is-active" data-view="tree" role="tab">Pedigree Tree</button>
+          <button type="button" class="nav-btn" data-view="chronicle" role="tab">Chronicle</button>
+          <button type="button" class="nav-btn" data-view="ledger" role="tab">Archival Ledger</button>
+        </nav>
+
+        <div class="topbar-actions">
+          <div class="search-wrap">
+            <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" />
+            </svg>
+            <input id="ancestor-search" class="search-input" type="search" placeholder="Search ancestor, GRO…" autocomplete="off" aria-label="Search ancestors" />
+            <span class="search-kbd">⌘K</span>
+            <div id="search-dropdown" class="search-dropdown" role="listbox"></div>
+          </div>
+
+          <button id="theme-toggle" type="button" class="icon-btn" title="Switch between Paper and Library Dark theme">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </svg>
+            <span>Library</span>
+          </button>
+
+          <div class="privacy-badge" title="Living relatives' exact birth dates, addresses, and contact details are withheld.">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg>
+            <span>Privacy Mode</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Sub-Toolbar for Pedigree Canvas -->
+    <div id="tree-subbar" class="subbar">
+      <div class="subbar-inner">
+        <div class="filter-group" role="group" aria-label="Filter family branches">
+          <button type="button" class="filter-pill is-active" data-filter="all">All Lines</button>
+          <button type="button" class="filter-pill" data-filter="maternal">
+            <span class="dot dot-forest"></span> Maternal · Morton / Key / Atkins
+          </button>
+          <button type="button" class="filter-pill" data-filter="paternal">
+            <span class="dot dot-brass"></span> Paternal · Westron / Ledster
+          </button>
+          <button type="button" class="filter-pill" data-filter="verified">Verified Only</button>
+        </div>
+
+        <div class="canvas-tools">
+          <button id="flip-order" type="button" class="tool-chip" title="Toggle tree growth direction">
+            <span>Roots Up ↑</span>
+          </button>
+          <div class="zoom-group" aria-label="Zoom controls">
+            <button id="zoom-out" type="button" class="zoom-btn" title="Zoom out">−</button>
+            <span id="zoom-readout" class="zoom-readout">100%</span>
+            <button id="zoom-in" type="button" class="zoom-btn" title="Zoom in">+</button>
+          </div>
+          <button id="fit-view" type="button" class="tool-chip" title="Fit entire tree in viewport">Fit View</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW 1: Interactive Pedigree Tree -->
+    <section id="view-tree" class="view-panel is-active" aria-label="Interactive Pedigree Tree">
+      <div id="tree-viewport" class="tree-viewport">
+        <div id="tree-stage" class="tree-stage">
+          <svg id="tree-edges" class="tree-edges"></svg>
+          <div id="tree-nodes"></div>
+        </div>
+
+        <!-- Floating Heritage Summary HUD -->
+        <aside class="canvas-hud" aria-label="Archive summary">
+          <div class="hud-stat">
+            <span class="hud-val">7</span>
+            <span class="hud-label">Verified Gens</span>
+          </div>
+          <div class="hud-divider"></div>
+          <div class="hud-stat">
+            <span class="hud-val">Q3 1846</span>
+            <span class="hud-label">Proven Anchor</span>
+          </div>
+          <div class="hud-divider"></div>
+          <div class="hud-stat">
+            <span class="hud-val">4</span>
+            <span class="hud-label">UK Regions</span>
+          </div>
+          <div class="hud-divider"></div>
+          <div class="hud-stat">
+            <span class="hud-val">11</span>
+            <span class="hud-label">Primary Citations</span>
+          </div>
+        </aside>
+
+        <div class="canvas-hint">
+          Drag to pan · Scroll to zoom · Hover to trace bloodline · Click any card for dossier
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: Heritage Chronicle -->
+    <section id="view-chronicle" class="view-panel" aria-label="Family Chronicle">
+      <div class="editorial-container">
+        <header class="editorial-hero">
+          <p class="editorial-kicker">Chronological Archive · 1795 – 2024</p>
+          <h2 class="editorial-h1">From Warwickshire &amp; the Scottish Borders to Swansea</h2>
+          <p class="editorial-lead">
+            A documented 180-year journey tracing Railway Joiner Henry Morton from Polesworth (born the exact quarter the LNWR acquired the Trent Valley Railway) and Helen Virtue Key from tiny Polwarth, Berwickshire, through WWI Swansea and the Westron &amp; Skyrme lineages.
+          </p>
+        </header>
+        <div id="chronicle-list" class="chronicle-list"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: Archival Ledger & Research Frontier -->
+    <section id="view-ledger" class="view-panel" aria-label="Archival Ledger">
+      <div class="editorial-container">
+        <header class="editorial-hero">
+          <p class="editorial-kicker">Primary Source Index &amp; Active Frontier</p>
+          <h2 class="editorial-h1">Verified GRO Citations &amp; Next Discoveries</h2>
+          <p class="editorial-lead">
+            Every verified generation is anchored to official General Register Office (GRO) civil registration volumes, parish registers, UK Censuses, or contemporary WWI archives. Select any row to inspect the full ancestor dossier.
+          </p>
+        </header>
+
+        <div class="ledger-section">
+          <h3 class="ledger-heading">Primary Record Register</h3>
+          <div class="ledger-table-wrap">
+            <table class="ledger-table">
+              <thead>
+                <tr>
+                  <th>Citation</th>
+                  <th>Date</th>
+                  <th>Record Type</th>
+                  <th>Archival Detail</th>
+                  <th>Tier</th>
+                </tr>
+              </thead>
+              <tbody id="ledger-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="ledger-section">
+          <h3 class="ledger-heading">Active Research Frontier</h3>
+          <div id="frontier-grid" class="frontier-grid"></div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Slide-Over Archival Dossier Drawer -->
+  <div id="drawer-backdrop" class="drawer-backdrop"></div>
+  <aside id="dossier-drawer" class="dossier-drawer" role="dialog" aria-modal="true" aria-labelledby="dossier-name">
+    <div class="dossier-header">
+      <div class="dossier-id-block">
+        <div id="dossier-crest" class="dossier-crest">JM</div>
+        <div style="min-width:0;">
+          <p id="dossier-gen" class="dossier-gen"></p>
+          <h2 id="dossier-name" class="dossier-name"></h2>
+          <p id="dossier-aka" class="dossier-aka"></p>
+        </div>
+      </div>
+      <button id="dossier-close" type="button" class="dossier-close" aria-label="Close dossier">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 6 6 18M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+    <div id="dossier-body" class="dossier-body"></div>
+  </aside>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
