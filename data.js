@@ -326,7 +326,7 @@ window.FAMILY_DATA = {
       monogram: 'GM',
       relationship: 'Generation IV · Maternal Great-Grandfather',
       name: 'Gordon James ("Jimmy") Morton',
-      dates: 'b. Q2 1920',
+      dates: '19 Apr 1920 – 1984',
       place: 'St Thomas & Fforestfach, Swansea',
       footnote: 'GRO 11a/2587 · WWII Burma',
       branch: 'maternal',
@@ -335,18 +335,19 @@ window.FAMILY_DATA = {
       parents: ['gordon_ll', 'marjorie'],
       spouse: 'violet',
       children: ['dayton'],
-      summary: 'Born Q2 1920 in Swansea (confirmed as "Gordon Jas" on the 1921 Census at 5 Miers St and living at 7 Llwyn Derw, Fforestfach in 1939). Served in Burma during WWII (aged 19–25) — unlike fellow Burma veteran Gareth Davies, Jimmy rarely spoke of the war, telling family to "leave it in the past where it belongs."',
+      summary: 'Born 19 April 1920 in Swansea (GRO 11a/2587; "Gordon Jas" on 1921 Census at 5 Miers St; 7 Llwyn Derw, Fforestfach in 1939). Served in Burma during WWII (aged 19–25) — unlike fellow Burma veteran Gareth Davies, Jimmy rarely spoke of the war, telling family to "leave it in the past where it belongs." Passed away in Swansea in 1984 aged 64.',
       facts: [
-        ['GRO Birth Index', 'Jun Q 1920, Swansea · Vol 11a, Page 2587 · Mother: Newman'],
-        ['WWII Service', 'Served in Burma during WWII (aged 19–25 across 1939–45) · Next step: request official MOD / TNA WWII Service File via gov.uk'],
+        ['Exact Birth', '19 April 1920, Swansea (GRO Jun Q 1920, Vol 11a, Page 2587 · Mother: Newman · exact DoB confirmed on 1984 GRO Death Index)'],
+        ['Exact Death', '1984, Swansea (aged 64 · GRO Vol 27, Page 2268 · DoB: 19AP1920)'],
+        ['WWII Service', 'Served in Burma during WWII (aged 19–25 across 1939–45) · Died >25 yrs ago → eligible for full MOD/TNA WWII Service File with no next-of-kin gate'],
         ['1921 & 1939 Residences', '5 Miers St, St Thomas (1921) → 7 Llwyn Derw, Fforestfach, Swansea (1939)'],
         ['Siblings', 'Hilda (b. 1919), Jean (b. 1930), plus one closed 1939 Register sibling'],
-        ['GRO Marriage', 'Dec Q 1946, Swansea · Vol 8b, Page 1577 (aged ~26)'],
+        ['GRO Marriage', 'Dec Q 1946, Swansea · Vol 8b, Page 1577 (aged 26)'],
         ['Spouse', 'Violet B. Skyrme (b. Q1 1922, Swansea)'],
         ['Parents', 'Bdr. Gordon Llewellyn Morton (1891–1967) & Marjorie Newman']
       ],
       history: '<strong>Both Maternal Great-Grandfathers in Burma:</strong> Alongside Carol’s father <strong>L/Bdr. Gareth Davies ("Dats")</strong>, Jimmy Morton also served in the brutal Burma Campaign during WWII — and like thousands of veterans of the “Forgotten Army,” kept what he witnessed locked away, telling family simply to <em>“leave it in the past where it belongs.”</em>',
-      sources: ['GRO Birth Index Jun 1920 (11a/2587)', '1921 Census (5 Miers St, Swansea)', '1939 England & Wales Register (7 Llwyn Derw, Swansea)', 'GRO Marriage Index Dec 1946 (8b/1577)', 'Direct family confirmation (Jayne Morton — WWII Burma)']
+      sources: ['GRO Birth Index Jun 1920 (Swansea 11a/2587)', 'GRO Death Index 1984 (Swansea 27/2268, DoB 19 Apr 1920)', '1921 Census (5 Miers St, Swansea)', '1939 England & Wales Register (7 Llwyn Derw, Swansea)', 'GRO Marriage Index Dec 1946 (8b/1577)', 'Direct family confirmation (Jayne Morton — WWII Burma)']
     },
 
     violet: {
@@ -1011,6 +1012,7 @@ window.FAMILY_DATA = {
     { ref: 'GRO 8B/1496', date: 'Dec Q 1967', type: 'GRO Marriage Index', personId: 'carol', detail: 'MORTON, DAYTON S ↔ DAVIES, JANET C ("Carol") · Swansea', tier: 'strong' },
     { ref: 'GRO 8B/2652', date: 'Jun Q 1968', type: 'GRO Birth Index', personId: 'christian', detail: 'MORTON, CHRISTOPHER STUART · West Glamorgan · Mother: DAVIES', tier: 'strong' },
     { ref: 'GRO 8B/686', date: 'Sep Q 1968', type: 'GRO Death Index', personId: 'christian', detail: 'MORTON, CHRISTOPHER S · West Glamorgan · Age: 0', tier: 'strong' },
+    { ref: 'GRO 27/2268', date: '1984', type: 'GRO Death Index', personId: 'gordon_jimmy', detail: 'MORTON, GORDON JAMES · Swansea · Exact DoB: 19 April 1920 (aged 64)', tier: 'strong' },
     { ref: 'FS G84Y-V1H', date: '1884 – 1983', type: 'Census & Index Cluster', personId: 'fred', detail: 'Frederick Westron (1925–83) ← Arthur Alexander Westron & Annie Louisa Ledster (m. 1910)', tier: 'moderate' }
   ],
 
