@@ -219,22 +219,23 @@ window.FAMILY_DATA = {
       name: 'Dayton Stuart Morton',
       dates: 'Q4 1947 – 1 Jan 2024',
       place: 'Swansea, Wales',
-      footnote: 'GRO 8b/1020 · Age 76',
+      footnote: 'GRO 8b/1020 · m. Q4 1967',
       branch: 'maternal',
       tier: 'strong',
       tierLabel: 'Verified',
       parents: ['gordon_jimmy', 'violet'],
       spouse: 'carol',
       children: ['jayne', 'stuart', 'claire', 'christian'],
-      summary: 'Born in Swansea in the final quarter of 1947 to Gordon J. ("Jimmy") Morton and Violet B. Skyrme. Passed away on 1 January 2024 aged 76; remembered at Ty-Hedd Chapel, Morriston.',
+      summary: 'Born in Swansea in the final quarter of 1947 to Gordon James ("Jimmy") Morton and Violet B. Skyrme. Married Janet Carol Davies in Swansea in Q4 1967 (GRO 8B/1496) and passed away on 1 January 2024 aged 76; remembered at Ty-Hedd Chapel, Morriston.',
       facts: [
         ['GRO Birth Index', 'Dec Q 1947, Swansea · Vol 8b, Page 1020 · Mother: Skyrme'],
+        ['GRO Marriage Index', 'Dec Q 1967, Swansea · Vol 8B, Page 1496 · Spouse: Janet C. Davies'],
         ['Death', '1 January 2024, Swansea (aged 76)'],
         ['Funeral', '18 January 2024, Ty-Hedd Chapel, Morriston, Swansea SA6 7QG'],
-        ['Spouse', 'Carol Davies ("the late Carol")'],
+        ['Spouse', 'Janet Carol ("Carol") Davies'],
         ['Children', 'Jayne, Stuart, Claire, and Christian Morton (passed away early in life)']
       ],
-      sources: ['GRO Birth Index Dec 1947 (Swansea 8b/1020)', 'WalesOnline / Funeral-notices.co.uk (20 Jan 2024)']
+      sources: ['GRO Birth Index Dec 1947 (Swansea 8b/1020)', 'GRO Marriage Index Dec 1967 (Swansea 8B/1496)', 'WalesOnline / Funeral-notices.co.uk (20 Jan 2024)']
     },
 
     carol: {
@@ -242,25 +243,27 @@ window.FAMILY_DATA = {
       gen: 3,
       monogram: 'CD',
       relationship: 'Generation III · Maternal Grandmother',
-      name: 'Carol Davies',
-      aka: 'married Morton',
-      dates: 'Deceased (bef. 2024)',
-      place: 'Swansea, Wales',
-      footnote: '5-Sibling Davies Cluster',
+      name: 'Janet Carol ("Carol") Davies',
+      aka: 'married Morton (Q4 1967)',
+      dates: 'm. Q4 1967 – d. bef. 2024',
+      place: 'Pontardulais & Swansea, Wales',
+      footnote: 'GRO 8B/1496 · Dau. of L/Bdr. Gareth',
       branch: 'maternal',
-      tier: 'moderate',
-      tierLabel: 'Moderate',
-      parents: [],
+      tier: 'strong',
+      tierLabel: 'Verified',
+      parents: ['gareth_davies'],
       spouse: 'dayton',
       children: ['jayne', 'stuart', 'claire', 'christian'],
-      summary: 'Predeceased Dayton ("the late Carol"). Her distinctive five-sibling cluster (Carol, Andrew, Craig, Brian, and Elaine Davies) makes her Swansea parents uniquely identifiable via FreeBMD.',
+      summary: 'Registered as Janet C. Davies on her Q4 1967 Swansea marriage to Dayton Stuart Morton (GRO 8B/1496) and known as Carol. Daughter of WWII Burma Campaign gunner Lance-Bombardier Gareth Davies of Pontardulais.',
       facts: [
+        ['GRO Marriage Index', 'Dec Q 1967, Swansea · Vol 8B, Page 1496 — DAVIES, JANET C ↔ MORTON, DAYTON S'],
+        ['Father', 'L/Bdr. Gareth Davies (WWII Royal Artillery · 14th Army, Burma — Irrawaddy & Mandalay)'],
+        ['Paternal Grandparents', 'Mr. & Mrs. Thomas Arthur Davies of 15 Glynhir Road, Pontardulais'],
         ['Spouse', 'Dayton Stuart Morton (1947–2024)'],
         ['Siblings', 'Andrew, Craig, Brian, and Elaine Davies'],
-        ['Children', 'Jayne, Stuart, Claire, and Christian Morton (passed away early in life)'],
-        ['Next Record', 'FreeBMD Births intersection: Craig Davies + Elaine Davies (Swansea)']
+        ['Children', 'Jayne, Stuart, Claire, and Christian Morton (passed away early in life)']
       ],
-      sources: ['Dayton Stuart Morton notice (20 Jan 2024)', 'Family oral history']
+      sources: ['GRO Marriage Index Dec 1967 (Swansea 8B/1496)', 'Dayton Stuart Morton notice (20 Jan 2024)', 'Family newspaper archive (June 1945 Pontardulais clipping)', 'Direct family confirmation (Jayne Morton)']
     },
 
     arthur: {
@@ -365,6 +368,41 @@ window.FAMILY_DATA = {
       ],
       history: '<strong>The Skyrme Surname:</strong> One of Britain’s rarest surnames, tracked by the <a href="https://www.skyrme.info/" target="_blank" rel="noopener">Skyrme One-Name Study</a> from Lugwardine, Herefordshire (1310) through Pembrokeshire (1640s) into Swansea (SA6).',
       sources: ['GRO Birth Index Mar 1922 (11a/2305)', 'GRO Marriage Index Dec 1946 (8b/1577)', 'Skyrme One-Name Study (skyrme.info)']
+    },
+
+    gareth_davies: {
+      id: 'gareth_davies',
+      gen: 4,
+      monogram: 'GD',
+      relationship: 'Generation IV · Maternal Great-Grandfather',
+      name: 'L/Bdr. Gareth Davies',
+      dates: 'fl. 1945 (WWII)',
+      place: 'Pontardulais, Swansea',
+      footnote: 'WWII 14th Army · Burma Gunner',
+      branch: 'maternal',
+      tier: 'strong',
+      tierLabel: 'Verified · WWII',
+      parents: ['thomas_arthur_davies'],
+      spouse: null,
+      children: ['carol'],
+      summary: 'Royal Artillery Lance-Bombardier from 15 Glynhir Road, Pontardulais who fought in General Slim’s 14th Army ("Forgotten Army") in Burma — crossing the Irrawaddy River by night in January 1945 after a 400-mile march across 18 battle-fronts on the drive to Mandalay.',
+      facts: [
+        ['WWII Rank & Corps', 'Lance-Bombardier (L/Bdr), Royal Artillery — British 14th Army (Burma Campaign)'],
+        ['Exact Campaign Match', '19th Indian Infantry Division ("The Dagger Division", commanded by Welshman Maj.-Gen. T. W. "Pete" Rees) — 400-mile march in 6–7 weeks, 18 battles against 3 Japanese divisions, night crossing of the Irrawaddy River (Jan 1945) & capture of Mandalay (Mar 1945)'],
+        ['Likely RA Regiments', '115th (North Midland) Field Regiment RA, 33rd Anti-Tank Regiment RA, or 134th Medium Regiment RA (19th Division Royal Artillery)'],
+        ['Parents & Home', 'Son of Mr. & Mrs. Thomas Arthur Davies, 15 Glynhir Road, Pontardulais, Swansea'],
+        ['Children', 'Carol (m. Dayton Morton), Andrew, Craig, Brian, and Elaine Davies']
+      ],
+      media: [
+        {
+          src: 'assets/pontardulais-gunner-1945-gareth-davies.jpg',
+          clipping: true,
+          title: '“Pontardulais Gunner’s Story” — Original Newspaper Clipping (June 1945)',
+          caption: 'Family heirloom newspaper clipping dated June 1945 recounting L/Bdr. Gareth Davies’s letter home to 15 Glynhir Road, Pontardulais describing the night crossing of the Irrawaddy River for Mandalay. Click to zoom.'
+        }
+      ],
+      history: '<strong>Two Generations of Welsh Gunners:</strong> Alongside WWI Bombardier <strong>Gordon Llewellyn Morton</strong> (1st Welsh Howitzer Brigade, RFA) on Dayton’s side, Carol’s father <strong>L/Bdr. Gareth Davies</strong> served as a WWII Royal Artillery gunner in the brutal Burma Campaign — calling the night crossing of the Irrawaddy under steep Japanese-held cliffs <em>“a bit ticklish.”</em>',
+      sources: ['Original family newspaper clipping: "Pontardulais Gunner’s Story" (June 1945)', 'Direct family confirmation (Jayne Morton)', '19th Indian Infantry Division ("Dagger Division") Battle History (1944–45)']
     },
 
     cornwall_westron: {
@@ -507,27 +545,27 @@ window.FAMILY_DATA = {
       gen: 5,
       monogram: 'TS',
       relationship: 'Generation V · Maternal 2× Great-Grandfather',
-      name: 'Trevor R. Skyrme',
-      dates: 'm. Q3 1920',
+      name: 'Trevor Rowland Skyrme',
+      dates: 'b. Q2 1897 · m. Q3 1920',
       place: 'Swansea, Glamorgan',
-      footnote: 'GRO 11a/2732 · Skyrme Line',
+      footnote: 'GRO 11a/1002 · Skyrme Line',
       branch: 'maternal',
       tier: 'strong',
       tierLabel: 'Verified',
       parents: [],
       spouse: 'gladys_tucker',
       children: ['violet'],
-      summary: 'Married Gladys M. Tucker in Swansea in Q3 1920, eighteen months before the birth of daughter Violet B. Skyrme. Because Skyrme is exceptionally rare, his ancestry connects directly into the Skyrme One-Name Study.',
+      summary: 'Born in Swansea in Q2 1897 (GRO 11a/1002) and married Gladys M. Tucker in Swansea in Q3 1920, eighteen months before the birth of daughter Violet B. Skyrme. Connects directly into the Skyrme One-Name Study.',
       facts: [
+        ['GRO Birth Index', 'Jun Q 1897, Swansea · Vol 11a, Page 1002 — SKYRME, TREVOR ROWLAND'],
         ['GRO Marriage', 'Sep Q 1920, Swansea · Vol 11a, Page 2732'],
         ['Spouse', 'Gladys M. Tucker'],
-        ['Known Child', 'Violet B. Skyrme (b. Q1 1922, Swansea)'],
-        ['Next Record', 'FreeBMD Births: Skyrme, Trevor (1880–1904)']
+        ['Known Child', 'Violet B. Skyrme (b. Q1 1922, Swansea)']
       ],
       links: [
         { label: 'Skyrme One-Name Study', url: 'https://www.skyrme.info/' }
       ],
-      sources: ['GRO Marriage Index Sep 1920 (11a/2732)', 'GRO Birth Index Mar 1922 (11a/2305)']
+      sources: ['GRO Birth Index Jun 1897 (Swansea 11a/1002)', 'GRO Marriage Index Sep 1920 (11a/2732)', 'GRO Birth Index Mar 1922 (11a/2305)']
     },
 
     gladys_tucker: {
@@ -545,12 +583,44 @@ window.FAMILY_DATA = {
       parents: [],
       spouse: 'trevor_skyrme',
       children: ['violet'],
-      summary: 'Married Trevor R. Skyrme in Swansea in the third quarter of 1920; mother of Violet B. Skyrme (b. Q1 1922, Swansea).',
+      summary: 'Married Trevor Rowland Skyrme in Swansea in the third quarter of 1920; mother of Violet B. Skyrme (b. Q1 1922, Swansea).',
       facts: [
         ['GRO Marriage', 'Sep Q 1920, Swansea · Vol 11a, Page 2732'],
         ['Known Child', 'Violet B. Skyrme (b. Q1 1922, Swansea)']
       ],
       sources: ['GRO Marriage Index Sep 1920 (11a/2732)']
+    },
+
+    thomas_arthur_davies: {
+      id: 'thomas_arthur_davies',
+      gen: 5,
+      monogram: 'TD',
+      relationship: 'Generation V · Maternal 2× Great-Grandparents',
+      name: 'Mr. & Mrs. Thomas Arthur Davies',
+      dates: 'fl. 1945',
+      place: '15 Glynhir Road, Pontardulais',
+      footnote: 'Parents of L/Bdr. Gareth Davies',
+      branch: 'maternal',
+      tier: 'strong',
+      tierLabel: 'Verified · 1945',
+      parents: [],
+      spouse: null,
+      children: ['gareth_davies'],
+      summary: 'Parents of WWII 14th Army gunner Lance-Bombardier Gareth Davies, residing at 15 Glynhir Road, Pontardulais (Swansea) when Gareth wrote home from Burma in June 1945 describing the crossing of the Irrawaddy River.',
+      facts: [
+        ['Residence (1945)', '15 Glynhir Road, Pontardulais, Swansea SA4'],
+        ['Known Son', 'L/Bdr. Gareth Davies (WWII Royal Artillery, 14th Army — Burma Campaign)'],
+        ['Primary Proof', 'Original June 1945 newspaper clipping ("Pontardulais Gunner’s Story")']
+      ],
+      media: [
+        {
+          src: 'assets/pontardulais-gunner-1945-gareth-davies.jpg',
+          clipping: true,
+          title: '“Pontardulais Gunner’s Story” — June 1945 Clipping',
+          caption: 'Explicitly names "Mr. and Mrs. Thomas Arthur Davies, of 15, Glynhir-road, Pontardulais" as Gareth’s parents.'
+        }
+      ],
+      sources: ['Original family newspaper clipping: "Pontardulais Gunner’s Story" (June 1945)']
     },
 
     henry_morton: {
@@ -559,7 +629,6 @@ window.FAMILY_DATA = {
       monogram: 'HM',
       relationship: 'Generation VI · Maternal 3× Great-Grandfather',
       name: 'Henry Morton',
-      aka: 'bapt. record: Henry Champion Morton',
       dates: 'b. Q3 1846 · chr. 11 Oct 1846',
       place: 'Polesworth, Warks → St Thomas, Swansea',
       footnote: 'Railway Joiner · 5 Miers St',
@@ -569,15 +638,15 @@ window.FAMILY_DATA = {
       parents: ['henry_sarah'],
       spouse: 'helen_morton',
       children: ['gordon_ll'],
-      summary: 'Born in Polesworth, North Warwickshire (Atherstone RD) in Q3 1846 and christened 11 October 1846. Worked as a Railway Joiner in St Thomas, Swansea (39 Sebastopol St → 5 Miers St), raising seven children with Scottish bride Helen/Ellen Virtue Key.',
+      summary: 'Born in Polesworth, North Warwickshire (Atherstone RD) in Q3 1846 and christened 11 October 1846. Worked as a Carpenter & Railway Joiner in St Thomas, Swansea from at least February 1875 (39 Sebastopol St → 5 Miers St), raising eight known children with Scottish bride Helen/Ellen Virtue Key.',
       facts: [
         ['GRO Birth Index', 'Sep Q 1846, Atherstone · Vol 16, Page 240 · Mother: ATKINS (unique 1846–1850 match)'],
         ['Parish Christening', '11 October 1846, Polesworth, Warwickshire (parents: Henry Morton & Sarah)'],
-        ['New Middle-Name Clue', 'Recorded as "Henry Champion" at Gordon’s St Thomas Swansea baptism (6 Jan 1892) — high-value lead to verify on marriage / census records!'],
-        ['Swansea Addresses', '39 Sebastopol Street, St Thomas (1892) → 5 Miers Street, St Thomas, Swansea (1901 & 1911)'],
-        ['Occupation', 'Joiner (1892) · Joiner — Railway Industry (1911 Census, St Thomas, Swansea)'],
-        ['Marriage', 'c. 1873 (married 38 years in 1911) to Helen / Ellen Virtue Key'],
-        ['7 Children', 'George H., James, William J., Gordon Llewellyn, Sarah H., Hilda M., Elsie Virtue Morton']
+        ['Swansea Baptisms (FreeREG)', 'All 7 Swansea parish baptisms (St Mary & St Thomas, 1875–1894) record him strictly as "Henry Morton" (Joiner / Carpenter) — settling the "Henry Champion" note on smid=7047'],
+        ['Swansea Addresses', 'St Thomas (1875–1884) → 39 Sebastopol Street (1889–1894) → 5 Miers Street, St Thomas, Swansea (1901 & 1911)'],
+        ['Occupation', 'Carpenter / Joiner (1875–1894) · Joiner — Railway Industry (1911 Census)'],
+        ['Marriage', 'c. 1873 (0 hits in England & Wales FreeBMD 1868–1878 → points to a Scottish wedding in Berwickshire before arriving in Swansea by Feb 1875!)'],
+        ['8 Children', 'George Henry (bapt. 1875), Jessie Mary (b. 1877), James (b. 1881), William John (b. 1884), Sarah Helen (b. 1889), Gordon Llewellyn (b. 1891), Hilda Margaret (b. 1893), Elsie Virtue Morton']
       ],
       media: [
         {
@@ -597,8 +666,8 @@ window.FAMILY_DATA = {
           caption: 'Swansea’s booming dockside railway network during Henry’s years as a Railway Joiner in St Thomas. Public Domain (The Locomotive Magazine, 1904).'
         }
       ],
-      history: '<strong>Born on the Trent Valley Railway Boom:</strong> Construction through Polesworth began Nov 1845; the London & North Western Railway (LNWR) bought the line in <strong>July 1846</strong> — the exact quarter Henry was born! Navvies cutting the railway in 1846–47 uncovered the medieval ruins of St Leonard’s Chapel on Hoo Hill. Growing up beside the LNWR mainline directly explains his Railway Joiner trade and eventual move to LNWR-linked Swansea.',
-      sources: ['Official GRO Birth Index Sep 1846 (Atherstone 16/240, mmn ATKINS)', 'Polesworth Parish Christening (11 Oct 1846)', '1901 & 1911 England & Wales Censuses (St Thomas, Swansea)']
+      history: '<strong>Born on the Trent Valley Railway Boom:</strong> Construction through Polesworth began Nov 1845; the London & North Western Railway (LNWR) bought the line in <strong>July 1846</strong> — the exact quarter Henry was born! Navvies cutting the railway in 1846–47 uncovered the medieval ruins of St Leonard’s Chapel on Hoo Hill. Growing up beside the LNWR mainline directly explains his Railway Joiner trade and eventual move to LNWR-linked Swansea by February 1875.',
+      sources: ['Official GRO Birth Index Sep 1846 (Atherstone 16/240, mmn ATKINS)', 'Polesworth Parish Christening (11 Oct 1846)', 'FreeREG St Mary & St Thomas Swansea Baptisms (1875–1894)', '1901 & 1911 England & Wales Censuses (St Thomas, Swansea)']
     },
 
     helen_morton: {
@@ -621,9 +690,9 @@ window.FAMILY_DATA = {
       facts: [
         ['Verified Maiden Name', 'KEY — proven via Gordon Llewellyn Morton’s 1891 GRO Birth Index (11a/930)'],
         ['Birthplace', 'Polwarth, Berwickshire, Scotland (1911 Census: age 58)'],
-        ['Middle Name Pattern', '1901: Helen V. · FreeREG: Helen Virtue · Daughter: Elsie Virtue Morton (classic Scottish custom: Key father + Virtue mother)'],
+        ['Swansea Parish Records', 'Recorded across 7 FreeREG Swansea baptisms (1875–1894) as Ellen, Helen, Ellen Virtue, and Helen Virtue'],
         ['Ruled Out Candidate', 'Hellen Virtue (chr. 26 Feb 1854, dau. of Robert Virtue & Margaret Marshall) ruled out by GRO maiden surname KEY'],
-        ['Marriage', 'c. 1873 (married 38 years in 1911) · Next search: Morton + Key (1870–1876)']
+        ['Marriage', 'c. 1873 (0 hits in England & Wales FreeBMD → search ScotlandsPeople Statutory Marriages: Morton + Key, 1870–1875)']
       ],
       media: [
         {
@@ -638,7 +707,7 @@ window.FAMILY_DATA = {
         }
       ],
       history: '<strong>The Great Surname Twist & Polwarth on the Green:</strong> Family lore expected <em>Morton</em> to be the Scottish side — instead, GRO civil records proved <em>Morton</em> hailed from Warwickshire while <em>Key</em> came from Berwickshire’s second-smallest parish (~50 families in 1861), famed for the 300-year "Polwarth Thorn" wedding dance, being County Town for a single night, and having 2¼ miles of railway right through the estate parish.',
-      sources: ['Official GRO Birth Index Dec 1891 (11a/930, mmn KEY)', '1901 & 1911 Censuses (St Thomas, Swansea)', 'FamilySearch Portrait Tree (Elsie Virtue Morton)', 'FreeREG Swansea Index']
+      sources: ['Official GRO Birth Index Dec 1891 (11a/930, mmn KEY)', 'FreeREG Swansea Baptisms (1875–1894)', '1901 & 1911 Censuses (St Thomas, Swansea)', 'FamilySearch Portrait Tree (Elsie Virtue Morton)']
     },
 
     henry_sarah: {
@@ -647,21 +716,21 @@ window.FAMILY_DATA = {
       monogram: 'HS',
       relationship: 'Generation VII · Maternal 4× Great-Grandparents',
       name: 'Henry Morton & Sarah Atkins',
-      dates: 'fl. 1840 – 1846',
-      place: 'Polesworth, Warwickshire',
-      footnote: 'GRO 16/240 · Gen 7 Verified',
+      dates: 'm. Q4 1840 · fl. 1846',
+      place: 'Burton upon Trent & Polesworth',
+      footnote: 'GRO m. 17/53 · b. 16/240',
       branch: 'maternal',
       tier: 'strong',
-      tierLabel: 'Verified · Gen 7',
+      tierLabel: 'Verified · 1840',
       parents: [],
       spouse: null,
       children: ['henry_morton'],
-      summary: 'Verified Generation 7 ancestors! Locked in by combining the unique Q3 1846 Atherstone GRO birth record (Vol 16, Page 240, Mother: ATKINS) with the 11 October 1846 Polesworth christening of Henry Morton to Henry and Sarah.',
+      summary: 'Verified Generation 7 ancestors! Married in Q4 1840 in Burton upon Trent (FreeBMD Vol 17, Page 53 — both Henry Morton and Sarah Atkins confirmed on page 53!), twelve miles north of Polesworth, Warwickshire, where they registered and christened son Henry Morton in 1846.',
       facts: [
-        ['GRO Birth Proof', 'MORTON, HENRY · Sep Q 1846, Atherstone · Vol 16, Page 240 · Mother: ATKINS (sole match 1846–1850)'],
+        ['GRO Marriage Verified!', 'Dec Q 1840, Burton upon Trent · Vol 17, Page 53 — MORTON, HENRY ↔ ATKINS, SARAH (verified on page 53!)'],
+        ['GRO Birth Proof (Son)', 'MORTON, HENRY · Sep Q 1846, Atherstone · Vol 16, Page 240 · Mother: ATKINS (sole match 1846–1850)'],
         ['Christening Record', '11 October 1846, Polesworth, Warwickshire — Father: Henry Morton (MJJK-YVG) · Mother: Sarah (MJJK-YKQ)'],
-        ['Active Marriage Lead', 'FreeBMD Dec Q 1840, Burton on Trent (12 miles from Polesworth), Vol 17, Page 53 — verify Sarah Atkins on page 53'],
-        ['Naming Echo', 'Son Henry & wife Helen Virtue Key named a Swansea daughter Sarah H. Morton']
+        ['Next Jump (Gen 8)', 'Ordering the £8 GRO PDF of the Dec 1840 Burton upon Trent marriage (17/53) reveals BOTH fathers’ full names & occupations (~1790–1815)!']
       ],
       media: [
         {
@@ -670,7 +739,7 @@ window.FAMILY_DATA = {
           caption: 'Parish church where Henry Morton & Sarah Atkins christened their son Henry on 11 October 1846. Photo: David Rogers (CC BY-SA 2.0).'
         }
       ],
-      sources: ['Official GRO Birth Index Sep 1846 (Atherstone 16/240, mmn ATKINS)', 'England, Births and Christenings, 1538–1975 (FamilySearch)', 'FreeBMD Marriage Lead Dec 1840 (Burton on T. 17/53)']
+      sources: ['FreeBMD Marriages Dec 1840 (Burton on Trent Vol 17, Page 53 — Henry Morton & Sarah Atkins)', 'Official GRO Birth Index Sep 1846 (Atherstone 16/240, mmn ATKINS)', 'England, Births and Christenings, 1538–1975 (FamilySearch)']
     },
 
     key_parents: {
@@ -699,9 +768,9 @@ window.FAMILY_DATA = {
     }
   },
 
-  /* Pedigree coordinates in an 1820px virtual canvas (Gen VII canopy to Gen I anchor) */
+  /* Pedigree coordinates in a 2060px virtual canvas (Gen VII canopy to Gen I anchor) */
   layout: {
-    width: 1820,
+    width: 2060,
     rowStart: 42,
     rowGap: 176,
     cardW: 236,
@@ -709,36 +778,38 @@ window.FAMILY_DATA = {
     /* Exact X coordinates (left edge of each 236px card) tuned for zero overlap and balanced symmetry */
     positions: {
       // Gen 1
-      james:            { x: 550 },
+      james:                { x: 550 },
       // Gen 2 (Andrew & Jayne + Jayne's siblings Stuart, Claire & Christian)
-      andrew:           { x: 340 },
-      jayne:            { x: 760 },
-      stuart:           { x: 1020 },
-      claire:           { x: 1280 },
-      christian:        { x: 1540 },
+      andrew:               { x: 340 },
+      jayne:                { x: 760 },
+      stuart:               { x: 1020 },
+      claire:               { x: 1280 },
+      christian:            { x: 1540 },
       // Gen 3 (two couples)
-      fred:             { x: 160 },
-      betty:            { x: 420 },
-      dayton:           { x: 960 },
-      carol:            { x: 1220 },
-      // Gen 4 (two couples: Arthur+Annie above Fred; Jimmy+Violet above Dayton)
-      arthur:           { x: 148 },
-      annie:            { x: 408 },
-      gordon_jimmy:     { x: 840 },
-      violet:           { x: 1100 },
-      // Gen 5 (Cornwall Lead above Arthur; Ledster above Annie; Gordon+Marjorie above Jimmy; Trevor+Gladys above Violet)
-      cornwall_westron: { x: 148 },
-      ledster_parents:  { x: 408 },
-      gordon_ll:        { x: 684 },
-      marjorie:         { x: 944 },
-      trevor_skyrme:    { x: 1208 },
-      gladys_tucker:    { x: 1468 },
+      fred:                 { x: 160 },
+      betty:                { x: 420 },
+      dayton:               { x: 960 },
+      carol:                { x: 1220 },
+      // Gen 4 (Arthur+Annie above Fred; Jimmy+Violet above Dayton; Gareth Davies above Carol)
+      arthur:               { x: 148 },
+      annie:                { x: 408 },
+      gordon_jimmy:         { x: 840 },
+      violet:               { x: 1100 },
+      gareth_davies:        { x: 1380 },
+      // Gen 5 (Cornwall above Arthur; Ledster above Annie; Gordon+Marjorie above Jimmy; Trevor+Gladys above Violet; Thomas Arthur Davies above Gareth)
+      cornwall_westron:     { x: 148 },
+      ledster_parents:      { x: 408 },
+      gordon_ll:            { x: 684 },
+      marjorie:             { x: 944 },
+      trevor_skyrme:        { x: 1208 },
+      gladys_tucker:        { x: 1468 },
+      thomas_arthur_davies: { x: 1744 },
       // Gen 6 (Henry+Helen above Gordon Llewellyn)
-      henry_morton:     { x: 606 },
-      helen_morton:     { x: 880 },
+      henry_morton:         { x: 606 },
+      helen_morton:         { x: 880 },
       // Gen 7 (Henry&Sarah above Henry; Key&Virtue above Helen)
-      henry_sarah:      { x: 606 },
-      key_parents:      { x: 880 }
+      henry_sarah:          { x: 606 },
+      key_parents:          { x: 880 }
     },
     marriages: [
       ['andrew', 'jayne', ['james']],
@@ -753,6 +824,8 @@ window.FAMILY_DATA = {
     singleLinks: [
       ['cornwall_westron', 'arthur', true],
       ['ledster_parents', 'annie', false],
+      ['gareth_davies', 'carol', false],
+      ['thomas_arthur_davies', 'gareth_davies', false],
       ['henry_sarah', 'henry_morton', false],
       ['key_parents', 'helen_morton', true]
     ]
@@ -768,11 +841,11 @@ window.FAMILY_DATA = {
       people: ['cornwall_westron', 'arthur']
     },
     {
-      year: 'Dec 1840 (Lead)',
-      tier: 'moderate',
-      title: 'Burton upon Trent Marriage Lead for Henry Morton',
-      desc: 'FreeBMD records a Henry Morton marriage in Q4 1840 in Burton upon Trent (Vol 17, Page 53) — just 12 miles north of Polesworth, Warwickshire. Confirming Sarah Atkins on page 53 will lock in Generation 7’s wedding date.',
-      context: null,
+      year: 'Q4 1840',
+      tier: 'strong',
+      title: 'Henry Morton & Sarah Atkins Marry in Burton upon Trent',
+      desc: 'Verified on FreeBMD Marriages Dec Q 1840 (Burton upon Trent, Vol 17, Page 53) — both Henry Morton and Sarah Atkins appear on page 53, just 12 miles north of Polesworth, Warwickshire.',
+      context: 'Ordering the £8 GRO PDF of Dec 1840 Burton upon Trent (17/53) reveals BOTH Generation 8 fathers’ names and occupations (~1790–1815).',
       people: ['henry_sarah']
     },
     {
@@ -800,10 +873,10 @@ window.FAMILY_DATA = {
       people: ['ledster_parents', 'annie']
     },
     {
-      year: 'c. 1873',
+      year: 'c. 1873 – 1875',
       tier: 'strong',
-      title: 'Henry Morton & Helen Virtue Key Marry',
-      desc: 'Recorded as married 38 years on the 1911 St Thomas, Swansea Census. Henry’s career as a Railway Joiner bridges Warwickshire, the Scottish Borders railway corridor, and Swansea’s docks and railway terminals.',
+      title: 'Henry Morton & Helen Virtue Key Marry and Settle in St Thomas, Swansea',
+      desc: 'With 0 matches in England & Wales FreeBMD (1868–1878), Henry and Helen likely wed in Scotland (~1873) before arriving in St Thomas, Swansea by February 1875 (when eldest son George Henry Morton was baptised at St Mary Swansea).',
       context: null,
       people: ['henry_morton', 'helen_morton']
     },
@@ -816,34 +889,42 @@ window.FAMILY_DATA = {
       people: ['arthur', 'annie']
     },
     {
-      year: 'Q4 1891',
+      year: '18 Nov 1891',
       tier: 'strong',
       title: 'Gordon Llewellyn Morton Born in Swansea',
-      desc: 'Registered Dec Q 1891 in Swansea (GRO Vol 11a, Page 930, Mother: KEY). Raised in St Thomas, Swansea alongside siblings George H., James, William J., Sarah H., Hilda M., and Elsie Virtue Morton.',
+      desc: 'Born 18 November 1891 (GRO Dec 1891 Swansea 11a/930, Mother: KEY) and baptised 6 January 1892 at St Thomas, Swansea (39 Sebastopol St). Raised at 5 Miers St, St Thomas alongside seven siblings.',
       context: null,
       people: ['gordon_ll', 'henry_morton', 'helen_morton']
+    },
+    {
+      year: 'Q2 1897',
+      tier: 'strong',
+      title: 'Trevor Rowland Skyrme Born in Swansea',
+      desc: 'Registered Jun Q 1897 in Swansea (GRO Vol 11a, Page 1002), carrying one of Britain’s rarest surnames traced back to 1310 in Herefordshire.',
+      context: null,
+      people: ['trevor_skyrme']
     },
     {
       year: 'Dec 1914',
       tier: 'strong',
       title: 'Bombardier Gordon L. Morton Photographed in WWI Swansea',
-      desc: 'Having volunteered in 1914 for the 1st Welsh (Howitzer) Brigade, RFA (53rd Welsh Division; later 265th Brigade RFA), Gordon appears in the 9 December 1914 Cambria Daily Leader group photograph.',
-      context: 'The 1st Welsh Howitzer Brigade mobilised at Swansea on 4 August 1914 with 150 local recruits in the first two months alone, later serving across Home Defence, France, Egypt, Mesopotamia, and the Balkans.',
+      desc: 'Having volunteered in 1914 for the 1st Welsh (Howitzer) Brigade, RFA (53rd Welsh Division; later 265th Brigade RFA), Gordon appears in the 9 December 1914 Cambria Daily Leader group photograph (5th Row, 2nd from Left).',
+      context: 'The 1st Welsh Howitzer Brigade mobilised at Swansea on 4 August 1914 with 150 local recruits in the first two months alone.',
       people: ['gordon_ll']
     },
     {
       year: '24 Jun 1917',
       tier: 'strong',
       title: 'Wartime Wedding: Gordon Llewellyn Morton & Marjorie Newman',
-      desc: 'Married in Swansea (GRO Jun 1917 Vol 11a, Page 1664; recorded address: Langley Park) while the Great War continued overseas.',
+      desc: 'Married at Christ Church, Swansea (GRO Jun 1917 Vol 11a, Page 1664; Occ: Bombardier; Address: Langley Park) while the Great War continued.',
       context: null,
       people: ['gordon_ll', 'marjorie']
     },
     {
       year: '1920 – 1922',
       tier: 'strong',
-      title: 'Gordon J. ("Jimmy") Morton & Violet B. Skyrme Born',
-      desc: 'Jimmy is born Q2 1920 in Swansea (GRO 11a/2587, mother Newman). That autumn, Trevor R. Skyrme marries Gladys M. Tucker in Swansea (Q3 1920, 11a/2732); daughter Violet B. Skyrme arrives Q1 1922 (11a/2305).',
+      title: 'Gordon James ("Jimmy") Morton & Violet B. Skyrme Born',
+      desc: 'Jimmy is born Q2 1920 in Swansea (GRO 11a/2587, mother Newman). That autumn, Trevor Rowland Skyrme marries Gladys M. Tucker in Swansea (Q3 1920, 11a/2732); daughter Violet B. Skyrme arrives Q1 1922 (11a/2305).',
       context: null,
       people: ['gordon_jimmy', 'violet', 'trevor_skyrme', 'gladys_tucker']
     },
@@ -856,62 +937,83 @@ window.FAMILY_DATA = {
       people: ['fred', 'betty', 'andrew']
     },
     {
+      year: 'Jan – Jun 1945',
+      tier: 'strong',
+      title: '“Pontardulais Gunner’s Story”: L/Bdr. Gareth Davies Crosses the Irrawaddy',
+      desc: 'After marching 400 miles in six weeks and fighting three Japanese divisions on 18 battle-fronts with 14th Army’s 19th ("Dagger") Division, Lance-Bombardier Gareth Davies (son of Mr. & Mrs. Thomas Arthur Davies of 15 Glynhir Road, Pontardulais) helps establish the vital Irrawaddy River bridgehead for the capture of Mandalay.',
+      context: 'Calling the night crossing under sheer enemy-held banks "a bit ticklish," Gareth’s letter home was published in the Swansea/Pontardulais press in June 1945.',
+      people: ['gareth_davies', 'thomas_arthur_davies', 'carol']
+    },
+    {
       year: '1946 – 1947',
       tier: 'strong',
       title: 'Post-War Wedding & Birth of Dayton Stuart Morton',
-      desc: 'Gordon J. ("Jimmy") Morton marries Violet B. Skyrme in Swansea in Q4 1946 (GRO 8b/1577). Their son Dayton Stuart Morton is born one year later in Q4 1947 (GRO 8b/1020).',
+      desc: 'Gordon James ("Jimmy") Morton marries Violet B. Skyrme in Swansea in Q4 1946 (GRO 8b/1577). Their son Dayton Stuart Morton is born one year later in Q4 1947 (GRO 8b/1020).',
       context: null,
       people: ['gordon_jimmy', 'violet', 'dayton']
     },
     {
-      year: '1967 & 2024',
+      year: 'Nov & Dec 1967',
       tier: 'strong',
-      title: 'Legacy in Swansea',
-      desc: 'Bombardier Gordon Llewellyn Morton passes away in Glamorgan in 1967 (aged ~75). His grandson Dayton Stuart Morton passes away in Swansea on 1 January 2024 (aged 76), survived by children Jayne, Stuart, and Claire.',
+      title: 'Passing of Bdr. Gordon L. Morton & Wedding of Dayton & Carol',
+      desc: 'Bombardier Gordon Llewellyn Morton passes away at 7 Llwyn Derw, Fforestfach on 5 November 1967 (aged 75). That same quarter (Dec Q 1967, Swansea 8B/1496), his grandson Dayton Stuart Morton marries Janet Carol ("Carol") Davies.',
       context: null,
-      people: ['gordon_ll', 'dayton', 'jayne']
+      people: ['gordon_ll', 'dayton', 'carol']
+    },
+    {
+      year: '1 Jan 2024',
+      tier: 'strong',
+      title: 'Legacy of Dayton Stuart Morton in Swansea',
+      desc: 'Dayton Stuart Morton passes away in Swansea on 1 January 2024 (aged 76), remembered at Ty-Hedd Chapel, Morriston and survived by children Jayne, Stuart, and Claire.',
+      context: null,
+      people: ['dayton', 'jayne']
     }
   ],
 
   citations: [
+    { ref: 'GRO 17/53', date: 'Dec Q 1840', type: 'GRO Marriage Index', personId: 'henry_sarah', detail: 'MORTON, HENRY ↔ ATKINS, SARAH · Burton upon Trent (12 miles from Polesworth)', tier: 'strong' },
     { ref: 'GRO 16/240', date: 'Sep Q 1846', type: 'Official GRO Birth', personId: 'henry_morton', detail: 'MORTON, HENRY · Atherstone RD (Polesworth) · Mother: ATKINS (unique 1846–50)', tier: 'strong' },
     { ref: 'FS MJJK-YVQ', date: '11 Oct 1846', type: 'Parish Christening', personId: 'henry_sarah', detail: 'Henry Morton christened Polesworth, Warks · Parents: Henry Morton & Sarah', tier: 'strong' },
-    { ref: 'GRO 11a/930', date: 'Dec Q 1891', type: 'Official GRO Birth', personId: 'gordon_ll', detail: 'MORTON, GORDON LLEWELLYN · Swansea · Mother’s Maiden Surname: KEY', tier: 'strong' },
-    { ref: 'Census 1901/11', date: '1901 & 1911', type: 'UK Census', personId: 'helen_morton', detail: 'St Thomas, Swansea · Henry (Polesworth, Railway Joiner) & Helen (Polwarth, Berwickshire), m. 38 yrs', tier: 'strong' },
-    { ref: 'CDL 9 Dec 1914', date: '9 Dec 1914', type: 'WWI Newspaper Photo', personId: 'gordon_ll', detail: 'Cambria Daily Leader group photo · Bdr. G. L. Morton, 1st Welsh (Howitzer) Brigade RFA', tier: 'strong' },
-    { ref: 'GRO 11a/1664', date: '24 Jun 1917', type: 'Parish & GRO Marriage', personId: 'marjorie', detail: 'Gordon Llewellyn Morton & Marjorie Newman · Swansea (Langley Park)', tier: 'strong' },
-    { ref: 'GRO 11a/2587', date: 'Jun Q 1920', type: 'GRO Birth Index', personId: 'gordon_jimmy', detail: 'MORTON, GORDON J. · Swansea · Mother: Newman (unique UK match 1911–1930)', tier: 'strong' },
-    { ref: 'GRO 11a/2732', date: 'Sep Q 1920', type: 'GRO Marriage Index', personId: 'trevor_skyrme', detail: 'Trevor R. Skyrme & Gladys M. Tucker · Swansea', tier: 'strong' },
+    { ref: 'FreeREG #365', date: '1875 – 1894', type: 'Swansea Parish Baptisms', personId: 'henry_morton', detail: '7 St Mary & St Thomas Swansea baptisms for Henry Morton & Helen/Ellen Virtue (incl. Gordon 6 Jan 1892)', tier: 'strong' },
+    { ref: 'GRO 11a/930', date: '18 Nov 1891', type: 'Official GRO Birth', personId: 'gordon_ll', detail: 'MORTON, GORDON LLEWELLYN · Swansea · Mother’s Maiden Surname: KEY', tier: 'strong' },
+    { ref: 'GRO 11a/1002', date: 'Jun Q 1897', type: 'GRO Birth Index', personId: 'trevor_skyrme', detail: 'SKYRME, TREVOR ROWLAND · Swansea', tier: 'strong' },
+    { ref: 'Census 1901–39', date: '1901 – 1939', type: 'UK Censuses & 1939 Reg', personId: 'gordon_ll', detail: '5 Miers St, St Thomas (1901/11/21) → 7 Llwyn Derw, Fforestfach (1939–67) · Master Motor Body Builder', tier: 'strong' },
+    { ref: 'CDL 9 Dec 1914', date: '9 Dec 1914', type: 'WWI Newspaper Photo', personId: 'gordon_ll', detail: 'Cambria Daily Leader group photo · Bdr. G. L. Morton, 1st Welsh (Howitzer) Brigade RFA (5th Row, 2nd Left)', tier: 'strong' },
+    { ref: 'GRO 11a/1664', date: '24 Jun 1917', type: 'Parish & GRO Marriage', personId: 'marjorie', detail: 'Gordon Llewellyn Morton & Marjorie Newman · Christ Church, Swansea (Langley Park)', tier: 'strong' },
+    { ref: 'GRO 11a/2587', date: 'Jun Q 1920', type: 'GRO Birth Index', personId: 'gordon_jimmy', detail: 'MORTON, GORDON J. ("Gordon Jas" 1921) · Swansea · Mother: Newman', tier: 'strong' },
+    { ref: 'GRO 11a/2732', date: 'Sep Q 1920', type: 'GRO Marriage Index', personId: 'trevor_skyrme', detail: 'Trevor Rowland Skyrme & Gladys M. Tucker · Swansea', tier: 'strong' },
     { ref: 'GRO 11a/2305', date: 'Mar Q 1922', type: 'GRO Birth Index', personId: 'violet', detail: 'SKYRME, VIOLET B. · Swansea · Mother: Tucker (unique UK match)', tier: 'strong' },
+    { ref: 'Clipping Jun 1945', date: 'June 1945', type: 'WWII Newspaper Clipping', personId: 'gareth_davies', detail: '“Pontardulais Gunner’s Story” · L/Bdr. Gareth Davies (14th Army, Irrawaddy/Mandalay) · Parents: Thomas Arthur Davies, 15 Glynhir Rd', tier: 'strong' },
     { ref: 'GRO 8b/1577', date: 'Dec Q 1946', type: 'GRO Marriage Index', personId: 'gordon_jimmy', detail: 'Gordon J. Morton & Violet B. Skyrme · Swansea', tier: 'strong' },
     { ref: 'GRO 8b/1020', date: 'Dec Q 1947', type: 'GRO Birth Index', personId: 'dayton', detail: 'MORTON, DAYTON S. · Swansea · Mother: Skyrme', tier: 'strong' },
+    { ref: 'GRO 8B/1496', date: 'Dec Q 1967', type: 'GRO Marriage Index', personId: 'carol', detail: 'MORTON, DAYTON S ↔ DAVIES, JANET C ("Carol") · Swansea', tier: 'strong' },
     { ref: 'FS G84Y-V1H', date: '1884 – 1983', type: 'Census & Index Cluster', personId: 'fred', detail: 'Frederick Westron (1925–83) ← Arthur Alexander Westron & Annie Louisa Ledster (m. 1910)', tier: 'moderate' }
   ],
 
   frontier: [
     {
       num: 'Priority 01',
-      title: 'Confirm Sarah Atkins on Burton-on-Trent Dec 1840 Page 53',
-      query: 'FreeBMD → Marriages Dec 1840 · Burton on T. · Vol 17 · Click Page "53"',
-      why: 'Burton upon Trent sits just 12 miles from Polesworth. Clicking page 53 confirms whether Sarah Atkins is listed opposite Henry Morton — locking in Gen 7’s exact wedding quarter and enabling a jump to Gen 8 (~1800–1820).'
+      title: 'Jump to Generation 8 (~1790–1815) via the Dec 1840 Marriage Certificate',
+      query: 'GRO Online (£8 PDF) → Marriages Dec 1840 · Burton on Trent · Vol 17, Page 53 (Henry Morton & Sarah Atkins) + 1851 Polesworth Census on FamilySearch',
+      why: 'Now that Sarah Atkins is confirmed on Vol 17 Page 53, the marriage certificate gives BOTH fathers’ full names & occupations, immediately pushing Morton into Generation 8!'
     },
     {
       num: 'Priority 02',
-      title: 'Unlock Henry Morton & Helen Virtue Key’s 1873 Wedding',
-      query: 'FreeBMD & ScotlandsPeople → Marriages: Morton + Key (1870–1876) · FamilySearch: Helen Key, Berwickshire (1851–1855)',
-      why: 'With Helen’s maiden surname proven as KEY by GRO, searching Morton + Key directly solves their 1873 marriage and identifies her Polwarth Key + Virtue parents.'
+      title: 'Pull Henry Morton & Helen Virtue Key’s Scottish Wedding (c. 1873)',
+      query: 'ScotlandsPeople → Statutory Marriages: Morton + Key (1870–1875, Berwickshire / Polwarth)',
+      why: 'FreeBMD confirmed 0 England & Wales matches (1868–1878), pointing directly to a Scottish Statutory Marriage — which in Scotland lists BOTH parents’ full names including mothers’ maiden names!'
     },
     {
       num: 'Priority 03',
-      title: 'Upgrade the Entire Westron & Ledster Line to Verified',
-      query: 'FreeBMD → Marriages: Surname Westron, First Frederick (1942–1968)',
-      why: 'Confirms Betty’s maiden surname and locks Frederick → Arthur Alexander Westron → John & Elizabeth Ledster (1853) from Moderate to Verified.'
+      title: 'Confirm Bdr. Gordon Morton’s WWI Service Number & L/Bdr. Gareth Davies’s WWII Battery',
+      query: 'Email westglam.archives@swansea.gov.uk (1918 Swansea Absent Voters List: 5 Miers St / Langley Park) · Request MOD WWII Royal Artillery service record for L/Bdr. Gareth Davies',
+      why: 'Unlocks Gordon’s missing 1st Welsh Howitzers service number (closing the smid=7047 mystery) and confirms Gareth’s exact 19th Division RA regiment (115th Field / 33rd A-Tk / 134th Medium).'
     },
     {
       num: 'Priority 04',
-      title: 'Trace Trevor R. Skyrme & Carol Davies’s 5-Sibling Cluster',
-      query: 'FreeBMD Births → Skyrme, Trevor (1880–1904) · Craig Davies + Elaine Davies (Swansea, 1940–1960)',
-      why: 'Links Trevor straight into the Skyrme One-Name Study (back to 1310) and isolates Carol Davies’s Swansea parents via shared mother’s maiden name.'
+      title: 'Verify Fred Westron’s Spelling Variant & Trace Thomas Arthur Davies',
+      query: 'FreeBMD → Marriages: Frederick Weston / Westran (Swansea, 1942–1968) · 1921 Census / 1939 Register: Thomas Arthur Davies, 15 Glynhir Road, Pontardulais',
+      why: 'Locks Betty’s maiden surname (upgrading the entire paternal Westron/Ledster line to Verified) and traces the Pontardulais Davies gunners back into the 1800s.'
     }
   ],
 
@@ -957,9 +1059,36 @@ window.FAMILY_DATA = {
       ],
       people: ['gordon_ll', 'marjorie', 'gordon_jimmy'],
       links: [
+        { label: 'Gordon’s WWI Profile (smid=7047)', url: 'https://1st-welsh-hwtzrs.co.uk/home/the-men/personal-page?smid=7047' },
         { label: '1914 Brigade History', url: 'https://1st-welsh-hwtzrs.co.uk/home/history/brigade-history-1914' },
-        { label: 'Gordon’s Roll of Honour Entry', url: 'https://1st-welsh-hwtzrs.co.uk/home/the-men/soldiers-without-confirmed-service-numbers' },
         { label: 'Search Welsh Newspapers Online', url: 'https://newspapers.library.wales/' }
+      ]
+    },
+    {
+      kicker: 'Pontardulais → Irrawaddy River, Burma · June 1945 · Family Newspaper Clipping',
+      tier: 'strong',
+      tierLabel: 'Verified Family Clipping',
+      title: '“Pontardulais Gunner’s Story” — L/Bdr. Gareth Davies & the Crossing of the Irrawaddy',
+      hero: {
+        src: 'assets/pontardulais-gunner-1945-gareth-davies.jpg',
+        clipping: true,
+        title: '“Pontardulais Gunner’s Story” — Original Newspaper Clipping (Dated June 1945 in Ink)',
+        caption: 'Original family clipping from Jayne Morton’s mother’s side recounting Lance-Bombardier Gareth Davies’s letter home to Mr. & Mrs. Thomas Arthur Davies of 15 Glynhir Road, Pontardulais.'
+      },
+      paragraphs: [
+        'On both sides of James’s maternal line stand Welsh Royal Artillery Bombardiers across both World Wars. Thirty years after WWI Bombardier <strong>Gordon Llewellyn Morton</strong> marched out of Swansea with the 1st Welsh Howitzers, Carol Davies’s father — <strong>Lance-Bombardier Gareth Davies</strong> of <strong>15 Glynhir Road, Pontardulais</strong> — was firing in support of General Slim’s famed <strong>14th Army (“The Forgotten Army”)</strong> in the brutal Burma Campaign.',
+        'The clipping’s exact statistics — <strong>a 400-mile march in six to seven weeks fighting three Japanese divisions across 18 battles</strong> before crossing the <strong>Irrawaddy River at night</strong> to establish the bridgehead for <strong>Mandalay</strong> — match the exact battle record of the <strong>19th Indian Infantry Division (“The Dagger Division”)</strong>, famously commanded by fellow South Walian <strong>Major-General Thomas Wynford “Pete” Rees</strong> (and fighting alongside the 2nd Battalion, Welch Regiment). Their British Royal Artillery support included the 115th (North Midland) Field Regiment RA, 33rd Anti-Tank Regiment RA, and 134th Medium Regiment RA.',
+        'In January 1945, the Dagger Division slipped across the Irrawaddy under cover of darkness beneath steep Japanese-held banks at Thabeikkyin and Kyaukmyaung, held the bridgehead through weeks of ferocious counterattacks, and broke out in late February to capture Mandalay and Fort Dufferin on 20 March 1945.'
+      ],
+      quote: {
+        source: '“Pontardulais Gunner’s Story” — June 1945 Family Newspaper Clipping',
+        text: '“Crossing the Irrawaddy was a bit ticklish, he says, as the ground rose very sharply from the river on the Jap’s side. However, the infantry got across at night at a spot where the Japanese never expected them.”'
+      },
+      gallery: [],
+      people: ['gareth_davies', 'thomas_arthur_davies', 'carol'],
+      links: [
+        { label: '19th (“Dagger”) Division History', url: 'https://en.wikipedia.org/wiki/19th_Infantry_Division_(India)' },
+        { label: '115th Field Regiment RA (Burma)', url: 'https://en.wikipedia.org/wiki/115th_(North_Midland)_Field_Regiment,_Royal_Artillery' }
       ]
     },
     {
