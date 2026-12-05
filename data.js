@@ -399,6 +399,18 @@ window.FAMILY_DATA = {
           clipping: true,
           title: '“Pontardulais Gunner’s Story” — Original Newspaper Clipping (June 1945)',
           caption: 'Family heirloom newspaper clipping dated June 1945 recounting L/Bdr. Gareth Davies’s letter home to 15 Glynhir Road, Pontardulais describing the night crossing of the Irrawaddy River for Mandalay. Click to zoom.'
+        },
+        {
+          src: 'assets/iwm-se3261-19th-div-gunners-mandalay-1945.jpg',
+          clipping: true,
+          title: '19th Indian (“Dagger”) Division Gunners Firing on Mandalay (9–10 Mar 1945)',
+          caption: 'Imperial War Museum (IWM SE 3261, Public Domain): Royal Artillery gun crew of Gareth’s division firing a 5.5-inch gun against Fort Dufferin, Mandalay (likely 134th Medium Regt RA). Campaign context photo — individuals unnamed.'
+        },
+        {
+          src: 'assets/iwm-se1908-irrawaddy-crossing-jan-1945.jpg',
+          clipping: true,
+          title: '14th Army Crossing the Irrawaddy River, Burma (January 1945)',
+          caption: 'Imperial War Museum (IWM SE 1908, Public Domain): British 14th Army troops ferrying jeeps and supplies across the Irrawaddy beneath the steep hills of the far bank — the exact terrain Gareth called “a bit ticklish.”'
         }
       ],
       history: '<strong>Two Generations of Welsh Gunners:</strong> Alongside WWI Bombardier <strong>Gordon Llewellyn Morton</strong> (1st Welsh Howitzer Brigade, RFA) on Dayton’s side, Carol’s father <strong>L/Bdr. Gareth Davies</strong> served as a WWII Royal Artillery gunner in the brutal Burma Campaign — calling the night crossing of the Irrawaddy under steep Japanese-held cliffs <em>“a bit ticklish.”</em>',
@@ -1084,7 +1096,20 @@ window.FAMILY_DATA = {
         source: '“Pontardulais Gunner’s Story” — June 1945 Family Newspaper Clipping',
         text: '“Crossing the Irrawaddy was a bit ticklish, he says, as the ground rose very sharply from the river on the Jap’s side. However, the infantry got across at night at a spot where the Japanese never expected them.”'
       },
-      gallery: [],
+      gallery: [
+        {
+          src: 'assets/iwm-se3261-19th-div-gunners-mandalay-1945.jpg',
+          clipping: true,
+          title: '19th Division Gunners Firing on Fort Dufferin, Mandalay (9–10 Mar 1945)',
+          caption: 'Imperial War Museum (IWM SE 3261, Public Domain): Royal Artillery gun crew of Gareth’s division firing a 5.5-inch gun on Mandalay. Archival campaign context photo.'
+        },
+        {
+          src: 'assets/iwm-se1908-irrawaddy-crossing-jan-1945.jpg',
+          clipping: true,
+          title: 'Crossing the Irrawaddy River, Burma (January 1945)',
+          caption: 'Imperial War Museum (IWM SE 1908, Public Domain): 14th Army troops crossing the Irrawaddy toward the steep enemy-held hills Gareth called “a bit ticklish.”'
+        }
+      ],
       people: ['gareth_davies', 'thomas_arthur_davies', 'carol'],
       links: [
         { label: '19th (“Dagger”) Division History', url: 'https://en.wikipedia.org/wiki/19th_Infantry_Division_(India)' },
