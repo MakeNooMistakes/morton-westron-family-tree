@@ -80,11 +80,11 @@ window.FAMILY_DATA = {
       parents: ['dayton', 'carol'],
       spouse: 'andrew',
       children: ['james'],
-      summary: 'Maternal mother. Named alongside siblings Stuart and Claire Morton in Dayton Stuart Morton’s January 2024 Swansea family notice, and sister to Christian Morton.',
+      summary: 'Maternal mother. Named alongside siblings Stuart and Claire Morton in Dayton Stuart Morton’s January 2024 Swansea family notice, and sister to Christopher Stuart Morton (1968).',
       facts: [
         ['Status', 'Living (Privacy Mode)'],
-        ['Parents', 'Dayton Stuart Morton (1947–2024) & Carol Davies'],
-        ['Siblings', 'Stuart Morton (Living), Claire Morton (Living), Christian Morton (passed away early in life)']
+        ['Parents', 'Dayton Stuart Morton (1947–2024) & Janet Carol ("Carol") Davies'],
+        ['Siblings', 'Christopher Stuart Morton (Q2–Q3 1968), Stuart Morton (Living), Claire Morton (Living)']
       ],
       sources: ['Direct family report', 'WalesOnline / Funeral-notices.co.uk (20 Jan 2024)']
     },
@@ -97,18 +97,18 @@ window.FAMILY_DATA = {
       name: 'Stuart Morton',
       dates: 'Living',
       place: 'Swansea, Wales',
-      footnote: 'Brother of Jayne, Claire & Christian',
+      footnote: 'Brother of Jayne, Claire & Christopher',
       branch: 'maternal',
       tier: 'strong',
       tierLabel: 'Verified',
       parents: ['dayton', 'carol'],
       spouse: null,
       children: [],
-      summary: 'Son of Dayton Stuart Morton and Carol Davies. Named alongside sisters Jayne and Claire in Dayton’s January 2024 Swansea family notice.',
+      summary: 'Son of Dayton Stuart Morton and Janet Carol ("Carol") Davies. Named alongside sisters Jayne and Claire in Dayton’s January 2024 Swansea family notice.',
       facts: [
         ['Status', 'Living (Privacy Mode)'],
-        ['Parents', 'Dayton Stuart Morton (1947–2024) & Carol Davies'],
-        ['Siblings', 'Jayne Morton (Living), Claire Morton (Living), Christian Morton (passed away early in life)']
+        ['Parents', 'Dayton Stuart Morton (1947–2024) & Janet Carol ("Carol") Davies'],
+        ['Siblings', 'Christopher Stuart Morton (Q2–Q3 1968), Jayne Morton (Living), Claire Morton (Living)']
       ],
       sources: ['Direct family report', 'WalesOnline / Funeral-notices.co.uk (20 Jan 2024)']
     },
@@ -121,18 +121,18 @@ window.FAMILY_DATA = {
       name: 'Claire Morton',
       dates: 'Living',
       place: 'Swansea, Wales',
-      footnote: 'Sister of Jayne, Stuart & Christian',
+      footnote: 'Sister of Jayne, Stuart & Christopher',
       branch: 'maternal',
       tier: 'strong',
       tierLabel: 'Verified',
       parents: ['dayton', 'carol'],
       spouse: null,
       children: [],
-      summary: 'Daughter of Dayton Stuart Morton and Carol Davies. Named alongside siblings Jayne and Stuart in Dayton’s January 2024 Swansea family notice.',
+      summary: 'Daughter of Dayton Stuart Morton and Janet Carol ("Carol") Davies. Named alongside siblings Jayne and Stuart in Dayton’s January 2024 Swansea family notice.',
       facts: [
         ['Status', 'Living (Privacy Mode)'],
-        ['Parents', 'Dayton Stuart Morton (1947–2024) & Carol Davies'],
-        ['Siblings', 'Jayne Morton (Living), Stuart Morton (Living), Christian Morton (passed away early in life)']
+        ['Parents', 'Dayton Stuart Morton (1947–2024) & Janet Carol ("Carol") Davies'],
+        ['Siblings', 'Christopher Stuart Morton (Q2–Q3 1968), Jayne Morton (Living), Stuart Morton (Living)']
       ],
       sources: ['Direct family report', 'WalesOnline / Funeral-notices.co.uk (20 Jan 2024)']
     },
@@ -142,23 +142,25 @@ window.FAMILY_DATA = {
       gen: 2,
       monogram: 'CM',
       relationship: 'Generation II · Maternal Uncle',
-      name: 'Christian Morton',
-      dates: 'Passed away early in life',
-      place: 'Swansea, Wales',
-      footnote: 'Remembered · Son of Dayton & Carol',
+      name: 'Christopher Stuart Morton',
+      dates: 'Q2 1968 – Q3 1968',
+      place: 'West Glamorgan, Wales',
+      footnote: 'GRO 8B/2652 · 8B/686',
       branch: 'maternal',
-      tier: 'moderate',
-      tierLabel: 'Remembered',
+      tier: 'strong',
+      tierLabel: 'Verified · 1968',
       parents: ['dayton', 'carol'],
       spouse: null,
       children: [],
-      summary: 'Younger brother of Jayne, Stuart, and Claire Morton, and son of Dayton Stuart Morton and Carol Davies, who sadly passed away early in life.',
+      summary: 'Firstborn son of Dayton Stuart Morton and Janet Carol ("Carol") Davies, born in West Glamorgan in Q2 1968 (six months after their Q4 1967 marriage) and tragically passed away in infancy in Q3 1968. Carrying Dayton’s middle name "Stuart," his memory lived on in the St Christopher medal his mother Carol wore every day — now worn by James.',
       facts: [
-        ['Parents', 'Dayton Stuart Morton (1947–2024) & Carol Davies'],
-        ['Siblings', 'Jayne Morton, Stuart Morton, Claire Morton'],
-        ['Note', 'Recorded from family memory; exact civil dates can be added if wished']
+        ['GRO Birth Index', 'Jun Q 1968, West Glamorgan · Vol 8B, Page 2652 · Mother: DAVIES'],
+        ['GRO Death Index', 'Sep Q 1968, West Glamorgan · Vol 8B, Page 686 · Age: 0'],
+        ['Parents', 'Dayton Stuart Morton (1947–2024) & Janet Carol ("Carol") Davies (m. Q4 1967)'],
+        ['Siblings', 'Jayne Morton, Stuart Morton, Claire Morton']
       ],
-      sources: ['Family oral history']
+      history: '<strong>The St Christopher Legacy:</strong> In memory of baby Christopher Stuart Morton, his mother Carol wore a St Christopher pendant throughout her life — a keepsake still worn today by her grandson James Morton.',
+      sources: ['FreeBMD / GRO Birth Index Jun 1968 (W Glamorgan 8B/2652, mmn DAVIES)', 'FreeBMD / GRO Death Index Sep 1968 (W Glamorgan 8B/686, age 0)']
     },
 
     fred: {
@@ -233,7 +235,7 @@ window.FAMILY_DATA = {
         ['Death', '1 January 2024, Swansea (aged 76)'],
         ['Funeral', '18 January 2024, Ty-Hedd Chapel, Morriston, Swansea SA6 7QG'],
         ['Spouse', 'Janet Carol ("Carol") Davies'],
-        ['Children', 'Jayne, Stuart, Claire, and Christian Morton (passed away early in life)']
+        ['Children', 'Christopher Stuart Morton (Q2–Q3 1968), Jayne, Stuart, and Claire Morton']
       ],
       sources: ['GRO Birth Index Dec 1947 (Swansea 8b/1020)', 'GRO Marriage Index Dec 1967 (Swansea 8B/1496)', 'WalesOnline / Funeral-notices.co.uk (20 Jan 2024)']
     },
@@ -261,7 +263,7 @@ window.FAMILY_DATA = {
         ['Paternal Grandparents', 'Mr. & Mrs. Thomas Arthur Davies of 15 Glynhir Road, Pontardulais'],
         ['Spouse', 'Dayton Stuart Morton (1947–2024)'],
         ['Siblings', 'Andrew, Craig, Brian, and Elaine Davies'],
-        ['Children', 'Jayne, Stuart, Claire, and Christian Morton (passed away early in life)']
+        ['Children', 'Christopher Stuart Morton (Q2–Q3 1968), Jayne, Stuart, and Claire Morton']
       ],
       sources: ['GRO Marriage Index Dec 1967 (Swansea 8B/1496)', 'Dayton Stuart Morton notice (20 Jan 2024)', 'Family newspaper archive (June 1945 Pontardulais clipping)', 'Direct family confirmation (Jayne Morton)']
     },
@@ -326,23 +328,25 @@ window.FAMILY_DATA = {
       name: 'Gordon James ("Jimmy") Morton',
       dates: 'b. Q2 1920',
       place: 'St Thomas & Fforestfach, Swansea',
-      footnote: 'GRO 11a/2587 · 1921 & 1939 Reg',
+      footnote: 'GRO 11a/2587 · WWII Burma',
       branch: 'maternal',
       tier: 'strong',
-      tierLabel: 'Verified',
+      tierLabel: 'Verified · WWII',
       parents: ['gordon_ll', 'marjorie'],
       spouse: 'violet',
       children: ['dayton'],
-      summary: 'The sole matching Gordon J. Morton birth in England and Wales (1911–1930), confirmed as "Gordon Jas" on the 1921 Census at 5 Miers Street, St Thomas, Swansea, and living at 7 Llwyn Derw, Fforestfach in 1939. Known as "Jimmy" to distinguish him from his WWI veteran father.',
+      summary: 'Born Q2 1920 in Swansea (confirmed as "Gordon Jas" on the 1921 Census at 5 Miers St and living at 7 Llwyn Derw, Fforestfach in 1939). Served in Burma during WWII (aged 19–25) — unlike fellow Burma veteran Gareth Davies, Jimmy rarely spoke of the war, telling family to "leave it in the past where it belongs."',
       facts: [
         ['GRO Birth Index', 'Jun Q 1920, Swansea · Vol 11a, Page 2587 · Mother: Newman'],
+        ['WWII Service', 'Served in Burma during WWII (aged 19–25 across 1939–45) · Next step: request official MOD / TNA WWII Service File via gov.uk'],
         ['1921 & 1939 Residences', '5 Miers St, St Thomas (1921) → 7 Llwyn Derw, Fforestfach, Swansea (1939)'],
         ['Siblings', 'Hilda (b. 1919), Jean (b. 1930), plus one closed 1939 Register sibling'],
         ['GRO Marriage', 'Dec Q 1946, Swansea · Vol 8b, Page 1577 (aged ~26)'],
         ['Spouse', 'Violet B. Skyrme (b. Q1 1922, Swansea)'],
         ['Parents', 'Bdr. Gordon Llewellyn Morton (1891–1967) & Marjorie Newman']
       ],
-      sources: ['GRO Birth Index Jun 1920 (11a/2587)', '1921 Census (5 Miers St, Swansea)', '1939 England & Wales Register (7 Llwyn Derw, Swansea)', 'GRO Marriage Index Dec 1946 (8b/1577)']
+      history: '<strong>Both Maternal Great-Grandfathers in Burma:</strong> Alongside Carol’s father <strong>L/Bdr. Gareth Davies ("Dats")</strong>, Jimmy Morton also served in the brutal Burma Campaign during WWII — and like thousands of veterans of the “Forgotten Army,” kept what he witnessed locked away, telling family simply to <em>“leave it in the past where it belongs.”</em>',
+      sources: ['GRO Birth Index Jun 1920 (11a/2587)', '1921 Census (5 Miers St, Swansea)', '1939 England & Wales Register (7 Llwyn Derw, Swansea)', 'GRO Marriage Index Dec 1946 (8b/1577)', 'Direct family confirmation (Jayne Morton — WWII Burma)']
     },
 
     violet: {
@@ -999,6 +1003,8 @@ window.FAMILY_DATA = {
     { ref: 'GRO 8b/1577', date: 'Dec Q 1946', type: 'GRO Marriage Index', personId: 'gordon_jimmy', detail: 'Gordon J. Morton & Violet B. Skyrme · Swansea', tier: 'strong' },
     { ref: 'GRO 8b/1020', date: 'Dec Q 1947', type: 'GRO Birth Index', personId: 'dayton', detail: 'MORTON, DAYTON S. · Swansea · Mother: Skyrme', tier: 'strong' },
     { ref: 'GRO 8B/1496', date: 'Dec Q 1967', type: 'GRO Marriage Index', personId: 'carol', detail: 'MORTON, DAYTON S ↔ DAVIES, JANET C ("Carol") · Swansea', tier: 'strong' },
+    { ref: 'GRO 8B/2652', date: 'Jun Q 1968', type: 'GRO Birth Index', personId: 'christian', detail: 'MORTON, CHRISTOPHER STUART · West Glamorgan · Mother: DAVIES', tier: 'strong' },
+    { ref: 'GRO 8B/686', date: 'Sep Q 1968', type: 'GRO Death Index', personId: 'christian', detail: 'MORTON, CHRISTOPHER S · West Glamorgan · Age: 0', tier: 'strong' },
     { ref: 'FS G84Y-V1H', date: '1884 – 1983', type: 'Census & Index Cluster', personId: 'fred', detail: 'Frederick Westron (1925–83) ← Arthur Alexander Westron & Annie Louisa Ledster (m. 1910)', tier: 'moderate' }
   ],
 
