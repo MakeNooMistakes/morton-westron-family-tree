@@ -1,809 +1,1281 @@
 /* ==========================================================================
-   Morton & Westron — Interactive Pedigree Engine & Archival Interface
+   THE FAMILY ARCHIVE — SEVEN GENERATIONS (1840–PRESENT)
+   Interactive Engine: Curtain, Living Climb-Up Tree, Bloodline Glow,
+   Brass Magnifying Loupe, Antique-Brass Migration Map & Bound Ledger
    ========================================================================== */
 
-(function () {
-  const DATA = window.FAMILY_DATA;
+(() => {
+  'use strict';
+
+  const DATA = window.FAMILY_DATA || window.TREE_DATA;
+  if (!DATA) return;
+
   const PEOPLE = DATA.people;
   const LAYOUT = DATA.layout;
+  const STORIES = DATA.stories || [];
+  const CITATIONS = DATA.citations || [];
+  const FRONTIER = DATA.frontier || [];
+  const MIGRATIONS = DATA.migrations || { places: [], routes: [] };
 
+  const ROMAN = { 1: 'I', 2: 'II', 3: 'III', 4: 'IV', 5: 'V', 6: 'VI', 7: 'VII' };
+  const GEN_ERA = {
+    1: { kicker: 'Generation I · Present', title: 'The Trunk — Today', hint: 'Scroll up to climb through seven generations · Click any name to inspect' },
+    2: { kicker: 'Generation II · Parents & Siblings', title: 'Swansea & Memory', hint: 'Jayne, Stuart, Claire & Christopher Stuart Morton (1968) · Andrew Westron' },
+    3: { kicker: 'Generation III · Postwar South Wales', title: 'Swansea & Pontardulais', hint: 'Dayton Stuart Morton & Janet Carol Davies · Andrew, Craig, Brian & Elaine · Fred & Betty Westron' },
+    4: { kicker: 'Generation IV · 1920 – 1995', title: 'Two Grandfathers in Burma', hint: 'Gordon James ("Jimmy") Morton & Violet Skyrme · L/Bdr. David Gareth Davies (#1131493) & Rosemary Isaac' },
+    5: { kicker: 'Generation V · 1882 – 1967', title: 'The Swansea Gunners & Pontardulais', hint: 'Bdr. Gordon Llewellyn Morton (1914) · Thomas Arthur Davies & Agnes Roberts · Arthur Isaac & Sarah Rees' },
+    6: { kicker: 'Generation VI · 1844 – 1922', title: 'Tinplate Valley & Railway Boom', hint: 'Henry Morton (1846 Polesworth) & Helen Virtue Key (Polwarth) · Edward Isaac (1844 Pembrey) & Sarah Roach' },
+    7: { kicker: 'Generation VII · 1840 Canopy', title: 'The Earliest Proven Roots', hint: 'Henry Morton & Sarah Atkins (m. Dec 1840, Burton upon Trent) · Key & Virtue of Polwarth, Berwickshire' }
+  };
+
+  /* ------------------------------------------------------------------------
+     APPLICATION STATE
+     ------------------------------------------------------------------------ */
   const state = {
-    view: 'tree',          // 'tree' | 'chronicle' | 'ledger'
-    filter: 'all',         // 'all' | 'maternal' | 'paternal' | 'verified'
-    rootsUp: true,         // true = Gen I at bottom, Gen VII canopy at top
-    selectedId: null,
-    hoveredId: null,
-    scale: 1,
+    view: 'cover',
+    theme: localStorage.getItem('archive-theme') || 'darkroom',
+    treeMode: 'climb',       // 'climb' | 'free'
+    activeGen: 1,            // 1..7 (Gen 1 at bottom trunk, climbing UP to Gen 7)
+    activeBranch: 'all',     // 'all' | 'morton' | 'davies' | 'paternal'
+    selectedPerson: null,
+    hoveredPerson: null,
+    scale: 0.72,
     tx: 0,
     ty: 0,
-    isPanning: false,
-    panStartX: 0,
-    panStartY: 0,
-    dragMoved: false
+    dragging: false,
+    dragStartX: 0,
+    dragStartY: 0,
+    stageStartX: 0,
+    stageStartY: 0,
+    wheelLockUntil: 0,
+    activeStoryIdx: 0,
+    storyPhotoMode: 'full',  // 'full' | 'closeup' | 'loupe'
+    activeMapPlace: 'pontardulais',
+    activeMapRegion: 'all',
+    ledgerCat: 'all',
+    ledgerQuery: ''
   };
 
-  /* ---------- DOM References ---------- */
+  const DAVIES_ISAAC_IDS = new Set([
+    'carol', 'andrew_davies', 'craig_davies', 'brian_davies', 'elaine_davies',
+    'gareth_davies', 'joan_isaac', 'thomas_arthur_davies', 'agnes_roberts',
+    'arthur_isaac', 'sarah_rees', 'edward_isaac', 'sarah_roach'
+  ]);
+  const MORTON_KEY_IDS = new Set([
+    'james', 'jayne', 'stuart', 'claire', 'christian', 'dayton',
+    'gordon_jimmy', 'violet', 'gordon_ll', 'marjorie', 'trevor_skyrme',
+    'gladys_tucker', 'henry_morton', 'helen_morton', 'henry_sarah', 'key_parents'
+  ]);
+  const PATERNAL_IDS = new Set([
+    'james', 'andrew', 'fred', 'betty', 'arthur', 'annie', 'cornwall_westron', 'ledster_parents'
+  ]);
+
+  /* ------------------------------------------------------------------------
+     DOM REFERENCES
+     ------------------------------------------------------------------------ */
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+
   const els = {
-    navBtns: document.querySelectorAll('.nav-btn'),
-    viewPanels: document.querySelectorAll('.view-panel'),
-    subbar: document.getElementById('tree-subbar'),
-    filterPills: document.querySelectorAll('.filter-pill'),
-    viewport: document.getElementById('tree-viewport'),
-    stage: document.getElementById('tree-stage'),
-    edgesSvg: document.getElementById('tree-edges'),
-    nodesLayer: document.getElementById('tree-nodes'),
-    zoomOut: document.getElementById('zoom-out'),
-    zoomIn: document.getElementById('zoom-in'),
-    zoomReadout: document.getElementById('zoom-readout'),
-    fitBtn: document.getElementById('fit-view'),
-    flipBtn: document.getElementById('flip-order'),
-    themeBtn: document.getElementById('theme-toggle'),
-    searchInput: document.getElementById('ancestor-search'),
-    searchDropdown: document.getElementById('search-dropdown'),
-    storiesStack: document.getElementById('stories-stack'),
-    chronicleList: document.getElementById('chronicle-list'),
-    ledgerBody: document.getElementById('ledger-body'),
-    frontierGrid: document.getElementById('frontier-grid'),
-    drawerBackdrop: document.getElementById('drawer-backdrop'),
-    drawer: document.getElementById('dossier-drawer'),
-    drawerClose: document.getElementById('dossier-close'),
-    drawerCrest: document.getElementById('dossier-crest'),
-    drawerGen: document.getElementById('dossier-gen'),
-    drawerName: document.getElementById('dossier-name'),
-    drawerAka: document.getElementById('dossier-aka'),
-    drawerBody: document.getElementById('dossier-body'),
-    lightbox: document.getElementById('archival-lightbox'),
-    lightboxImg: document.getElementById('lightbox-img'),
-    lightboxTitle: document.getElementById('lightbox-title'),
-    lightboxCredit: document.getElementById('lightbox-credit'),
-    lightboxClose: document.getElementById('lightbox-close')
+    curtain: $('#curtain'),
+    curtainYear: $('#curtain-year'),
+    masthead: $('#masthead'),
+    themeToggle: $('#theme-toggle'),
+    themeLabel: $('#theme-switch-label'),
+    viewport: $('#tree-viewport'),
+    stage: $('#tree-stage'),
+    edgesSvg: $('#tree-edges'),
+    nodesWrap: $('#tree-nodes'),
+    genRail: $('#gen-rail'),
+    eraKicker: $('#era-kicker'),
+    eraTitle: $('#era-title'),
+    eraHint: $('#era-hint'),
+    zoomReadout: $('#zoom-readout'),
+    modeClimb: $('#mode-climb'),
+    modeFree: $('#mode-free'),
+    folioDrawer: $('#folio-drawer'),
+    folioGenTag: $('#folio-gen-tag'),
+    folioBody: $('#folio-body'),
+    folioClose: $('#folio-close'),
+    storiesRail: $('#stories-rail'),
+    storyStage: $('#story-stage'),
+    storiesTimeline: $('#stories-timeline'),
+    migrationSvg: $('#migration-svg'),
+    mapDossier: $('#map-dossier'),
+    ledgerTable: $('#ledger-table'),
+    ledgerInput: $('#ledger-filter-input'),
+    frontierGrid: $('#frontier-grid'),
+    searchModal: $('#search-modal'),
+    spotlightInput: $('#spotlight-input'),
+    spotlightResults: $('#spotlight-results'),
+    lightbox: $('#lightbox'),
+    lightboxImg: $('#lightbox-img'),
+    lightboxTitle: $('#lightbox-title'),
+    lightboxCaption: $('#lightbox-caption')
   };
 
-  /* ---------- Helpers ---------- */
-  function getRowY(gen) {
-    const idx = state.rootsUp ? (7 - gen) : (gen - 1);
-    return LAYOUT.rowStart + idx * LAYOUT.rowGap;
+  /* ------------------------------------------------------------------------
+     UTILITIES
+     ------------------------------------------------------------------------ */
+  function esc(str) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
   }
 
-  function getStageHeight() {
-    return LAYOUT.rowStart + 6 * LAYOUT.rowGap + LAYOUT.cardH + 130;
+  function genToRowIndex(gen) {
+    // Roots Up: Gen 7 at top (row 0) ... Gen 1 at bottom trunk (row 6)
+    return 7 - gen;
   }
 
-  function getNodeRect(id) {
+  function personRect(id) {
     const p = PEOPLE[id];
     const pos = LAYOUT.positions[id];
+    if (!p || !pos) return null;
     const x = pos.x;
-    const y = getRowY(p.gen);
-    return {
-      x,
-      y,
-      w: LAYOUT.cardW,
-      h: LAYOUT.cardH,
-      cx: x + LAYOUT.cardW / 2,
-      cy: y + LAYOUT.cardH / 2,
-      top: y,
-      bottom: y + LAYOUT.cardH,
-      left: x,
-      right: x + LAYOUT.cardW
-    };
+    const y = LAYOUT.rowStart + genToRowIndex(p.gen) * LAYOUT.rowGap;
+    const w = LAYOUT.cardW;
+    const h = p.portrait ? LAYOUT.cardH + 14 : LAYOUT.cardH;
+    return { x, y, w, h, cx: x + w / 2, cy: y + h / 2, top: y, bottom: y + h };
   }
 
-  /* Collect entire direct bloodline (ancestors + descendants + spouse) for highlighting */
-  function getLineageSet(startId) {
+  function computeBloodline(startId) {
     const set = new Set();
     if (!startId || !PEOPLE[startId]) return set;
     set.add(startId);
 
-    const walkUp = (id) => {
-      const p = PEOPLE[id];
-      if (!p) return;
-      (p.parents || []).forEach(pid => {
-        if (!set.has(pid)) {
+    // Walk ancestors up
+    const upQ = [startId];
+    while (upQ.length) {
+      const cur = PEOPLE[upQ.shift()];
+      if (!cur) continue;
+      (cur.parents || []).forEach(pid => {
+        if (PEOPLE[pid] && !set.has(pid)) {
           set.add(pid);
-          walkUp(pid);
+          upQ.push(pid);
         }
       });
-    };
+    }
 
-    const walkDown = (id) => {
-      const p = PEOPLE[id];
-      if (!p) return;
-      (p.children || []).forEach(cid => {
-        if (!set.has(cid)) {
+    // Walk descendants down
+    const downQ = [startId];
+    while (downQ.length) {
+      const cur = PEOPLE[downQ.shift()];
+      if (!cur) continue;
+      (cur.children || []).forEach(cid => {
+        if (PEOPLE[cid] && !set.has(cid)) {
           set.add(cid);
-          walkDown(cid);
+          downQ.push(cid);
         }
       });
-    };
+    }
 
-    walkUp(startId);
-    walkDown(startId);
+    // Include direct spouse of selected node for marriage clarity
     const sp = PEOPLE[startId].spouse;
-    if (sp) set.add(sp);
+    if (sp && PEOPLE[sp]) set.add(sp);
     return set;
   }
 
-  function tierBadgeHTML(tier, label) {
-    const icon = tier === 'strong'
-      ? '<svg width="10" height="10" viewBox="0 0 16 16" fill="none"><path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-      : tier === 'moderate'
-        ? '<svg width="10" height="10" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="5" stroke="currentColor" stroke-width="2"/></svg>'
-        : '<svg width="10" height="10" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="5" stroke="currentColor" stroke-width="1.8" stroke-dasharray="2.5 2.5"/></svg>';
-    return `<span class="tier-tag tier-${tier}">${icon}${label}</span>`;
+  /* ------------------------------------------------------------------------
+     CURTAIN PRELOADER
+     ------------------------------------------------------------------------ */
+  function initCurtain() {
+    if (!els.curtain) return;
+    const milestones = [1840, 1844, 1875, 1914, 1945, 1967, 2026];
+    let step = 0;
+    let dismissed = false;
+
+    const dismiss = () => {
+      if (dismissed) return;
+      dismissed = true;
+      els.curtain.classList.add('is-done');
+      setTimeout(() => { els.curtain.style.display = 'none'; }, 950);
+    };
+
+    els.curtain.addEventListener('click', dismiss);
+
+    const tick = setInterval(() => {
+      step++;
+      if (step < milestones.length) {
+        els.curtainYear.textContent = milestones[step];
+      } else {
+        clearInterval(tick);
+        setTimeout(dismiss, 240);
+      }
+    }, 200);
   }
 
-  /* ---------- Render Tree Stage ---------- */
-  function renderTree() {
-    const stageH = getStageHeight();
-    els.stage.style.width = `${LAYOUT.width}px`;
-    els.stage.style.height = `${stageH}px`;
-    els.edgesSvg.setAttribute('width', LAYOUT.width);
-    els.edgesSvg.setAttribute('height', stageH);
-    els.edgesSvg.setAttribute('viewBox', `0 0 ${LAYOUT.width} ${stageH}`);
+  /* ------------------------------------------------------------------------
+     THEME MANAGEMENT (DARKROOM <-> LINEN)
+     ------------------------------------------------------------------------ */
+  function applyTheme(theme) {
+    state.theme = theme === 'linen' ? 'linen' : 'darkroom';
+    document.documentElement.setAttribute('data-theme', state.theme);
+    localStorage.setItem('archive-theme', state.theme);
+    if (els.themeLabel) {
+      els.themeLabel.textContent = state.theme === 'darkroom' ? 'Linen' : 'Darkroom';
+    }
+  }
 
-    // Clear layers
-    els.nodesLayer.innerHTML = '';
-    els.edgesSvg.innerHTML = '';
+  /* ------------------------------------------------------------------------
+     VIEW ROUTING
+     ------------------------------------------------------------------------ */
+  function setView(viewName, opts = {}) {
+    state.view = viewName;
+    $$('.view').forEach(v => v.classList.toggle('is-active', v.id === `view-${viewName}`));
+    $$('.mnav-link').forEach(b => b.classList.toggle('is-active', b.dataset.goView === viewName));
+    els.masthead.classList.toggle('is-over-hero', viewName === 'cover');
 
-    // 1. Generation Bands along left edge
-    DATA.generations.forEach(g => {
-      const y = getRowY(g.gen);
-      const band = document.createElement('div');
-      band.className = 'gen-band';
-      band.style.top = `${y + 18}px`;
-      band.innerHTML = `
-        <span class="gen-roman">${g.roman}</span>
-        <span class="gen-title">${g.title}</span>
-        <span class="gen-roman" style="opacity:0.75; letter-spacing:0.04em;">${g.era}</span>
-      `;
-      els.nodesLayer.appendChild(band);
-
-      const rule = document.createElement('div');
-      rule.className = 'gen-rule';
-      rule.style.top = `${y - 26}px`;
-      els.nodesLayer.appendChild(rule);
-    });
-
-    // 2. SVG Edges (Marriages + Parent-Child Bezier Curves)
-    const svgNS = 'http://www.w3.org/2000/svg';
-    const addPath = (d, classes, meta = {}) => {
-      const path = document.createElementNS(svgNS, 'path');
-      path.setAttribute('d', d);
-      path.setAttribute('class', `edge-path ${classes}`);
-      Object.entries(meta).forEach(([k, v]) => path.dataset[k] = v);
-      els.edgesSvg.appendChild(path);
-    };
-
-    const addCircle = (cx, cy, r, classes, meta = {}) => {
-      const c = document.createElementNS(svgNS, 'circle');
-      c.setAttribute('cx', cx);
-      c.setAttribute('cy', cy);
-      c.setAttribute('r', r);
-      c.setAttribute('class', classes);
-      Object.entries(meta).forEach(([k, v]) => c.dataset[k] = v);
-      els.edgesSvg.appendChild(c);
-    };
-
-    // Marriage Unions & Child Connections (supports single child or multi-sibling fan)
-    LAYOUT.marriages.forEach(([p1Id, p2Id, childIds]) => {
-      const children = Array.isArray(childIds) ? childIds : [childIds];
-      const r1 = getNodeRect(p1Id);
-      const r2 = getNodeRect(p2Id);
-
-      // Left & right partner order
-      const leftR = r1.cx < r2.cx ? r1 : r2;
-      const rightR = r1.cx < r2.cx ? r2 : r1;
-      const unionX = (leftR.right + rightR.left) / 2;
-      const unionY = leftR.cy;
-
-      const isPaternal = PEOPLE[p1Id].branch === 'paternal' && PEOPLE[p2Id].branch === 'paternal';
-      const branchEdgeClass = isPaternal ? 'is-paternal-edge' : '';
-
-      // Marriage horizontal bar
-      addPath(
-        `M ${leftR.right} ${unionY} L ${rightR.left} ${unionY}`,
-        `is-marriage ${branchEdgeClass}`,
-        { from: p1Id, to: p2Id, children: children.join(',') }
-      );
-
-      // Branch curve from union midpoint to each child
-      children.forEach(childId => {
-        const rc = getNodeRect(childId);
-        const startY = unionY;
-        const endX = rc.cx;
-        const endY = state.rootsUp ? rc.top : rc.bottom;
-        const midY = (startY + endY) / 2;
-
-        addPath(
-          `M ${unionX} ${startY} C ${unionX} ${midY}, ${endX} ${midY}, ${endX} ${endY}`,
-          `${branchEdgeClass}`,
-          { from: p1Id, from2: p2Id, to: childId }
-        );
+    if (viewName === 'tree') {
+      requestAnimationFrame(() => {
+        if (opts.personId) {
+          setTreeMode('free', { silent: true });
+          focusPerson(opts.personId, true);
+        } else if (opts.mode === 'free') {
+          setTreeMode('free');
+        } else if (opts.mode === 'climb') {
+          setTreeMode('climb', { gen: opts.gen || 1 });
+        } else {
+          // Default cleanly to current mode
+          if (state.treeMode === 'climb') focusGeneration(state.activeGen, true);
+          else fitTreeToViewport(true);
+        }
       });
+    }
+  }
 
-      // Union medallion dot
-      addCircle(unionX, unionY, 4.5, 'edge-union-dot', { from: p1Id, from2: p2Id, children: children.join(',') });
+  /* ------------------------------------------------------------------------
+     PEDIGREE TREE: RENDER NODES & ORGANIC GOLDEN-BRASS SVG BRANCHES
+     ------------------------------------------------------------------------ */
+  function buildTree() {
+    const totalH = LAYOUT.rowStart * 2 + 6 * LAYOUT.rowGap + LAYOUT.cardH + 100;
+    const totalW = LAYOUT.width;
+
+    els.stage.style.width = `${totalW}px`;
+    els.stage.style.height = `${totalH}px`;
+    els.edgesSvg.setAttribute('width', totalW);
+    els.edgesSvg.setAttribute('height', totalH);
+    els.edgesSvg.setAttribute('viewBox', `0 0 ${totalW} ${totalH}`);
+
+    // Build SVG defs (burnished brass glow filter) + filigree + organic Bezier branches
+    let svgHtml = `
+      <defs>
+        <filter id="brass-glow" x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation="3.2" result="blur"/>
+          <feMerge>
+            <feMergeNode in="blur"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+      </defs>
+    `;
+
+    // Subtle organic botanical canopy & root filigree lines (matches Darkroom mockup!)
+    const jRect = personRect('james');
+    if (jRect) {
+      const rx = jRect.cx;
+      const ry = jRect.bottom;
+      svgHtml += `
+        <path class="pedigree-filigree" d="M ${rx} ${ry} C ${rx} ${ry + 70}, ${rx - 140} ${ry + 105}, ${rx - 260} ${ry + 135}"/>
+        <path class="pedigree-filigree" d="M ${rx} ${ry} C ${rx} ${ry + 70}, ${rx + 160} ${ry + 105}, ${rx + 290} ${ry + 135}"/>
+        <path class="pedigree-filigree" d="M ${rx} ${ry} C ${rx - 20} ${ry + 55}, ${rx - 30} ${ry + 90}, ${rx - 65} ${ry + 140}"/>
+      `;
+    }
+    ['henry_sarah', 'key_parents', 'edward_isaac', 'sarah_roach'].forEach(topId => {
+      const r = personRect(topId);
+      if (!r) return;
+      svgHtml += `
+        <path class="pedigree-filigree" d="M ${r.cx} ${r.top} C ${r.cx} ${r.top - 42}, ${r.cx - 75} ${r.top - 58}, ${r.cx - 125} ${r.top - 82}"/>
+        <path class="pedigree-filigree" d="M ${r.cx} ${r.top} C ${r.cx} ${r.top - 42}, ${r.cx + 75} ${r.top - 58}, ${r.cx + 125} ${r.top - 82}"/>
+      `;
     });
 
-    // Single-Node Parent Links (Gen 7 couples / Earlier candidates)
-    LAYOUT.singleLinks.forEach(([parentId, childId, isSpec]) => {
-      const rp = getNodeRect(parentId);
-      const rc = getNodeRect(childId);
+    // Marriages & organic Bezier child stems
+    LAYOUT.marriages.forEach(([aId, bId, kids]) => {
+      const rA = personRect(aId);
+      const rB = personRect(bId);
+      if (!rA || !rB) return;
 
-      const startX = rp.cx;
-      const startY = state.rootsUp ? rp.bottom : rp.top;
-      const endX = rc.cx;
-      const endY = state.rootsUp ? rc.top : rc.bottom;
-      const midY = (startY + endY) / 2;
+      const left = rA.cx < rB.cx ? rA : rB;
+      const right = rA.cx < rB.cx ? rB : rA;
+      const unionX = (left.cx + right.cx) / 2;
+      const unionY = (left.cy + right.cy) / 2;
 
-      const branchClass = PEOPLE[parentId].branch === 'paternal'
-        ? 'is-paternal-edge'
-        : PEOPLE[parentId].branch === 'scottish'
-          ? 'is-scottish-edge'
-          : '';
+      // Horizontal marriage bridge
+      svgHtml += `<path class="pedigree-path edge-marriage" data-from="${aId}" data-to="${bId}" d="M ${left.x + left.w} ${unionY} L ${right.x} ${unionY}" />`;
+      svgHtml += `<circle class="union-knot" data-from="${aId}" data-to="${bId}" cx="${unionX}" cy="${unionY}" r="3.6" />`;
 
-      addPath(
-        `M ${startX} ${startY} C ${startX} ${midY}, ${endX} ${midY}, ${endX} ${endY}`,
-        `${branchClass} ${isSpec ? 'is-speculative' : ''}`,
-        { from: parentId, to: childId }
-      );
+      // Flowing S-curve branch from union down to each child
+      kids.forEach(cId => {
+        const rC = personRect(cId);
+        if (!rC) return;
+        const startY = unionY + 4;
+        const endY = rC.top - (PEOPLE[cId].portrait ? 34 : 2);
+        const midY = startY + (endY - startY) * 0.52;
+        const d = `M ${unionX} ${startY} C ${unionX} ${midY}, ${rC.cx} ${midY}, ${rC.cx} ${endY}`;
+        svgHtml += `<path class="pedigree-path edge-child" data-parent-a="${aId}" data-parent-b="${bId}" data-child="${cId}" d="${d}" />`;
+      });
     });
 
-    // 3. Ancestor Node Cards
+    // Single-parent / candidate links
+    LAYOUT.singleLinks.forEach(([pId, cId, isSpec]) => {
+      const rP = personRect(pId);
+      const rC = personRect(cId);
+      if (!rP || !rC) return;
+      const startY = rP.bottom;
+      const endY = rC.top - (PEOPLE[cId].portrait ? 34 : 2);
+      const midY = startY + (endY - startY) * 0.5;
+      const d = `M ${rP.cx} ${startY} C ${rP.cx} ${midY}, ${rC.cx} ${midY}, ${rC.cx} ${endY}`;
+      svgHtml += `<path class="pedigree-path edge-child ${isSpec ? 'is-dashed' : ''}" data-parent-a="${pId}" data-parent-b="${pId}" data-child="${cId}" d="${d}" />`;
+    });
+
+    els.edgesSvg.innerHTML = svgHtml;
+
+    // Build engraved museum bookplate nodes
+    const frag = document.createDocumentFragment();
     Object.values(PEOPLE).forEach(p => {
-      const rect = getNodeRect(p.id);
-      const card = document.createElement('button');
-      card.type = 'button';
-      card.className = 'node-card';
-      card.id = `node-${p.id}`;
-      card.dataset.id = p.id;
-      card.dataset.branch = p.branch;
-      card.dataset.tier = p.tier;
-      card.style.left = `${rect.x}px`;
-      card.style.top = `${rect.y}px`;
-      card.style.height = `${rect.h}px`;
+      const rect = personRect(p.id);
+      if (!rect) return;
 
-      card.innerHTML = `
-        <div class="node-head">
-          <span class="node-monogram">${p.monogram}</span>
-          ${tierBadgeHTML(p.tier, p.tierLabel)}
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `node-plate tier-${p.tier || 'strong'}${p.portrait ? ' has-portrait' : ''}`;
+      btn.dataset.id = p.id;
+      btn.dataset.gen = p.gen;
+      btn.style.left = `${rect.x}px`;
+      btn.style.top = `${rect.y}px`;
+
+      const portraitHtml = p.portrait
+        ? `<div class="node-medallion"><img src="${esc(p.portrait)}" alt="${esc(p.name)}" loading="lazy" /></div>`
+        : '';
+
+      btn.innerHTML = `
+        ${portraitHtml}
+        <div class="node-gen-mark">Gen ${ROMAN[p.gen]}</div>
+        <div class="node-name">${esc(p.name)}</div>
+        <div class="node-dates">${esc(p.dates)}</div>
+        <div class="node-place">${esc(p.place)}</div>
+      `;
+
+      btn.addEventListener('mouseenter', () => {
+        state.hoveredPerson = p.id;
+        updateTreeHighlights();
+      });
+      btn.addEventListener('mouseleave', () => {
+        if (state.hoveredPerson === p.id) {
+          state.hoveredPerson = null;
+          updateTreeHighlights();
+        }
+      });
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        openFolio(p.id);
+        focusPerson(p.id, true);
+      });
+
+      frag.appendChild(btn);
+    });
+
+    els.nodesWrap.innerHTML = '';
+    els.nodesWrap.appendChild(frag);
+  }
+
+  /* ------------------------------------------------------------------------
+     LIVE BLOODLINE ILLUMINATION & BRANCH SPOTLIGHT
+     ------------------------------------------------------------------------ */
+  function updateTreeHighlights() {
+    const focusId = state.hoveredPerson || state.selectedPerson;
+    const litSet = focusId ? computeBloodline(focusId) : null;
+
+    let branchSet = null;
+    if (state.activeBranch === 'morton') branchSet = MORTON_KEY_IDS;
+    else if (state.activeBranch === 'davies') branchSet = DAVIES_ISAAC_IDS;
+    else if (state.activeBranch === 'paternal') branchSet = PATERNAL_IDS;
+
+    $$('.node-plate', els.nodesWrap).forEach(el => {
+      const id = el.dataset.id;
+      const gen = Number(el.dataset.gen);
+      el.classList.toggle('is-selected', id === state.selectedPerson);
+      el.classList.toggle('is-gen-focus', state.treeMode === 'climb' && !litSet && gen === state.activeGen);
+
+      if (litSet) {
+        el.classList.toggle('is-lit', litSet.has(id));
+        el.classList.toggle('is-dimmed', !litSet.has(id));
+      } else if (branchSet) {
+        el.classList.toggle('is-lit', branchSet.has(id));
+        el.classList.toggle('is-dimmed', !branchSet.has(id));
+      } else {
+        el.classList.remove('is-lit', 'is-dimmed');
+      }
+    });
+
+    $$('.pedigree-path', els.edgesSvg).forEach(path => {
+      if (litSet) {
+        let isLit = false;
+        if (path.classList.contains('edge-marriage')) {
+          const a = path.dataset.from;
+          const b = path.dataset.to;
+          isLit = litSet.has(a) && litSet.has(b);
+        } else {
+          const a = path.dataset.parentA;
+          const b = path.dataset.parentB;
+          const c = path.dataset.child;
+          isLit = litSet.has(c) && (litSet.has(a) || litSet.has(b));
+        }
+        path.classList.toggle('is-lit', isLit);
+        path.classList.toggle('is-dimmed', !isLit);
+      } else if (branchSet) {
+        const a = path.dataset.from || path.dataset.parentA;
+        const b = path.dataset.to || path.dataset.parentB;
+        const c = path.dataset.child;
+        const inBranch = c
+          ? (branchSet.has(c) && (branchSet.has(a) || branchSet.has(b)))
+          : (branchSet.has(a) && branchSet.has(b));
+        path.classList.toggle('is-lit', inBranch);
+        path.classList.toggle('is-dimmed', !inBranch);
+      } else {
+        path.classList.remove('is-lit', 'is-dimmed');
+      }
+    });
+
+    $$('.union-knot', els.edgesSvg).forEach(knot => {
+      if (!litSet) {
+        knot.classList.remove('is-lit');
+      } else {
+        knot.classList.toggle('is-lit', litSet.has(knot.dataset.from) && litSet.has(knot.dataset.to));
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     CAMERA TRANSFORM, CLIMB-UP MODE & EXPLORE FREELY MODE
+     ------------------------------------------------------------------------ */
+  function applyStageTransform(glide = false) {
+    els.stage.classList.toggle('is-gliding', glide);
+    els.stage.style.transform = `translate3d(${state.tx}px, ${state.ty}px, 0) scale(${state.scale})`;
+    if (els.zoomReadout) {
+      els.zoomReadout.textContent = `${Math.round(state.scale * 100)}%`;
+    }
+  }
+
+  function updateEraBanner(gen) {
+    const info = GEN_ERA[gen] || GEN_ERA[1];
+    els.eraKicker.textContent = info.kicker;
+    els.eraTitle.textContent = info.title;
+    els.eraHint.textContent = state.treeMode === 'climb'
+      ? info.hint
+      : 'Drag to pan · Scroll to zoom · Hover any ancestor to illuminate their bloodline';
+
+    $$('.gen-rail-btn').forEach(b => {
+      b.classList.toggle('is-active', Number(b.dataset.gen) === gen);
+    });
+  }
+
+  function focusGeneration(gen, glide = true) {
+    state.activeGen = Math.max(1, Math.min(7, gen));
+    const vw = els.viewport.clientWidth || window.innerWidth;
+    const vh = els.viewport.clientHeight || (window.innerHeight - 64);
+    const folioOffset = els.folioDrawer.classList.contains('is-open') ? 210 : 0;
+
+    // Collect all visible people in this generation (respecting branch filter)
+    const members = Object.values(PEOPLE).filter(p => p.gen === state.activeGen);
+    if (!members.length) return;
+
+    let minX = Infinity, maxX = -Infinity, sumY = 0;
+    members.forEach(m => {
+      const r = personRect(m.id);
+      if (!r) return;
+      minX = Math.min(minX, r.x);
+      maxX = Math.max(maxX, r.x + r.w);
+      sumY += r.cy;
+    });
+
+    const spanW = Math.max(460, (maxX - minX) + 180);
+    const availW = Math.max(320, vw - folioOffset * 2 - 120);
+    const targetScale = Math.max(0.46, Math.min(0.96, availW / spanW));
+    const centerX = (minX + maxX) / 2;
+    const centerY = sumY / members.length;
+
+    state.scale = targetScale;
+    state.tx = (vw - folioOffset) / 2 - centerX * state.scale;
+    state.ty = vh * 0.52 - centerY * state.scale;
+
+    applyStageTransform(glide);
+    updateEraBanner(state.activeGen);
+    updateTreeHighlights();
+  }
+
+  function focusPerson(id, glide = true) {
+    const r = personRect(id);
+    if (!r) return;
+    const vw = els.viewport.clientWidth || window.innerWidth;
+    const vh = els.viewport.clientHeight || (window.innerHeight - 64);
+    const folioOffset = els.folioDrawer.classList.contains('is-open') ? 215 : 0;
+
+    state.activeGen = PEOPLE[id].gen;
+    state.scale = Math.max(state.scale, 0.86);
+    state.tx = (vw - folioOffset) / 2 - r.cx * state.scale;
+    state.ty = vh * 0.48 - r.cy * state.scale;
+
+    applyStageTransform(glide);
+    updateEraBanner(state.activeGen);
+    updateTreeHighlights();
+  }
+
+  function fitTreeToViewport(glide = true) {
+    const vw = els.viewport.clientWidth || window.innerWidth;
+    const vh = els.viewport.clientHeight || (window.innerHeight - 64);
+    const totalH = LAYOUT.rowStart * 2 + 6 * LAYOUT.rowGap + LAYOUT.cardH + 60;
+    const totalW = LAYOUT.width;
+
+    const sx = (vw - 100) / totalW;
+    const sy = (vh - 140) / totalH;
+    state.scale = Math.max(0.24, Math.min(0.85, Math.min(sx, sy)));
+    state.tx = (vw - totalW * state.scale) / 2;
+    state.ty = (vh - totalH * state.scale) / 2 + 12;
+
+    applyStageTransform(glide);
+    updateTreeHighlights();
+  }
+
+  function setTreeMode(mode, opts = {}) {
+    state.treeMode = mode;
+    els.modeClimb.classList.toggle('is-active', mode === 'climb');
+    els.modeFree.classList.toggle('is-active', mode === 'free');
+    if (opts.silent) return;
+
+    if (mode === 'climb') {
+      focusGeneration(opts.gen || state.activeGen || 1, true);
+    } else {
+      updateEraBanner(state.activeGen);
+      fitTreeToViewport(true);
+    }
+  }
+
+  function bindTreeInteractions() {
+    // Mouse & Pointer Pan
+    els.viewport.addEventListener('pointerdown', e => {
+      if (e.target.closest('.node-plate')) return;
+      state.dragging = true;
+      state.dragStartX = e.clientX;
+      state.dragStartY = e.clientY;
+      state.stageStartX = state.tx;
+      state.stageStartY = state.ty;
+      els.stage.classList.remove('is-gliding');
+      els.viewport.setPointerCapture(e.pointerId);
+    });
+
+    els.viewport.addEventListener('pointermove', e => {
+      if (!state.dragging) return;
+      state.tx = state.stageStartX + (e.clientX - state.dragStartX);
+      state.ty = state.stageStartY + (e.clientY - state.dragStartY);
+      applyStageTransform(false);
+    });
+
+    els.viewport.addEventListener('pointerup', () => { state.dragging = false; });
+    els.viewport.addEventListener('pointercancel', () => { state.dragging = false; });
+
+    // Click empty canvas closes Folio Drawer
+    els.viewport.addEventListener('click', e => {
+      if (!e.target.closest('.node-plate') && Math.hypot(e.clientX - state.dragStartX, e.clientY - state.dragStartY) < 6) {
+        closeFolio();
+      }
+    });
+
+    // Wheel: In CLIMB mode, scrolls smoothly UP/DOWN through generations! In FREE mode, zooms smoothly to cursor!
+    els.viewport.addEventListener('wheel', e => {
+      e.preventDefault();
+      if (state.treeMode === 'climb') {
+        const now = Date.now();
+        if (now < state.wheelLockUntil) return;
+        if (Math.abs(e.deltaY) < 12) return;
+        state.wheelLockUntil = now + 480;
+        // Scrolling down or up naturally climbs up the generations: deltaY > 0 climbs UP (Gen 1 -> Gen 7), deltaY < 0 descends back to Today
+        const dir = e.deltaY > 0 ? 1 : -1;
+        const nextGen = Math.max(1, Math.min(7, state.activeGen + dir));
+        if (nextGen !== state.activeGen) {
+          focusGeneration(nextGen, true);
+        }
+      } else {
+        const rect = els.viewport.getBoundingClientRect();
+        const mx = e.clientX - rect.left;
+        const my = e.clientY - rect.top;
+        const factor = e.deltaY < 0 ? 1.1 : 0.91;
+        const nextScale = Math.max(0.22, Math.min(1.65, state.scale * factor));
+        const ratio = nextScale / state.scale;
+        state.tx = mx - (mx - state.tx) * ratio;
+        state.ty = my - (my - state.ty) * ratio;
+        state.scale = nextScale;
+        applyStageTransform(false);
+      }
+    }, { passive: false });
+
+    // Generational Rail
+    $$('.gen-rail-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        focusGeneration(Number(btn.dataset.gen), true);
+      });
+    });
+
+    // Mode toggle buttons
+    els.modeClimb.addEventListener('click', () => setTreeMode('climb'));
+    els.modeFree.addEventListener('click', () => setTreeMode('free'));
+
+    // Branch spotlight buttons
+    $$('.branch-link').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.activeBranch = btn.dataset.branch;
+        $$('.branch-link').forEach(b => b.classList.toggle('is-active', b === btn));
+        updateTreeHighlights();
+        if (state.activeBranch === 'davies') focusPerson('gareth_davies', true);
+        else if (state.activeBranch === 'morton') focusPerson('gordon_ll', true);
+        else if (state.activeBranch === 'paternal') focusPerson('arthur', true);
+        else fitTreeToViewport(true);
+      });
+    });
+
+    // Zoom controls
+    $('#zoom-in').addEventListener('click', () => {
+      state.scale = Math.min(1.65, state.scale * 1.18);
+      applyStageTransform(true);
+    });
+    $('#zoom-out').addEventListener('click', () => {
+      state.scale = Math.max(0.22, state.scale * 0.84);
+      applyStageTransform(true);
+    });
+    $('#fit-all').addEventListener('click', () => {
+      setTreeMode('free', { silent: true });
+      fitTreeToViewport(true);
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     CURATORIAL FOLIO DRAWER
+     ------------------------------------------------------------------------ */
+  function openFolio(id) {
+    const p = PEOPLE[id];
+    if (!p) return;
+    state.selectedPerson = id;
+    els.folioGenTag.textContent = p.relationship || `Generation ${ROMAN[p.gen]}`;
+
+    let html = '';
+
+    // Primary photograph frame if media or portrait exists
+    const heroMedia = (p.media && p.media[0]) || (p.portrait ? { src: p.portrait, title: p.name, caption: '' } : null);
+    if (heroMedia) {
+      html += `
+        <figure class="folio-photo-frame" data-lb-src="${esc(heroMedia.src)}" data-lb-title="${esc(heroMedia.title || p.name)}" data-lb-cap="${esc(heroMedia.caption || '')}">
+          <img src="${esc(heroMedia.src)}" alt="${esc(heroMedia.title || p.name)}" />
+          ${heroMedia.caption ? `<figcaption class="folio-photo-cap">${esc(heroMedia.caption)}</figcaption>` : ''}
+        </figure>
+      `;
+    }
+
+    html += `<h2 class="folio-name">${esc(p.name)}</h2>`;
+    if (p.aka) html += `<div class="folio-aka">${esc(p.aka)}</div>`;
+    html += `<div class="folio-meta">${esc(p.dates)} · ${esc(p.place)}</div>`;
+    html += `<p class="folio-summary">${esc(p.summary)}</p>`;
+
+    // Clickable Family Connections (Parents, Spouse, Children)
+    const rels = [];
+    (p.parents || []).forEach(pid => { if (PEOPLE[pid]) rels.push({ role: 'Parent', p: PEOPLE[pid] }); });
+    if (p.spouse && PEOPLE[p.spouse]) rels.push({ role: 'Spouse', p: PEOPLE[p.spouse] });
+    (p.children || []).forEach(cid => { if (PEOPLE[cid]) rels.push({ role: 'Child', p: PEOPLE[cid] }); });
+
+    if (rels.length) {
+      html += `<div class="folio-section-label">Connected Lineage</div><div class="folio-rel-list">`;
+      rels.forEach(item => {
+        html += `<button type="button" class="folio-rel-btn" data-jump-person="${esc(item.p.id)}">${esc(item.role)}: ${esc(item.p.name)}</button>`;
+      });
+      html += `</div>`;
+    }
+
+    // Structured Archival Facts
+    if (p.facts && p.facts.length) {
+      html += `<div class="folio-section-label">Archival Record</div><ul class="folio-facts">`;
+      p.facts.forEach(([k, v]) => {
+        html += `<li><span class="fk">${esc(k)}</span><span class="fv">${esc(v)}</span></li>`;
+      });
+      html += `</ul>`;
+    }
+
+    // Additional archival plates
+    if (p.media && p.media.length > 1) {
+      html += `<div class="folio-section-label">Archival Plates (${p.media.length})</div><div class="folio-gallery-strip">`;
+      p.media.forEach(m => {
+        html += `
+          <button type="button" class="folio-thumb" data-lb-src="${esc(m.src)}" data-lb-title="${esc(m.title)}" data-lb-cap="${esc(m.caption || '')}">
+            <img src="${esc(m.src)}" alt="${esc(m.title)}" loading="lazy" />
+          </button>
+        `;
+      });
+      html += `</div>`;
+    }
+
+    if (p.history) {
+      html += `<div class="folio-history">${p.history}</div>`;
+    }
+
+    if (p.sources && p.sources.length) {
+      html += `<div class="folio-section-label">Primary Citations</div><ul class="folio-sources">`;
+      p.sources.forEach(s => { html += `<li>— ${esc(s)}</li>`; });
+      html += `</ul>`;
+    }
+
+    if (p.links && p.links.length) {
+      p.links.forEach(l => {
+        html += `<a class="folio-ext-link" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a> `;
+      });
+    }
+
+    els.folioBody.innerHTML = html;
+    els.folioBody.scrollTop = 0;
+    els.folioDrawer.classList.add('is-open');
+    els.folioDrawer.setAttribute('aria-hidden', 'false');
+    els.genRail.classList.add('is-shifted');
+
+    // Bind internal family jumps & photo lightbox triggers
+    $$('[data-jump-person]', els.folioBody).forEach(b => {
+      b.addEventListener('click', () => {
+        const targetId = b.dataset.jumpPerson;
+        openFolio(targetId);
+        focusPerson(targetId, true);
+      });
+    });
+    $$('[data-lb-src]', els.folioBody).forEach(el => {
+      el.addEventListener('click', () => openLightbox(el.dataset.lbSrc, el.dataset.lbTitle, el.dataset.lbCap));
+    });
+
+    updateTreeHighlights();
+  }
+
+  function closeFolio() {
+    state.selectedPerson = null;
+    els.folioDrawer.classList.remove('is-open');
+    els.folioDrawer.setAttribute('aria-hidden', 'true');
+    els.genRail.classList.remove('is-shifted');
+    updateTreeHighlights();
+  }
+
+  /* ------------------------------------------------------------------------
+     VIEW 2: DARKROOM DOCUMENTARY STORIES + BRASS MAGNIFYING LOUPE
+     ------------------------------------------------------------------------ */
+  const STORY_YEARS = ['1914', '1945', '1846', '1853', '1968'];
+
+  function renderStoriesShell() {
+    els.storiesRail.innerHTML = STORIES.map((st, idx) => `
+      <button type="button" class="chapter-btn ${idx === state.activeStoryIdx ? 'is-active' : ''}" data-story-idx="${idx}">
+        <span class="ch-num">Chapter ${ROMAN[idx + 1] || (idx + 1)} · ${STORY_YEARS[idx] || ''}</span>
+        <span class="ch-name">${esc(st.title.split(':')[0])}</span>
+      </button>
+    `).join('');
+
+    els.storiesTimeline.innerHTML = STORY_YEARS.map((yr, idx) => `
+      <button type="button" class="st-year-btn ${idx === state.activeStoryIdx ? 'is-active' : ''}" data-story-idx="${idx}">${yr}</button>
+    `).join('');
+
+    $$('[data-story-idx]', els.storiesRail).forEach(b => b.addEventListener('click', () => selectStory(Number(b.dataset.storyIdx))));
+    $$('[data-story-idx]', els.storiesTimeline).forEach(b => b.addEventListener('click', () => selectStory(Number(b.dataset.storyIdx))));
+
+    renderActiveStory();
+  }
+
+  function selectStory(idx) {
+    state.activeStoryIdx = idx;
+    state.storyPhotoMode = 'full';
+    renderStoriesShell();
+  }
+
+  function renderActiveStory() {
+    const st = STORIES[state.activeStoryIdx];
+    if (!st) return;
+
+    const isGunners = state.activeStoryIdx === 0;
+    const isBurma = state.activeStoryIdx === 1;
+
+    // Determine primary image & gallery
+    const gallery = [];
+    if (st.hero) gallery.push(st.hero);
+    if (st.gallery) st.gallery.forEach(g => gallery.push(g));
+
+    let mainImg = gallery[0] || null;
+    let burmaClipping = null;
+
+    if (isBurma && gallery.length >= 2) {
+      // Show dramatic Mandalay gunners full-bleed with authentic angled Pontardulais newspaper clipping overlapping!
+      mainImg = gallery[1];
+      burmaClipping = gallery[0];
+    }
+
+    const activeSrc = (isGunners && state.storyPhotoMode === 'closeup' && gallery[1])
+      ? gallery[1].src
+      : (mainImg ? mainImg.src : 'assets/hero-welsh-oak.jpg');
+    const activeTitle = (isGunners && state.storyPhotoMode === 'closeup' && gallery[1])
+      ? gallery[1].title
+      : (mainImg ? mainImg.title : st.title);
+    const activeCap = (isGunners && state.storyPhotoMode === 'closeup' && gallery[1])
+      ? gallery[1].caption
+      : (mainImg ? mainImg.caption : '');
+
+    const visualControls = isGunners
+      ? `
+        <div class="exhibit-controls">
+          <button type="button" class="ex-ctrl-btn ${state.storyPhotoMode === 'full' ? 'is-active' : ''}" data-pmode="full">Full Group Photo</button>
+          <span class="ex-ctrl-sep">|</span>
+          <button type="button" class="ex-ctrl-btn ${state.storyPhotoMode === 'closeup' ? 'is-active' : ''}" data-pmode="closeup">Spotlight Bdr. Gordon</button>
+          <span class="ex-ctrl-sep">|</span>
+          <button type="button" class="ex-ctrl-btn ${state.storyPhotoMode === 'loupe' ? 'is-active' : ''}" data-pmode="loupe">Brass Loupe</button>
+          <span class="ex-ctrl-sep">|</span>
+          <button type="button" class="ex-ctrl-btn" id="story-fullscreen">Inspect Fullscreen</button>
         </div>
-        <h3 class="node-name">${p.name}</h3>
-        <p class="node-dates">${p.dates}</p>
-        <div class="node-place">${p.place}</div>
-        <div class="node-footnote">
-          <span class="node-footnote-text">${p.footnote}</span>
-          <span class="node-arrow" aria-hidden="true">→</span>
+      `
+      : `
+        <div class="exhibit-controls">
+          <button type="button" class="ex-ctrl-btn" id="story-fullscreen">Inspect Plate Fullscreen</button>
         </div>
       `;
 
-      card.addEventListener('mouseenter', () => {
-        state.hoveredId = p.id;
-        applyVisualStates();
-      });
-      card.addEventListener('mouseleave', () => {
-        state.hoveredId = null;
-        applyVisualStates();
-      });
-      card.addEventListener('click', (e) => {
-        if (state.dragMoved) return;
-        e.stopPropagation();
-        openDossier(p.id);
-      });
+    const thumbsHtml = (!isGunners && gallery.length > 1)
+      ? `<div class="exhibit-thumbs">
+          ${gallery.map((g, i) => `
+            <button type="button" class="ex-thumb ${g.src === activeSrc ? 'is-active' : ''}" data-swap-src="${esc(g.src)}" data-swap-title="${esc(g.title)}" data-swap-cap="${esc(g.caption || '')}">
+              <img src="${esc(g.src)}" alt="${esc(g.title)}" loading="lazy" />
+            </button>
+          `).join('')}
+        </div>`
+      : '';
 
-      els.nodesLayer.appendChild(card);
+    const clippingInsetHtml = burmaClipping
+      ? `<div class="clipping-inset" data-lb-src="${esc(burmaClipping.src)}" data-lb-title="${esc(burmaClipping.title)}" data-lb-cap="${esc(burmaClipping.caption || '')}" title="Click to read original 1945 Pontardulais clipping">
+           <img src="${esc(burmaClipping.src)}" alt="Pontardulais Gunner's Story 1945 Clipping" />
+         </div>`
+      : '';
+
+    const peopleBtns = (st.people || []).filter(pid => PEOPLE[pid]).map(pid => `
+      <button type="button" class="story-tree-btn" data-trace-person="${esc(pid)}">Trace ${esc(PEOPLE[pid].name)} →</button>
+    `).join('');
+
+    els.storyStage.innerHTML = `
+      <div class="story-visual-col">
+        <div class="exhibit-frame">
+          <div class="exhibit-img-wrap" id="exhibit-img-wrap">
+            <img id="exhibit-main-img" class="exhibit-img" src="${esc(activeSrc)}" alt="${esc(activeTitle)}" />
+            <div id="brass-loupe" class="brass-loupe"></div>
+            ${isGunners && state.storyPhotoMode === 'loupe' ? '<div class="loupe-caption">Move cursor across the 1914 photograph to inspect · 5th Row, 2nd from Left: Bdr. G. L. Morton</div>' : ''}
+          </div>
+          ${clippingInsetHtml}
+        </div>
+        ${visualControls}
+        ${thumbsHtml}
+      </div>
+
+      <article class="story-text-col">
+        <div class="story-kicker">Chapter ${ROMAN[state.activeStoryIdx + 1] || (state.activeStoryIdx + 1)} · ${esc(st.kicker)}</div>
+        <h2 class="story-headline">${esc(st.title)}</h2>
+        <div class="story-prose">
+          ${(st.paragraphs || []).map(para => `<p>${esc(para)}</p>`).join('')}
+        </div>
+        <div class="story-cite-strip">${esc(st.tierLabel || 'Primary Archive')} · ${esc(activeTitle)}</div>
+        <div class="story-people-links">${peopleBtns}</div>
+      </article>
+    `;
+
+    // Wire photo mode buttons (1914 Swansea Gunners)
+    $$('[data-pmode]', els.storyStage).forEach(b => {
+      b.addEventListener('click', () => {
+        state.storyPhotoMode = b.dataset.pmode;
+        renderActiveStory();
+      });
     });
 
-    applyVisualStates();
+    // Wire fullscreen lightbox
+    const fsBtn = $('#story-fullscreen', els.storyStage);
+    const mainImgEl = $('#exhibit-main-img', els.storyStage);
+    if (fsBtn && mainImgEl) {
+      fsBtn.addEventListener('click', () => openLightbox(mainImgEl.src, mainImgEl.alt, activeCap));
+      mainImgEl.addEventListener('click', () => {
+        if (state.storyPhotoMode !== 'loupe') openLightbox(mainImgEl.src, mainImgEl.alt, activeCap);
+      });
+    }
+
+    // Wire clipping inset lightbox
+    $$('[data-lb-src]', els.storyStage).forEach(el => {
+      el.addEventListener('click', () => openLightbox(el.dataset.lbSrc, el.dataset.lbTitle, el.dataset.lbCap));
+    });
+
+    // Wire gallery thumbnail swaps (Burma / Polesworth)
+    $$('[data-swap-src]', els.storyStage).forEach(btn => {
+      btn.addEventListener('click', () => {
+        mainImgEl.src = btn.dataset.swapSrc;
+        mainImgEl.alt = btn.dataset.swapTitle;
+        $$('.ex-thumb', els.storyStage).forEach(t => t.classList.toggle('is-active', t === btn));
+      });
+    });
+
+    // Wire interactive Circular Burnished-Brass Magnifying Loupe!
+    if (isGunners && state.storyPhotoMode === 'loupe') {
+      const wrap = $('#exhibit-img-wrap', els.storyStage);
+      const loupe = $('#brass-loupe', els.storyStage);
+      const zoom = 2.6;
+
+      const moveLoupe = (clientX, clientY) => {
+        const rect = mainImgEl.getBoundingClientRect();
+        const wrapRect = wrap.getBoundingClientRect();
+        const x = clientX - rect.left;
+        const y = clientY - rect.top;
+        if (x < 0 || y < 0 || x > rect.width || y > rect.height) {
+          loupe.classList.remove('is-visible');
+          return;
+        }
+        loupe.style.left = `${clientX - wrapRect.left}px`;
+        loupe.style.top = `${clientY - wrapRect.top}px`;
+        loupe.style.backgroundImage = `url('${mainImgEl.src}')`;
+        loupe.style.backgroundSize = `${rect.width * zoom}px ${rect.height * zoom}px`;
+        loupe.style.backgroundPosition = `${-(x * zoom - 84)}px ${-(y * zoom - 84)}px`;
+        loupe.classList.add('is-visible');
+      };
+
+      wrap.addEventListener('pointermove', e => moveLoupe(e.clientX, e.clientY));
+      wrap.addEventListener('pointerleave', () => loupe.classList.remove('is-visible'));
+    }
+
+    // Wire "Trace on Pedigree Tree" buttons
+    $$('[data-trace-person]', els.storyStage).forEach(b => {
+      b.addEventListener('click', () => {
+        const pid = b.dataset.tracePerson;
+        setView('tree', { personId: pid });
+        openFolio(pid);
+      });
+    });
   }
 
-  /* ---------- Highlighting & Filtering ---------- */
-  function matchesFilter(p) {
-    if (state.filter === 'all') return true;
-    if (state.filter === 'maternal') return p.branch === 'maternal' || p.branch === 'scottish' || p.branch === 'self';
-    if (state.filter === 'paternal') return p.branch === 'paternal' || p.branch === 'self';
-    if (state.filter === 'verified') return p.tier === 'strong';
+  /* ------------------------------------------------------------------------
+     VIEW 3: INTERACTIVE ANTIQUE-BRASS MIGRATION MAP
+     ------------------------------------------------------------------------ */
+  function renderMigrationMap() {
+    const placesById = {};
+    MIGRATIONS.places.forEach(p => { placesById[p.id] = p; });
+
+    // Hand-crafted stylized archival coastlines of Great Britain, Ireland & Burma inset
+    const graticule = `
+      <g aria-hidden="true">
+        ${[160, 320, 480, 640, 800].map(x => `<line class="map-grid-line" x1="${x}" y1="0" x2="${x}" y2="640" />`).join('')}
+        ${[120, 240, 360, 480].map(y => `<line class="map-grid-line" x1="0" y1="${y}" x2="1000" y2="${y}" />`).join('')}
+      </g>
+    `;
+
+    const coastlines = `
+      <!-- Ireland -->
+      <path class="map-land" d="M 122 252 C 148 228, 198 225, 224 252 C 238 278, 232 332, 214 374 C 194 405, 148 424, 114 410 C 86 396, 84 345, 98 304 C 106 280, 110 264, 122 252 Z"/>
+      <!-- Great Britain (Scotland, England & Wales) -->
+      <path class="map-land" d="M 358 46 C 392 38, 434 52, 444 76 C 452 96, 436 122, 444 146 C 456 178, 446 208, 456 234 C 474 268, 514 304, 540 348 C 562 384, 598 402, 594 438 C 590 468, 558 486, 566 508 C 574 528, 524 544, 466 544 C 422 544, 382 554, 344 574 C 314 588, 286 588, 278 574 C 272 560, 304 532, 336 516 C 362 504, 396 494, 404 478 C 392 478, 366 484, 346 476 C 324 468, 306 462, 308 446 C 310 426, 334 414, 338 392 C 342 372, 326 356, 348 346 C 370 338, 386 346, 388 326 C 390 296, 362 276, 356 246 C 348 214, 332 186, 324 144 C 318 106, 334 60, 358 46 Z"/>
+      <!-- Burma / Irrawaddy Inset Cartouche -->
+      <g>
+        <path class="map-inset-box" d="M 656 24 L 976 24 L 976 340 L 656 340 C 656 220, 656 120, 656 24 Z" opacity="0.72"/>
+        <text x="676" y="50" font-family="JetBrains Mono, monospace" font-size="9.5" letter-spacing="2.4" fill="#C9A86A">WWII THEATRE INSET · BURMA (1944–1945)</text>
+        <!-- Stylized Burma & Irrawaddy River -->
+        <path class="map-land" d="M 762 72 C 804 68, 846 84, 876 126 C 900 162, 898 212, 872 250 C 848 286, 858 312, 844 334 L 826 334 C 824 298, 804 282, 784 288 C 760 294, 742 268, 738 228 C 734 186, 742 114, 762 72 Z"/>
+        <path d="M 818 92 C 824 142, 814 184, 816 224 C 818 258, 796 276, 788 296" fill="none" stroke="rgba(201,168,106,0.45)" stroke-width="1.2" stroke-dasharray="3 3"/>
+        <text x="830" y="168" font-family="Cormorant Garamond, serif" font-style="italic" font-size="12" fill="rgba(201,168,106,0.7)">Irrawaddy River</text>
+      </g>
+      <!-- Subtle Compass Rose -->
+      <g transform="translate(888, 540)" opacity="0.55">
+        <circle cx="0" cy="0" r="34" fill="none" stroke="#C9A86A" stroke-width="0.7"/>
+        <path d="M 0 -42 L 5 -6 L 0 -10 L -5 -6 Z" fill="#C9A86A"/>
+        <path d="M 0 42 L 4 6 L 0 10 L -4 6 Z" fill="none" stroke="#C9A86A" stroke-width="0.8"/>
+        <line x1="-40" y1="0" x2="40" y2="0" stroke="#C9A86A" stroke-width="0.6"/>
+        <text x="-4" y="-48" font-family="Cormorant Garamond, serif" font-size="12" fill="#C9A86A">N</text>
+      </g>
+    `;
+
+    // Animated golden-brass curved Bezier migration arcs
+    const arcsHtml = MIGRATIONS.routes.map(rt => {
+      const a = placesById[rt.from];
+      const b = placesById[rt.to];
+      if (!a || !b) return '';
+      const mx = (a.x + b.x) / 2;
+      const my = (a.y + b.y) / 2 - Math.min(115, Math.hypot(b.x - a.x, b.y - a.y) * 0.28);
+      const active = state.activeMapRegion === 'all' || state.activeMapRegion === rt.region;
+      const isSelected = state.activeMapPlace === rt.from || state.activeMapPlace === rt.to;
+      return `<path class="map-arc ${active ? '' : 'is-dimmed'} ${isSelected && active ? 'is-active' : ''}" d="M ${a.x} ${a.y} Q ${mx} ${my}, ${b.x} ${b.y}" />`;
+    }).join('');
+
+    // Clickable glowing brass city pins
+    const pinsHtml = MIGRATIONS.places.map(pl => {
+      const isSel = pl.id === state.activeMapPlace;
+      const dx = pl.id === 'pembrey' ? -14 : (pl.id === 'cornwall' ? -14 : 14);
+      const anchor = pl.id === 'pembrey' || pl.id === 'cornwall' ? 'end' : 'start';
+      const dy = pl.id === 'swansea' ? 16 : (pl.id === 'pontardulais' ? -10 : 4);
+      return `
+        <g class="map-pin ${isSel ? 'is-active' : ''}" data-place-id="${esc(pl.id)}">
+          <circle class="map-pin-halo" cx="${pl.x}" cy="${pl.y}" r="${isSel ? 18 : 11}" opacity="${isSel ? 0.65 : 0.35}" />
+          <circle class="map-pin-core" cx="${pl.x}" cy="${pl.y}" r="${isSel ? 6.5 : 4.5}" />
+          <text class="map-pin-label" x="${pl.x + dx}" y="${pl.y + dy}" text-anchor="${anchor}">${esc(pl.name.split(' (')[0])}</text>
+          <text class="map-pin-era" x="${pl.x + dx}" y="${pl.y + dy + 13}" text-anchor="${anchor}">${esc(pl.era)}</text>
+        </g>
+      `;
+    }).join('');
+
+    els.migrationSvg.innerHTML = graticule + coastlines + arcsHtml + pinsHtml;
+
+    $$('.map-pin', els.migrationSvg).forEach(pin => {
+      pin.addEventListener('click', () => {
+        state.activeMapPlace = pin.dataset.placeId;
+        renderMigrationMap();
+      });
+    });
+
+    renderMapDossier();
+  }
+
+  function renderMapDossier() {
+    const pl = MIGRATIONS.places.find(p => p.id === state.activeMapPlace) || MIGRATIONS.places[0];
+    if (!pl) return;
+
+    const peopleHtml = (pl.people || []).filter(id => PEOPLE[id]).map(id => {
+      const p = PEOPLE[id];
+      const avatar = p.portrait
+        ? `<img src="${esc(p.portrait)}" alt="${esc(p.name)}" />`
+        : esc(p.monogram || p.name.slice(0, 2));
+      return `
+        <button type="button" class="md-person-row" data-map-jump="${esc(p.id)}">
+          <div class="md-avatar">${avatar}</div>
+          <div>
+            <div class="md-pname">${esc(p.name)}</div>
+            <div class="md-pdates">${esc(p.dates)} · Gen ${ROMAN[p.gen]}</div>
+          </div>
+        </button>
+      `;
+    }).join('');
+
+    els.mapDossier.innerHTML = `
+      <div class="md-kicker">Location Dossier · ${esc(pl.kicker)}</div>
+      <h2 class="md-title">${esc(pl.name)}</h2>
+      <div class="md-era">${esc(pl.era)} · ${(pl.people || []).length} Linked Ancestors</div>
+      <p class="md-summary">${esc(pl.summary)}</p>
+      <div class="md-people-list">${peopleHtml}</div>
+      <button type="button" class="story-tree-btn" id="map-jump-tree">Jump to Pedigree Tree →</button>
+    `;
+
+    $$('[data-map-jump]', els.mapDossier).forEach(btn => {
+      btn.addEventListener('click', () => {
+        const pid = btn.dataset.mapJump;
+        setView('tree', { personId: pid });
+        openFolio(pid);
+      });
+    });
+
+    const jumpBtn = $('#map-jump-tree', els.mapDossier);
+    if (jumpBtn && pl.people && pl.people[0]) {
+      jumpBtn.addEventListener('click', () => {
+        const pid = pl.people[0];
+        setView('tree', { personId: pid });
+        openFolio(pid);
+      });
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     VIEW 4: BOUND ARCHIVAL LEDGER & RESEARCH FRONTIER
+     ------------------------------------------------------------------------ */
+  function citationMatchesCat(c, cat) {
+    if (cat === 'all') return true;
+    const t = `${c.ref} ${c.type}`.toLowerCase();
+    if (cat === 'gro') return t.includes('gro') || t.includes('bmd');
+    if (cat === 'military') return t.includes('tna') || t.includes('wo ') || t.includes('wwi') || t.includes('wwii') || t.includes('clipping') || t.includes('leader');
+    if (cat === 'census') return t.includes('census') || t.includes('freereg') || t.includes('parish') || t.includes('baptism') || t.includes('register');
     return true;
   }
 
-  function applyVisualStates() {
-    const activeId = state.hoveredId || state.selectedId;
-    const lineage = activeId ? getLineageSet(activeId) : null;
-
-    els.stage.classList.toggle('has-highlight', Boolean(activeId));
-
-    document.querySelectorAll('.node-card').forEach(card => {
-      const id = card.dataset.id;
-      const p = PEOPLE[id];
-      card.classList.toggle('is-selected', id === state.selectedId);
-      card.classList.toggle('is-highlighted', Boolean(lineage && lineage.has(id)));
-      card.classList.toggle('is-dimmed-filter', !matchesFilter(p));
+  function renderLedger() {
+    const q = state.ledgerQuery.trim().toLowerCase();
+    const filtered = CITATIONS.filter(c => {
+      if (!citationMatchesCat(c, state.ledgerCat)) return false;
+      if (!q) return true;
+      return `${c.ref} ${c.date} ${c.type} ${c.detail}`.toLowerCase().includes(q);
     });
 
-    els.edgesSvg.querySelectorAll('.edge-path, .edge-union-dot').forEach(el => {
-      const { from, from2, to, children } = el.dataset;
-      let lit = false;
-      if (lineage) {
-        if (children) {
-          const childList = children.split(',');
-          const anyChildLit = childList.some(cid => lineage.has(cid));
-          lit = anyChildLit && (lineage.has(from) || lineage.has(to || from2));
-        } else if (from2) {
-          lit = lineage.has(to) && (lineage.has(from) || lineage.has(from2));
-        } else {
-          lit = lineage.has(from) && lineage.has(to);
+    els.ledgerTable.innerHTML = filtered.length
+      ? filtered.map(c => `
+          <div class="ledger-row" data-ledger-person="${esc(c.personId || '')}">
+            <div class="lr-ref">${esc(c.ref)}</div>
+            <div class="lr-date">${esc(c.date)}</div>
+            <div class="lr-type">${esc(c.type)}</div>
+            <div class="lr-detail">${esc(c.detail)}</div>
+          </div>
+        `).join('')
+      : `<p style="padding: 28px 0; color: var(--ink-muted); font-family: var(--serif); font-style: italic; font-size: 19px;">No archival entries match your filter.</p>`;
+
+    $$('[data-ledger-person]', els.ledgerTable).forEach(row => {
+      row.addEventListener('click', () => {
+        const pid = row.dataset.ledgerPerson;
+        if (pid && PEOPLE[pid]) {
+          setView('tree', { personId: pid });
+          openFolio(pid);
         }
-      }
-      el.classList.toggle('is-highlighted', lit);
-    });
-  }
-
-  /* ---------- Pan & Zoom Controls ---------- */
-  function updateTransform(animate = false) {
-    els.stage.style.transition = animate ? 'transform 0.42s cubic-bezier(0.22, 1, 0.36, 1)' : 'none';
-    els.stage.style.transform = `translate3d(${state.tx}px, ${state.ty}px, 0) scale(${state.scale})`;
-    els.zoomReadout.textContent = `${Math.round(state.scale * 100)}%`;
-  }
-
-  function fitToView(animate = true) {
-    const vw = els.viewport.clientWidth || window.innerWidth;
-    const vh = els.viewport.clientHeight || (window.innerHeight - 120);
-    const stageH = getStageHeight();
-    const padX = vw < 768 ? 24 : 52;
-    const padY = 44;
-
-    const scaleX = (vw - padX * 2) / LAYOUT.width;
-    const scaleY = (vh - padY * 2) / stageH;
-    const targetScale = Math.max(0.22, Math.min(1.0, Math.min(scaleX, scaleY)));
-
-    state.scale = targetScale;
-    state.tx = (vw - LAYOUT.width * targetScale) / 2;
-    state.ty = Math.max(18, (vh - stageH * targetScale) / 2 - 12);
-    updateTransform(animate);
-  }
-
-  function centerOnNode(id, targetScale = 0.92) {
-    if (!PEOPLE[id]) return;
-    const vw = els.viewport.clientWidth || window.innerWidth;
-    const vh = els.viewport.clientHeight || (window.innerHeight - 120);
-    const r = getNodeRect(id);
-    const drawerOffset = vw > 960 ? 210 : 0;
-
-    state.scale = Math.max(state.scale, targetScale);
-    state.tx = (vw - drawerOffset) / 2 - r.cx * state.scale;
-    state.ty = vh / 2 - r.cy * state.scale;
-    updateTransform(true);
-  }
-
-  function zoomBy(delta, pivotX, pivotY) {
-    const vw = els.viewport.clientWidth;
-    const vh = els.viewport.clientHeight;
-    const px = pivotX ?? vw / 2;
-    const py = pivotY ?? vh / 2;
-
-    const oldScale = state.scale;
-    const newScale = Math.max(0.22, Math.min(1.65, oldScale * delta));
-    const ratio = newScale / oldScale;
-
-    state.tx = px - (px - state.tx) * ratio;
-    state.ty = py - (py - state.ty) * ratio;
-    state.scale = newScale;
-    updateTransform(false);
-  }
-
-  /* Pointer Panning */
-  els.viewport.addEventListener('pointerdown', (e) => {
-    if (e.target.closest('.canvas-hud')) return;
-    state.isPanning = true;
-    state.dragMoved = false;
-    state.panStartX = e.clientX - state.tx;
-    state.panStartY = e.clientY - state.ty;
-    els.viewport.classList.add('is-panning');
-  });
-
-  window.addEventListener('pointermove', (e) => {
-    if (!state.isPanning) return;
-    const nextTx = e.clientX - state.panStartX;
-    const nextTy = e.clientY - state.panStartY;
-    if (Math.hypot(nextTx - state.tx, nextTy - state.ty) > 4) {
-      state.dragMoved = true;
-    }
-    state.tx = nextTx;
-    state.ty = nextTy;
-    updateTransform(false);
-  });
-
-  window.addEventListener('pointerup', () => {
-    if (!state.isPanning) return;
-    state.isPanning = false;
-    els.viewport.classList.remove('is-panning');
-    setTimeout(() => { state.dragMoved = false; }, 30);
-  });
-
-  els.viewport.addEventListener('wheel', (e) => {
-    e.preventDefault();
-    const rect = els.viewport.getBoundingClientRect();
-    const factor = e.deltaY < 0 ? 1.09 : 0.92;
-    zoomBy(factor, e.clientX - rect.left, e.clientY - rect.top);
-  }, { passive: false });
-
-  els.viewport.addEventListener('dblclick', (e) => {
-    if (e.target.closest('.node-card')) return;
-    fitToView(true);
-  });
-
-  els.zoomIn.addEventListener('click', () => zoomBy(1.18));
-  els.zoomOut.addEventListener('click', () => zoomBy(0.84));
-  els.fitBtn.addEventListener('click', () => fitToView(true));
-  els.flipBtn.addEventListener('click', () => {
-    state.rootsUp = !state.rootsUp;
-    els.flipBtn.querySelector('span').textContent = state.rootsUp ? 'Roots Up ↑' : 'Top Down ↓';
-    renderTree();
-    fitToView(true);
-  });
-
-  /* ---------- Archival Dossier Drawer ---------- */
-  function openDossier(id, shouldCenter = false) {
-    const p = PEOPLE[id];
-    if (!p) return;
-
-    state.selectedId = id;
-    applyVisualStates();
-
-    els.drawerCrest.textContent = p.monogram;
-    els.drawerCrest.dataset.branch = p.branch;
-    els.drawerGen.textContent = p.relationship;
-    els.drawerName.textContent = p.name;
-    els.drawerAka.textContent = p.aka || '';
-    els.drawerAka.style.display = p.aka ? 'block' : 'none';
-
-    const relationChips = [];
-    (p.parents || []).forEach(pid => {
-      if (PEOPLE[pid]) relationChips.push({ role: 'Parent', person: PEOPLE[pid] });
-    });
-    if (p.spouse && PEOPLE[p.spouse]) {
-      relationChips.push({ role: 'Spouse', person: PEOPLE[p.spouse] });
-    }
-    (p.children || []).forEach(cid => {
-      if (PEOPLE[cid]) relationChips.push({ role: 'Child', person: PEOPLE[cid] });
-    });
-
-    els.drawerBody.innerHTML = `
-      <div class="dossier-meta-row">
-        ${tierBadgeHTML(p.tier, p.tierLabel)}
-        <span class="dossier-dates-pill">${p.dates}</span>
-        <span class="dossier-dates-pill">${p.place}</span>
-      </div>
-
-      <p class="dossier-summary">${p.summary}</p>
-
-      ${p.media && p.media.length ? `
-        <div>
-          <h4 class="dossier-section-title">Archival Clippings &amp; Photographs</h4>
-          <div class="dossier-media-list">
-            ${p.media.map(m => `
-              <figure class="media-figure ${m.clipping ? 'is-clipping' : ''}" data-lightbox-src="${m.src}" data-lightbox-title="${m.title.replace(/"/g, '&quot;')}" data-lightbox-caption="${m.caption.replace(/"/g, '&quot;')}">
-                <img src="${m.src}" alt="${m.title.replace(/"/g, '&quot;')}" loading="lazy" />
-                <figcaption class="media-caption">
-                  <span class="media-caption-title">${m.title}</span>
-                  <span class="media-caption-sub">${m.caption}</span>
-                </figcaption>
-              </figure>
-            `).join('')}
-          </div>
-        </div>
-      ` : ''}
-
-      ${p.history ? `<div class="dossier-history-box">${p.history}</div>` : ''}
-
-      <div>
-        <h4 class="dossier-section-title">Archival Record &amp; Vital Facts</h4>
-        <div class="dossier-facts">
-          ${p.facts.map(([k, v]) => `
-            <div class="fact-row">
-              <span class="fact-key">${k}</span>
-              <span class="fact-val">${v}</span>
-            </div>
-          `).join('')}
-        </div>
-      </div>
-
-      ${p.links && p.links.length ? `
-        <div>
-          <h4 class="dossier-section-title">External Archives &amp; Records</h4>
-          <div class="archive-links">
-            ${p.links.map(l => `
-              <a class="archive-link-btn" href="${l.url}" target="_blank" rel="noopener noreferrer">${l.label} ↗</a>
-            `).join('')}
-          </div>
-        </div>
-      ` : ''}
-
-      ${relationChips.length ? `
-        <div>
-          <h4 class="dossier-section-title">Direct Family Connections</h4>
-          <div class="relation-group">
-            ${relationChips.map(r => `
-              <button type="button" class="person-chip" data-jump="${r.person.id}">
-                <span style="opacity:0.65;">${r.role}:</span> ${r.person.name}
-              </button>
-            `).join('')}
-          </div>
-        </div>
-      ` : ''}
-
-      <div>
-        <h4 class="dossier-section-title">Primary Sources &amp; Citations</h4>
-        <ul class="dossier-sources">
-          ${p.sources.map(s => `<li>${s}</li>`).join('')}
-        </ul>
-      </div>
-    `;
-
-    els.drawerBody.querySelectorAll('[data-jump]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const targetId = btn.dataset.jump;
-        openDossier(targetId, true);
       });
     });
 
-    bindLightboxTriggers(els.drawerBody);
-
-    els.drawerBackdrop.classList.add('is-open');
-    els.drawer.classList.add('is-open');
-
-    if (shouldCenter && state.view === 'tree') {
-      centerOnNode(id);
-    }
+    els.frontierGrid.innerHTML = FRONTIER.map(f => `
+      <article class="frontier-card">
+        <div class="fc-num">${esc(f.num)}</div>
+        <h4 class="fc-title">${esc(f.title)}</h4>
+        <div class="fc-query">${esc(f.query)}</div>
+        <p class="fc-why">${esc(f.why)}</p>
+      </article>
+    `).join('');
   }
 
-  function closeDossier() {
-    state.selectedId = null;
-    applyVisualStates();
-    els.drawerBackdrop.classList.remove('is-open');
-    els.drawer.classList.remove('is-open');
+  /* ------------------------------------------------------------------------
+     SPOTLIGHT SEARCH OVERLAY & DARKROOM LIGHTBOX
+     ------------------------------------------------------------------------ */
+  function openSearch() {
+    els.searchModal.classList.add('is-open');
+    els.searchModal.setAttribute('aria-hidden', 'false');
+    els.spotlightInput.value = '';
+    renderSpotlightResults('');
+    setTimeout(() => els.spotlightInput.focus(), 40);
   }
 
-  els.drawerClose.addEventListener('click', closeDossier);
-  els.drawerBackdrop.addEventListener('click', closeDossier);
+  function closeSearch() {
+    els.searchModal.classList.remove('is-open');
+    els.searchModal.setAttribute('aria-hidden', 'true');
+  }
 
-  /* ---------- Full-Screen Archival Lightbox ---------- */
-  function openLightbox(src, title, credit) {
+  function renderSpotlightResults(q) {
+    const term = q.trim().toLowerCase();
+    const matches = Object.values(PEOPLE).filter(p => {
+      if (!term) return true;
+      const hay = `${p.name} ${p.aka || ''} ${p.place} ${p.dates} ${p.footnote || ''} ${p.summary || ''}`.toLowerCase();
+      return hay.includes(term);
+    }).slice(0, 14);
+
+    els.spotlightResults.innerHTML = matches.map(p => `
+      <button type="button" class="sr-item" data-sr-id="${esc(p.id)}">
+        <span class="sr-name">${esc(p.name)}</span>
+        <span class="sr-meta">Gen ${ROMAN[p.gen]} · ${esc(p.dates)}</span>
+      </button>
+    `).join('');
+
+    $$('[data-sr-id]', els.spotlightResults).forEach(b => {
+      b.addEventListener('click', () => {
+        const pid = b.dataset.srId;
+        closeSearch();
+        setView('tree', { personId: pid });
+        openFolio(pid);
+      });
+    });
+  }
+
+  function openLightbox(src, title, caption) {
     els.lightboxImg.src = src;
     els.lightboxImg.alt = title || '';
     els.lightboxTitle.textContent = title || '';
-    els.lightboxCredit.textContent = credit || '';
+    els.lightboxCaption.textContent = caption || '';
     els.lightbox.classList.add('is-open');
+    els.lightbox.setAttribute('aria-hidden', 'false');
   }
 
   function closeLightbox() {
     els.lightbox.classList.remove('is-open');
+    els.lightbox.setAttribute('aria-hidden', 'true');
   }
 
-  function bindLightboxTriggers(root) {
-    root.querySelectorAll('[data-lightbox-src]').forEach(el => {
-      el.addEventListener('click', () => {
-        openLightbox(el.dataset.lightboxSrc, el.dataset.lightboxTitle, el.dataset.lightboxCaption);
+  /* ------------------------------------------------------------------------
+     GLOBAL BINDINGS & BOOTSTRAP
+     ------------------------------------------------------------------------ */
+  function bindGlobal() {
+    // Nav & view links
+    $$('[data-go-view]').forEach(btn => {
+      btn.addEventListener('click', () => setView(btn.dataset.goView));
+    });
+
+    // Cover instant doors
+    $('#btn-climb-tree').addEventListener('click', () => setView('tree', { mode: 'climb', gen: 1 }));
+    $('#btn-explore-free').addEventListener('click', () => setView('tree', { mode: 'free' }));
+    $('#cover-scroll-cue').addEventListener('click', () => setView('tree', { mode: 'climb', gen: 1 }));
+
+    // Gentle scroll on Cover smoothly launches Climb Up the Tree!
+    $('#view-cover').addEventListener('wheel', e => {
+      if (e.deltaY > 24) {
+        setView('tree', { mode: 'climb', gen: 1 });
+      }
+    }, { passive: true });
+
+    // Theme toggle
+    els.themeToggle.addEventListener('click', () => {
+      applyTheme(state.theme === 'darkroom' ? 'linen' : 'darkroom');
+    });
+
+    // Folio close
+    els.folioClose.addEventListener('click', closeFolio);
+
+    // Map route filters
+    $$('.map-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.activeMapRegion = btn.dataset.region;
+        $$('.map-filter-btn').forEach(b => b.classList.toggle('is-active', b === btn));
+        renderMigrationMap();
       });
     });
-  }
 
-  els.lightboxClose.addEventListener('click', closeLightbox);
-  els.lightbox.addEventListener('click', (e) => {
-    if (e.target === els.lightbox) closeLightbox();
-  });
-
-  /* ---------- Render Stories & Clippings ---------- */
-  function renderStories() {
-    if (!els.storiesStack || !DATA.stories) return;
-    els.storiesStack.innerHTML = DATA.stories.map(st => `
-      <article class="story-article">
-        ${st.hero ? `
-          <div class="story-hero-media ${st.hero.clipping ? 'is-clipping' : ''}" data-lightbox-src="${st.hero.src}" data-lightbox-title="${st.hero.title.replace(/"/g, '&quot;')}" data-lightbox-caption="${st.hero.caption.replace(/"/g, '&quot;')}">
-            <img src="${st.hero.src}" alt="${st.hero.title.replace(/"/g, '&quot;')}" loading="lazy" />
-            <span class="story-zoom-badge">Click to inspect full resolution ⤢</span>
-          </div>
-        ` : ''}
-        <div class="story-content">
-          <div class="story-kicker-row">
-            <span class="story-kicker">${st.kicker}</span>
-            ${tierBadgeHTML(st.tier, st.tierLabel)}
-          </div>
-          <h3 class="story-title">${st.title}</h3>
-          ${st.paragraphs.map(para => `<p class="story-prose">${para}</p>`).join('')}
-
-          ${st.quote ? `
-            <blockquote class="newspaper-quote">
-              <div class="newspaper-quote-head">${st.quote.source}</div>
-              <p>${st.quote.text}</p>
-            </blockquote>
-          ` : ''}
-
-          ${st.gallery && st.gallery.length ? `
-            <div class="story-gallery">
-              ${st.gallery.map(g => `
-                <figure class="media-figure ${g.clipping ? 'is-clipping' : ''}" data-lightbox-src="${g.src}" data-lightbox-title="${g.title.replace(/"/g, '&quot;')}" data-lightbox-caption="${g.caption.replace(/"/g, '&quot;')}">
-                  <img src="${g.src}" alt="${g.title.replace(/"/g, '&quot;')}" loading="lazy" />
-                  <figcaption class="media-caption">
-                    <span class="media-caption-title">${g.title}</span>
-                    <span class="media-caption-sub">${g.caption}</span>
-                  </figcaption>
-                </figure>
-              `).join('')}
-            </div>
-          ` : ''}
-
-          <div class="story-footer">
-            <div class="chronicle-links">
-              ${(st.people || []).filter(id => PEOPLE[id]).map(id => `
-                <button type="button" class="person-chip" data-open="${id}">${PEOPLE[id].name} →</button>
-              `).join('')}
-            </div>
-            ${st.links && st.links.length ? `
-              <div class="archive-links">
-                ${st.links.map(l => `<a class="archive-link-btn" href="${l.url}" target="_blank" rel="noopener noreferrer">${l.label} ↗</a>`).join('')}
-              </div>
-            ` : ''}
-          </div>
-        </div>
-      </article>
-    `).join('');
-
-    els.storiesStack.querySelectorAll('[data-open]').forEach(btn => {
-      btn.addEventListener('click', () => openDossier(btn.dataset.open));
-    });
-    bindLightboxTriggers(els.storiesStack);
-  }
-
-  /* ---------- Render Chronicle & Archival Ledger ---------- */
-  function renderChronicle() {
-    els.chronicleList.innerHTML = DATA.chronicle.map(item => `
-      <article class="chronicle-entry" data-tier="${item.tier}">
-        <div class="chronicle-top">
-          <span class="chronicle-year">${item.year}</span>
-          ${tierBadgeHTML(item.tier, item.tier === 'strong' ? 'Verified Record' : item.tier === 'moderate' ? 'Moderate / Lead' : 'Candidate')}
-        </div>
-        <h2 class="chronicle-title">${item.title}</h2>
-        <p class="chronicle-desc">${item.desc}</p>
-        ${item.context ? `<div class="chronicle-context">${item.context}</div>` : ''}
-        <div class="chronicle-links">
-          ${item.people.filter(id => PEOPLE[id]).map(id => `
-            <button type="button" class="person-chip" data-open="${id}">${PEOPLE[id].name} →</button>
-          `).join('')}
-        </div>
-      </article>
-    `).join('');
-
-    els.chronicleList.querySelectorAll('[data-open]').forEach(btn => {
-      btn.addEventListener('click', () => openDossier(btn.dataset.open));
-    });
-  }
-
-  function renderLedger() {
-    els.ledgerBody.innerHTML = DATA.citations.map(c => `
-      <tr data-open="${c.personId}">
-        <td><span class="mono-code">${c.ref}</span></td>
-        <td style="white-space:nowrap;">${c.date}</td>
-        <td style="font-weight:500; color:var(--ink-primary);">${c.type}</td>
-        <td>${c.detail}</td>
-        <td>${tierBadgeHTML(c.tier, c.tier === 'strong' ? 'Verified' : 'Moderate')}</td>
-      </tr>
-    `).join('');
-
-    els.ledgerBody.querySelectorAll('[data-open]').forEach(row => {
-      row.addEventListener('click', () => openDossier(row.dataset.open));
-    });
-
-    els.frontierGrid.innerHTML = DATA.frontier.map(f => `
-      <div class="frontier-card">
-        <span class="frontier-num">${f.num}</span>
-        <h3 class="frontier-title">${f.title}</h3>
-        <div class="frontier-query">${f.query}</div>
-        <p class="frontier-why">${f.why}</p>
-      </div>
-    `).join('');
-  }
-
-  /* ---------- View Switching & Filters ---------- */
-  function switchView(view) {
-    state.view = view;
-    els.navBtns.forEach(b => b.classList.toggle('is-active', b.dataset.view === view));
-    els.viewPanels.forEach(p => p.classList.toggle('is-active', p.id === `view-${view}`));
-    els.subbar.style.display = view === 'tree' ? 'block' : 'none';
-    if (view === 'tree') {
-      requestAnimationFrame(() => fitToView(false));
-    }
-  }
-
-  els.navBtns.forEach(btn => {
-    btn.addEventListener('click', () => switchView(btn.dataset.view));
-  });
-
-  els.filterPills.forEach(pill => {
-    pill.addEventListener('click', () => {
-      state.filter = pill.dataset.filter;
-      els.filterPills.forEach(p => p.classList.toggle('is-active', p === pill));
-      applyVisualStates();
-    });
-  });
-
-  /* ---------- Search (⌘K / Instant) ---------- */
-  function runSearch(query) {
-    const q = query.trim().toLowerCase();
-    if (!q) {
-      els.searchDropdown.classList.remove('is-open');
-      return;
-    }
-    const matches = Object.values(PEOPLE).filter(p => {
-      const hay = `${p.name} ${p.aka || ''} ${p.place} ${p.dates} ${p.footnote} ${p.summary}`.toLowerCase();
-      return hay.includes(q);
-    });
-
-    if (!matches.length) {
-      els.searchDropdown.innerHTML = `<div style="padding:12px; font-size:0.8rem; color:var(--ink-muted);">No matching ancestor or record found.</div>`;
-    } else {
-      els.searchDropdown.innerHTML = matches.map(p => `
-        <button type="button" class="search-item" data-pick="${p.id}">
-          <span class="search-item-name">${p.name}</span>
-          <span class="search-item-meta">${p.relationship} · ${p.place}</span>
-        </button>
-      `).join('');
-
-      els.searchDropdown.querySelectorAll('[data-pick]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const id = btn.dataset.pick;
-          els.searchDropdown.classList.remove('is-open');
-          els.searchInput.value = '';
-          if (state.view !== 'tree') switchView('tree');
-          openDossier(id, true);
-        });
+    // Ledger filters
+    $$('.ledger-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.ledgerCat = btn.dataset.cat;
+        $$('.ledger-tab').forEach(b => b.classList.toggle('is-active', b === btn));
+        renderLedger();
       });
-    }
-    els.searchDropdown.classList.add('is-open');
+    });
+    els.ledgerInput.addEventListener('input', e => {
+      state.ledgerQuery = e.target.value;
+      renderLedger();
+    });
+
+    // Search & Lightbox
+    $('#open-search').addEventListener('click', openSearch);
+    $('#search-backdrop').addEventListener('click', closeSearch);
+    $('#search-close').addEventListener('click', closeSearch);
+    els.spotlightInput.addEventListener('input', e => renderSpotlightResults(e.target.value));
+
+    $('#lightbox-close').addEventListener('click', closeLightbox);
+    els.lightbox.addEventListener('click', e => { if (e.target === els.lightbox) closeLightbox(); });
+
+    // Keyboard shortcuts
+    window.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        closeLightbox();
+        closeSearch();
+        closeFolio();
+      } else if ((e.key === '/' || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k')) && document.activeElement.tagName !== 'INPUT') {
+        e.preventDefault();
+        openSearch();
+      } else if (state.view === 'tree' && state.treeMode === 'climb' && !els.searchModal.classList.contains('is-open')) {
+        if (e.key === 'ArrowUp') { e.preventDefault(); focusGeneration(state.activeGen + 1, true); }
+        if (e.key === 'ArrowDown') { e.preventDefault(); focusGeneration(state.activeGen - 1, true); }
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      if (state.view === 'tree') {
+        if (state.treeMode === 'climb') focusGeneration(state.activeGen, false);
+        else fitTreeToViewport(false);
+      }
+    });
   }
 
-  els.searchInput.addEventListener('input', (e) => runSearch(e.target.value));
-  document.addEventListener('click', (e) => {
-    if (!e.target.closest('.search-wrap')) {
-      els.searchDropdown.classList.remove('is-open');
-    }
-  });
-
-  document.addEventListener('keydown', (e) => {
-    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-      e.preventDefault();
-      els.searchInput.focus();
-    } else if (e.key === 'Escape') {
-      closeLightbox();
-      closeDossier();
-      els.searchDropdown.classList.remove('is-open');
-    }
-  });
-
-  /* ---------- Theme Toggle (Paper vs Library Dark) ---------- */
-  function applyTheme(theme) {
-    document.documentElement.dataset.theme = theme;
-    localStorage.setItem('mw-tree-theme', theme);
-    els.themeBtn.querySelector('span').textContent = theme === 'dark' ? 'Paper' : 'Library';
+  function boot() {
+    applyTheme(state.theme);
+    initCurtain();
+    buildTree();
+    bindTreeInteractions();
+    renderStoriesShell();
+    renderMigrationMap();
+    renderLedger();
+    bindGlobal();
   }
 
-  const savedTheme = localStorage.getItem('mw-tree-theme') || 'light';
-  applyTheme(savedTheme);
-
-  els.themeBtn.addEventListener('click', () => {
-    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-    applyTheme(next);
-  });
-
-  /* ---------- Init ---------- */
-  const hudCit = document.getElementById('hud-citations-count');
-  if (hudCit && DATA.citations) hudCit.textContent = String(DATA.citations.length);
-  renderTree();
-  renderStories();
-  renderChronicle();
-  renderLedger();
-  window.addEventListener('resize', () => {
-    if (state.view === 'tree') fitToView(false);
-  });
-  requestAnimationFrame(() => fitToView(false));
+  boot();
 })();

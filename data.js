@@ -256,18 +256,66 @@ window.FAMILY_DATA = {
       parents: ['gareth_davies', 'joan_isaac'],
       spouse: 'dayton',
       children: ['jayne', 'stuart', 'claire', 'christian'],
-      summary: 'Born Janet Carol Davies in West Glamorgan in Q1 1949 (GRO 8b/1072, Mother: Isaac), daughter of WWII Burma Campaign gunner L/Bdr. David Gareth ("Gareth" / "Dats") Davies and Joan Rosemary Isaac of Pontardulais. Married Dayton Stuart Morton in Swansea in Q4 1967 (GRO 8B/1496) aged 18.',
+      summary: 'Born Janet Carol Davies in West Glamorgan in Q1 1949 (GRO 8b/1072, Mother: Isaac), daughter of WWII Burma Campaign gunner L/Bdr. David Gareth ("Gareth" / "Dats") Davies and Joan Rosemary ("Rosemary") Isaac of Pontardulais. Married Dayton Stuart Morton in Swansea in Q4 1967 (GRO 8B/1496) aged 18.',
       facts: [
         ['GRO Birth Index', 'Mar Q 1949, West Glamorgan · Vol 8b, Page 1072 — DAVIES, JANET C · Mother: ISAAC'],
         ['GRO Marriage Index', 'Dec Q 1967, Swansea · Vol 8B, Page 1496 — DAVIES, JANET C ↔ MORTON, DAYTON S (aged 18)'],
         ['Death', 'Predeceased husband Dayton Stuart Morton prior to 1 January 2024 ("the late Carol")'],
-        ['Parents', 'L/Bdr. David Gareth ("Gareth" / "Dats") Davies (1922–1995) & Joan Rosemary Isaac (1924–1984)'],
+        ['Parents', 'L/Bdr. David Gareth ("Gareth" / "Dats") Davies (1922–1995) & Joan Rosemary ("Rosemary") Isaac (1924–1984)'],
         ['Grandparents', 'Thomas Arthur Davies & Agnes Roberts (15 Glynhir Rd, Pontardulais) · Arthur Isaac & Sarah J. Rees (Pontardulais)'],
         ['Spouse', 'Dayton Stuart Morton (1947–2024)'],
-        ['Siblings', 'Brian Davies, Elaine Davies, and Rosemary Davies'],
+        ['Siblings', 'Andrew Davies, Craig Davies, Brian Davies, and Elaine Davies'],
         ['Children', 'Christopher Stuart Morton (Q2–Q3 1968), Jayne, Stuart, and Claire Morton']
       ],
       sources: ['FreeBMD / GRO Birth Index Mar 1949 (W.Glamorgan 8b/1072, mmn ISAAC)', 'GRO Marriage Index Dec 1967 (Swansea 8B/1496)', 'Dayton Stuart Morton notice (20 Jan 2024)', 'Family newspaper archive (June 1945 Pontardulais clipping)', 'Direct family confirmation (James & Jayne Morton)']
+    },
+
+    andrew_davies: {
+      id: 'andrew_davies',
+      gen: 3,
+      monogram: 'AD',
+      relationship: 'Generation III · Maternal Great-Uncle',
+      name: 'Andrew Davies',
+      dates: 'Living',
+      place: 'Pontardulais / Swansea, Wales',
+      footnote: 'Brother of Carol, Craig, Brian & Elaine',
+      branch: 'maternal',
+      tier: 'strong',
+      tierLabel: 'Family Confirmed',
+      parents: ['gareth_davies', 'joan_isaac'],
+      spouse: null,
+      children: [],
+      summary: 'Son of WWII Burma veteran L/Bdr. David Gareth ("Gareth" / "Dats") Davies and Joan Rosemary ("Rosemary") Isaac, and brother of Janet Carol ("Carol"), Craig, Brian, and Elaine Davies.',
+      facts: [
+        ['Status', 'Living / Private (exact birth date & address withheld under Privacy Mode)'],
+        ['Parents', 'L/Bdr. David Gareth Davies (1922–1995) & Joan Rosemary ("Rosemary") Isaac (1924–1984)'],
+        ['Siblings', 'Janet Carol ("Carol") Davies (1949–bef. 2024), Craig Davies, Brian Davies, Elaine Davies']
+      ],
+      sources: ['Direct family confirmation (James & Jayne Morton)']
+    },
+
+    craig_davies: {
+      id: 'craig_davies',
+      gen: 3,
+      monogram: 'CD',
+      relationship: 'Generation III · Maternal Great-Uncle',
+      name: 'Craig Davies',
+      dates: 'Living',
+      place: 'Pontardulais / Swansea, Wales',
+      footnote: 'Brother of Carol, Andrew, Brian & Elaine',
+      branch: 'maternal',
+      tier: 'strong',
+      tierLabel: 'Family Confirmed',
+      parents: ['gareth_davies', 'joan_isaac'],
+      spouse: null,
+      children: [],
+      summary: 'Son of WWII Burma veteran L/Bdr. David Gareth ("Gareth" / "Dats") Davies and Joan Rosemary ("Rosemary") Isaac, and brother of Janet Carol ("Carol"), Andrew, Brian, and Elaine Davies.',
+      facts: [
+        ['Status', 'Living / Private (exact birth date & address withheld under Privacy Mode)'],
+        ['Parents', 'L/Bdr. David Gareth Davies (1922–1995) & Joan Rosemary ("Rosemary") Isaac (1924–1984)'],
+        ['Siblings', 'Janet Carol ("Carol") Davies (1949–bef. 2024), Andrew Davies, Brian Davies, Elaine Davies']
+      ],
+      sources: ['Direct family confirmation (James & Jayne Morton)']
     },
 
     brian_davies: {
@@ -278,18 +326,18 @@ window.FAMILY_DATA = {
       name: 'Brian Davies',
       dates: 'Living',
       place: 'Pontardulais / Swansea, Wales',
-      footnote: 'Brother of Carol, Elaine & Rosemary',
+      footnote: 'Brother of Carol, Andrew, Craig & Elaine',
       branch: 'maternal',
       tier: 'strong',
       tierLabel: 'Family Confirmed',
       parents: ['gareth_davies', 'joan_isaac'],
       spouse: null,
       children: [],
-      summary: 'Son of WWII Burma veteran L/Bdr. David Gareth ("Gareth" / "Dats") Davies and Joan Rosemary Isaac, and brother of Janet Carol ("Carol"), Elaine, and Rosemary Davies.',
+      summary: 'Son of WWII Burma veteran L/Bdr. David Gareth ("Gareth" / "Dats") Davies and Joan Rosemary ("Rosemary") Isaac, and brother of Janet Carol ("Carol"), Andrew, Craig, and Elaine Davies.',
       facts: [
         ['Status', 'Living / Private (exact birth date & address withheld under Privacy Mode)'],
-        ['Parents', 'L/Bdr. David Gareth Davies (1922–1995) & Joan Rosemary Isaac (1924–1984)'],
-        ['Siblings', 'Janet Carol ("Carol") Davies (1949–bef. 2024), Elaine Davies, Rosemary Davies']
+        ['Parents', 'L/Bdr. David Gareth Davies (1922–1995) & Joan Rosemary ("Rosemary") Isaac (1924–1984)'],
+        ['Siblings', 'Janet Carol ("Carol") Davies (1949–bef. 2024), Andrew Davies, Craig Davies, Elaine Davies']
       ],
       sources: ['Direct family confirmation (James & Jayne Morton)']
     },
@@ -302,42 +350,18 @@ window.FAMILY_DATA = {
       name: 'Elaine Davies',
       dates: 'Living',
       place: 'Pontardulais / Swansea, Wales',
-      footnote: 'Sister of Carol, Brian & Rosemary',
+      footnote: 'Sister of Carol, Andrew, Craig & Brian',
       branch: 'maternal',
       tier: 'strong',
       tierLabel: 'Family Confirmed',
       parents: ['gareth_davies', 'joan_isaac'],
       spouse: null,
       children: [],
-      summary: 'Daughter of WWII Burma veteran L/Bdr. David Gareth ("Gareth" / "Dats") Davies and Joan Rosemary Isaac, and sister of Janet Carol ("Carol"), Brian, and Rosemary Davies.',
+      summary: 'Daughter of WWII Burma veteran L/Bdr. David Gareth ("Gareth" / "Dats") Davies and Joan Rosemary ("Rosemary") Isaac, and sister of Janet Carol ("Carol"), Andrew, Craig, and Brian Davies.',
       facts: [
         ['Status', 'Living / Private (exact birth date & address withheld under Privacy Mode)'],
-        ['Parents', 'L/Bdr. David Gareth Davies (1922–1995) & Joan Rosemary Isaac (1924–1984)'],
-        ['Siblings', 'Janet Carol ("Carol") Davies (1949–bef. 2024), Brian Davies, Rosemary Davies']
-      ],
-      sources: ['Direct family confirmation (James & Jayne Morton)']
-    },
-
-    rosemary_davies: {
-      id: 'rosemary_davies',
-      gen: 3,
-      monogram: 'RD',
-      relationship: 'Generation III · Maternal Great-Aunt',
-      name: 'Rosemary Davies',
-      dates: 'Living',
-      place: 'Pontardulais / Swansea, Wales',
-      footnote: 'Sister of Carol, Brian & Elaine',
-      branch: 'maternal',
-      tier: 'strong',
-      tierLabel: 'Family Confirmed',
-      parents: ['gareth_davies', 'joan_isaac'],
-      spouse: null,
-      children: [],
-      summary: 'Daughter of WWII Burma veteran L/Bdr. David Gareth ("Gareth" / "Dats") Davies and Joan Rosemary Isaac — echoing her mother Joan Rosemary’s middle name — and sister of Janet Carol ("Carol"), Brian, and Elaine Davies.',
-      facts: [
-        ['Status', 'Living / Private (exact birth date & address withheld under Privacy Mode)'],
-        ['Parents', 'L/Bdr. David Gareth Davies (1922–1995) & Joan Rosemary Isaac (1924–1984)'],
-        ['Siblings', 'Janet Carol ("Carol") Davies (1949–bef. 2024), Brian Davies, Elaine Davies']
+        ['Parents', 'L/Bdr. David Gareth Davies (1922–1995) & Joan Rosemary ("Rosemary") Isaac (1924–1984)'],
+        ['Siblings', 'Janet Carol ("Carol") Davies (1949–bef. 2024), Andrew Davies, Craig Davies, Brian Davies']
       ],
       sources: ['Direct family confirmation (James & Jayne Morton)']
     },
@@ -464,16 +488,17 @@ window.FAMILY_DATA = {
       tierLabel: 'Verified · WWII',
       parents: ['thomas_arthur_davies', 'agnes_roberts'],
       spouse: 'joan_isaac',
-      children: ['carol', 'brian_davies', 'elaine_davies', 'rosemary_davies'],
-      summary: 'Born 20 May 1922 in Pontardulais (Swansea RD, GRO 11a/1960, Mother: Roberts) to Thomas Arthur Davies and Agnes Roberts of 15 Glynhir Road. Served as Royal Artillery Lance-Bombardier (#1131493, TNA WO 428/207887) in General Slim’s 14th Army ("Forgotten Army") in Burma — crossing the Irrawaddy River by night in January 1945 on the drive to Mandalay — before marrying Joan Rosemary Isaac in Q4 1946.',
+      children: ['carol', 'andrew_davies', 'craig_davies', 'brian_davies', 'elaine_davies'],
+      portrait: 'assets/iwm-se3261-19th-div-gunners-mandalay-1945.jpg',
+      summary: 'Born 20 May 1922 in Pontardulais (Swansea RD, GRO 11a/1960, Mother: Roberts) to Thomas Arthur Davies and Agnes Roberts of 15 Glynhir Road. Served as Royal Artillery Lance-Bombardier (#1131493, TNA WO 428/207887) in General Slim’s 14th Army ("Forgotten Army") in Burma — crossing the Irrawaddy River by night in January 1945 on the drive to Mandalay — before marrying Joan Rosemary ("Rosemary") Isaac in Q4 1946.',
       facts: [
         ['Exact Birth', '20 May 1922, Pontardulais (GRO Sep Q 1922, Swansea · Vol 11a, Page 1960 · DAVIES, DAVID G · Mother: ROBERTS · unique Swansea 1922 match)'],
         ['WWII Service File', 'TNA WO 428/207887 (Catalogue ID C19744313, former ref ARF000059171) — Name: D G Davies · Royal Artillery Service No. 1131493 · DOB: 20 May 1922 (died >25 yrs ago → eligible for immediate TNA FOI release!)'],
         ['WWII Campaign & Diaries', '19th Indian Infantry Division ("The Dagger Division", Maj.-Gen. T. W. "Pete" Rees) — 400-mile march, 18 battles, Irrawaddy night crossing (Jan 1945) & Mandalay (Mar 1945). Verified TNA War Diaries: HQ RA (WO 172/4311, 6998), 115th Field Regt RA (WO 172/4650, 7416; CAB 106/159), 134th Medium Regt RA (WO 172/4745, 7487), 33rd Anti-Tank Regt RA (WO 172/4616, 7379)'],
-        ['GRO Marriage', 'Dec Q 1946, West Glamorgan · Vol 8b, Page 1806 — DAVIES, DAVID G ↔ ISAAC, JOAN R (same postwar quarter Jimmy Morton & Violet Skyrme wed!)'],
+        ['GRO Marriage', 'Dec Q 1946, West Glamorgan · Vol 8b, Page 1806 — DAVIES, DAVID G ↔ ISAAC, JOAN R ("Rosemary", same postwar quarter Jimmy Morton & Violet Skyrme wed!)'],
         ['Exact Death', '1995, Swansea (aged 72/73 · GRO Reg 8971A, Entry 107 · DAVIES, DAVID GARETH · DOB: 20MY1922)'],
         ['Parents & Home', 'Thomas Arthur Davies & Agnes Roberts (m. Sep Q 1917 Swansea 11a/1785), 15 Glynhir Road, Pontardulais, Swansea SA4'],
-        ['Children', 'Janet Carol ("Carol", 1949–bef. 2024), Brian, Elaine, and Rosemary Davies']
+        ['Children', 'Janet Carol ("Carol", 1949–bef. 2024), Andrew, Craig, Brian, and Elaine Davies']
       ],
       media: [
         {
@@ -504,17 +529,17 @@ window.FAMILY_DATA = {
       links: [
         { label: 'TNA Service File WO 428/207887', url: 'https://discovery.nationalarchives.gov.uk/details/r/C19744313' }
       ],
-      history: '<strong>7-Way Archival Convergence & Two Generations of Welsh Gunners:</strong> Just like daughter <em>Janet Carol ("Carol")</em>, Gareth used his middle name professionally and in family life — unlocking his full legal identity <strong>David Gareth Davies</strong>, exact DOB (20 May 1922), and official WWII Royal Artillery file (<strong>TNA WO 428/207887, Service No. 1131493</strong>). He turned 23 in Burma just weeks before the June 1945 Pontardulais clipping appeared in the local press.',
+      history: '<strong>7-Way Archival Convergence & Two Generations of Welsh Gunners:</strong> Just like wife <em>Joan Rosemary ("Rosemary")</em> and daughter <em>Janet Carol ("Carol")</em>, Gareth used his middle name in daily life — unlocking his full legal identity <strong>David Gareth Davies</strong>, exact DOB (20 May 1922), and official WWII Royal Artillery file (<strong>TNA WO 428/207887, Service No. 1131493</strong>). He turned 23 in Burma just weeks before the June 1945 Pontardulais clipping appeared in the local press.',
       sources: ['GRO Birth Index Sep 1922 (Swansea 11a/1960, mmn ROBERTS)', 'TNA Discovery WO 428/207887 (C19744313, RA #1131493, DOB 20 May 1922)', 'TNA WO 172 & CAB 106/159 (19th Indian Div RA War Diaries)', 'GRO Marriage Index Dec 1946 (W.Glamorgan 8b/1806)', 'GRO Death Index 1995 (Swansea Reg 8971A, Entry 107)', 'Original family newspaper clipping: "Pontardulais Gunner’s Story" (June 1945)']
     },
 
     joan_isaac: {
       id: 'joan_isaac',
       gen: 4,
-      monogram: 'JI',
+      monogram: 'RI',
       relationship: 'Generation IV · Maternal Great-Grandmother',
-      name: 'Joan Rosemary Isaac',
-      aka: 'married Davies (Q4 1946)',
+      name: 'Joan Rosemary ("Rosemary") Isaac',
+      aka: 'known as Rosemary · married Davies (Q4 1946)',
       dates: '8 Feb 1924 – 1984',
       place: 'Pontardulais & Swansea, Wales',
       footnote: 'GRO b. 11a/1989 · m. 8b/1806',
@@ -523,17 +548,18 @@ window.FAMILY_DATA = {
       tierLabel: 'Verified',
       parents: ['arthur_isaac', 'sarah_rees'],
       spouse: 'gareth_davies',
-      children: ['carol', 'brian_davies', 'elaine_davies', 'rosemary_davies'],
-      summary: 'Born 8 February 1924 in Swansea RD (GRO 11a/1989, Mother: Rees) to Pontardulais-born Arthur Isaac and Sarah J. Rees. Married returning Burma Campaign gunner David Gareth ("Gareth" / "Dats") Davies in West Glamorgan in Q4 1946 (GRO 8b/1806) and passed away in Swansea in 1984 aged 60.',
+      children: ['carol', 'andrew_davies', 'craig_davies', 'brian_davies', 'elaine_davies'],
+      summary: 'Born Joan Rosemary Isaac on 8 February 1924 in Swansea RD (GRO 11a/1989, Mother: Rees) and known in family life by her middle name, Rosemary. Daughter of Pontardulais-born Arthur Isaac and Sarah J. Rees; married returning Burma Campaign gunner David Gareth ("Gareth" / "Dats") Davies in West Glamorgan in Q4 1946 (GRO 8b/1806) and passed away in Swansea in 1984 aged 60.',
       facts: [
         ['Exact Birth', '8 February 1924, Swansea RD (GRO Mar Q 1924, Vol 11a, Page 1989 · ISAAC, JOAN R · Mother: REES · unique Glamorgan/Carmarthenshire match 1915–30)'],
+        ['Known As', 'Rosemary (went by her middle name, just like husband David Gareth and daughter Janet Carol)'],
         ['GRO Marriage', 'Dec Q 1946, West Glamorgan · Vol 8b, Page 1806 — ISAAC, JOAN R ↔ DAVIES, DAVID G'],
         ['Exact Death', '1984, Swansea (aged 60 · GRO Vol 27, Page 2475 · DAVIES, JOAN ROSEMARY · DOB: 8FE1924)'],
         ['Parents', 'Arthur Isaac (1882–1960, Pontardulais) & Sarah J. Rees (m. Jun Q 1922, Swansea 11a/2162)'],
         ['Siblings', 'Ivor Isaac (8 Jan 1923 – Q1 1992, Swansea 27/1878, aged 69), Richard J. Isaac, and Elizabeth Isaac'],
-        ['Children', 'Janet Carol ("Carol", 1949–bef. 2024), Brian, Elaine, and Rosemary Davies (echoing Joan’s middle name)']
+        ['Children', 'Janet Carol ("Carol", 1949–bef. 2024), Andrew, Craig, Brian, and Elaine Davies']
       ],
-      history: '<strong>Pontardulais Roots on Both Sides:</strong> Both Joan Rosemary Isaac’s father <strong>Arthur Isaac</strong> (raised on Oakfield Road, Llandeilo Talybont) and her husband <strong>David Gareth Davies</strong> (of 15 Glynhir Road) grew up in Pontardulais — uniting two deep South Wales tinworks & railway-town families.',
+      history: '<strong>Pontardulais Roots on Both Sides:</strong> Both Rosemary’s father <strong>Arthur Isaac</strong> (raised on Oakfield Road, Llandeilo Talybont) and her husband <strong>David Gareth Davies</strong> (of 15 Glynhir Road) grew up in Pontardulais — uniting two deep South Wales tinworks & railway-town families.',
       sources: ['FreeBMD / GRO Birth Index Mar 1924 (Swansea 11a/1989, mmn REES)', 'GRO Marriage Index Dec 1946 (W.Glamorgan 8b/1806)', 'GRO Death Index 1984 (Swansea 27/2475, DOB 8 Feb 1924)']
     },
 
@@ -601,6 +627,7 @@ window.FAMILY_DATA = {
       parents: ['henry_morton', 'helen_morton'],
       spouse: 'marjorie',
       children: ['gordon_jimmy'],
+      portrait: 'assets/gordon-morton-1914-closeup.jpg',
       summary: 'Born 18 November 1891 in Swansea; Coachbuilder turned Master Motor Body Builder and WWI Bombardier in the 1st Welsh (Howitzer) Brigade, Royal Field Artillery. Photographed in the 9 December 1914 Cambria Daily Leader (5th Row, 2nd from left: "Gr. G. L. Morton") before passing away aged 75 at 7 Llwyn Derw, Fforestfach.',
       facts: [
         ['Exact Birth & Baptism', 'Born 18 Nov 1891 (GRO Dec 1891, Swansea 11a/930, mmn KEY) · Baptised 6 Jan 1892, St Thomas, Swansea (39 Sebastopol St)'],
@@ -1040,57 +1067,58 @@ window.FAMILY_DATA = {
     }
   },
 
-  /* Pedigree coordinates in a 2900px virtual canvas (Gen VII canopy to Gen I anchor) */
+  /* Pedigree coordinates in a 3000px virtual canvas (Gen VII canopy to Gen I anchor) */
   layout: {
-    width: 2900,
-    rowStart: 42,
-    rowGap: 176,
-    cardW: 236,
-    cardH: 140,
-    /* Exact X coordinates (left edge of each 236px card) tuned for zero overlap and balanced symmetry */
+    width: 3000,
+    rowStart: 64,
+    rowGap: 186,
+    cardW: 232,
+    cardH: 132,
+    /* Exact X coordinates (left edge of each 232px bookplate) tuned for zero overlap and balanced symmetry */
     positions: {
       // Gen 1 (centered under Andrew+Jayne unionX = 808)
-      james:                { x: 690 },
-      // Gen 2 (Andrew & Jayne + Jayne's siblings Stuart, Claire & Christopher centered under Dayton+Carol unionX = 1428)
+      james:                { x: 692 },
+      // Gen 2 (Andrew & Jayne + Jayne's siblings Stuart, Claire & Christopher)
       andrew:               { x: 460 },
-      jayne:                { x: 920 },
-      stuart:               { x: 1180 },
-      claire:               { x: 1440 },
-      christian:            { x: 1700 },
-      // Gen 3 (Fred+Betty; Dayton+Carol; Carol's siblings Brian, Elaine & Rosemary fanning cleanly from Gareth+Joan unionX = 2302)
-      fred:                 { x: 278 },
-      betty:                { x: 538 },
-      dayton:               { x: 1180 },
-      carol:                { x: 1440 },
-      brian_davies:         { x: 1920 },
-      elaine_davies:        { x: 2184 },
-      rosemary_davies:      { x: 2448 },
-      // Gen 4 (Arthur+Annie; Jimmy+Violet unionX = 1210; Gareth+Joan unionX = 2302)
-      arthur:               { x: 148 },
-      annie:                { x: 408 },
-      gordon_jimmy:         { x: 962 },
-      violet:               { x: 1222 },
-      gareth_davies:        { x: 2054 },
-      joan_isaac:           { x: 2314 },
-      // Gen 5 (10 cards cleanly spaced: Cornwall, Ledster, Gordon+Marjorie, Trevor+Gladys, Thomas Arthur+Agnes, Arthur Isaac+Sarah Rees)
-      cornwall_westron:     { x: 148 },
-      ledster_parents:      { x: 408 },
-      gordon_ll:            { x: 692 },
-      marjorie:             { x: 952 },
-      trevor_skyrme:        { x: 1232 },
-      gladys_tucker:        { x: 1492 },
-      thomas_arthur_davies: { x: 1784 },
-      agnes_roberts:        { x: 2044 },
-      arthur_isaac:         { x: 2324 },
-      sarah_rees:           { x: 2584 },
-      // Gen 6 (Henry+Helen unionX = 810 directly over Gordon Ll; Edward+Sarah unionX = 2442 directly over Arthur Isaac)
-      henry_morton:         { x: 562 },
-      helen_morton:         { x: 822 },
-      edward_isaac:         { x: 2194 },
-      sarah_roach:          { x: 2454 },
-      // Gen 7 (Henry&Sarah directly over Henry; Key&Virtue directly over Helen)
-      henry_sarah:          { x: 562 },
-      key_parents:          { x: 822 }
+      jayne:                { x: 924 },
+      stuart:               { x: 1184 },
+      claire:               { x: 1444 },
+      christian:            { x: 1704 },
+      // Gen 3 (Fred+Betty; Dayton+Carol; Carol's siblings Andrew, Craig, Brian & Elaine fanning from Gareth+Rosemary)
+      fred:                 { x: 260 },
+      betty:                { x: 520 },
+      dayton:               { x: 1120 },
+      carol:                { x: 1380 },
+      andrew_davies:        { x: 1840 },
+      craig_davies:         { x: 2100 },
+      brian_davies:         { x: 2360 },
+      elaine_davies:        { x: 2620 },
+      // Gen 4 (Arthur+Annie; Jimmy+Violet; Gareth+Rosemary)
+      arthur:               { x: 140 },
+      annie:                { x: 400 },
+      gordon_jimmy:         { x: 950 },
+      violet:               { x: 1210 },
+      gareth_davies:        { x: 2080 },
+      joan_isaac:           { x: 2340 },
+      // Gen 5 (10 cards cleanly spaced)
+      cornwall_westron:     { x: 140 },
+      ledster_parents:      { x: 400 },
+      gordon_ll:            { x: 688 },
+      marjorie:             { x: 948 },
+      trevor_skyrme:        { x: 1236 },
+      gladys_tucker:        { x: 1496 },
+      thomas_arthur_davies: { x: 1800 },
+      agnes_roberts:        { x: 2060 },
+      arthur_isaac:         { x: 2348 },
+      sarah_rees:           { x: 2608 },
+      // Gen 6 (Henry+Helen over Gordon Ll; Edward+Sarah over Arthur Isaac)
+      henry_morton:         { x: 558 },
+      helen_morton:         { x: 818 },
+      edward_isaac:         { x: 2218 },
+      sarah_roach:          { x: 2478 },
+      // Gen 7 (Henry&Sarah over Henry; Key&Virtue over Helen)
+      henry_sarah:          { x: 558 },
+      key_parents:          { x: 818 }
     },
     marriages: [
       ['andrew', 'jayne', ['james']],
@@ -1098,7 +1126,7 @@ window.FAMILY_DATA = {
       ['dayton', 'carol', ['jayne', 'stuart', 'claire', 'christian']],
       ['arthur', 'annie', ['fred']],
       ['gordon_jimmy', 'violet', ['dayton']],
-      ['gareth_davies', 'joan_isaac', ['carol', 'brian_davies', 'elaine_davies', 'rosemary_davies']],
+      ['gareth_davies', 'joan_isaac', ['carol', 'andrew_davies', 'craig_davies', 'brian_davies', 'elaine_davies']],
       ['gordon_ll', 'marjorie', ['gordon_jimmy']],
       ['trevor_skyrme', 'gladys_tucker', ['violet']],
       ['thomas_arthur_davies', 'agnes_roberts', ['gareth_davies']],
@@ -1111,6 +1139,90 @@ window.FAMILY_DATA = {
       ['ledster_parents', 'annie', false],
       ['henry_sarah', 'henry_morton', false],
       ['key_parents', 'helen_morton', true]
+    ]
+  },
+
+  /* Interactive Antique-Brass Cartography Locations & Migration Arcs (SVG 1000x640 viewport) */
+  migrations: {
+    places: [
+      {
+        id: 'pontardulais',
+        name: 'Pontardulais & Hendy',
+        era: '1871 – 1960s',
+        region: 'wales',
+        x: 344, y: 454,
+        kicker: 'Glamorgan · Carmarthenshire Border',
+        summary: 'Heart of the Davies, Roberts, Isaac, and Rees families. Edward Isaac worked as a tinman at 10 Hendy Row (1871) and Oakfield Road (1891), while Thomas Arthur & Agnes Davies raised L/Bdr. David Gareth ("Dats") Davies just down the road at 15 Glynhir Road.',
+        people: ['gareth_davies', 'joan_isaac', 'thomas_arthur_davies', 'agnes_roberts', 'arthur_isaac', 'edward_isaac', 'carol']
+      },
+      {
+        id: 'pembrey',
+        name: 'Pembrey & Llanelly',
+        era: '1844 – 1877',
+        region: 'wales',
+        x: 316, y: 462,
+        kicker: 'Carmarthenshire Tinplate Coast',
+        summary: 'Birthplace of Edward Isaac (Q1 1844, Llanelly 26/603) and Sarah Roach (c. 1849), who married in Llanelly in Sep 1869 (11a/839) before moving inland along the Loughor estuary to the Hendy and Pontardulais tinworks.',
+        people: ['edward_isaac', 'sarah_roach']
+      },
+      {
+        id: 'swansea',
+        name: 'Swansea (St Thomas, Fforestfach & Cockett)',
+        era: '1875 – Present',
+        region: 'wales',
+        x: 356, y: 472,
+        kicker: 'West Glamorgan · Convergence Hub',
+        summary: 'Where every branch of the family converges: Henry Morton & Helen Virtue Key arrived by Feb 1875 (Sebastopol St → 5 Miers St); Bdr. Gordon Llewellyn Morton mobilised with the 1st Welsh Howitzers (1914) and lived at 7 Llwyn Derw, Fforestfach; Jimmy Morton, Violet Skyrme, Dayton & Carol, and the Westron & Ledster lines all anchored here.',
+        people: ['james', 'jayne', 'dayton', 'gordon_jimmy', 'violet', 'gordon_ll', 'marjorie', 'trevor_skyrme', 'henry_morton', 'helen_morton', 'fred', 'arthur', 'annie']
+      },
+      {
+        id: 'midlands',
+        name: 'Burton upon Trent & Polesworth',
+        era: '1840 – 1846',
+        region: 'midlands',
+        x: 470, y: 404,
+        kicker: 'Staffordshire / Derbyshire / Warwickshire',
+        summary: 'Oldest proven anchor on the Morton line: Henry Morton & Sarah Atkins married Q4 1840 (Burton upon Trent 17/53) and lived at Dordon & Atherstone, baptising sons Thomas (9 Jan 1842) and Henry (11 Oct 1846) at St Editha, Polesworth as the Trent Valley Railway cut through the parish.',
+        people: ['henry_sarah', 'henry_morton']
+      },
+      {
+        id: 'polwarth',
+        name: 'Polwarth, Berwickshire',
+        era: 'c. 1853 – 1873',
+        region: 'midlands',
+        x: 432, y: 202,
+        kicker: 'Scottish Borders',
+        summary: 'Berwickshire’s second-smallest parish (~251 residents), famed for the 300-year Polwarth Thorn wedding dance. Birthplace of Helen ("Ellen") Virtue Key, who married Henry Morton (~1873) before migrating south to Swansea.',
+        people: ['helen_morton', 'key_parents']
+      },
+      {
+        id: 'cornwall',
+        name: 'Falmouth, Cornwall',
+        era: '1821 – 1885',
+        region: 'cornwall',
+        x: 294, y: 558,
+        kicker: 'Candidate Paternal Origin',
+        summary: 'Home of Richard Westron & Susanna Turner (m. 1821) and Falmouth painter Richard Alexander Westron (1825–1872), sharing the ultra-rare "Alexander Westron" naming signature carried by Arthur Alexander Westron in Swansea.',
+        people: ['cornwall_westron', 'arthur']
+      },
+      {
+        id: 'burma',
+        name: 'Irrawaddy & Mandalay, Burma',
+        era: '1944 – 1945',
+        region: 'burma',
+        x: 816, y: 224,
+        kicker: 'British 14th Army · WWII Theatre',
+        summary: 'Two maternal great-grandfathers served in the Burma Campaign: L/Bdr. David Gareth ("Dats") Davies (#1131493, TNA WO 428/207887) fought 400 miles across 18 fronts and crossed the Irrawaddy by night with 19th Indian ("Dagger") Division for Mandalay; Gordon James ("Jimmy") Morton (1920–1984) also served in Burma.',
+        people: ['gareth_davies', 'gordon_jimmy']
+      }
+    ],
+    routes: [
+      { from: 'midlands', to: 'swansea', region: 'midlands', label: 'Morton · 1840–1875' },
+      { from: 'polwarth', to: 'swansea', region: 'midlands', label: 'Key · c. 1873–1875' },
+      { from: 'pembrey', to: 'pontardulais', region: 'wales', label: 'Isaac & Roach · 1869–1871' },
+      { from: 'pontardulais', to: 'swansea', region: 'wales', label: 'Davies & Isaac · 1946–1967' },
+      { from: 'cornwall', to: 'swansea', region: 'cornwall', label: 'Westron Candidate · c. 1885', dashed: true },
+      { from: 'pontardulais', to: 'burma', region: 'burma', label: 'Dats & Jimmy · 14th Army (1944–45)' }
     ]
   },
 

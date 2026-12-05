@@ -1,236 +1,276 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="darkroom">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Morton &amp; Westron — Archival Family Tree (1840–Present)</title>
-  <meta name="description" content="Interactive 7-generation archival pedigree tree tracing the Morton, Key, Atkins, Skyrme, Davies, Roberts, Isaac, Roach, Westron, and Ledster lines across Swansea, Pontardulais, Carmarthenshire, Warwickshire, the Scottish Borders, and Cornwall." />
+  <title>The Family Archive — Seven Generations (1840–Present)</title>
+  <meta name="description" content="An interactive 7-generation family heritage archive tracing thirty-six lives across Swansea, Pontardulais, Pembrey, Warwickshire, the Scottish Borders, Cornwall, and Burma (1840–Present)." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="app-shell">
 
-    <!-- Primary Editorial Header -->
-    <header class="topbar">
-      <div class="topbar-inner">
-        <div class="brand">
-          <div class="brand-crest" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 21V9" />
-              <path d="M12 14C12 10.5 9 8.5 5.5 8.5" />
-              <path d="M12 12C12 8.5 15 6.5 18.5 6.5" />
-              <circle cx="12" cy="5.5" r="2.2" />
-              <circle cx="5" cy="8.5" r="1.8" />
-              <circle cx="19" cy="6.5" r="1.8" />
-            </svg>
-          </div>
-          <div class="brand-text">
-            <h1 class="brand-title">Morton &amp; Westron</h1>
-            <p class="brand-subtitle">Family Chronicle · Verified to 1840</p>
-          </div>
-        </div>
+  <!-- Ultra-subtle 35mm archival grain layer -->
+  <div class="grain-layer" aria-hidden="true"></div>
 
-        <nav class="nav-segment" role="tablist" aria-label="Views">
-          <button type="button" class="nav-btn is-active" data-view="tree" role="tab">Pedigree Tree</button>
-          <button type="button" class="nav-btn" data-view="stories" role="tab">Stories &amp; Clippings</button>
-          <button type="button" class="nav-btn" data-view="chronicle" role="tab">Chronicle</button>
-          <button type="button" class="nav-btn" data-view="ledger" role="tab">Archival Ledger</button>
-        </nav>
+  <!-- Signature Curtain Preloader (1.6s, click anywhere to skip) -->
+  <div id="curtain" class="curtain" role="presentation" title="Click to enter">
+    <div class="curtain-inner">
+      <div class="curtain-eyebrow">The Family Archive</div>
+      <div id="curtain-year" class="curtain-year">1840</div>
+      <svg class="curtain-line" viewBox="0 0 260 24" fill="none" aria-hidden="true">
+        <path class="curtain-stroke" d="M 10 12 Q 70 12 130 12 T 250 12" stroke="#C9A86A" stroke-width="1" stroke-linecap="round"/>
+        <circle class="curtain-dot" cx="130" cy="12" r="2.5" fill="#C9A86A"/>
+      </svg>
+      <div class="curtain-skip">Click anywhere to enter</div>
+    </div>
+  </div>
 
-        <div class="topbar-actions">
-          <div class="search-wrap">
-            <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" />
-            </svg>
-            <input id="ancestor-search" class="search-input" type="search" placeholder="Search ancestor, GRO…" autocomplete="off" aria-label="Search ancestors" />
-            <span class="search-kbd">⌘K</span>
-            <div id="search-dropdown" class="search-dropdown" role="listbox"></div>
-          </div>
+  <!-- Whisper-Thin Floating Editorial Masthead -->
+  <header id="masthead" class="masthead is-over-hero">
+    <div class="masthead-inner">
+      <button type="button" class="masthead-brand" data-go-view="cover" aria-label="Return to cover">
+        <span class="brand-wordmark">The Family Archive</span>
+        <span class="brand-era">1840 — Present</span>
+      </button>
 
-          <button id="theme-toggle" type="button" class="icon-btn" title="Switch between Paper and Library Dark theme">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
-            </svg>
-            <span>Library</span>
-          </button>
+      <nav class="masthead-nav" aria-label="Primary sections">
+        <button type="button" class="mnav-link" data-go-view="tree">Tree</button>
+        <span class="mnav-dot" aria-hidden="true">·</span>
+        <button type="button" class="mnav-link" data-go-view="stories">Stories</button>
+        <span class="mnav-dot" aria-hidden="true">·</span>
+        <button type="button" class="mnav-link" data-go-view="map">Map</button>
+        <span class="mnav-dot" aria-hidden="true">·</span>
+        <button type="button" class="mnav-link" data-go-view="ledger">Ledger</button>
+      </nav>
 
-          <div class="privacy-badge" title="Living relatives' exact birth dates, addresses, and contact details are withheld.">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-            </svg>
-            <span>Privacy Mode</span>
-          </div>
-        </div>
-      </div>
-    </header>
-
-    <!-- Sub-Toolbar for Pedigree Canvas -->
-    <div id="tree-subbar" class="subbar">
-      <div class="subbar-inner">
-        <div class="filter-group" role="group" aria-label="Filter family branches">
-          <button type="button" class="filter-pill is-active" data-filter="all">All Lines</button>
-          <button type="button" class="filter-pill" data-filter="maternal">
-            <span class="dot dot-forest"></span> Maternal · Morton / Davies / Isaac
-          </button>
-          <button type="button" class="filter-pill" data-filter="paternal">
-            <span class="dot dot-brass"></span> Paternal · Westron / Ledster
-          </button>
-          <button type="button" class="filter-pill" data-filter="verified">Verified Only</button>
-        </div>
-
-        <div class="canvas-tools">
-          <button id="flip-order" type="button" class="tool-chip" title="Toggle tree growth direction">
-            <span>Roots Up ↑</span>
-          </button>
-          <div class="zoom-group" aria-label="Zoom controls">
-            <button id="zoom-out" type="button" class="zoom-btn" title="Zoom out">−</button>
-            <span id="zoom-readout" class="zoom-readout">100%</span>
-            <button id="zoom-in" type="button" class="zoom-btn" title="Zoom in">+</button>
-          </div>
-          <button id="fit-view" type="button" class="tool-chip" title="Fit entire tree in viewport">Fit View</button>
-        </div>
+      <div class="masthead-controls">
+        <button id="open-search" type="button" class="mctrl-btn" title="Search ancestors & records (/)" aria-label="Search archive">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7.5" /><path d="m20.5 20.5-4.2-4.2" />
+          </svg>
+        </button>
+        <span class="mctrl-sep" aria-hidden="true"></span>
+        <button id="theme-toggle" type="button" class="theme-switch" title="Switch between Darkroom Obsidian and Heirloom Linen">
+          <span class="theme-switch-dot" aria-hidden="true"></span>
+          <span id="theme-switch-label">Linen</span>
+        </button>
       </div>
     </div>
+  </header>
 
-    <!-- VIEW 1: Interactive Pedigree Tree -->
-    <section id="view-tree" class="view-panel is-active" aria-label="Interactive Pedigree Tree">
+  <main id="app-main" class="app-main">
+
+    <!-- ================================================================
+         VIEW 0: FULL-BLEED CINEMA OPENING COVER ("SEVEN GENERATIONS")
+         ================================================================ -->
+    <section id="view-cover" class="view is-active" aria-label="Opening Cover">
+      <div class="cover-backdrop" aria-hidden="true">
+        <img src="assets/hero-welsh-oak.jpg" alt="" class="cover-img" />
+        <div class="cover-vignette"></div>
+      </div>
+
+      <div class="cover-content">
+        <p class="cover-eyebrow">1840 — Present · Wales · Scotland · England · Burma</p>
+        <h1 class="cover-title">Seven Generations</h1>
+        <p class="cover-subtitle">Thirty-six lives traced through parish ink, regimental rolls, and memory.</p>
+
+        <div class="cover-actions">
+          <button type="button" class="btn-brass-primary" id="btn-climb-tree">
+            <span>Climb the Tree</span>
+            <span class="btn-arrow" aria-hidden="true">↑</span>
+          </button>
+          <button type="button" class="btn-ghost-link" id="btn-explore-free">Explore Freely</button>
+          <button type="button" class="btn-ghost-link" data-go-view="stories">Archival Stories</button>
+          <button type="button" class="btn-ghost-link" data-go-view="map">Migration Map</button>
+        </div>
+
+        <div class="cover-provenance">
+          <span>36 Ancestors</span>
+          <span class="dot-sep">·</span>
+          <span>40 Primary Citations</span>
+          <span class="dot-sep">·</span>
+          <span>Privacy Mode Active</span>
+        </div>
+      </div>
+
+      <button type="button" id="cover-scroll-cue" class="cover-scroll-cue" aria-label="Scroll to climb the tree">
+        <span class="scroll-label">Scroll</span>
+        <span class="scroll-hairline"></span>
+      </button>
+    </section>
+
+    <!-- ================================================================
+         VIEW 1: SCULPTURAL LIVING PEDIGREE TREE (CLIMB UP + EXPLORE FREE)
+         ================================================================ -->
+    <section id="view-tree" class="view" aria-label="Interactive Pedigree Tree">
+      <!-- Subtle Linen Botanical Watermark (visible in Linen theme) -->
+      <div class="tree-linen-watermark" aria-hidden="true"></div>
+
+      <!-- Poetic Generation Era Header (updates live while climbing!) -->
+      <div id="tree-era-banner" class="tree-era-banner">
+        <div id="era-kicker" class="era-kicker">Generation I · Present</div>
+        <div id="era-title" class="era-title">The Trunk — Today</div>
+        <div id="era-hint" class="era-hint">Scroll up to climb through seven generations · Click any name to inspect</div>
+      </div>
+
+      <!-- Main Pan / Zoom / Climb Viewport -->
       <div id="tree-viewport" class="tree-viewport">
         <div id="tree-stage" class="tree-stage">
           <svg id="tree-edges" class="tree-edges"></svg>
-          <div id="tree-nodes"></div>
+          <div id="tree-nodes" class="tree-nodes"></div>
+        </div>
+      </div>
+
+      <!-- Right-Edge Generational Scrubber Rail (Gen VII → Gen I) -->
+      <aside id="gen-rail" class="gen-rail" aria-label="Jump to generation">
+        <button type="button" class="gen-rail-btn" data-gen="7"><span class="gr-num">VII</span><span class="gr-yr">1840</span></button>
+        <button type="button" class="gen-rail-btn" data-gen="6"><span class="gr-num">VI</span><span class="gr-yr">1844</span></button>
+        <button type="button" class="gen-rail-btn" data-gen="5"><span class="gr-num">V</span><span class="gr-yr">1891</span></button>
+        <button type="button" class="gen-rail-btn" data-gen="4"><span class="gr-num">IV</span><span class="gr-yr">1920</span></button>
+        <button type="button" class="gen-rail-btn" data-gen="3"><span class="gr-num">III</span><span class="gr-yr">1947</span></button>
+        <button type="button" class="gen-rail-btn" data-gen="2"><span class="gr-num">II</span><span class="gr-yr">Parents</span></button>
+        <button type="button" class="gen-rail-btn is-active" data-gen="1"><span class="gr-num">I</span><span class="gr-yr">Today</span></button>
+      </aside>
+
+      <!-- Minimal Bottom-Left Mode & Branch Controls (matches Darkroom mockup!) -->
+      <div class="tree-bottom-left">
+        <div class="tree-mode-group" role="group" aria-label="Tree interaction mode">
+          <button type="button" id="mode-climb" class="editorial-btn is-active">Climb Up ↑</button>
+          <button type="button" id="mode-free" class="editorial-btn">Explore Freely</button>
+          <button type="button" class="editorial-btn" data-go-view="stories">Guided Stories</button>
         </div>
 
-        <!-- Floating Heritage Summary HUD -->
-        <aside class="canvas-hud" aria-label="Archive summary">
-          <div class="hud-stat">
-            <span class="hud-val">7</span>
-            <span class="hud-label">Verified Gens</span>
+        <div class="tree-subcontrols">
+          <div class="branch-links" role="group" aria-label="Spotlight branch">
+            <button type="button" class="branch-link is-active" data-branch="all">All Lines</button>
+            <button type="button" class="branch-link" data-branch="morton">Morton &amp; Key</button>
+            <button type="button" class="branch-link" data-branch="davies">Davies &amp; Isaac</button>
+            <button type="button" class="branch-link" data-branch="paternal">Westron &amp; Ledster</button>
           </div>
-          <div class="hud-divider"></div>
-          <div class="hud-stat">
-            <span class="hud-val">Q4 1840</span>
-            <span class="hud-label">Proven Anchor</span>
+          <span class="subctrl-sep" aria-hidden="true">|</span>
+          <div class="zoom-quiet">
+            <button type="button" id="zoom-out" class="z-btn" title="Zoom out">−</button>
+            <span id="zoom-readout" class="z-readout">100%</span>
+            <button type="button" id="zoom-in" class="z-btn" title="Zoom in">+</button>
+            <button type="button" id="fit-all" class="z-fit" title="View entire tree">Fit All</button>
           </div>
-          <div class="hud-divider"></div>
-          <div class="hud-stat">
-            <span class="hud-val">5</span>
-            <span class="hud-label">UK Regions</span>
-          </div>
-          <div class="hud-divider"></div>
-          <div class="hud-stat">
-            <span class="hud-val" id="hud-citations-count">40</span>
-            <span class="hud-label">Primary Citations</span>
-          </div>
-        </aside>
-
-        <div class="canvas-hint">
-          Drag to pan · Scroll to zoom · Hover to trace bloodline · Click any card for dossier
         </div>
+      </div>
+
+      <!-- Right-Side Curatorial Folio Drawer (slides cleanly over right edge) -->
+      <aside id="folio-drawer" class="folio-drawer" aria-hidden="true" aria-label="Ancestor Curatorial Folio">
+        <div class="folio-frame">
+          <div class="folio-head">
+            <span id="folio-gen-tag" class="folio-gen-tag">Generation V</span>
+            <button type="button" id="folio-close" class="folio-close" aria-label="Close folio">✕</button>
+          </div>
+          <div id="folio-body" class="folio-body"></div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ================================================================
+         VIEW 2: DARKROOM DOCUMENTARY STORIES + BRASS MAGNIFYING LOUPE
+         ================================================================ -->
+    <section id="view-stories" class="view" aria-label="Archival Stories Exhibition">
+      <div class="stories-shell">
+        <!-- Left Slim Chapter Index Rail -->
+        <aside id="stories-rail" class="stories-rail" aria-label="Story chapters"></aside>
+
+        <!-- Center Exhibition Canvas + Right Editorial Narrative -->
+        <div id="story-stage" class="story-stage"></div>
+
+        <!-- Far-Right Vertical Brass Timeline Scrubber -->
+        <aside id="stories-timeline" class="stories-timeline" aria-label="Chronology scrubber"></aside>
       </div>
     </section>
 
-    <!-- VIEW 2: Stories, Newspaper Clippings & Photographs -->
-    <section id="view-stories" class="view-panel" aria-label="Stories and Archival Clippings">
-      <div class="editorial-container">
-        <header class="editorial-hero">
-          <p class="editorial-kicker">Editorial Archive · Clippings &amp; Photographs</p>
-          <h2 class="editorial-h1">Stories, 1914 Clippings &amp; Ancestral Places</h2>
-          <p class="editorial-lead">
-            Original 1914 Swansea newspaper photography of Bombardier Gordon Llewellyn Morton, contemporary WWI send-off reports, and verified historical photography from Polesworth, Swansea Docks, and Polwarth in the Scottish Borders. Click any photograph or clipping to inspect at full resolution.
-          </p>
-        </header>
-        <div id="stories-stack" class="stories-stack"></div>
-      </div>
-    </section>
+    <!-- ================================================================
+         VIEW 3: INTERACTIVE ANTIQUE-BRASS MIGRATION MAP
+         ================================================================ -->
+    <section id="view-map" class="view" aria-label="Interactive Migration Map">
+      <div class="map-shell">
+        <div class="map-canvas-wrap">
+          <svg id="migration-svg" class="migration-svg" viewBox="0 0 1000 640" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Migration map of Wales, Britain, and Burma"></svg>
 
-    <!-- VIEW 3: Heritage Chronicle -->
-    <section id="view-chronicle" class="view-panel" aria-label="Family Chronicle">
-      <div class="editorial-container">
-        <header class="editorial-hero">
-          <p class="editorial-kicker">Chronological Archive · 1795 – 2024</p>
-          <h2 class="editorial-h1">From Warwickshire &amp; the Scottish Borders to Swansea</h2>
-          <p class="editorial-lead">
-            A documented 180-year journey tracing Railway Joiner Henry Morton from Polesworth (born the exact quarter the LNWR acquired the Trent Valley Railway) and Helen Virtue Key from tiny Polwarth, Berwickshire, through WWI Swansea and the Westron &amp; Skyrme lineages.
-          </p>
-        </header>
-        <div id="chronicle-list" class="chronicle-list"></div>
-      </div>
-    </section>
-
-    <!-- VIEW 4: Archival Ledger & Research Frontier -->
-    <section id="view-ledger" class="view-panel" aria-label="Archival Ledger">
-      <div class="editorial-container">
-        <header class="editorial-hero">
-          <p class="editorial-kicker">Primary Source Index &amp; Active Frontier</p>
-          <h2 class="editorial-h1">Verified GRO Citations &amp; Next Discoveries</h2>
-          <p class="editorial-lead">
-            Every verified generation is anchored to official General Register Office (GRO) civil registration volumes, parish registers, UK Censuses, or contemporary WWI archives. Select any row to inspect the full ancestor dossier.
-          </p>
-        </header>
-
-        <div class="ledger-section">
-          <h3 class="ledger-heading">Primary Record Register</h3>
-          <div class="ledger-table-wrap">
-            <table class="ledger-table">
-              <thead>
-                <tr>
-                  <th>Citation</th>
-                  <th>Date</th>
-                  <th>Record Type</th>
-                  <th>Archival Detail</th>
-                  <th>Tier</th>
-                </tr>
-              </thead>
-              <tbody id="ledger-body"></tbody>
-            </table>
+          <!-- Bottom-left route filter bar (matches mockup!) -->
+          <div class="map-filters" role="group" aria-label="Filter migration routes">
+            <button type="button" class="map-filter-btn is-active" data-region="all">All Routes</button>
+            <span class="mf-dot" aria-hidden="true">·</span>
+            <button type="button" class="map-filter-btn" data-region="wales">Wales &amp; Tinplate</button>
+            <span class="mf-dot" aria-hidden="true">·</span>
+            <button type="button" class="map-filter-btn" data-region="burma">WWII Burma</button>
+            <span class="mf-dot" aria-hidden="true">·</span>
+            <button type="button" class="map-filter-btn" data-region="midlands">Midlands &amp; Scotland</button>
+            <span class="mf-dot" aria-hidden="true">·</span>
+            <button type="button" class="map-filter-btn" data-region="cornwall">Cornwall</button>
           </div>
         </div>
 
-        <div class="ledger-section">
-          <h3 class="ledger-heading">Active Research Frontier</h3>
+        <!-- Right Location Dossier Panel -->
+        <aside id="map-dossier" class="map-dossier" aria-label="Selected Location Dossier"></aside>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         VIEW 4: BOUND ARCHIVAL LEDGER & NEXT RESEARCH FRONTIER
+         ================================================================ -->
+    <section id="view-ledger" class="view" aria-label="Bound Archival Ledger">
+      <div class="ledger-wrap">
+        <header class="ledger-header">
+          <div class="ledger-eyebrow">Primary Source Registry · 1840–1995</div>
+          <h2 class="ledger-title">The Archival Ledger</h2>
+          <p class="ledger-lead">Every verified General Register Office certificate reference, census folio, parish register entry, and UK National Archives military file anchoring the seven generations.</p>
+
+          <div class="ledger-controls">
+            <div class="ledger-tabs" role="group" aria-label="Filter record category">
+              <button type="button" class="ledger-tab is-active" data-cat="all">All Records</button>
+              <button type="button" class="ledger-tab" data-cat="gro">GRO Civil</button>
+              <button type="button" class="ledger-tab" data-cat="military">Military &amp; TNA</button>
+              <button type="button" class="ledger-tab" data-cat="census">Census &amp; Parish</button>
+            </div>
+            <input id="ledger-filter-input" class="ledger-search" type="search" placeholder="Filter by surname, GRO ref, parish…" aria-label="Filter archival records" />
+          </div>
+        </header>
+
+        <div id="ledger-table" class="ledger-table"></div>
+
+        <section class="frontier-section" aria-label="Next Research Frontier">
+          <div class="ledger-eyebrow">Active Research Leads</div>
+          <h3 class="frontier-heading">The Next Frontier</h3>
           <div id="frontier-grid" class="frontier-grid"></div>
-        </div>
+        </section>
       </div>
     </section>
 
+  </main>
+
+  <!-- Fullscreen Archival Spotlight Search Overlay (opens only on click / '/') -->
+  <div id="search-modal" class="search-modal" aria-hidden="true" role="dialog" aria-label="Search The Family Archive">
+    <div class="search-modal-backdrop" id="search-backdrop"></div>
+    <div class="search-modal-panel">
+      <div class="search-modal-head">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="7.5" /><path d="m20.5 20.5-4.2-4.2" /></svg>
+        <input id="spotlight-input" type="search" placeholder="Search any ancestor, parish, regiment, or GRO volume…" autocomplete="off" />
+        <button type="button" id="search-close" class="search-close-btn">ESC</button>
+      </div>
+      <div id="spotlight-results" class="spotlight-results"></div>
+    </div>
   </div>
 
-  <!-- Slide-Over Archival Dossier Drawer -->
-  <div id="drawer-backdrop" class="drawer-backdrop"></div>
-  <aside id="dossier-drawer" class="dossier-drawer" role="dialog" aria-modal="true" aria-labelledby="dossier-name">
-    <div class="dossier-header">
-      <div class="dossier-id-block">
-        <div id="dossier-crest" class="dossier-crest">JM</div>
-        <div style="min-width:0;">
-          <p id="dossier-gen" class="dossier-gen"></p>
-          <h2 id="dossier-name" class="dossier-name"></h2>
-          <p id="dossier-aka" class="dossier-aka"></p>
-        </div>
-      </div>
-      <button id="dossier-close" type="button" class="dossier-close" aria-label="Close dossier">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M18 6 6 18M6 6l12 12" />
-        </svg>
-      </button>
-    </div>
-    <div id="dossier-body" class="dossier-body"></div>
-  </aside>
-
-  <!-- Full-Screen Archival Lightbox -->
-  <div id="archival-lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Archival image viewer">
-    <button id="lightbox-close" type="button" class="lightbox-close">Close ✕</button>
-    <div class="lightbox-inner">
-      <div class="lightbox-img-wrap">
-        <img id="lightbox-img" src="" alt="" />
-      </div>
-      <div class="lightbox-meta">
-        <h3 id="lightbox-title" class="lightbox-title"></h3>
-        <p id="lightbox-credit" class="lightbox-credit"></p>
-      </div>
-    </div>
+  <!-- Full-Screen Darkroom Photographic Lightbox -->
+  <div id="lightbox" class="lightbox" aria-hidden="true" role="dialog" aria-label="Archival Photograph Inspection">
+    <button type="button" id="lightbox-close" class="lightbox-close" aria-label="Close photograph">✕</button>
+    <figure class="lightbox-figure">
+      <img id="lightbox-img" src="" alt="" />
+      <figcaption>
+        <div id="lightbox-title" class="lb-title"></div>
+        <div id="lightbox-caption" class="lb-caption"></div>
+      </figcaption>
+    </figure>
   </div>
 
   <script src="data.js"></script>
