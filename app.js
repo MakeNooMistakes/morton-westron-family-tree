@@ -36,18 +36,24 @@
     theme: localStorage.getItem('archive-theme') || 'darkroom',
     treeMode: 'climb',       // 'climb' | 'free'
     activeGen: 1,            // 1..7 (Gen 1 at bottom trunk, climbing UP to Gen 7)
+    climbPos: 0,             // Continuous 0.0 (Cover) -> 1.0 (Gen I) -> 7.0 (Gen VII)
+    climbTarget: 0,
+    magnetTimer: null,
     activeBranch: 'all',     // 'all' | 'morton' | 'davies' | 'paternal'
     selectedPerson: null,
     hoveredPerson: null,
     scale: 0.72,
     tx: 0,
     ty: 0,
+    targetScale: 0.72,
+    targetTx: 0,
+    targetTy: 0,
     dragging: false,
     dragStartX: 0,
     dragStartY: 0,
     stageStartX: 0,
     stageStartY: 0,
-    wheelLockUntil: 0,
+    touchStartY: null,
     activeStoryIdx: 0,
     storyPhotoMode: 'full',  // 'full' | 'closeup' | 'loupe'
     activeMapPlace: 'pontardulais',
@@ -82,6 +88,11 @@
     masthead: $('#masthead'),
     themeToggle: $('#theme-toggle'),
     themeLabel: $('#theme-switch-label'),
+    viewCover: $('#view-cover'),
+    coverBackdrop: $('.cover-backdrop'),
+    coverContent: $('.cover-content'),
+    coverScrollCue: $('#cover-scroll-cue'),
+    viewTree: $('#view-tree'),
     viewport: $('#tree-viewport'),
     stage: $('#tree-stage'),
     edgesSvg: $('#tree-edges'),
@@ -100,7 +111,6 @@
     storiesRail: $('#stories-rail'),
     storyStage: $('#story-stage'),
     storiesTimeline: $('#stories-timeline'),
-    migrationSvg: $('#migration-svg'),
     mapDossier: $('#map-dossier'),
     ledgerTable: $('#ledger-table'),
     ledgerInput: $('#ledger-filter-input'),
@@ -221,33 +231,64 @@
   }
 
   /* ------------------------------------------------------------------------
-     VIEW ROUTING
+     VIEW ROUTING & SILKY COVER <-> TREE PARALLAX ENGINE
      ------------------------------------------------------------------------ */
   function setView(viewName, opts = {}) {
     state.view = viewName;
-    $$('.view').forEach(v => v.classList.toggle('is-active', v.id === `view-${viewName}`));
-    $$('.mnav-link').forEach(b => b.classList.toggle('is-active', b.dataset.goView === viewName));
-    els.masthead.classList.toggle('is-over-hero', viewName === 'cover');
 
-    if (viewName === 'tree') {
-      requestAnimationFrame(() => {
-        if (opts.personId) {
-          setTreeMode('free', { silent: true });
-          focusPerson(opts.personId, true);
-        } else if (opts.mode === 'free') {
-          setTreeMode('free');
-        } else if (opts.mode === 'climb') {
-          setTreeMode('climb', { gen: opts.gen || 1 });
-        } else {
-          if (state.treeMode === 'climb') focusGeneration(state.activeGen, true);
-          else fitTreeToViewport(true);
-        }
-      });
-    } else if (viewName === 'map') {
-      requestAnimationFrame(() => {
-        renderMigrationMap();
-        setTimeout(() => { if (leafletMap) leafletMap.invalidateSize(); }, 90);
-      });
+    // Reset cover/tree inline blend styles cleanly whenever jumping to Stories/Map/Ledger
+    if (viewName !== 'cover' && viewName !== 'tree') {
+      els.viewCover.style.opacity = '';
+      els.viewCover.style.pointerEvents = '';
+      els.viewTree.classList.remove('is-under-cover');
+      els.viewTree.style.opacity = '';
+      els.viewTree.style.transform = '';
+      $$('.view').forEach(v => v.classList.toggle('is-active', v.id === `view-${viewName}`));
+      $$('.mnav-link').forEach(b => b.classList.toggle('is-active', b.dataset.goView === viewName));
+      els.masthead.classList.remove('is-over-hero');
+      if (viewName === 'map') {
+        requestAnimationFrame(() => {
+          renderMigrationMap();
+          setTimeout(() => { if (leafletMap) leafletMap.invalidateSize(); }, 90);
+        });
+      }
+      return;
+    }
+
+    // Cover <-> Tree live in one unified depth-layered cinema space!
+    $$('.view').forEach(v => {
+      if (v.id !== 'view-cover' && v.id !== 'view-tree') v.classList.remove('is-active');
+    });
+
+    if (viewName === 'cover') {
+      state.treeMode = 'climb';
+      els.modeClimb.classList.add('is-active');
+      els.modeFree.classList.remove('is-active');
+      state.climbTarget = 0;
+      if (opts.instant) state.climbPos = 0;
+      $$('.mnav-link').forEach(b => b.classList.remove('is-active'));
+      return;
+    }
+
+    // viewName === 'tree'
+    $$('.mnav-link').forEach(b => b.classList.toggle('is-active', b.dataset.goView === 'tree'));
+    if (opts.personId) {
+      state.climbPos = Math.max(state.climbPos, 1);
+      state.climbTarget = PEOPLE[opts.personId] ? PEOPLE[opts.personId].gen : 1;
+      setTreeMode('free', { silent: true });
+      focusPerson(opts.personId, true);
+    } else if (opts.mode === 'free') {
+      state.treeMode = 'free';
+      els.modeClimb.classList.remove('is-active');
+      els.modeFree.classList.add('is-active');
+      state.climbTarget = 1;
+      fitTreeToViewport(true);
+    } else {
+      state.treeMode = 'climb';
+      els.modeClimb.classList.add('is-active');
+      els.modeFree.classList.remove('is-active');
+      state.climbTarget = Math.max(1, opts.gen || 1);
+      updateEraBanner(Math.round(state.climbTarget));
     }
   }
 
@@ -455,11 +496,78 @@
   }
 
   /* ------------------------------------------------------------------------
-     CAMERA TRANSFORM, CLIMB-UP MODE & EXPLORE FREELY MODE
+     60/120FPS SPRING-DAMPED CAMERA & CONTINUOUS COVER <-> TREE CLIMB ENGINE
      ------------------------------------------------------------------------ */
-  function applyStageTransform(glide = false) {
-    els.stage.classList.toggle('is-gliding', glide);
-    els.stage.style.transform = `translate3d(${state.tx}px, ${state.ty}px, 0) scale(${state.scale})`;
+  function computeGenFrame(gen) {
+    const g = Math.max(1, Math.min(7, gen));
+    const vw = els.viewport.clientWidth || window.innerWidth;
+    const vh = els.viewport.clientHeight || (window.innerHeight - 64);
+    const folioOpen = els.folioDrawer.classList.contains('is-open');
+    const rightSafe = folioOpen ? 456 : 112;
+    const leftSafe = 48;
+    const topSafe = 152;
+    const bottomSafe = 118;
+
+    const members = Object.values(PEOPLE).filter(p => p.gen === g);
+    if (!members.length) return { tx: 0, ty: 0, scale: 0.72 };
+
+    let minX = Infinity, maxX = -Infinity, sumY = 0;
+    members.forEach(m => {
+      const r = personRect(m.id);
+      if (!r) return;
+      minX = Math.min(minX, r.x);
+      maxX = Math.max(maxX, r.x + r.w);
+      sumY += r.cy;
+    });
+
+    const spanW = Math.max(460, (maxX - minX) + 120);
+    const availW = Math.max(300, vw - leftSafe - rightSafe);
+    const availH = Math.max(240, vh - topSafe - bottomSafe);
+    const sc = Math.max(0.42, Math.min(0.92, availW / spanW));
+    const centerX = (minX + maxX) / 2;
+    const centerY = sumY / members.length;
+
+    return {
+      scale: sc,
+      tx: leftSafe + availW / 2 - centerX * sc,
+      ty: topSafe + availH / 2 - centerY * sc
+    };
+  }
+
+  function sampleClimbSpline(pos) {
+    // pos <= 1.0 stays gently zoomed slightly wider behind Gen I so the tree emerges smoothly forward out of depth
+    if (pos <= 1) {
+      const f1 = computeGenFrame(1);
+      const p = Math.max(0, Math.min(1, pos));
+      const ease = p * p * (3 - 2 * p);
+      const depthScale = f1.scale * (0.86 + 0.14 * ease);
+      const vw = els.viewport.clientWidth || window.innerWidth;
+      const vh = els.viewport.clientHeight || (window.innerHeight - 64);
+      const cx = (f1.tx - vw / 2) / f1.scale;
+      const cy = (f1.ty - vh / 2) / f1.scale;
+      return {
+        scale: depthScale,
+        tx: vw / 2 + cx * depthScale,
+        ty: vh / 2 + cy * depthScale + (1 - ease) * 68
+      };
+    }
+
+    const lo = Math.max(1, Math.min(7, Math.floor(pos)));
+    const hi = Math.max(1, Math.min(7, Math.ceil(pos)));
+    if (lo === hi) return computeGenFrame(lo);
+    const frac = pos - lo;
+    const t = frac * frac * (3 - 2 * frac); // smoothstep spline ease
+    const a = computeGenFrame(lo);
+    const b = computeGenFrame(hi);
+    return {
+      scale: a.scale + (b.scale - a.scale) * t,
+      tx: a.tx + (b.tx - a.tx) * t,
+      ty: a.ty + (b.ty - a.ty) * t
+    };
+  }
+
+  function applyStageTransform() {
+    els.stage.style.transform = `translate3d(${state.tx.toFixed(2)}px, ${state.ty.toFixed(2)}px, 0) scale(${state.scale.toFixed(4)})`;
     if (els.zoomReadout) {
       els.zoomReadout.textContent = `${Math.round(state.scale * 100)}%`;
     }
@@ -478,41 +586,144 @@
     });
   }
 
-  function focusGeneration(gen, glide = true) {
-    state.activeGen = Math.max(1, Math.min(7, gen));
-    const vw = els.viewport.clientWidth || window.innerWidth;
-    const vh = els.viewport.clientHeight || (window.innerHeight - 64);
-    const folioOpen = els.folioDrawer.classList.contains('is-open');
-    const rightSafe = folioOpen ? 456 : 112;
-    const leftSafe = 48;
-    const topSafe = 152;
-    const bottomSafe = 118;
+  function applyCoverTreeBlend(pos) {
+    // Only manage layered Cover/Tree when active in cover or tree views
+    if (state.view !== 'cover' && state.view !== 'tree') return;
 
-    const members = Object.values(PEOPLE).filter(p => p.gen === state.activeGen);
-    if (!members.length) return;
+    const p = Math.max(0, Math.min(1, pos));
+    const ease = p * p * (3 - 2 * p);
 
-    let minX = Infinity, maxX = -Infinity, sumY = 0;
-    members.forEach(m => {
-      const r = personRect(m.id);
-      if (!r) return;
-      minX = Math.min(minX, r.x);
-      maxX = Math.max(maxX, r.x + r.w);
-      sumY += r.cy;
-    });
+    if (p < 0.995) {
+      // Cover smoothly expands & dissolves forward into dusk while Tree rises out of depth underneath!
+      els.viewCover.classList.add('is-active');
+      els.viewCover.style.opacity = (1 - Math.pow(ease, 1.25)).toFixed(4);
+      els.viewCover.style.pointerEvents = p < 0.45 ? 'auto' : 'none';
 
-    const spanW = Math.max(460, (maxX - minX) + 120);
-    const availW = Math.max(300, vw - leftSafe - rightSafe);
-    const availH = Math.max(240, vh - topSafe - bottomSafe);
-    const targetScale = Math.max(0.42, Math.min(0.92, availW / spanW));
-    const centerX = (minX + maxX) / 2;
-    const centerY = sumY / members.length;
+      if (els.coverBackdrop) {
+        const bgScale = 1 + ease * 0.22;
+        const blurPx = (ease * 9).toFixed(2);
+        els.coverBackdrop.style.transform = `scale(${bgScale.toFixed(4)})`;
+        els.coverBackdrop.style.filter = `blur(${blurPx}px)`;
+      }
+      if (els.coverContent) {
+        els.coverContent.style.transform = `translate3d(0, ${(-ease * 86).toFixed(1)}px, 0)`;
+        els.coverContent.style.opacity = Math.max(0, 1 - ease * 1.55).toFixed(4);
+      }
+      if (els.coverScrollCue) {
+        els.coverScrollCue.style.opacity = Math.max(0, 1 - ease * 2.4).toFixed(4);
+      }
 
-    state.scale = targetScale;
-    state.tx = leftSafe + availW / 2 - centerX * state.scale;
-    state.ty = topSafe + availH / 2 - centerY * state.scale;
+      // Tree emerges seamlessly right underneath with zero flash!
+      els.viewTree.classList.add('is-active');
+      els.viewTree.classList.toggle('is-under-cover', p < 0.55);
+      els.viewTree.style.opacity = Math.min(1, Math.pow(ease, 0.72) * 1.15).toFixed(4);
+      els.viewTree.style.pointerEvents = p >= 0.55 ? 'auto' : 'none';
 
-    applyStageTransform(glide);
-    updateEraBanner(state.activeGen);
+      els.masthead.classList.toggle('is-over-hero', p < 0.52);
+      if (p >= 0.55 && state.view === 'cover') {
+        state.view = 'tree';
+        $$('.mnav-link').forEach(b => b.classList.toggle('is-active', b.dataset.goView === 'tree'));
+      } else if (p < 0.45 && state.view === 'tree') {
+        state.view = 'cover';
+        $$('.mnav-link').forEach(b => b.classList.remove('is-active'));
+      }
+    } else {
+      // Fully inside the Living Pedigree Tree
+      els.viewCover.classList.remove('is-active');
+      els.viewCover.style.opacity = '0';
+      els.viewCover.style.pointerEvents = 'none';
+      els.viewTree.classList.add('is-active');
+      els.viewTree.classList.remove('is-under-cover');
+      els.viewTree.style.opacity = '1';
+      els.viewTree.style.pointerEvents = 'auto';
+      els.masthead.classList.remove('is-over-hero');
+    }
+  }
+
+  function scheduleSoftMagnet() {
+    clearTimeout(state.magnetTimer);
+    state.magnetTimer = setTimeout(() => {
+      if (state.view !== 'cover' && state.view !== 'tree') return;
+      if (state.treeMode !== 'climb' && state.climbTarget >= 1) return;
+      if (state.climbTarget < 1) {
+        state.climbTarget = state.climbTarget < 0.36 ? 0 : 1;
+      } else {
+        state.climbTarget = Math.max(1, Math.min(7, Math.round(state.climbTarget)));
+      }
+    }, 240);
+  }
+
+  function handleContinuousScrollDelta(deltaY) {
+    // Normalize trackpad micro-scrolls vs mouse-wheel detents smoothly
+    const clamped = Math.max(-140, Math.min(140, deltaY));
+    const speed = state.climbTarget < 1 ? 0.0022 : 0.0018;
+    state.climbTarget = Math.max(0, Math.min(7, state.climbTarget + clamped * speed));
+    scheduleSoftMagnet();
+  }
+
+  function startMotionLoop() {
+    let lastTs = performance.now();
+    function frame(now) {
+      const dt = Math.min(0.05, Math.max(0.001, (now - lastTs) / 1000));
+      lastTs = now;
+
+      if (state.view === 'cover' || state.view === 'tree') {
+        // Frame-rate-independent exponential silk damping (feels buttery at 60Hz, 120Hz & 144Hz!)
+        const dampClimb = 1 - Math.exp(-dt * 6.8);
+        const dampCam = 1 - Math.exp(-dt * 8.4);
+
+        const diffClimb = state.climbTarget - state.climbPos;
+        if (Math.abs(diffClimb) > 0.0004) {
+          state.climbPos += diffClimb * dampClimb;
+        } else {
+          state.climbPos = state.climbTarget;
+        }
+
+        applyCoverTreeBlend(state.climbPos);
+
+        if (state.treeMode === 'climb' && !state.dragging) {
+          const desired = sampleClimbSpline(state.climbPos);
+          state.targetTx = desired.tx;
+          state.targetTy = desired.ty;
+          state.targetScale = desired.scale;
+
+          const nearestGen = Math.max(1, Math.min(7, Math.round(Math.max(1, state.climbPos))));
+          if (nearestGen !== state.activeGen) {
+            state.activeGen = nearestGen;
+            updateEraBanner(state.activeGen);
+            updateTreeHighlights();
+          }
+        }
+
+        if (!state.dragging) {
+          state.tx += (state.targetTx - state.tx) * dampCam;
+          state.ty += (state.targetTy - state.ty) * dampCam;
+          state.scale += (state.targetScale - state.scale) * dampCam;
+          applyStageTransform();
+        }
+      }
+
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  function focusGeneration(gen, instant = false) {
+    const g = Math.max(1, Math.min(7, gen));
+    state.activeGen = g;
+    state.treeMode = 'climb';
+    els.modeClimb.classList.add('is-active');
+    els.modeFree.classList.remove('is-active');
+    state.climbTarget = g;
+    if (instant) {
+      state.climbPos = g;
+      const f = computeGenFrame(g);
+      state.tx = state.targetTx = f.tx;
+      state.ty = state.targetTy = f.ty;
+      state.scale = state.targetScale = f.scale;
+      applyStageTransform();
+    }
+    updateEraBanner(g);
     updateTreeHighlights();
   }
 
@@ -527,11 +738,22 @@
     const availW = Math.max(300, vw - leftSafe - rightSafe);
 
     state.activeGen = PEOPLE[id].gen;
-    state.scale = Math.max(0.76, Math.min(1.02, state.scale));
-    state.tx = leftSafe + availW / 2 - r.cx * state.scale;
-    state.ty = vh * 0.50 - r.cy * state.scale;
+    state.treeMode = 'free';
+    els.modeClimb.classList.remove('is-active');
+    els.modeFree.classList.add('is-active');
+    state.climbTarget = Math.max(1, state.climbTarget);
 
-    applyStageTransform(glide);
+    const sc = Math.max(0.76, Math.min(1.02, state.scale));
+    state.targetScale = sc;
+    state.targetTx = leftSafe + availW / 2 - r.cx * sc;
+    state.targetTy = vh * 0.50 - r.cy * sc;
+
+    if (!glide) {
+      state.scale = state.targetScale;
+      state.tx = state.targetTx;
+      state.ty = state.targetTy;
+      applyStageTransform();
+    }
     updateEraBanner(state.activeGen);
     updateTreeHighlights();
   }
@@ -548,11 +770,17 @@
 
     const sx = (vw - leftSafe - rightSafe) / totalW;
     const sy = (vh - topSafe - bottomSafe) / totalH;
-    state.scale = Math.max(0.24, Math.min(0.85, Math.min(sx, sy)));
-    state.tx = leftSafe + (vw - leftSafe - rightSafe - totalW * state.scale) / 2;
-    state.ty = topSafe + (vh - topSafe - bottomSafe - totalH * state.scale) / 2;
+    const sc = Math.max(0.24, Math.min(0.85, Math.min(sx, sy)));
+    state.targetScale = sc;
+    state.targetTx = leftSafe + (vw - leftSafe - rightSafe - totalW * sc) / 2;
+    state.targetTy = topSafe + (vh - topSafe - bottomSafe - totalH * sc) / 2;
 
-    applyStageTransform(glide);
+    if (!glide) {
+      state.scale = state.targetScale;
+      state.tx = state.targetTx;
+      state.ty = state.targetTy;
+      applyStageTransform();
+    }
     updateTreeHighlights();
   }
 
@@ -563,7 +791,7 @@
     if (opts.silent) return;
 
     if (mode === 'climb') {
-      focusGeneration(opts.gen || state.activeGen || 1, true);
+      focusGeneration(opts.gen || state.activeGen || 1, false);
     } else {
       updateEraBanner(state.activeGen);
       fitTreeToViewport(true);
@@ -579,15 +807,19 @@
       state.dragStartY = e.clientY;
       state.stageStartX = state.tx;
       state.stageStartY = state.ty;
-      els.stage.classList.remove('is-gliding');
       els.viewport.setPointerCapture(e.pointerId);
     });
 
     els.viewport.addEventListener('pointermove', e => {
       if (!state.dragging) return;
-      state.tx = state.stageStartX + (e.clientX - state.dragStartX);
-      state.ty = state.stageStartY + (e.clientY - state.dragStartY);
-      applyStageTransform(false);
+      if (state.treeMode === 'climb') {
+        state.treeMode = 'free';
+        els.modeClimb.classList.remove('is-active');
+        els.modeFree.classList.add('is-active');
+      }
+      state.tx = state.targetTx = state.stageStartX + (e.clientX - state.dragStartX);
+      state.ty = state.targetTy = state.stageStartY + (e.clientY - state.dragStartY);
+      applyStageTransform();
     });
 
     els.viewport.addEventListener('pointerup', () => { state.dragging = false; });
@@ -600,37 +832,28 @@
       }
     });
 
-    // Wheel: In CLIMB mode, scrolls smoothly UP/DOWN through generations! In FREE mode, zooms smoothly to cursor!
+    // Wheel: Continuous silky Climb-Up spline OR smooth cursor-anchored zoom in Free mode!
     els.viewport.addEventListener('wheel', e => {
       e.preventDefault();
       if (state.treeMode === 'climb') {
-        const now = Date.now();
-        if (now < state.wheelLockUntil) return;
-        if (Math.abs(e.deltaY) < 12) return;
-        state.wheelLockUntil = now + 480;
-        const dir = e.deltaY > 0 ? 1 : -1;
-        const nextGen = Math.max(1, Math.min(7, state.activeGen + dir));
-        if (nextGen !== state.activeGen) {
-          focusGeneration(nextGen, true);
-        }
+        handleContinuousScrollDelta(e.deltaY);
       } else {
         const rect = els.viewport.getBoundingClientRect();
         const mx = e.clientX - rect.left;
         const my = e.clientY - rect.top;
-        const factor = e.deltaY < 0 ? 1.1 : 0.91;
-        const nextScale = Math.max(0.22, Math.min(1.65, state.scale * factor));
-        const ratio = nextScale / state.scale;
-        state.tx = mx - (mx - state.tx) * ratio;
-        state.ty = my - (my - state.ty) * ratio;
-        state.scale = nextScale;
-        applyStageTransform(false);
+        const factor = Math.exp(-e.deltaY * 0.0014);
+        const nextScale = Math.max(0.22, Math.min(1.65, state.targetScale * factor));
+        const ratio = nextScale / state.targetScale;
+        state.targetTx = mx - (mx - state.targetTx) * ratio;
+        state.targetTy = my - (my - state.targetTy) * ratio;
+        state.targetScale = nextScale;
       }
     }, { passive: false });
 
     // Generational Rail
     $$('.gen-rail-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        focusGeneration(Number(btn.dataset.gen), true);
+        focusGeneration(Number(btn.dataset.gen), false);
       });
     });
 
@@ -647,18 +870,30 @@
         if (state.activeBranch === 'davies') focusPerson('gareth_davies', true);
         else if (state.activeBranch === 'morton') focusPerson('gordon_ll', true);
         else if (state.activeBranch === 'paternal') focusPerson('arthur', true);
-        else fitTreeToViewport(true);
+        else { setTreeMode('free', { silent: true }); fitTreeToViewport(true); }
       });
     });
 
     // Zoom controls
     $('#zoom-in').addEventListener('click', () => {
-      state.scale = Math.min(1.65, state.scale * 1.18);
-      applyStageTransform(true);
+      setTreeMode('free', { silent: true });
+      const vw = els.viewport.clientWidth / 2;
+      const vh = els.viewport.clientHeight / 2;
+      const next = Math.min(1.65, state.targetScale * 1.22);
+      const ratio = next / state.targetScale;
+      state.targetTx = vw - (vw - state.targetTx) * ratio;
+      state.targetTy = vh - (vh - state.targetTy) * ratio;
+      state.targetScale = next;
     });
     $('#zoom-out').addEventListener('click', () => {
-      state.scale = Math.max(0.22, state.scale * 0.84);
-      applyStageTransform(true);
+      setTreeMode('free', { silent: true });
+      const vw = els.viewport.clientWidth / 2;
+      const vh = els.viewport.clientHeight / 2;
+      const next = Math.max(0.22, state.targetScale * 0.82);
+      const ratio = next / state.targetScale;
+      state.targetTx = vw - (vw - state.targetTx) * ratio;
+      state.targetTy = vh - (vh - state.targetTy) * ratio;
+      state.targetScale = next;
     });
     $('#fit-all').addEventListener('click', () => {
       setTreeMode('free', { silent: true });
@@ -1274,12 +1509,27 @@
     $('#btn-explore-free').addEventListener('click', () => setView('tree', { mode: 'free' }));
     $('#cover-scroll-cue').addEventListener('click', () => setView('tree', { mode: 'climb', gen: 1 }));
 
-    // Gentle scroll on Cover smoothly launches Climb Up the Tree!
-    $('#view-cover').addEventListener('wheel', e => {
-      if (e.deltaY > 24) {
-        setView('tree', { mode: 'climb', gen: 1 });
-      }
-    }, { passive: true });
+    // Continuous 60fps wheel & touch scrubbing on Cover -> smoothly flies through the mist into Gen I!
+    els.viewCover.addEventListener('wheel', e => {
+      e.preventDefault();
+      handleContinuousScrollDelta(e.deltaY);
+    }, { passive: false });
+
+    const bindTouchScrub = el => {
+      el.addEventListener('touchstart', e => {
+        if (e.touches.length === 1) state.touchStartY = e.touches[0].clientY;
+      }, { passive: true });
+      el.addEventListener('touchmove', e => {
+        if (state.touchStartY === null || e.touches.length !== 1) return;
+        if (state.view === 'tree' && state.treeMode !== 'climb') return;
+        const dy = state.touchStartY - e.touches[0].clientY;
+        state.touchStartY = e.touches[0].clientY;
+        handleContinuousScrollDelta(dy * 2.2);
+      }, { passive: true });
+      el.addEventListener('touchend', () => { state.touchStartY = null; });
+    };
+    bindTouchScrub(els.viewCover);
+    bindTouchScrub(els.viewport);
 
     // Theme toggle
     els.themeToggle.addEventListener('click', () => {
@@ -1337,16 +1587,28 @@
       } else if ((e.key === '/' || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k')) && document.activeElement.tagName !== 'INPUT') {
         e.preventDefault();
         openSearch();
-      } else if (state.view === 'tree' && state.treeMode === 'climb' && !els.searchModal.classList.contains('is-open')) {
-        if (e.key === 'ArrowUp') { e.preventDefault(); focusGeneration(state.activeGen + 1, true); }
-        if (e.key === 'ArrowDown') { e.preventDefault(); focusGeneration(state.activeGen - 1, true); }
+      } else if ((state.view === 'tree' || state.view === 'cover') && state.treeMode === 'climb' && !els.searchModal.classList.contains('is-open')) {
+        if (e.key === 'ArrowUp') { e.preventDefault(); focusGeneration(Math.min(7, Math.round(state.climbTarget) + 1), false); }
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          const next = Math.round(state.climbTarget) - 1;
+          if (next <= 0) setView('cover');
+          else focusGeneration(next, false);
+        }
       }
     });
 
     window.addEventListener('resize', () => {
       if (state.view === 'tree') {
-        if (state.treeMode === 'climb') focusGeneration(state.activeGen, false);
-        else fitTreeToViewport(false);
+        if (state.treeMode === 'climb') {
+          const f = sampleClimbSpline(state.climbPos);
+          state.tx = state.targetTx = f.tx;
+          state.ty = state.targetTy = f.ty;
+          state.scale = state.targetScale = f.scale;
+          applyStageTransform();
+        } else {
+          fitTreeToViewport(false);
+        }
       }
     });
   }
@@ -1369,6 +1631,18 @@
     renderMigrationMap();
     renderLedger();
     bindGlobal();
+
+    // Prime camera silently underneath Cover at pos=0 so scrolling reveals the tree with ZERO flash!
+    const initFrame = sampleClimbSpline(0);
+    state.tx = state.targetTx = initFrame.tx;
+    state.ty = state.targetTy = initFrame.ty;
+    state.scale = state.targetScale = initFrame.scale;
+    applyStageTransform();
+    applyCoverTreeBlend(0);
+    updateEraBanner(1);
+    updateTreeHighlights();
+    startMotionLoop();
+
     setTimeout(preloadArchivalImages, 350);
   }
 

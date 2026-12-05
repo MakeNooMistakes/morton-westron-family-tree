@@ -327,12 +327,20 @@ button {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.55s;
+  z-index: 10;
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.45s;
 }
 .view.is-active {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
+}
+#view-tree { z-index: 20; }
+#view-cover { z-index: 30; transition: none; }
+#view-tree.is-under-cover {
+  visibility: visible;
+  pointer-events: none;
+  transition: none;
 }
 
 /* ==========================================================================
@@ -344,11 +352,13 @@ button {
   display: flex;
   align-items: center;
   justify-content: center;
+  will-change: opacity;
 }
 .cover-backdrop {
   position: absolute;
   inset: 0;
   overflow: hidden;
+  will-change: transform, filter, opacity;
 }
 .cover-img {
   width: 100%;
@@ -377,6 +387,7 @@ button {
   max-width: 820px;
   padding: 0 28px;
   margin-top: -16px;
+  will-change: transform, opacity;
 }
 .cover-eyebrow {
   font-family: var(--sans);
@@ -563,9 +574,6 @@ button {
   left: 0;
   transform-origin: 0 0;
   will-change: transform;
-}
-.tree-stage.is-gliding {
-  transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .tree-edges {
   position: absolute;
