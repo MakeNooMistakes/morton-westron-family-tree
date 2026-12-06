@@ -1600,7 +1600,7 @@ window.FAMILY_DATA = {
         ],
         [
           "Marriage",
-          "1936, Swansea RD (to Hearn)"
+          "Mar Q 1936, Swansea · Vol 11a, Page 1284 (WESTRON, Alice J ↔ Hearn)"
         ],
         [
           "Parents",
@@ -1609,7 +1609,7 @@ window.FAMILY_DATA = {
       ],
       "sources": [
         "FreeBMD / GRO Birth Index Q4 1912 (Llanelly, MMN Ledster)",
-        "FreeBMD / GRO Marriage Index 1936 (Swansea, Hearn)"
+        "FreeBMD / GRO Marriage Index Mar Q 1936 (Swansea 11a/1284, Hearn)"
       ]
     },
 
@@ -1675,7 +1675,7 @@ window.FAMILY_DATA = {
         ],
         [
           "Marriage",
-          "1938, Swansea RD (to Seacombe)"
+          "Dec Q 1938, Swansea · Vol 11a, Page 2041 (↔ Seacombe); 2nd m. Sep Q 1968, Swansea · Vol 8B, Page 1880 (↔ Warmington)"
         ],
         [
           "Death",
@@ -1687,7 +1687,7 @@ window.FAMILY_DATA = {
         ]
       ],
       "sources": [
-        "FreeBMD / GRO Birth (1916), Marriage (1938 Seacombe), and Death Index Q1 1993 (Swansea, DOB 14 Sep 1916)"
+        "FreeBMD / GRO Birth (1916), Marriages Dec 1938 (11a/2041 Seacombe) & Sep 1968 (8B/1880 Warmington), Death Q1 1993 (Swansea)"
       ]
     },
 
@@ -1757,7 +1757,7 @@ window.FAMILY_DATA = {
         ],
         [
           "Marriage",
-          "1942, Swansea RD (to Evans)"
+          "Sep Q 1942, Swansea · Vol 11a, Page 2416 (WESTRON, Beryl ↔ Evans)"
         ],
         [
           "Parents",
@@ -1765,7 +1765,7 @@ window.FAMILY_DATA = {
         ]
       ],
       "sources": [
-        "FreeBMD / GRO Birth Index Q2 1920 & Marriage Index 1942 (Swansea, Evans)"
+        "FreeBMD / GRO Birth Index Q2 1920 & Marriage Index Sep Q 1942 (Swansea 11a/2416, Evans)"
       ]
     },
 
@@ -4214,7 +4214,11 @@ window.FAMILY_DATA = {
     { ref: 'GRO 6a/913', date: 'Mar Q 1946', type: 'GRO Marriage Index', personId: 'betty', detail: 'WESTRON, FRED ↔ BRAY, BETTY · Cheltenham, Gloucestershire (full page verified)', tier: 'strong' },
     { ref: 'GRO 8b/956 & 1095', date: 'Mar Q 1951', type: 'GRO Birth & Death', personId: 'susan_westron', detail: 'WESTRON, SUSAN A · Swansea · Mother: BRAY (born & died infant age 0, Q1 1951)', tier: 'strong' },
     { ref: 'GRO 8b/903', date: 'Mar Q 1955', type: 'GRO Death Index', personId: 'annie', detail: 'WESTRON, ANNIE L (née Ledster) · Swansea · Age: 71 (1955 − 71 = 1884 exact match)', tier: 'strong' },
-    { ref: 'GRO 27/2485', date: 'Jun Q 1983', type: 'GRO Death Index', personId: 'fred', detail: 'WESTRON, FREDERICK · Swansea · Exact DoB: 16 February 1925 (aged 58)', tier: 'strong' }
+    { ref: 'GRO 27/2485', date: 'Jun Q 1983', type: 'GRO Death Index', personId: 'fred', detail: 'WESTRON, FREDERICK · Swansea · Exact DoB: 16 February 1925 (aged 58)', tier: 'strong' },
+    { ref: 'GRO 11a/1284', date: 'Mar Q 1936', type: 'GRO Marriage Index', personId: 'alice_westron', detail: 'WESTRON, ALICE J ↔ HEARN · Swansea (eldest sister of Fred Westron)', tier: 'strong' },
+    { ref: 'GRO 11a/2041', date: 'Dec Q 1938', type: 'GRO Marriage Index', personId: 'sidney_westron', detail: 'WESTRON, SIDNEY ↔ SEACOMBE · Swansea (elder brother of Fred Westron)', tier: 'strong' },
+    { ref: 'GRO 11a/2416', date: 'Sep Q 1942', type: 'GRO Marriage Index', personId: 'beryl_westron', detail: 'WESTRON, BERYL ↔ EVANS · Swansea (sister of Fred Westron)', tier: 'strong' },
+    { ref: 'GRO 8B/1880', date: 'Sep Q 1968', type: 'GRO Marriage Index', personId: 'sidney_westron', detail: 'WESTRON, SIDNEY ↔ WARMINGTON · Swansea (second marriage of Sidney Westron)', tier: 'strong' }
   ],
 
   frontier: [
