@@ -609,7 +609,7 @@ window.FAMILY_DATA = {
       tierLabel: 'Verified · 1886',
       parents: ['richard_henry_westron', 'alice_jane_davies'],
       spouse: 'annie',
-      children: ['fred'],
+      children: ['fred', 'alice_westron', 'ernest_westron', 'sidney_westron', 'henry_j_westron', 'beryl_westron'],
       summary: 'Born in West Derby (Liverpool), Lancashire in Q1 1886 (GRO 8b/581 — registered as "Arthur Alexander W[estron] Davies" nine months before his Falmouth-born father Richard Henry Westron married Swansea-born Alice Jane Davies in West Derby 8b/581!). Raised in Swansea at 196 St Helens Ave (1891 Census) after his mother was widowed; married Annie Louisa Ledster on 1 August 1910 (Swansea 11a/1859), lived in Cockett & Llanelly, and passed away in Swansea in Q1 1939 (GRO 11a/1204).',
       facts: [
         ['GRO Birth Index', 'Mar Q 1886, West Derby (Liverpool), Lancashire · Vol 8b, Page 581 — DAVIES, ARTHUR ALEXANDER W[ESTRON] (exact match to 1891 Census: age 5, b. Liverpool!)'],
@@ -638,7 +638,7 @@ window.FAMILY_DATA = {
       tierLabel: 'Verified · 1884',
       parents: ['john_ledster', 'elizabeth_lewis'],
       spouse: 'arthur',
-      children: ['fred'],
+      children: ['fred', 'alice_westron', 'ernest_westron', 'sidney_westron', 'henry_j_westron', 'beryl_westron'],
       summary: 'Born in Llangyfelach / Penderry (Swansea RD) in Q1 1884 (GRO 11a/681), bilingual Welsh/English daughter of London-born collier John Augustine Ledster and Swansea-born Elizabeth Lewis of Turnpike Road, Penderry. Married Arthur Alexander Westron on 1 August 1910 (Swansea 11a/1859), raised six children, and passed away in Swansea in Q1 1955 aged 71 (GRO 8b/903).',
       facts: [
         ['GRO Birth Index', 'Mar Q 1884, Swansea RD · Vol 11a, Page 681 — LEDSTER, ANNIE LOUISA'],
@@ -819,7 +819,7 @@ window.FAMILY_DATA = {
       tierLabel: 'Verified · 1858',
       parents: ['richard_alex_westron', 'mary_ann_burton'],
       spouse: 'alice_jane_davies',
-      children: ['arthur'],
+      children: ['arthur', 'lionel_ernest_westron'],
       summary: 'Born in Falmouth, Cornwall in Q3 1858 (GRO 5c/209), eldest son of Falmouth artist & mariner Richard Alexander Westron and Mary Ann Burton — THE missing bridge proving the Cornish Westron ancestry! Moved to Liverpool (West Derby), where he married Swansea-born Alice Jane Davies in Q4 1886 (GRO 8b/581) shortly after the Q1 1886 birth of son Arthur Alexander W[estron] Davies (8b/581), before passing away prior to the April 1891 Swansea census.',
       facts: [
         ['GRO Birth Index', 'Sep Q 1858, Falmouth, Cornwall · Vol 5c, Page 209 — WESTRON, RICHARD HENRY (eldest child of the sole Falmouth male Westron marriage 1837–75)'],
@@ -847,7 +847,7 @@ window.FAMILY_DATA = {
       tierLabel: 'Verified · 1886',
       parents: [],
       spouse: 'richard_henry_westron',
-      children: ['arthur'],
+      children: ['arthur', 'lionel_ernest_westron'],
       summary: 'Born in Swansea around 1859 (sister of Aberdare-born Harriet Davies). Welcomed son Arthur Alexander W. Davies in West Derby (Liverpool) in Q1 1886 (GRO 8b/581) and married Falmouth-born Richard Henry Westron there in Q4 1886 (GRO 8b/581). Widowed by April 1891 at 196 St Helens Avenue, Swansea (RG12/4483), she remarried in Swansea in Q4 1900 (GRO 11a/1704).',
       facts: [
         ['Birthplace', 'Swansea, Glamorgan (b. c. 1859 — aged 32 on 1891 Census)'],
@@ -873,7 +873,7 @@ window.FAMILY_DATA = {
       tierLabel: 'Verified · 1854',
       parents: ['robert_ledster', 'rebecca_ledster'],
       spouse: 'elizabeth_lewis',
-      children: ['annie'],
+      children: ['annie', 'rebecca_ledster_1874', 'elizabeth_ledster_1876', 'mary_hannah_ledster', 'sarah_jane_ledster', 'frances_ledster', 'robert_john_ledster', 'thomas_ledster_1893', 'william_henry_ledster', 'eunice_rosamond_ledster', 'john_thomas_ledster'],
       summary: 'Born in Paddington / Kensington (London) in Q1 1854 (GRO 1a/46 — unique John Augustine Ledster in England & Wales!) to Leominster-born Robert Ledster and London-born Rebecca. Migrated to Swansea as a Collier, marrying Swansea-born Elizabeth Lewis in Q4 1873 (GRO 11a/1239), raising a large family at Turnpike Road, Penderry / Llangyfelach (1891 Census RG12/4470), and living to age 83 (d. Q2 1938 Swansea 11a/975).',
       facts: [
         ['GRO Birth Index', 'Mar Q 1854, Kensington RD (covering Paddington, London) · Vol 1a, Page 46 — LEDSTER, JOHN AUGUSTINE (matches 1891 Census: age 37, b. London City!)'],
@@ -902,7 +902,7 @@ window.FAMILY_DATA = {
       tierLabel: 'Verified · 1873',
       parents: [],
       spouse: 'john_ledster',
-      children: ['annie'],
+      children: ['annie', 'rebecca_ledster_1874', 'elizabeth_ledster_1876', 'mary_hannah_ledster', 'sarah_jane_ledster', 'frances_ledster', 'robert_john_ledster', 'thomas_ledster_1893', 'william_henry_ledster', 'eunice_rosamond_ledster', 'john_thomas_ledster'],
       summary: 'Swansea-born bilingual Welsh/English speaker who married London-born collier John Augustine Ledster in Swansea in Q4 1873 (GRO 11a/1239 — sole Elizabeth on the verified 2-couple page). Raised eleven documented children at Turnpike Road, Penderry / Llangyfelach and passed away in Swansea in Q4 1930 aged 74 (GRO 11a/931).',
       facts: [
         ['Verified Maiden Name', 'LEWIS — proven via full-page verification of Dec Q 1873 Swansea 11a/1239 (only Elizabeth on page)'],
@@ -928,7 +928,7 @@ window.FAMILY_DATA = {
       tierLabel: 'Verified · Artist',
       parents: ['cornwall_westron'],
       spouse: 'mary_ann_burton',
-      children: ['richard_henry_westron'],
+      children: ['richard_henry_westron', 'mary_jane_westron', 'thomas_john_burton_westron'],
       summary: 'Born in Falmouth, Cornwall in 1825 to cooper Richard Westron and Susanna Turner. Documented in the Cornwall Artists Index and 1851 Census as an unmarried "Artist" (age 25, Downing’s Yard, Falmouth — HO107/1911). After marrying Mary Ann Burton in Helston (Q4 1856, GRO 5c/389) and starting a family, he shifted to steady maritime work — recorded on the 1861 Shipping Census (RG9/4492, Plymouth) as Steward (age 35, married) aboard the 150-ton coastal/foreign steamer "Sir Walter Raleigh."',
       facts: [
         ['Lifespan', '1825, Falmouth, Cornwall – 1872'],
@@ -961,7 +961,7 @@ window.FAMILY_DATA = {
       tierLabel: 'Verified · 1856',
       parents: [],
       spouse: 'richard_alex_westron',
-      children: ['richard_henry_westron'],
+      children: ['richard_henry_westron', 'mary_jane_westron', 'thomas_john_burton_westron'],
       summary: 'Married Falmouth artist & mariner Richard Alexander Westron in Helston, Cornwall in Q4 1856 (GRO 5c/389) — her exact identity on the Helston marriage page proven 100% by the couple naming their youngest Falmouth son Thomas John Burton Westron (Q2 1863, 5c/218).',
       facts: [
         ['GRO Marriage Verified', 'Dec Q 1856, Helston, Cornwall · Vol 5c, Page 389 — BURTON, MARY ANN ↔ WESTRON, RICHARD ALEXANDER'],
@@ -985,7 +985,7 @@ window.FAMILY_DATA = {
       tierLabel: 'Verified · 1829',
       parents: [],
       spouse: 'rebecca_ledster',
-      children: ['john_ledster'],
+      children: ['john_ledster', 'william_robert_ledster', 'elizabeth_rebecca_ledster', 'louisa_ledster', 'thomas_henry_ledster'],
       summary: 'Born in Leominster, Herefordshire around 1829/30 (the historic Herefordshire hub of the ultra-rare Ledster surname). Spent time in West London around 1853–54 with Paddington-born wife Rebecca — where eldest son John Augustine Ledster was born — before returning to 113 Bridge Street, Leominster as a Labourer (1871 Census RG10/2715). Remarkably, his younger Leominster brother John Ledster (b. c. 1837, 102 South St) also married a West London wife (Sarah, b. Notting Hill)! Passed away in Leominster in Q4 1888 aged 59 (GRO 6a/319).',
       facts: [
         ['1871 Census (FreeCEN)', 'RG10/2715, Fol 41, p. 8, Sched 50 — 113 Bridge Street, Leominster, Herefordshire: Robert LEDSTER, Head, 41, Labourer, b. Leominster, with wife Rebecca (42, b. Paddington, London) & children Robert Wm (15), Elizabeth (11), Louisa (9), Thomas (7)'],
@@ -1011,7 +1011,7 @@ window.FAMILY_DATA = {
       tierLabel: 'Verified · 1897',
       parents: [],
       spouse: 'robert_ledster',
-      children: ['john_ledster'],
+      children: ['john_ledster', 'william_robert_ledster', 'elizabeth_rebecca_ledster', 'louisa_ledster', 'thomas_henry_ledster'],
       summary: 'Born in Paddington, London (City) around 1825–29 — alongside sister-in-law Sarah Ledster (born nearby in Notting Hill, London, wife of Robert’s brother John at 102 South St, Leominster!). Raised her family with Leominster labourer Robert Ledster (113 Bridge St, 1871) and, after Robert’s death in 1888, moved to Swansea to be near eldest son John Augustine Ledster, passing away in Swansea in Q2 1897 aged 72 (GRO 11a/483)!',
       facts: [
         ['1871 Census (FreeCEN)', 'RG10/2715, Fol 41, p. 8 — 113 Bridge St, Leominster: Rebecca LEDSTER, Wife, 42, b. London (City), Paddington'],
@@ -1063,7 +1063,7 @@ window.FAMILY_DATA = {
       tierLabel: 'Verified · WWI',
       parents: ['henry_morton', 'helen_morton'],
       spouse: 'marjorie',
-      children: ['gordon_jimmy'],
+      children: ['gordon_jimmy', 'hilda_m_morton_1919', 'john_d_morton', 'jean_c_morton'],
       portrait: 'assets/gordon-morton-1914-closeup.jpg',
       summary: 'Born 18 November 1891 in Swansea; Coachbuilder turned Master Motor Body Builder and WWI Bombardier in the 1st Welsh (Howitzer) Brigade, Royal Field Artillery. Photographed in the 9 December 1914 Cambria Daily Leader (5th Row, 2nd from left: "Gr. G. L. Morton") before passing away aged 75 at 7 Llwyn Derw, Fforestfach.',
       facts: [
@@ -1126,7 +1126,7 @@ window.FAMILY_DATA = {
       tierLabel: 'Verified · 1891',
       parents: [],
       spouse: 'gordon_ll',
-      children: ['gordon_jimmy'],
+      children: ['gordon_jimmy', 'hilda_m_morton_1919', 'john_d_morton', 'jean_c_morton'],
       summary: 'Born 31 March 1891 in Llanelly RD, Carmarthenshire (GRO Jun Q 1891 11a/1018, registered "Margery Newman" — sole Marjorie/Margery Newman birth in all of Wales 1890–1900!). Married WWI Bombardier Gordon Llewellyn Morton at Christ Church, Swansea on 24 June 1917 (GRO 11a/1664), raised four children at 5 Miers St and 7 Llwyn Derw, Fforestfach, and lived to age 83 (d. Q4 1974 Swansea 27/2659 — outliving Gordon by seven years).',
       facts: [
         ['Exact Birth', '31 March 1891, Llanelly RD, Carmarthenshire (GRO Jun Q 1891, Vol 11a, Page 1018 — NEWMAN, MARGERY · sole Wales match 1890–1900; exact DOB proven by 1974 Death Index!)'],
@@ -1152,7 +1152,7 @@ window.FAMILY_DATA = {
       tierLabel: 'Verified · 1897',
       parents: ['thomas_skyrme', 'margaretta_perkins'],
       spouse: 'gladys_tucker',
-      children: ['violet'],
+      children: ['violet', 'kenneth_skyrme', 'richard_r_skyrme'],
       summary: 'Born in Swansea in Q2 1897 (GRO 11a/1002), eldest child of Thomas R[owland] Skyrme (c. 1861–1914) and Swansea-born Margaretta Perkins (1863–1955, aged 92!). Married Gladys May Tucker in Swansea in Q3 1920 (GRO 11a/2732), raising three verified children — Violet B. (1922), Kenneth (1924), and Merchant Navy Seaman Richard R. Skyrme (1926) — before passing away in Swansea in Q4 1957 aged 60 (GRO 8b/781).',
       facts: [
         ['GRO Birth Index', 'Jun Q 1897, Swansea · Vol 11a, Page 1002 — SKYRME, TREVOR ROWLAND'],
@@ -1185,7 +1185,7 @@ window.FAMILY_DATA = {
       tierLabel: 'Verified · 1899',
       parents: [],
       spouse: 'trevor_skyrme',
-      children: ['violet'],
+      children: ['violet', 'kenneth_skyrme', 'richard_r_skyrme'],
       summary: 'Born 14 August 1899 in Swansea (GRO Sep Q 1899 11a/910). Married Trevor Rowland Skyrme in Swansea in Q3 1920 (GRO 11a/2732), raised three verified children (Violet B., Kenneth, and Merchant Navy seaman Richard R. Skyrme), and lived to age 87 — passing away in Swansea in Q1 1987 (GRO 27/2324), thirty years after Trevor.',
       facts: [
         ['Exact Birth', '14 August 1899, Swansea (GRO Sep Q 1899, Vol 11a, Page 910 — TUCKER, GLADYS M · exact DOB confirmed on 1987 Death Index!)'],
@@ -1271,7 +1271,7 @@ window.FAMILY_DATA = {
       tierLabel: 'Verified · 1882',
       parents: ['edward_isaac', 'sarah_roach'],
       spouse: 'sarah_rees',
-      children: ['joan_isaac'],
+      children: ['joan_isaac', 'ivor_isaac_1923', 'richard_j_isaac', 'elizabeth_isaac_c1926'],
       summary: 'Born in Llandeilo Talybont (Pontardulais, Swansea RD) in Q3 1882 (GRO 11a/656) to bilingual Welsh/English tinworks-assorter Edward Isaac and Sarah Roach of Oakfield Road. Married Sarah J. Rees in Swansea in Q2 1922 (GRO 11a/2162) and lived in West Glamorgan / Pontardulais until his death in Q4 1960 aged 78.',
       facts: [
         ['GRO Birth Index', 'Sep Q 1882, Swansea RD (Llandeilo Talybont / Pontardulais) · Vol 11a, Page 656 — ISAAC, ARTHUR'],
@@ -1300,7 +1300,7 @@ window.FAMILY_DATA = {
       tierLabel: 'Verified · 1922',
       parents: [],
       spouse: 'arthur_isaac',
-      children: ['joan_isaac'],
+      children: ['joan_isaac', 'ivor_isaac_1923', 'richard_j_isaac', 'elizabeth_isaac_c1926'],
       summary: 'Married Pontardulais-born Arthur Isaac in Swansea RD in Q2 1922 (GRO 11a/2162 — unique male Isaac↔Rees marriage in Swansea/West Glamorgan/Llanelly 1910–1947), mother of four children including Joan Rosemary Isaac (1924–1984).',
       facts: [
         ['GRO Marriage Verified', 'Jun Q 1922, Swansea RD · Vol 11a, Page 2162 — REES, SARAH J ↔ ISAAC, ARTHUR (full page verified)'],
@@ -1325,7 +1325,7 @@ window.FAMILY_DATA = {
       tierLabel: 'Verified · 1846',
       parents: ['henry_sarah'],
       spouse: 'helen_morton',
-      children: ['gordon_ll'],
+      children: ['gordon_ll', 'george_henry_morton', 'jessie_mary_morton', 'james_morton_1881', 'william_john_morton', 'sarah_helen_morton', 'hilda_margaret_morton', 'elsie_virtue_morton'],
       summary: 'Born in Polesworth, North Warwickshire (Atherstone RD) in Q3 1846 and christened 11 October 1846, younger brother to Thomas Morton (bapt. 9 Jan 1842 at St Editha, Polesworth, abode Dordon). Worked as a Carpenter & Railway Joiner in St Thomas, Swansea from at least February 1875 (39 Sebastopol St → 5 Miers St), raising eight known children with Scottish bride Helen/Ellen Virtue Key.',
       facts: [
         ['GRO Birth Index', 'Sep Q 1846, Atherstone · Vol 16, Page 240 · Mother: ATKINS (unique 1846–1850 match)'],
@@ -1374,7 +1374,7 @@ window.FAMILY_DATA = {
       tierLabel: 'Verified · KEY',
       parents: ['key_parents'],
       spouse: 'henry_morton',
-      children: ['gordon_ll'],
+      children: ['gordon_ll', 'george_henry_morton', 'jessie_mary_morton', 'james_morton_1881', 'william_john_morton', 'sarah_helen_morton', 'hilda_margaret_morton', 'elsie_virtue_morton'],
       summary: 'Born around 1853 in the tiny Scottish Borders village of Polwarth, Berwickshire (pop. ~251) — just six miles from Gordon, Berwickshire. Son Gordon’s official 1891 GRO birth record proved her maiden surname was KEY, revealing "Virtue" as her middle name.',
       facts: [
         ['Verified Maiden Name', 'KEY — proven via Gordon Llewellyn Morton’s 1891 GRO Birth Index (11a/930)'],
@@ -1413,7 +1413,7 @@ window.FAMILY_DATA = {
       tierLabel: 'Verified · 1894',
       parents: [],
       spouse: 'margaretta_perkins',
-      children: ['trevor_skyrme'],
+      children: ['trevor_skyrme', 'john_cecil_skyrme', 'margretta_louisa_skyrme', 'ethany_adeline_skyrme'],
       summary: 'Married Swansea-born Margaretta ("Margretta") Perkins in Swansea in Q3 1894 (GRO 11a/1252a — full page verified with ONLY two names on the entire page!). Father of four Swansea children — including Trevor Rowland Skyrme (1897–1957), who inherited his middle initial "R" (Rowland) — before passing away in Swansea in Q3 1914 aged 53 (GRO 11a/1001, pointing to c. 1861 Pembrokeshire birth).',
       facts: [
         ['GRO Marriage Verified', 'Sep Q 1894, Swansea · Vol 11a, Page 1252a — SKYRME, THOMAS ↔ PERKINS, MARGARETTA (full page verified — ONLY 2 names on the entire page!)'],
@@ -1444,7 +1444,7 @@ window.FAMILY_DATA = {
       tierLabel: 'Verified · Age 92',
       parents: [],
       spouse: 'thomas_skyrme',
-      children: ['trevor_skyrme'],
+      children: ['trevor_skyrme', 'john_cecil_skyrme', 'margretta_louisa_skyrme', 'ethany_adeline_skyrme'],
       summary: 'Born in Swansea in Q1 1863 (GRO 11a/496 — sole Swansea Margaretta Perkins birth in 1860–1866 and one of only three in all of England & Wales!). Married Thomas R. Skyrme in Swansea in Q3 1894 (GRO 11a/1252a), raised four children, and lived to the remarkable age of 92 (d. Q4 1955 Swansea 8b/597) — outliving Thomas by 41 years and holding the longevity record of the verified archive!',
       facts: [
         ['GRO Birth Index', 'Mar Q 1863, Swansea · Vol 11a, Page 496 — PERKINS, MARGARETTA (sole Swansea match 1860–1866; one of only 3 in England & Wales!)'],
@@ -1471,7 +1471,7 @@ window.FAMILY_DATA = {
       tierLabel: 'Verified · 1844',
       parents: [],
       spouse: 'sarah_roach',
-      children: ['arthur_isaac'],
+      children: ['arthur_isaac', 'sarah_ann_isaac', 'elizabeth_isaac_1877', 'ivor_isaac_1879', 'rosetta_isaac', 'sophia_isaac'],
       summary: 'Born in Pembrey, Carmarthenshire (Llanelly RD) in Q1 1844 (GRO 26/603). Worked as a Tinman (1871, 10 Hendy Row, Llanedy) and Tinworks-Assorter (1891, Oakfield Rd, Pontardulais) — part of South Wales’s famed tinplate industry — raising six bilingual Welsh/English children with Llanelly-born wife Sarah Roach.',
       facts: [
         ['GRO Birth Index', 'Mar Q 1844, Llanelly RD (Pembrey, Carmarthenshire) · Vol 26, Page 603 — ISAAC, EDWARD (unique Carmarthenshire match 1840–1846)'],
@@ -1501,7 +1501,7 @@ window.FAMILY_DATA = {
       tierLabel: 'Verified · 1869',
       parents: [],
       spouse: 'edward_isaac',
-      children: ['arthur_isaac'],
+      children: ['arthur_isaac', 'sarah_ann_isaac', 'elizabeth_isaac_1877', 'ivor_isaac_1879', 'rosetta_isaac', 'sophia_isaac'],
       summary: 'Born in Llanelly, Carmarthenshire around 1848–49. Married Pembrey-born tinman Edward Isaac in Llanelly RD in Q3 1869 (GRO 11a/839), lived at 10 Hendy Row (1871) and Oakfield Road, Pontardulais (1891), and passed away in Swansea RD in Q2 1922 aged 73 — the very quarter her son Arthur wed Sarah J. Rees.',
       facts: [
         ['Birthplace & Candidates', 'Llanelly, Carmarthenshire (b. c. 1848/49; Llanelly RD GRO candidates: Sep 1848 26/643 or Sep 1849 26/619)'],
@@ -1527,7 +1527,7 @@ window.FAMILY_DATA = {
       tierLabel: 'Verified · 1840',
       parents: [],
       spouse: null,
-      children: ['henry_morton'],
+      children: ['henry_morton', 'thomas_morton_1842'],
       summary: 'Verified Generation 8 ancestors! Married in Q4 1840 in Burton upon Trent (FreeBMD Vol 17, Page 53 — both Henry Morton and Sarah Atkins confirmed on page 53!), twelve miles north of Polesworth, Warwickshire. Resided at Dordon, Polesworth (Henry’s occupation: Labourer) where they baptised sons Thomas (9 Jan 1842) and Henry Morton (11 Oct 1846) at St Editha, Polesworth.',
       facts: [
         ['GRO Marriage Verified!', 'Dec Q 1840, Burton upon Trent · Vol 17, Page 53 — MORTON, HENRY ↔ ATKINS, SARAH (verified on page 53!)'],
@@ -1568,6 +1568,1691 @@ window.FAMILY_DATA = {
         ['Next Record', 'FreeBMD / ScotlandsPeople Marriages: Morton + Key (1870–1876) & Helen Key (Berwickshire, 1851–1855)']
       ],
       sources: ['Official GRO Birth Index Dec 1891 (11a/930, mmn KEY)', '1911 Census (Polwarth, Berwickshire)']
+    },
+
+    /* ======================================================================
+       EXTENDED FAMILY — VERIFIED HISTORICAL SIBLINGS & COLLATERAL BRANCHES
+       ====================================================================== */
+    alice_westron: {
+      "id": "alice_westron",
+      "gen": 4,
+      "extended": true,
+      "monogram": "AW",
+      "relationship": "Generation IV · Paternal Great-Aunt",
+      "name": "Alice J. Westron (Hearn)",
+      "dates": "b. Q4 1912 · m. 1936",
+      "place": "Llanelly → Swansea, Wales",
+      "footnote": "Eldest Sister of Fred Westron",
+      "branch": "paternal",
+      "tier": "strong",
+      "tierLabel": "Verified",
+      "parents": [
+        "arthur",
+        "annie"
+      ],
+      "spouse": null,
+      "children": [],
+      "summary": "Eldest child of Arthur Alexander Westron and Annie Louisa Ledster, registered in Llanelly in Q4 1912 (MMN: Ledster) before the family settled in Swansea, where she married into the Hearn family in 1936.",
+      "facts": [
+        [
+          "GRO Birth",
+          "Q4 1912, Llanelly RD (WESTRON, Alice J · MMN: Ledster)"
+        ],
+        [
+          "Marriage",
+          "1936, Swansea RD (to Hearn)"
+        ],
+        [
+          "Parents",
+          "Arthur Alexander Westron (1886–1939) & Annie Louisa Ledster (1884–1955)"
+        ]
+      ],
+      "sources": [
+        "FreeBMD / GRO Birth Index Q4 1912 (Llanelly, MMN Ledster)",
+        "FreeBMD / GRO Marriage Index 1936 (Swansea, Hearn)"
+      ]
+    },
+
+    ernest_westron: {
+      "id": "ernest_westron",
+      "gen": 4,
+      "extended": true,
+      "monogram": "EW",
+      "relationship": "Generation IV · Paternal Great-Uncle",
+      "name": "Ernest Westron",
+      "dates": "Q3 1915 – Q4 1915",
+      "place": "Swansea, Wales",
+      "footnote": "Infant Loss · Age 0",
+      "branch": "paternal",
+      "tier": "strong",
+      "tierLabel": "Verified",
+      "parents": [
+        "arthur",
+        "annie"
+      ],
+      "spouse": null,
+      "children": [],
+      "summary": "Second child of Arthur Alexander Westron and Annie Louisa Ledster, born in Q3 1915 and tragically lost in infancy in Q4 1915 in Swansea.",
+      "facts": [
+        [
+          "GRO Birth & Death",
+          "Born Q3 1915 · Died Q4 1915, Swansea (Infant loss, MMN: Ledster)"
+        ],
+        [
+          "Parents",
+          "Arthur Alexander Westron (1886–1939) & Annie Louisa Ledster (1884–1955)"
+        ]
+      ],
+      "sources": [
+        "FreeBMD / GRO Birth & Death Indexes Q3–Q4 1915 (Swansea, MMN Ledster)"
+      ]
+    },
+
+    sidney_westron: {
+      "id": "sidney_westron",
+      "gen": 4,
+      "extended": true,
+      "monogram": "SW",
+      "relationship": "Generation IV · Paternal Great-Uncle",
+      "name": "Sidney Westron",
+      "dates": "14 Sep 1916 – Q1 1993",
+      "place": "Swansea, Wales",
+      "footnote": "m. Seacombe (1938) · Age 76",
+      "branch": "paternal",
+      "tier": "strong",
+      "tierLabel": "Verified",
+      "parents": [
+        "arthur",
+        "annie"
+      ],
+      "spouse": null,
+      "children": [],
+      "summary": "Eldest surviving son of Arthur Alexander Westron and Annie Louisa Ledster. Born 14 September 1916 in Swansea, married into the Seacombe family in 1938, and lived to age 76 in Swansea (Q1 1993).",
+      "facts": [
+        [
+          "Birth",
+          "14 September 1916, Swansea (MMN: Ledster)"
+        ],
+        [
+          "Marriage",
+          "1938, Swansea RD (to Seacombe)"
+        ],
+        [
+          "Death",
+          "Q1 1993, Swansea (Age 76)"
+        ],
+        [
+          "Parents",
+          "Arthur Alexander Westron (1886–1939) & Annie Louisa Ledster (1884–1955)"
+        ]
+      ],
+      "sources": [
+        "FreeBMD / GRO Birth (1916), Marriage (1938 Seacombe), and Death Index Q1 1993 (Swansea, DOB 14 Sep 1916)"
+      ]
+    },
+
+    henry_j_westron: {
+      "id": "henry_j_westron",
+      "gen": 4,
+      "extended": true,
+      "monogram": "HW",
+      "relationship": "Generation IV · Paternal Great-Uncle",
+      "name": "Henry J. Westron",
+      "dates": "Q4 1918 – Q1 1967",
+      "place": "Swansea, Wales",
+      "footnote": "Brother of Fred · Age 48",
+      "branch": "paternal",
+      "tier": "strong",
+      "tierLabel": "Verified",
+      "parents": [
+        "arthur",
+        "annie"
+      ],
+      "spouse": null,
+      "children": [],
+      "summary": "Son of Arthur Alexander Westron and Annie Louisa Ledster, born in Swansea at the end of WWI (Q4 1918) and passed away in Swansea in Q1 1967 aged 48.",
+      "facts": [
+        [
+          "GRO Birth",
+          "Q4 1918, Swansea (WESTRON, Henry J · MMN: Ledster)"
+        ],
+        [
+          "GRO Death",
+          "Q1 1967, Swansea (Age 48)"
+        ],
+        [
+          "Parents",
+          "Arthur Alexander Westron (1886–1939) & Annie Louisa Ledster (1884–1955)"
+        ]
+      ],
+      "sources": [
+        "FreeBMD / GRO Birth Q4 1918 & Death Q1 1967 (Swansea)"
+      ]
+    },
+
+    beryl_westron: {
+      "id": "beryl_westron",
+      "gen": 4,
+      "extended": true,
+      "monogram": "BW",
+      "relationship": "Generation IV · Paternal Great-Aunt",
+      "name": "Beryl Westron (Evans)",
+      "dates": "b. Q2 1920 · m. 1942",
+      "place": "Swansea, Wales",
+      "footnote": "Sister of Fred · m. Evans 1942",
+      "branch": "paternal",
+      "tier": "strong",
+      "tierLabel": "Verified",
+      "parents": [
+        "arthur",
+        "annie"
+      ],
+      "spouse": null,
+      "children": [],
+      "summary": "Daughter of Arthur Alexander Westron and Annie Louisa Ledster, born in Swansea in Q2 1920 (MMN: Ledster) and married into the Evans family in Swansea during WWII in 1942.",
+      "facts": [
+        [
+          "GRO Birth",
+          "Q2 1920, Swansea (WESTRON, Beryl · MMN: Ledster)"
+        ],
+        [
+          "Marriage",
+          "1942, Swansea RD (to Evans)"
+        ],
+        [
+          "Parents",
+          "Arthur Alexander Westron (1886–1939) & Annie Louisa Ledster (1884–1955)"
+        ]
+      ],
+      "sources": [
+        "FreeBMD / GRO Birth Index Q2 1920 & Marriage Index 1942 (Swansea, Evans)"
+      ]
+    },
+
+    lionel_ernest_westron: {
+      "id": "lionel_ernest_westron",
+      "gen": 5,
+      "extended": true,
+      "monogram": "LW",
+      "relationship": "Generation V · Paternal 2× Great-Uncle",
+      "name": "Lionel Ernest Westron",
+      "dates": "Q1 1890 – Q2 1890",
+      "place": "Swansea, Wales",
+      "footnote": "Younger Brother of Arthur · Infant Loss",
+      "branch": "paternal",
+      "tier": "strong",
+      "tierLabel": "Verified",
+      "parents": [
+        "richard_henry_westron",
+        "alice_jane_davies"
+      ],
+      "spouse": null,
+      "children": [],
+      "summary": "Younger brother of Arthur Alexander Westron, born in Swansea in Q1 1890 (GRO 11a/854) and lost in infancy in Q2 1890 (GRO 11a/471) shortly before his father Richard Henry Westron also passed away.",
+      "facts": [
+        [
+          "GRO Birth",
+          "Mar Q 1890, Swansea · Vol 11a, Page 854"
+        ],
+        [
+          "GRO Death",
+          "Jun Q 1890, Swansea · Vol 11a, Page 471 (Age 0)"
+        ],
+        [
+          "Parents",
+          "Richard Henry Westron (1858–bef. 1891) & Alice Jane Davies (b. c. 1859)"
+        ]
+      ],
+      "sources": [
+        "FreeBMD / GRO Birth 11a/854 (Mar 1890) & Death 11a/471 (Jun 1890), Swansea"
+      ]
+    },
+
+    rebecca_ledster_1874: {
+      "id": "rebecca_ledster_1874",
+      "gen": 5,
+      "extended": true,
+      "monogram": "RL",
+      "relationship": "Generation V · Paternal 2× Great-Aunt",
+      "name": "Rebecca Ledster",
+      "dates": "b. c. 1874",
+      "place": "Swansea, Wales",
+      "footnote": "Eldest Sister of Annie Louisa",
+      "branch": "paternal",
+      "tier": "strong",
+      "tierLabel": "Verified",
+      "parents": [
+        "john_ledster",
+        "elizabeth_lewis"
+      ],
+      "spouse": null,
+      "children": [],
+      "summary": "Eldest daughter of Collier John Augustine Ledster and Elizabeth Lewis, named for her Paddington-born grandmother Rebecca Ledster.",
+      "facts": [
+        [
+          "Birth",
+          "c. 1874, Swansea (named for paternal grandmother Rebecca)"
+        ],
+        [
+          "Parents",
+          "John Augustine Ledster (1854–1938) & Elizabeth Lewis (c. 1854–1930)"
+        ]
+      ],
+      "sources": [
+        "FreeBMD / GRO Birth Index (1874 Swansea)",
+        "1891 Census RG12/4470 (Turnpike Rd, Penderry)"
+      ]
+    },
+
+    elizabeth_ledster_1876: {
+      "id": "elizabeth_ledster_1876",
+      "gen": 5,
+      "extended": true,
+      "monogram": "EL",
+      "relationship": "Generation V · Paternal 2× Great-Aunt",
+      "name": "Elizabeth Ledster",
+      "dates": "b. c. 1876",
+      "place": "Swansea, Wales",
+      "footnote": "Sister of Annie Louisa",
+      "branch": "paternal",
+      "tier": "strong",
+      "tierLabel": "Verified",
+      "parents": [
+        "john_ledster",
+        "elizabeth_lewis"
+      ],
+      "spouse": null,
+      "children": [],
+      "summary": "Second daughter of John Augustine Ledster and Elizabeth Lewis in Swansea.",
+      "facts": [
+        [
+          "Birth",
+          "c. 1876, Swansea"
+        ],
+        [
+          "Parents",
+          "John Augustine Ledster (1854–1938) & Elizabeth Lewis (c. 1854–1930)"
+        ]
+      ],
+      "sources": [
+        "FreeBMD / GRO Birth Index (1876 Swansea)",
+        "1891 Census RG12/4470"
+      ]
+    },
+
+    mary_hannah_ledster: {
+      "id": "mary_hannah_ledster",
+      "gen": 5,
+      "extended": true,
+      "monogram": "ML",
+      "relationship": "Generation V · Paternal 2× Great-Aunt",
+      "name": "Mary Hannah Ledster",
+      "dates": "b. c. 1880",
+      "place": "Kington / Leominster → Swansea",
+      "footnote": "Born During Herefordshire Visit",
+      "branch": "paternal",
+      "tier": "strong",
+      "tierLabel": "Verified",
+      "parents": [
+        "john_ledster",
+        "elizabeth_lewis"
+      ],
+      "spouse": null,
+      "children": [],
+      "summary": "Daughter of John Augustine Ledster and Elizabeth Lewis, born around 1880 in Kington/Leominster, Herefordshire — confirming the family’s ongoing ties back to grandfather Robert Ledster’s Leominster home.",
+      "facts": [
+        [
+          "Birth",
+          "c. 1880, Kington / Leominster, Herefordshire"
+        ],
+        [
+          "Parents",
+          "John Augustine Ledster (1854–1938) & Elizabeth Lewis (c. 1854–1930)"
+        ]
+      ],
+      "sources": [
+        "FreeBMD / GRO Birth Index (1880 Kington)",
+        "1891 Census RG12/4470"
+      ]
+    },
+
+    sarah_jane_ledster: {
+      "id": "sarah_jane_ledster",
+      "gen": 5,
+      "extended": true,
+      "monogram": "SL",
+      "relationship": "Generation V · Paternal 2× Great-Aunt",
+      "name": "Sarah Jane Ledster",
+      "dates": "b. c. 1886",
+      "place": "Penderry / Swansea, Wales",
+      "footnote": "Sister of Annie Louisa",
+      "branch": "paternal",
+      "tier": "strong",
+      "tierLabel": "Verified",
+      "parents": [
+        "john_ledster",
+        "elizabeth_lewis"
+      ],
+      "spouse": null,
+      "children": [],
+      "summary": "Daughter of John Augustine Ledster and Elizabeth Lewis, recorded at Turnpike Rd., Penderry in the 1891 Census.",
+      "facts": [
+        [
+          "Birth",
+          "c. 1886, Swansea"
+        ],
+        [
+          "1891 Census",
+          "Turnpike Rd., Penderry / Llangyfelach (RG12/4470)"
+        ]
+      ],
+      "sources": [
+        "FreeBMD / GRO Birth Index (1886 Swansea)",
+        "1891 Census RG12/4470"
+      ]
+    },
+
+    frances_ledster: {
+      "id": "frances_ledster",
+      "gen": 5,
+      "extended": true,
+      "monogram": "FL",
+      "relationship": "Generation V · Paternal 2× Great-Aunt",
+      "name": "Frances Ledster",
+      "dates": "b. c. 1888",
+      "place": "Penderry / Swansea, Wales",
+      "footnote": "Sister of Annie Louisa",
+      "branch": "paternal",
+      "tier": "strong",
+      "tierLabel": "Verified",
+      "parents": [
+        "john_ledster",
+        "elizabeth_lewis"
+      ],
+      "spouse": null,
+      "children": [],
+      "summary": "Daughter of John Augustine Ledster and Elizabeth Lewis, recorded at Turnpike Rd., Penderry in the 1891 Census.",
+      "facts": [
+        [
+          "Birth",
+          "c. 1888, Swansea"
+        ],
+        [
+          "1891 Census",
+          "Turnpike Rd., Penderry / Llangyfelach (RG12/4470)"
+        ]
+      ],
+      "sources": [
+        "FreeBMD / GRO Birth Index (1888 Swansea)",
+        "1891 Census RG12/4470"
+      ]
+    },
+
+    robert_john_ledster: {
+      "id": "robert_john_ledster",
+      "gen": 5,
+      "extended": true,
+      "monogram": "RL",
+      "relationship": "Generation V · Paternal 2× Great-Uncle",
+      "name": "Robert John Ledster",
+      "dates": "1891 – 1912",
+      "place": "Swansea, Wales",
+      "footnote": "Brother of Annie Louisa · Age 21",
+      "branch": "paternal",
+      "tier": "strong",
+      "tierLabel": "Verified",
+      "parents": [
+        "john_ledster",
+        "elizabeth_lewis"
+      ],
+      "spouse": null,
+      "children": [],
+      "summary": "Son of John Augustine Ledster and Elizabeth Lewis, named for grandfather Robert Ledster of Leominster; passed away young in Swansea in 1912 aged 21.",
+      "facts": [
+        [
+          "Lifespan",
+          "1891 – 1912, Swansea (Age ~21)"
+        ],
+        [
+          "Parents",
+          "John Augustine Ledster (1854–1938) & Elizabeth Lewis (c. 1854–1930)"
+        ]
+      ],
+      "sources": [
+        "FreeBMD / GRO Birth (1891) & Death Index (1912), Swansea"
+      ]
+    },
+
+    thomas_ledster_1893: {
+      "id": "thomas_ledster_1893",
+      "gen": 5,
+      "extended": true,
+      "monogram": "TL",
+      "relationship": "Generation V · Paternal 2× Great-Uncle",
+      "name": "Thomas & John Ledster",
+      "dates": "b. 1893",
+      "place": "Swansea, Wales",
+      "footnote": "1893 Ledster Twin/Sibling Births",
+      "branch": "paternal",
+      "tier": "strong",
+      "tierLabel": "Verified",
+      "parents": [
+        "john_ledster",
+        "elizabeth_lewis"
+      ],
+      "spouse": null,
+      "children": [],
+      "summary": "Brothers Thomas and John Ledster, registered in Swansea in 1893 as sons of John Augustine Ledster and Elizabeth Lewis.",
+      "facts": [
+        [
+          "Birth",
+          "1893, Swansea (Thomas & John Ledster)"
+        ],
+        [
+          "Parents",
+          "John Augustine Ledster (1854–1938) & Elizabeth Lewis (c. 1854–1930)"
+        ]
+      ],
+      "sources": [
+        "FreeBMD / GRO Birth Indexes (1893 Swansea)"
+      ]
+    },
+
+    william_henry_ledster: {
+      "id": "william_henry_ledster",
+      "gen": 5,
+      "extended": true,
+      "monogram": "WL",
+      "relationship": "Generation V · Paternal 2× Great-Uncle",
+      "name": "Pte. William Henry Ledster",
+      "dates": "1895 – 1955",
+      "place": "Swansea, Wales",
+      "footnote": "WWI · 3rd Welsh Regiment",
+      "branch": "paternal",
+      "tier": "strong",
+      "tierLabel": "WWI Veteran",
+      "parents": [
+        "john_ledster",
+        "elizabeth_lewis"
+      ],
+      "spouse": null,
+      "children": [],
+      "summary": "Son of John Augustine Ledster and Elizabeth Lewis. Born in Swansea in 1895, served during the First World War in the 3rd Battalion, Welsh Regiment, and lived until 1955 in Swansea.",
+      "facts": [
+        [
+          "Lifespan",
+          "1895 – 1955, Swansea (Age ~60)"
+        ],
+        [
+          "WWI Service",
+          "3rd Battalion, Welsh Regiment (WWI)"
+        ],
+        [
+          "Parents",
+          "John Augustine Ledster (1854–1938) & Elizabeth Lewis (c. 1854–1930)"
+        ]
+      ],
+      "sources": [
+        "FreeBMD / GRO Birth (1895) & Death (1955), Swansea",
+        "WWI Service Record — 3rd Welsh Regiment"
+      ]
+    },
+
+    eunice_rosamond_ledster: {
+      "id": "eunice_rosamond_ledster",
+      "gen": 5,
+      "extended": true,
+      "monogram": "EL",
+      "relationship": "Generation V · Paternal 2× Great-Aunt",
+      "name": "Eunice Rosamond Ledster",
+      "dates": "b. 1899",
+      "place": "Swansea, Wales",
+      "footnote": "Youngest Sister of Annie Louisa",
+      "branch": "paternal",
+      "tier": "strong",
+      "tierLabel": "Verified",
+      "parents": [
+        "john_ledster",
+        "elizabeth_lewis"
+      ],
+      "spouse": null,
+      "children": [],
+      "summary": "Younger daughter of John Augustine Ledster and Elizabeth Lewis, registered in Swansea in 1899 alongside brother John Thomas Ledster.",
+      "facts": [
+        [
+          "Birth",
+          "1899, Swansea"
+        ],
+        [
+          "Parents",
+          "John Augustine Ledster (1854–1938) & Elizabeth Lewis (c. 1854–1930)"
+        ]
+      ],
+      "sources": [
+        "FreeBMD / GRO Birth Index (1899 Swansea)"
+      ]
+    },
+
+    john_thomas_ledster: {
+      "id": "john_thomas_ledster",
+      "gen": 5,
+      "extended": true,
+      "monogram": "JL",
+      "relationship": "Generation V · Paternal 2× Great-Uncle",
+      "name": "John Thomas Ledster",
+      "dates": "b. 1899",
+      "place": "Swansea, Wales",
+      "footnote": "Youngest Brother of Annie Louisa",
+      "branch": "paternal",
+      "tier": "strong",
+      "tierLabel": "Verified",
+      "parents": [
+        "john_ledster",
+        "elizabeth_lewis"
+      ],
+      "spouse": null,
+      "children": [],
+      "summary": "Youngest son of John Augustine Ledster and Elizabeth Lewis, registered in Swansea in 1899.",
+      "facts": [
+        [
+          "Birth",
+          "1899, Swansea"
+        ],
+        [
+          "Parents",
+          "John Augustine Ledster (1854–1938) & Elizabeth Lewis (c. 1854–1930)"
+        ]
+      ],
+      "sources": [
+        "FreeBMD / GRO Birth Index (1899 Swansea)"
+      ]
+    },
+
+    hilda_m_morton_1919: {
+      "id": "hilda_m_morton_1919",
+      "gen": 5,
+      "extended": true,
+      "monogram": "HM",
+      "relationship": "Generation V · Maternal Great-Aunt",
+      "name": "Hilda M. Morton",
+      "dates": "b. Q1 1919",
+      "place": "St Thomas, Swansea, Wales",
+      "footnote": "Eldest Sister of Jimmy Morton",
+      "branch": "morton",
+      "tier": "strong",
+      "tierLabel": "GRO 11a/1823",
+      "parents": [
+        "gordon_ll",
+        "marjorie"
+      ],
+      "spouse": null,
+      "children": [],
+      "summary": "Eldest child of WWI Gunner Bdr. Gordon Llewellyn Morton and Marjorie Newman, born in Swansea in Q1 1919 (GRO 11a/1823, MMN: Newman) and named after her aunt Hilda Margaret Morton.",
+      "facts": [
+        [
+          "GRO Birth",
+          "Mar Q 1919, Swansea · Vol 11a, Page 1823 (MMN: Newman)"
+        ],
+        [
+          "Parents",
+          "Bdr. Gordon Llewellyn Morton (1891–1967) & Marjorie Newman (1891–1974)"
+        ]
+      ],
+      "sources": [
+        "FreeBMD / GRO Birth Index Mar Q 1919 (Swansea 11a/1823, MMN Newman)"
+      ]
+    },
+
+    john_d_morton: {
+      "id": "john_d_morton",
+      "gen": 5,
+      "extended": true,
+      "monogram": "JM",
+      "relationship": "Generation V · Maternal Great-Uncle",
+      "name": "John D. Morton",
+      "dates": "b. Q3 1927",
+      "place": "Fforestfach, Swansea, Wales",
+      "footnote": "Brother of Jimmy · 1939 Reg. Child",
+      "branch": "morton",
+      "tier": "strong",
+      "tierLabel": "GRO 11a/1524",
+      "parents": [
+        "gordon_ll",
+        "marjorie"
+      ],
+      "spouse": null,
+      "children": [],
+      "summary": "Younger brother of WWII Burma veteran Jimmy Morton, born in Swansea in Q3 1927 (GRO 11a/1524, MMN: Newman) and raised at 7 Llwyn Derw, Fforestfach (the closed child entry on the 1939 Register!).",
+      "facts": [
+        [
+          "GRO Birth",
+          "Sep Q 1927, Swansea · Vol 11a, Page 1524 (MMN: Newman)"
+        ],
+        [
+          "1939 Register",
+          "7 Llwyn Derw, Fforestfach, Swansea (unlocked closed child entry)"
+        ],
+        [
+          "Parents",
+          "Bdr. Gordon Llewellyn Morton (1891–1967) & Marjorie Newman (1891–1974)"
+        ]
+      ],
+      "sources": [
+        "FreeBMD / GRO Birth Index Sep Q 1927 (Swansea 11a/1524, MMN Newman)"
+      ]
+    },
+
+    jean_c_morton: {
+      "id": "jean_c_morton",
+      "gen": 5,
+      "extended": true,
+      "monogram": "JM",
+      "relationship": "Generation V · Maternal Great-Aunt",
+      "name": "Jean C. Morton",
+      "dates": "b. Q1 1931",
+      "place": "Fforestfach, Swansea, Wales",
+      "footnote": "Youngest Sister of Jimmy Morton",
+      "branch": "morton",
+      "tier": "strong",
+      "tierLabel": "GRO 11a/1428",
+      "parents": [
+        "gordon_ll",
+        "marjorie"
+      ],
+      "spouse": null,
+      "children": [],
+      "summary": "Youngest child of Bdr. Gordon Llewellyn Morton and Marjorie Newman, born in Swansea in Q1 1931 (GRO 11a/1428, MMN: Newman) and raised at 7 Llwyn Derw, Fforestfach.",
+      "facts": [
+        [
+          "GRO Birth",
+          "Mar Q 1931, Swansea · Vol 11a, Page 1428 (MMN: Newman)"
+        ],
+        [
+          "Parents",
+          "Bdr. Gordon Llewellyn Morton (1891–1967) & Marjorie Newman (1891–1974)"
+        ]
+      ],
+      "sources": [
+        "FreeBMD / GRO Birth Index Mar Q 1931 (Swansea 11a/1428, MMN Newman)"
+      ]
+    },
+
+    kenneth_skyrme: {
+      "id": "kenneth_skyrme",
+      "gen": 5,
+      "extended": true,
+      "monogram": "KS",
+      "relationship": "Generation V · Maternal Great-Uncle",
+      "name": "Kenneth Skyrme",
+      "dates": "b. Q2 1924",
+      "place": "Swansea, Wales",
+      "footnote": "Brother of Violet Skyrme",
+      "branch": "morton",
+      "tier": "strong",
+      "tierLabel": "GRO 11a/2007",
+      "parents": [
+        "trevor_skyrme",
+        "gladys_tucker"
+      ],
+      "spouse": null,
+      "children": [],
+      "summary": "Elder brother of Merchant Navy Seaman Richard R. Skyrme and younger brother of Violet B. Skyrme (Morton), born in Swansea in Q2 1924 (GRO 11a/2007, MMN: Tucker).",
+      "facts": [
+        [
+          "GRO Birth",
+          "Jun Q 1924, Swansea · Vol 11a, Page 2007 (MMN: Tucker)"
+        ],
+        [
+          "Parents",
+          "Trevor Rowland Skyrme (1897–1957) & Gladys May Tucker (1899–1987)"
+        ]
+      ],
+      "sources": [
+        "FreeBMD / GRO Birth Index Jun Q 1924 (Swansea 11a/2007, MMN Tucker)"
+      ]
+    },
+
+    richard_r_skyrme: {
+      "id": "richard_r_skyrme",
+      "gen": 5,
+      "extended": true,
+      "monogram": "RS",
+      "relationship": "Generation V · Maternal Great-Uncle",
+      "name": "Richard R. Skyrme",
+      "dates": "b. 16 May 1926",
+      "place": "Swansea · British Merchant Navy",
+      "footnote": "Merchant Navy · TNA BT 372",
+      "branch": "morton",
+      "tier": "strong",
+      "tierLabel": "TNA Merchant Navy",
+      "parents": [
+        "trevor_skyrme",
+        "gladys_tucker"
+      ],
+      "spouse": null,
+      "children": [],
+      "summary": "Youngest child of Trevor Rowland Skyrme and Gladys May Tucker, born 16 May 1926 in Swansea (GRO Jun 1926, 11a/1860, MMN: Tucker). Documented in The National Archives as a British Merchant Navy Seaman (BT 372, Pouch R505254 / C8320048)!",
+      "facts": [
+        [
+          "Exact Birth",
+          "16 May 1926, Swansea (GRO Jun Q 1926 · Vol 11a, Page 1860 · MMN: Tucker)"
+        ],
+        [
+          "Merchant Navy",
+          "TNA BT 372 Seaman’s Pouch R505254 (Catalogue ID: C8320048)"
+        ],
+        [
+          "Parents",
+          "Trevor Rowland Skyrme (1897–1957) & Gladys May Tucker (1899–1987)"
+        ]
+      ],
+      "sources": [
+        "FreeBMD / GRO Birth Index Jun Q 1926 (Swansea 11a/1860, MMN Tucker)",
+        "UK National Archives BT 372 (C8320048, Pouch R505254)"
+      ],
+      "links": [
+        {
+          "label": "TNA Merchant Navy Pouch (C8320048)",
+          "url": "https://discovery.nationalarchives.gov.uk/details/r/C8320048"
+        }
+      ]
+    },
+
+    ivor_isaac_1923: {
+      "id": "ivor_isaac_1923",
+      "gen": 5,
+      "extended": true,
+      "monogram": "II",
+      "relationship": "Generation V · Maternal Great-Uncle",
+      "name": "Ivor Isaac",
+      "dates": "8 Jan 1923 – Q1 1992",
+      "place": "Pontardulais / Swansea, Wales",
+      "footnote": "Brother of Rosemary · Age 69",
+      "branch": "davies",
+      "tier": "strong",
+      "tierLabel": "GRO 27/1878",
+      "parents": [
+        "arthur_isaac",
+        "sarah_rees"
+      ],
+      "spouse": null,
+      "children": [],
+      "summary": "Eldest son of Arthur Isaac and Sarah J. Rees (named after his uncle Ivor Isaac, b. 1879). Born 8 January 1923 and passed away in Swansea in Q1 1992 aged 69 (GRO Vol 27, Page 1878).",
+      "facts": [
+        [
+          "Exact Birth",
+          "8 January 1923 (confirmed on GRO Death Index, MMN: Rees)"
+        ],
+        [
+          "GRO Death",
+          "Q1 1992, Swansea · Vol 27, Page 1878 (Age 69)"
+        ],
+        [
+          "Parents",
+          "Arthur Isaac (1882–1960) & Sarah J. Rees (m. 1922)"
+        ]
+      ],
+      "sources": [
+        "FreeBMD / GRO Birth (1923, MMN Rees) & Death Index Q1 1992 (Swansea 27/1878)"
+      ]
+    },
+
+    richard_j_isaac: {
+      "id": "richard_j_isaac",
+      "gen": 5,
+      "extended": true,
+      "monogram": "RI",
+      "relationship": "Generation V · Maternal Great-Uncle",
+      "name": "Richard J. Isaac",
+      "dates": "b. 1920s–30s",
+      "place": "Pontardulais / Swansea, Wales",
+      "footnote": "Brother of Rosemary Isaac",
+      "branch": "davies",
+      "tier": "strong",
+      "tierLabel": "Verified",
+      "parents": [
+        "arthur_isaac",
+        "sarah_rees"
+      ],
+      "spouse": null,
+      "children": [],
+      "summary": "Son of Arthur Isaac and Sarah J. Rees and younger brother of Ivor and Joan Rosemary (\"Rosemary\") Isaac in the Pontardulais / Swansea Isaac family.",
+      "facts": [
+        [
+          "Parents",
+          "Arthur Isaac (1882–1960) & Sarah J. Rees (m. Q2 1922 Swansea 11a/2162)"
+        ],
+        [
+          "Siblings",
+          "Ivor Isaac (1923–1992), Joan Rosemary Isaac (1924–1984), and Elizabeth Isaac"
+        ]
+      ],
+      "sources": [
+        "FreeBMD / GRO Birth Index (Swansea, MMN Rees)"
+      ]
+    },
+
+    elizabeth_isaac_c1926: {
+      "id": "elizabeth_isaac_c1926",
+      "gen": 5,
+      "extended": true,
+      "monogram": "EI",
+      "relationship": "Generation V · Maternal Great-Aunt",
+      "name": "Elizabeth Isaac",
+      "dates": "b. 1920s–30s",
+      "place": "Pontardulais / Swansea, Wales",
+      "footnote": "Sister of Rosemary Isaac",
+      "branch": "davies",
+      "tier": "strong",
+      "tierLabel": "Verified",
+      "parents": [
+        "arthur_isaac",
+        "sarah_rees"
+      ],
+      "spouse": null,
+      "children": [],
+      "summary": "Daughter of Arthur Isaac and Sarah J. Rees and sister of Ivor, Joan Rosemary (\"Rosemary\"), and Richard J. Isaac.",
+      "facts": [
+        [
+          "Parents",
+          "Arthur Isaac (1882–1960) & Sarah J. Rees (m. Q2 1922 Swansea 11a/2162)"
+        ],
+        [
+          "Siblings",
+          "Ivor Isaac (1923–1992), Joan Rosemary Isaac (1924–1984), and Richard J. Isaac"
+        ]
+      ],
+      "sources": [
+        "FreeBMD / GRO Birth Index (Swansea, MMN Rees)"
+      ]
+    },
+
+    mary_jane_westron: {
+      "id": "mary_jane_westron",
+      "gen": 6,
+      "extended": true,
+      "monogram": "MW",
+      "relationship": "Generation VI · Paternal 3× Great-Aunt",
+      "name": "Mary Jane Westron",
+      "dates": "b. Q4 1860",
+      "place": "Falmouth, Cornwall",
+      "footnote": "Sister of Richard Henry · 5c/194",
+      "branch": "paternal",
+      "tier": "strong",
+      "tierLabel": "GRO 5c/194",
+      "parents": [
+        "richard_alex_westron",
+        "mary_ann_burton"
+      ],
+      "spouse": null,
+      "children": [],
+      "summary": "Daughter of Falmouth artist & steamer steward Richard Alexander Westron and Mary Ann Burton, registered in Falmouth in Q4 1860 (GRO Vol 5c, Page 194).",
+      "facts": [
+        [
+          "GRO Birth",
+          "Dec Q 1860, Falmouth, Cornwall · Vol 5c, Page 194"
+        ],
+        [
+          "Parents",
+          "Richard Alexander Westron (1825–1872) & Mary Ann Burton (m. 1856 Helston)"
+        ]
+      ],
+      "sources": [
+        "FreeBMD / GRO Birth Index Dec Q 1860 (Falmouth 5c/194)"
+      ]
+    },
+
+    thomas_john_burton_westron: {
+      "id": "thomas_john_burton_westron",
+      "gen": 6,
+      "extended": true,
+      "monogram": "TW",
+      "relationship": "Generation VI · Paternal 3× Great-Uncle",
+      "name": "Thomas John Burton Westron",
+      "dates": "b. Q2 1863",
+      "place": "Falmouth, Cornwall",
+      "footnote": "Proved Mother’s Maiden Name BURTON",
+      "branch": "paternal",
+      "tier": "strong",
+      "tierLabel": "GRO 5c/218",
+      "parents": [
+        "richard_alex_westron",
+        "mary_ann_burton"
+      ],
+      "spouse": null,
+      "children": [],
+      "summary": "Youngest known child of Richard Alexander Westron and Mary Ann Burton, registered in Falmouth in Q2 1863 (GRO Vol 5c, Page 218). Carrying his mother’s maiden name \"Burton\" as his middle name clinched the 1856 Helston marriage match!",
+      "facts": [
+        [
+          "GRO Birth",
+          "Jun Q 1863, Falmouth, Cornwall · Vol 5c, Page 218"
+        ],
+        [
+          "Genealogical Significance",
+          "Middle name \"Burton\" proved Mary Ann Burton (m. Dec Q 1856 Helston 5c/389) was the exact mother"
+        ],
+        [
+          "Parents",
+          "Richard Alexander Westron (1825–1872) & Mary Ann Burton"
+        ]
+      ],
+      "sources": [
+        "FreeBMD / GRO Birth Index Jun Q 1863 (Falmouth 5c/218)"
+      ]
+    },
+
+    william_robert_ledster: {
+      "id": "william_robert_ledster",
+      "gen": 6,
+      "extended": true,
+      "monogram": "WL",
+      "relationship": "Generation VI · Paternal 3× Great-Uncle",
+      "name": "William Robert Ledster",
+      "dates": "1856 – 1938",
+      "place": "Leominster, Herefordshire",
+      "footnote": "Brother of John Augustine · Age 82",
+      "branch": "paternal",
+      "tier": "strong",
+      "tierLabel": "1871 Census",
+      "parents": [
+        "robert_ledster",
+        "rebecca_ledster"
+      ],
+      "spouse": null,
+      "children": [],
+      "summary": "Second son of Robert and Rebecca Ledster, recorded as \"Robert Wm\" (age 15) at 113 Bridge Street, Leominster in the 1871 Census (RG10/2715); lived in Leominster to age 82 (1938).",
+      "facts": [
+        [
+          "Lifespan",
+          "1856 – 1938, Leominster, Herefordshire (Age ~82)"
+        ],
+        [
+          "1871 Census",
+          "113 Bridge Street, Leominster (RG10/2715, age 15)"
+        ],
+        [
+          "Parents",
+          "Robert Ledster (c. 1829–1888) & Rebecca (c. 1825–1897)"
+        ]
+      ],
+      "sources": [
+        "1871 Census RG10/2715 (Leominster)",
+        "FreeBMD / GRO Indexes (Leominster)"
+      ]
+    },
+
+    elizabeth_rebecca_ledster: {
+      "id": "elizabeth_rebecca_ledster",
+      "gen": 6,
+      "extended": true,
+      "monogram": "EL",
+      "relationship": "Generation VI · Paternal 3× Great-Aunt",
+      "name": "Elizabeth Rebecca Ledster",
+      "dates": "b. c. 1860",
+      "place": "Leominster, Herefordshire",
+      "footnote": "1871 Census · 113 Bridge St",
+      "branch": "paternal",
+      "tier": "strong",
+      "tierLabel": "1871 Census",
+      "parents": [
+        "robert_ledster",
+        "rebecca_ledster"
+      ],
+      "spouse": null,
+      "children": [],
+      "summary": "Daughter of Robert and Rebecca Ledster, recorded age 11 at 113 Bridge Street, Leominster in the 1871 Census (RG10/2715).",
+      "facts": [
+        [
+          "Birth",
+          "c. 1860, Leominster, Herefordshire"
+        ],
+        [
+          "1871 Census",
+          "113 Bridge Street, Leominster (RG10/2715, age 11)"
+        ]
+      ],
+      "sources": [
+        "1871 Census RG10/2715 (Leominster)"
+      ]
+    },
+
+    louisa_ledster: {
+      "id": "louisa_ledster",
+      "gen": 6,
+      "extended": true,
+      "monogram": "LL",
+      "relationship": "Generation VI · Paternal 3× Great-Aunt",
+      "name": "Louisa Ledster",
+      "dates": "b. c. 1862",
+      "place": "Leominster, Herefordshire",
+      "footnote": "1871 Census · 113 Bridge St",
+      "branch": "paternal",
+      "tier": "strong",
+      "tierLabel": "1871 Census",
+      "parents": [
+        "robert_ledster",
+        "rebecca_ledster"
+      ],
+      "spouse": null,
+      "children": [],
+      "summary": "Daughter of Robert and Rebecca Ledster, recorded age 9 at 113 Bridge Street, Leominster in the 1871 Census (RG10/2715).",
+      "facts": [
+        [
+          "Birth",
+          "c. 1862, Leominster, Herefordshire"
+        ],
+        [
+          "1871 Census",
+          "113 Bridge Street, Leominster (RG10/2715, age 9)"
+        ]
+      ],
+      "sources": [
+        "1871 Census RG10/2715 (Leominster)"
+      ]
+    },
+
+    thomas_henry_ledster: {
+      "id": "thomas_henry_ledster",
+      "gen": 6,
+      "extended": true,
+      "monogram": "TL",
+      "relationship": "Generation VI · Paternal 3× Great-Uncle",
+      "name": "Thomas Henry Ledster",
+      "dates": "b. c. 1865",
+      "place": "Leominster, Herefordshire",
+      "footnote": "1871 Census · 113 Bridge St",
+      "branch": "paternal",
+      "tier": "strong",
+      "tierLabel": "1871 Census",
+      "parents": [
+        "robert_ledster",
+        "rebecca_ledster"
+      ],
+      "spouse": null,
+      "children": [],
+      "summary": "Youngest son of Robert and Rebecca Ledster, recorded age 7 at 113 Bridge Street, Leominster in the 1871 Census (RG10/2715).",
+      "facts": [
+        [
+          "Birth",
+          "c. 1865, Leominster, Herefordshire"
+        ],
+        [
+          "1871 Census",
+          "113 Bridge Street, Leominster (RG10/2715, age 7)"
+        ]
+      ],
+      "sources": [
+        "1871 Census RG10/2715 (Leominster)"
+      ]
+    },
+
+    george_henry_morton: {
+      "id": "george_henry_morton",
+      "gen": 6,
+      "extended": true,
+      "monogram": "GM",
+      "relationship": "Generation VI · Maternal 2× Great-Uncle",
+      "name": "George Henry Morton",
+      "dates": "bap. 1875",
+      "place": "St Thomas, Swansea, Wales",
+      "footnote": "Eldest Brother of Bdr. Gordon",
+      "branch": "morton",
+      "tier": "strong",
+      "tierLabel": "1901 Census",
+      "parents": [
+        "henry_morton",
+        "helen_morton"
+      ],
+      "spouse": null,
+      "children": [],
+      "summary": "Eldest son of Railway Joiner Henry Morton (b. Polesworth) and Helen Virtue Key (b. Polwarth), baptised in 1875 and recorded in the 1901 Swansea Census.",
+      "facts": [
+        [
+          "Birth / Baptism",
+          "Baptised 1875; recorded in 1901 Swansea Census"
+        ],
+        [
+          "Parents",
+          "Henry Morton (b. 1846 Polesworth) & Helen Virtue Key (b. c. 1853 Polwarth)"
+        ]
+      ],
+      "sources": [
+        "1901 Census (Swansea, FamilySearch)",
+        "Swansea Parish Baptism Record (1875)"
+      ]
+    },
+
+    jessie_mary_morton: {
+      "id": "jessie_mary_morton",
+      "gen": 6,
+      "extended": true,
+      "monogram": "JM",
+      "relationship": "Generation VI · Maternal 2× Great-Aunt",
+      "name": "Jessie Mary Morton",
+      "dates": "b. c. 1877",
+      "place": "St Thomas, Swansea, Wales",
+      "footnote": "Eldest Sister of Bdr. Gordon",
+      "branch": "morton",
+      "tier": "strong",
+      "tierLabel": "Verified",
+      "parents": [
+        "henry_morton",
+        "helen_morton"
+      ],
+      "spouse": null,
+      "children": [],
+      "summary": "Eldest daughter of Henry Morton and Helen Virtue Key in the St Thomas, Swansea Morton household.",
+      "facts": [
+        [
+          "Birth",
+          "c. 1877, Swansea"
+        ],
+        [
+          "Parents",
+          "Henry Morton (b. 1846 Polesworth) & Helen Virtue Key (b. c. 1853 Polwarth)"
+        ]
+      ],
+      "sources": [
+        "FamilySearch / Swansea Parish & Census Records"
+      ]
+    },
+
+    james_morton_1881: {
+      "id": "james_morton_1881",
+      "gen": 6,
+      "extended": true,
+      "monogram": "JM",
+      "relationship": "Generation VI · Maternal 2× Great-Uncle",
+      "name": "James Morton",
+      "dates": "b. c. 1881",
+      "place": "St Thomas, Swansea, Wales",
+      "footnote": "Brother of Bdr. Gordon · 1901 Census",
+      "branch": "morton",
+      "tier": "strong",
+      "tierLabel": "1901 Census",
+      "parents": [
+        "henry_morton",
+        "helen_morton"
+      ],
+      "spouse": null,
+      "children": [],
+      "summary": "Son of Railway Joiner Henry Morton and Helen Virtue Key, recorded in the 1901 Swansea Census alongside his parents and six siblings.",
+      "facts": [
+        [
+          "Birth",
+          "c. 1881, Swansea"
+        ],
+        [
+          "1901 Census",
+          "St Thomas, Swansea (household of Henry & Helen V. Morton)"
+        ]
+      ],
+      "sources": [
+        "1901 Census (Swansea, FamilySearch)"
+      ]
+    },
+
+    william_john_morton: {
+      "id": "william_john_morton",
+      "gen": 6,
+      "extended": true,
+      "monogram": "WM",
+      "relationship": "Generation VI · Maternal 2× Great-Uncle",
+      "name": "William John Morton",
+      "dates": "b. c. 1884",
+      "place": "St Thomas, Swansea, Wales",
+      "footnote": "Brother of Bdr. Gordon · 1901 Census",
+      "branch": "morton",
+      "tier": "strong",
+      "tierLabel": "1901 Census",
+      "parents": [
+        "henry_morton",
+        "helen_morton"
+      ],
+      "spouse": null,
+      "children": [],
+      "summary": "Son of Henry Morton and Helen Virtue Key, recorded in the 1901 Swansea Census.",
+      "facts": [
+        [
+          "Birth",
+          "c. 1884, Swansea"
+        ],
+        [
+          "1901 Census",
+          "St Thomas, Swansea (household of Henry & Helen V. Morton)"
+        ]
+      ],
+      "sources": [
+        "1901 Census (Swansea, FamilySearch)"
+      ]
+    },
+
+    sarah_helen_morton: {
+      "id": "sarah_helen_morton",
+      "gen": 6,
+      "extended": true,
+      "monogram": "SM",
+      "relationship": "Generation VI · Maternal 2× Great-Aunt",
+      "name": "Sarah Helen Morton",
+      "dates": "b. c. 1889",
+      "place": "St Thomas, Swansea, Wales",
+      "footnote": "Named for Both Grandmothers · 1901–11",
+      "branch": "morton",
+      "tier": "strong",
+      "tierLabel": "1901 & 1911 Census",
+      "parents": [
+        "henry_morton",
+        "helen_morton"
+      ],
+      "spouse": null,
+      "children": [],
+      "summary": "Daughter of Henry Morton and Helen Virtue Key — carrying the names of BOTH her Warwickshire grandmother Sarah Atkins and her Scottish Borders mother Helen Virtue Key! Recorded in both the 1901 and 1911 Swansea Censuses.",
+      "facts": [
+        [
+          "Birth",
+          "c. 1889, Swansea"
+        ],
+        [
+          "Censuses",
+          "1901 & 1911 Censuses, St Thomas, Swansea"
+        ]
+      ],
+      "sources": [
+        "1901 & 1911 England and Wales Censuses (St Thomas, Swansea)"
+      ]
+    },
+
+    hilda_margaret_morton: {
+      "id": "hilda_margaret_morton",
+      "gen": 6,
+      "extended": true,
+      "monogram": "HM",
+      "relationship": "Generation VI · Maternal 2× Great-Aunt",
+      "name": "Hilda Margaret Morton",
+      "dates": "b. c. 1893",
+      "place": "St Thomas, Swansea, Wales",
+      "footnote": "Sister of Bdr. Gordon · 1901–11",
+      "branch": "morton",
+      "tier": "strong",
+      "tierLabel": "1901 & 1911 Census",
+      "parents": [
+        "henry_morton",
+        "helen_morton"
+      ],
+      "spouse": null,
+      "children": [],
+      "summary": "Younger sister of Bdr. Gordon Llewellyn Morton (who later named his own eldest daughter Hilda M. Morton after her!). Recorded in both the 1901 and 1911 St Thomas, Swansea Censuses.",
+      "facts": [
+        [
+          "Birth",
+          "c. 1893, Swansea"
+        ],
+        [
+          "Censuses",
+          "1901 & 1911 Censuses, St Thomas, Swansea"
+        ]
+      ],
+      "sources": [
+        "1901 & 1911 England and Wales Censuses (St Thomas, Swansea)"
+      ]
+    },
+
+    elsie_virtue_morton: {
+      "id": "elsie_virtue_morton",
+      "gen": 6,
+      "extended": true,
+      "monogram": "EM",
+      "relationship": "Generation VI · Maternal 2× Great-Aunt",
+      "name": "Elsie Virtue Morton",
+      "dates": "b. c. 1896",
+      "place": "St Thomas, Swansea, Wales",
+      "footnote": "Carried Scottish Middle Name \"Virtue\"",
+      "branch": "morton",
+      "tier": "strong",
+      "tierLabel": "1901 & 1911 Census",
+      "parents": [
+        "henry_morton",
+        "helen_morton"
+      ],
+      "spouse": null,
+      "children": [],
+      "summary": "Youngest daughter of Henry Morton and Helen Virtue Key, recorded in the 1901 and 1911 St Thomas, Swansea Censuses. She inherited her mother’s distinctive Scottish Borders middle name \"Virtue\" from Polwarth, Berwickshire.",
+      "facts": [
+        [
+          "Birth",
+          "c. 1896, Swansea"
+        ],
+        [
+          "Naming Heritage",
+          "Inherited middle name \"Virtue\" directly from Polwarth-born mother Helen Virtue Key"
+        ],
+        [
+          "Censuses",
+          "1901 & 1911 Censuses, St Thomas, Swansea"
+        ]
+      ],
+      "sources": [
+        "1901 & 1911 England and Wales Censuses (St Thomas, Swansea)"
+      ]
+    },
+
+    john_cecil_skyrme: {
+      "id": "john_cecil_skyrme",
+      "gen": 6,
+      "extended": true,
+      "monogram": "JS",
+      "relationship": "Generation VI · Maternal 2× Great-Uncle",
+      "name": "John Cecil Skyrme",
+      "dates": "b. Q2 1899",
+      "place": "Swansea, Wales",
+      "footnote": "Brother of Trevor Skyrme · 11a/1020",
+      "branch": "morton",
+      "tier": "strong",
+      "tierLabel": "GRO 11a/1020",
+      "parents": [
+        "thomas_skyrme",
+        "margaretta_perkins"
+      ],
+      "spouse": null,
+      "children": [],
+      "summary": "Second son of Thomas R. Skyrme and Margaretta Perkins, registered in Swansea in Q2 1899 (GRO Vol 11a, Page 1020).",
+      "facts": [
+        [
+          "GRO Birth",
+          "Jun Q 1899, Swansea · Vol 11a, Page 1020"
+        ],
+        [
+          "Parents",
+          "Thomas R. Skyrme (c. 1861–1914) & Margaretta Perkins (1863–1955)"
+        ]
+      ],
+      "sources": [
+        "FreeBMD / GRO Birth Index Jun Q 1899 (Swansea 11a/1020)"
+      ]
+    },
+
+    margretta_louisa_skyrme: {
+      "id": "margretta_louisa_skyrme",
+      "gen": 6,
+      "extended": true,
+      "monogram": "MS",
+      "relationship": "Generation VI · Maternal 2× Great-Aunt",
+      "name": "Margretta Louisa Skyrme",
+      "dates": "b. Q3 1901",
+      "place": "Swansea, Wales",
+      "footnote": "Named for Mother Margaretta · 11a/1063",
+      "branch": "morton",
+      "tier": "strong",
+      "tierLabel": "GRO 11a/1063",
+      "parents": [
+        "thomas_skyrme",
+        "margaretta_perkins"
+      ],
+      "spouse": null,
+      "children": [],
+      "summary": "Daughter of Thomas R. Skyrme and Margaretta Perkins, registered in Swansea in Q3 1901 (GRO Vol 11a, Page 1063) and named directly after her mother.",
+      "facts": [
+        [
+          "GRO Birth",
+          "Sep Q 1901, Swansea · Vol 11a, Page 1063"
+        ],
+        [
+          "Parents",
+          "Thomas R. Skyrme (c. 1861–1914) & Margaretta Perkins (1863–1955)"
+        ]
+      ],
+      "sources": [
+        "FreeBMD / GRO Birth Index Sep Q 1901 (Swansea 11a/1063)"
+      ]
+    },
+
+    ethany_adeline_skyrme: {
+      "id": "ethany_adeline_skyrme",
+      "gen": 6,
+      "extended": true,
+      "monogram": "ES",
+      "relationship": "Generation VI · Maternal 2× Great-Aunt",
+      "name": "Ethany Adeline B. Skyrme",
+      "dates": "b. Q3 1903",
+      "place": "Swansea, Wales",
+      "footnote": "Youngest Sister of Trevor · 11a/1058",
+      "branch": "morton",
+      "tier": "strong",
+      "tierLabel": "GRO 11a/1058",
+      "parents": [
+        "thomas_skyrme",
+        "margaretta_perkins"
+      ],
+      "spouse": null,
+      "children": [],
+      "summary": "Youngest daughter of Thomas R. Skyrme and Margaretta Perkins, registered in Swansea in Q3 1903 (GRO Vol 11a, Page 1058).",
+      "facts": [
+        [
+          "GRO Birth",
+          "Sep Q 1903, Swansea · Vol 11a, Page 1058"
+        ],
+        [
+          "Parents",
+          "Thomas R. Skyrme (c. 1861–1914) & Margaretta Perkins (1863–1955)"
+        ]
+      ],
+      "sources": [
+        "FreeBMD / GRO Birth Index Sep Q 1903 (Swansea 11a/1058)"
+      ]
+    },
+
+    sarah_ann_isaac: {
+      "id": "sarah_ann_isaac",
+      "gen": 6,
+      "extended": true,
+      "monogram": "SI",
+      "relationship": "Generation VI · Maternal 2× Great-Aunt",
+      "name": "Sarah Ann Isaac",
+      "dates": "b. Q4 1873",
+      "place": "Pontardulais, Wales",
+      "footnote": "Tinworks-Rubber · 1891 Census",
+      "branch": "davies",
+      "tier": "strong",
+      "tierLabel": "1891 Census",
+      "parents": [
+        "edward_isaac",
+        "sarah_roach"
+      ],
+      "spouse": null,
+      "children": [],
+      "summary": "Eldest child of Tinworks Assorter Edward Isaac and Sarah Roach, born Q4 1873 and recorded in the 1891 Census at Oakfield Rd., Pontardulais (RG12/4470) working as a Tinworks-Rubber alongside her father.",
+      "facts": [
+        [
+          "Birth",
+          "Q4 1873, Pontardulais / Swansea RD"
+        ],
+        [
+          "1891 Occupation",
+          "Tinworks-Rubber (Oakfield Rd., Llandeilo Talybont · RG12/4470)"
+        ]
+      ],
+      "sources": [
+        "1891 Census RG12/4470 (Oakfield Rd., Pontardulais)",
+        "FreeBMD / GRO Birth Q4 1873"
+      ]
+    },
+
+    elizabeth_isaac_1877: {
+      "id": "elizabeth_isaac_1877",
+      "gen": 6,
+      "extended": true,
+      "monogram": "EI",
+      "relationship": "Generation VI · Maternal 2× Great-Aunt",
+      "name": "Elizabeth Isaac",
+      "dates": "b. Q1 1877",
+      "place": "Pontardulais, Wales",
+      "footnote": "Sister of Arthur Isaac · 1891 Census",
+      "branch": "davies",
+      "tier": "strong",
+      "tierLabel": "1891 Census",
+      "parents": [
+        "edward_isaac",
+        "sarah_roach"
+      ],
+      "spouse": null,
+      "children": [],
+      "summary": "Second daughter of Edward Isaac and Sarah Roach, born Q1 1877 and recorded in the 1891 Census at Oakfield Rd., Pontardulais (RG12/4470).",
+      "facts": [
+        [
+          "Birth",
+          "Q1 1877, Pontardulais / Swansea RD"
+        ],
+        [
+          "1891 Census",
+          "Oakfield Rd., Llandeilo Talybont (RG12/4470)"
+        ]
+      ],
+      "sources": [
+        "1891 Census RG12/4470 (Oakfield Rd., Pontardulais)",
+        "FreeBMD / GRO Birth Q1 1877"
+      ]
+    },
+
+    ivor_isaac_1879: {
+      "id": "ivor_isaac_1879",
+      "gen": 6,
+      "extended": true,
+      "monogram": "II",
+      "relationship": "Generation VI · Maternal 2× Great-Uncle",
+      "name": "Ivor Isaac",
+      "dates": "b. Q4 1879",
+      "place": "Pontardulais, Wales",
+      "footnote": "Elder Brother of Arthur Isaac",
+      "branch": "davies",
+      "tier": "strong",
+      "tierLabel": "1891 Census",
+      "parents": [
+        "edward_isaac",
+        "sarah_roach"
+      ],
+      "spouse": null,
+      "children": [],
+      "summary": "Elder brother of Arthur Isaac (who later named his own eldest son Ivor Isaac after him!). Born Q4 1879 and recorded at Oakfield Rd., Pontardulais in the 1891 Census (RG12/4470).",
+      "facts": [
+        [
+          "Birth",
+          "Q4 1879, Pontardulais / Swansea RD"
+        ],
+        [
+          "1891 Census",
+          "Oakfield Rd., Llandeilo Talybont (RG12/4470)"
+        ]
+      ],
+      "sources": [
+        "1891 Census RG12/4470 (Oakfield Rd., Pontardulais)",
+        "FreeBMD / GRO Birth Q4 1879"
+      ]
+    },
+
+    rosetta_isaac: {
+      "id": "rosetta_isaac",
+      "gen": 6,
+      "extended": true,
+      "monogram": "RI",
+      "relationship": "Generation VI · Maternal 2× Great-Aunt",
+      "name": "Rosetta Isaac",
+      "dates": "b. Q3 1885",
+      "place": "Pontardulais, Wales",
+      "footnote": "Sister of Arthur Isaac · 1891 Census",
+      "branch": "davies",
+      "tier": "strong",
+      "tierLabel": "1891 Census",
+      "parents": [
+        "edward_isaac",
+        "sarah_roach"
+      ],
+      "spouse": null,
+      "children": [],
+      "summary": "Daughter of Edward Isaac and Sarah Roach, born Q3 1885 and recorded at Oakfield Rd., Pontardulais in the 1891 Census (RG12/4470).",
+      "facts": [
+        [
+          "Birth",
+          "Q3 1885, Pontardulais / Swansea RD"
+        ],
+        [
+          "1891 Census",
+          "Oakfield Rd., Llandeilo Talybont (RG12/4470)"
+        ]
+      ],
+      "sources": [
+        "1891 Census RG12/4470 (Oakfield Rd., Pontardulais)",
+        "FreeBMD / GRO Birth Q3 1885"
+      ]
+    },
+
+    sophia_isaac: {
+      "id": "sophia_isaac",
+      "gen": 6,
+      "extended": true,
+      "monogram": "SI",
+      "relationship": "Generation VI · Maternal 2× Great-Aunt",
+      "name": "Sophia Isaac",
+      "dates": "b. Q2 1890",
+      "place": "Pontardulais, Wales",
+      "footnote": "Youngest Sister of Arthur Isaac",
+      "branch": "davies",
+      "tier": "strong",
+      "tierLabel": "1891 Census",
+      "parents": [
+        "edward_isaac",
+        "sarah_roach"
+      ],
+      "spouse": null,
+      "children": [],
+      "summary": "Youngest daughter of Edward Isaac and Sarah Roach, born Q2 1890 and recorded as an infant at Oakfield Rd., Pontardulais in the 1891 Census (RG12/4470).",
+      "facts": [
+        [
+          "Birth",
+          "Q2 1890, Pontardulais / Swansea RD"
+        ],
+        [
+          "1891 Census",
+          "Oakfield Rd., Llandeilo Talybont (RG12/4470)"
+        ]
+      ],
+      "sources": [
+        "1891 Census RG12/4470 (Oakfield Rd., Pontardulais)",
+        "FreeBMD / GRO Birth Q2 1890"
+      ]
+    },
+
+    thomas_morton_1842: {
+      "id": "thomas_morton_1842",
+      "gen": 7,
+      "extended": true,
+      "monogram": "TM",
+      "relationship": "Generation VII · Maternal 3× Great-Uncle",
+      "name": "Thomas Morton",
+      "dates": "bap. 9 Jan 1842",
+      "place": "Dordon, Polesworth, Warwickshire",
+      "footnote": "Elder Brother of Henry Morton (1846)",
+      "branch": "morton",
+      "tier": "strong",
+      "tierLabel": "Parish Register",
+      "parents": [
+        "henry_sarah"
+      ],
+      "spouse": null,
+      "children": [],
+      "summary": "Elder brother of Railway Joiner Henry Morton (1846), baptised 9 January 1842 at St Editha, Polesworth (Entry #14; Abode: Dordon; Father: Henry Morton, Labourer; Mother: Sarah).",
+      "facts": [
+        [
+          "Parish Baptism",
+          "9 January 1842, St Editha, Polesworth, Warwickshire (Entry #14)"
+        ],
+        [
+          "Abode & Parents",
+          "Dordon, Polesworth — son of Henry Morton (Labourer) & Sarah Atkins"
+        ]
+      ],
+      "sources": [
+        "St Editha Parish Baptism Register, Polesworth (9 Jan 1842, Entry #14)"
+      ]
     }
   },
 
@@ -1667,6 +3352,522 @@ window.FAMILY_DATA = {
       ['cornwall_westron', 'richard_alex_westron', false],
       ['henry_sarah', 'henry_morton', false],
       ['key_parents', 'helen_morton', true]
+    ]
+  },
+
+  /* Full Extended Family Layout (100 verified lives across 8 generations, zero-overlap balanced geometry) */
+  extendedLayout: {
+    "width": 9068,
+    "positions": {
+      "cornwall_westron": {
+        "x": 320
+      },
+      "henry_sarah": {
+        "x": 1534
+      },
+      "key_parents": {
+        "x": 1924
+      },
+      "richard_alex_westron": {
+        "x": 320
+      },
+      "mary_ann_burton": {
+        "x": 580
+      },
+      "robert_ledster": {
+        "x": 4634
+      },
+      "rebecca_ledster": {
+        "x": 4894
+      },
+      "thomas_morton_1842": {
+        "x": 1404
+      },
+      "henry_morton": {
+        "x": 1664
+      },
+      "helen_morton": {
+        "x": 1924
+      },
+      "thomas_skyrme": {
+        "x": 5632
+      },
+      "margaretta_perkins": {
+        "x": 5892
+      },
+      "edward_isaac": {
+        "x": 7692
+      },
+      "sarah_roach": {
+        "x": 7952
+      },
+      "richard_henry_westron": {
+        "x": 60
+      },
+      "alice_jane_davies": {
+        "x": 320
+      },
+      "mary_jane_westron": {
+        "x": 580
+      },
+      "thomas_john_burton_westron": {
+        "x": 840
+      },
+      "john_ledster": {
+        "x": 3528
+      },
+      "elizabeth_lewis": {
+        "x": 3788
+      },
+      "william_robert_ledster": {
+        "x": 5220
+      },
+      "elizabeth_rebecca_ledster": {
+        "x": 5480
+      },
+      "louisa_ledster": {
+        "x": 5740
+      },
+      "thomas_henry_ledster": {
+        "x": 6000
+      },
+      "george_henry_morton": {
+        "x": 1144
+      },
+      "jessie_mary_morton": {
+        "x": 1404
+      },
+      "james_morton_1881": {
+        "x": 1664
+      },
+      "william_john_morton": {
+        "x": 2444
+      },
+      "sarah_helen_morton": {
+        "x": 2704
+      },
+      "gordon_ll": {
+        "x": 1924
+      },
+      "marjorie": {
+        "x": 2184
+      },
+      "hilda_margaret_morton": {
+        "x": 2964
+      },
+      "elsie_virtue_morton": {
+        "x": 3224
+      },
+      "trevor_skyrme": {
+        "x": 4092
+      },
+      "gladys_tucker": {
+        "x": 4352
+      },
+      "john_cecil_skyrme": {
+        "x": 6304
+      },
+      "margretta_louisa_skyrme": {
+        "x": 6564
+      },
+      "ethany_adeline_skyrme": {
+        "x": 7432
+      },
+      "thomas_arthur_davies": {
+        "x": 4656
+      },
+      "agnes_roberts": {
+        "x": 4916
+      },
+      "sarah_ann_isaac": {
+        "x": 7736
+      },
+      "elizabeth_isaac_1877": {
+        "x": 7996
+      },
+      "ivor_isaac_1879": {
+        "x": 8256
+      },
+      "arthur_isaac": {
+        "x": 6868
+      },
+      "sarah_rees": {
+        "x": 7128
+      },
+      "rosetta_isaac": {
+        "x": 8516
+      },
+      "sophia_isaac": {
+        "x": 8776
+      },
+      "lionel_ernest_westron": {
+        "x": 60
+      },
+      "arthur": {
+        "x": 320
+      },
+      "annie": {
+        "x": 580
+      },
+      "rebecca_ledster_1874": {
+        "x": 3008
+      },
+      "elizabeth_ledster_1876": {
+        "x": 3268
+      },
+      "mary_hannah_ledster": {
+        "x": 3528
+      },
+      "sarah_jane_ledster": {
+        "x": 3788
+      },
+      "frances_ledster": {
+        "x": 4851
+      },
+      "robert_john_ledster": {
+        "x": 5111
+      },
+      "thomas_ledster_1893": {
+        "x": 5371
+      },
+      "william_henry_ledster": {
+        "x": 5631
+      },
+      "eunice_rosamond_ledster": {
+        "x": 5891
+      },
+      "john_thomas_ledster": {
+        "x": 6151
+      },
+      "hilda_m_morton_1919": {
+        "x": 1664
+      },
+      "gordon_jimmy": {
+        "x": 1144
+      },
+      "violet": {
+        "x": 1404
+      },
+      "john_d_morton": {
+        "x": 1924
+      },
+      "jean_c_morton": {
+        "x": 2184
+      },
+      "kenneth_skyrme": {
+        "x": 6455
+      },
+      "richard_r_skyrme": {
+        "x": 6715
+      },
+      "gareth_davies": {
+        "x": 4287
+      },
+      "joan_isaac": {
+        "x": 4547
+      },
+      "ivor_isaac_1923": {
+        "x": 7734
+      },
+      "richard_j_isaac": {
+        "x": 7994
+      },
+      "elizabeth_isaac_c1926": {
+        "x": 8254
+      },
+      "alice_westron": {
+        "x": 60
+      },
+      "ernest_westron": {
+        "x": 320
+      },
+      "sidney_westron": {
+        "x": 580
+      },
+      "fred": {
+        "x": 840
+      },
+      "betty": {
+        "x": 1100
+      },
+      "henry_j_westron": {
+        "x": 1360
+      },
+      "beryl_westron": {
+        "x": 2228
+      },
+      "dayton": {
+        "x": 1664
+      },
+      "carol": {
+        "x": 1924
+      },
+      "andrew_davies": {
+        "x": 6130
+      },
+      "brian_davies": {
+        "x": 6390
+      },
+      "craig_davies": {
+        "x": 6650
+      },
+      "elaine_davies": {
+        "x": 6910
+      },
+      "andrew": {
+        "x": 60
+      },
+      "jayne": {
+        "x": 320
+      },
+      "brian_westron": {
+        "x": 580
+      },
+      "david_westron": {
+        "x": 840
+      },
+      "gloria_westron": {
+        "x": 1100
+      },
+      "graham_westron": {
+        "x": 1360
+      },
+      "royston_westron": {
+        "x": 1620
+      },
+      "susan_westron": {
+        "x": 1880
+      },
+      "christian": {
+        "x": 2184
+      },
+      "claire": {
+        "x": 2444
+      },
+      "stuart": {
+        "x": 2704
+      },
+      "james": {
+        "x": 60
+      },
+      "siobhan_crompton": {
+        "x": 320
+      },
+      "louis_morton": {
+        "x": 60
+      },
+      "poppy_morton": {
+        "x": 320
+      }
+    },
+    "marriages": [
+      [
+        "james",
+        "siobhan_crompton",
+        [
+          "louis_morton",
+          "poppy_morton"
+        ]
+      ],
+      [
+        "andrew",
+        "jayne",
+        [
+          "james"
+        ]
+      ],
+      [
+        "fred",
+        "betty",
+        [
+          "gloria_westron",
+          "brian_westron",
+          "susan_westron",
+          "graham_westron",
+          "royston_westron",
+          "david_westron",
+          "andrew"
+        ]
+      ],
+      [
+        "dayton",
+        "carol",
+        [
+          "jayne",
+          "stuart",
+          "claire",
+          "christian"
+        ]
+      ],
+      [
+        "arthur",
+        "annie",
+        [
+          "fred",
+          "alice_westron",
+          "ernest_westron",
+          "sidney_westron",
+          "henry_j_westron",
+          "beryl_westron"
+        ]
+      ],
+      [
+        "gordon_jimmy",
+        "violet",
+        [
+          "dayton"
+        ]
+      ],
+      [
+        "gareth_davies",
+        "joan_isaac",
+        [
+          "carol",
+          "andrew_davies",
+          "craig_davies",
+          "brian_davies",
+          "elaine_davies"
+        ]
+      ],
+      [
+        "richard_henry_westron",
+        "alice_jane_davies",
+        [
+          "arthur",
+          "lionel_ernest_westron"
+        ]
+      ],
+      [
+        "john_ledster",
+        "elizabeth_lewis",
+        [
+          "annie",
+          "rebecca_ledster_1874",
+          "elizabeth_ledster_1876",
+          "mary_hannah_ledster",
+          "sarah_jane_ledster",
+          "frances_ledster",
+          "robert_john_ledster",
+          "thomas_ledster_1893",
+          "william_henry_ledster",
+          "eunice_rosamond_ledster",
+          "john_thomas_ledster"
+        ]
+      ],
+      [
+        "gordon_ll",
+        "marjorie",
+        [
+          "gordon_jimmy",
+          "hilda_m_morton_1919",
+          "john_d_morton",
+          "jean_c_morton"
+        ]
+      ],
+      [
+        "trevor_skyrme",
+        "gladys_tucker",
+        [
+          "violet",
+          "kenneth_skyrme",
+          "richard_r_skyrme"
+        ]
+      ],
+      [
+        "thomas_arthur_davies",
+        "agnes_roberts",
+        [
+          "gareth_davies"
+        ]
+      ],
+      [
+        "arthur_isaac",
+        "sarah_rees",
+        [
+          "joan_isaac",
+          "ivor_isaac_1923",
+          "richard_j_isaac",
+          "elizabeth_isaac_c1926"
+        ]
+      ],
+      [
+        "richard_alex_westron",
+        "mary_ann_burton",
+        [
+          "richard_henry_westron",
+          "mary_jane_westron",
+          "thomas_john_burton_westron"
+        ]
+      ],
+      [
+        "robert_ledster",
+        "rebecca_ledster",
+        [
+          "john_ledster",
+          "william_robert_ledster",
+          "elizabeth_rebecca_ledster",
+          "louisa_ledster",
+          "thomas_henry_ledster"
+        ]
+      ],
+      [
+        "henry_morton",
+        "helen_morton",
+        [
+          "gordon_ll",
+          "george_henry_morton",
+          "jessie_mary_morton",
+          "james_morton_1881",
+          "william_john_morton",
+          "sarah_helen_morton",
+          "hilda_margaret_morton",
+          "elsie_virtue_morton"
+        ]
+      ],
+      [
+        "thomas_skyrme",
+        "margaretta_perkins",
+        [
+          "trevor_skyrme",
+          "john_cecil_skyrme",
+          "margretta_louisa_skyrme",
+          "ethany_adeline_skyrme"
+        ]
+      ],
+      [
+        "edward_isaac",
+        "sarah_roach",
+        [
+          "arthur_isaac",
+          "sarah_ann_isaac",
+          "elizabeth_isaac_1877",
+          "ivor_isaac_1879",
+          "rosetta_isaac",
+          "sophia_isaac"
+        ]
+      ]
+    ],
+    "singleLinks": [
+      [
+        "cornwall_westron",
+        "richard_alex_westron",
+        false
+      ],
+      [
+        "henry_sarah",
+        "henry_morton",
+        false
+      ],
+      [
+        "key_parents",
+        "helen_morton",
+        true
+      ],
+      [
+        "henry_sarah",
+        "thomas_morton_1842",
+        false
+      ]
     ]
   },
 

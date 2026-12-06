@@ -668,6 +668,32 @@ button {
   border-style: dashed;
   border-top-style: solid;
 }
+.node-plate.is-extended {
+  border-top-color: rgba(201, 168, 106, 0.58);
+  background: var(--bg-node);
+}
+.node-plate.is-extended .node-gen-mark {
+  opacity: 0.85;
+}
+.node-plate.is-extended:hover,
+.node-plate.is-extended.is-lit,
+.node-plate.is-extended.is-selected {
+  border-top-color: var(--brass-bright);
+}
+.editorial-btn.btn-scope {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.scope-badge {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  padding: 2px 6px;
+  border: 1px solid var(--brass-hairline);
+  color: var(--brass-bright);
+  background: rgba(201, 168, 106, 0.08);
+}
 
 /* Circular Vintage Sepia Portrait Medallion (matching mockups!) */
 .node-medallion {

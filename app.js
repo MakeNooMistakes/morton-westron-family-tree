@@ -36,6 +36,7 @@
     view: 'cover',
     theme: localStorage.getItem('archive-theme') || 'darkroom',
     treeMode: 'climb',       // 'climb' | 'free'
+    treeScope: 'direct',     // 'direct' (54 core) | 'extended' (full verified extended family)
     activeGen: 1,            // 1..8 (Gen 1 at bottom trunk, climbing UP to Gen 8)
     climbPos: 0,             // Continuous 0.0 (Cover) -> 1.0 (Gen I) -> 8.0 (Gen VIII)
     climbTarget: 0,
@@ -114,6 +115,9 @@
     zoomReadout: $('#zoom-readout'),
     modeClimb: $('#mode-climb'),
     modeFree: $('#mode-free'),
+    toggleExtended: $('#toggle-extended'),
+    scopeLabel: $('#scope-label'),
+    scopeBadge: $('#scope-badge'),
     folioDrawer: $('#folio-drawer'),
     folioGenTag: $('#folio-gen-tag'),
     folioBody: $('#folio-body'),
@@ -150,9 +154,14 @@
     return 8 - gen;
   }
 
+  function getActiveLayout() {
+    return (state.treeScope === 'extended' && DATA.extendedLayout) ? DATA.extendedLayout : LAYOUT;
+  }
+
   function personRect(id) {
     const p = PEOPLE[id];
-    const pos = LAYOUT.positions[id];
+    const L = getActiveLayout();
+    const pos = L.positions[id];
     if (!p || !pos) return null;
     const x = pos.x;
     const y = LAYOUT.rowStart + genToRowIndex(p.gen) * LAYOUT.rowGap;
@@ -304,9 +313,25 @@
   /* ------------------------------------------------------------------------
      PEDIGREE TREE: RENDER NODES & ORGANIC GOLDEN-BRASS SVG BRANCHES
      ------------------------------------------------------------------------ */
+  function syncScopeButton() {
+    if (!els.toggleExtended) return;
+    const directCount = Object.keys(LAYOUT.positions || {}).length;
+    const totalCount = DATA.extendedLayout ? Object.keys(DATA.extendedLayout.positions || {}).length : Object.keys(PEOPLE).length;
+    const extraCount = Math.max(0, totalCount - directCount);
+    const isExt = state.treeScope === 'extended';
+    els.toggleExtended.classList.toggle('is-active', isExt);
+    if (els.scopeLabel) {
+      els.scopeLabel.textContent = isExt ? 'Direct Pedigree' : 'Full Extended Family';
+    }
+    if (els.scopeBadge) {
+      els.scopeBadge.textContent = isExt ? `${totalCount} Shown` : `+${extraCount} Relatives`;
+    }
+  }
+
   function buildTree() {
+    const L = getActiveLayout();
     const totalH = LAYOUT.rowStart * 2 + 7 * LAYOUT.rowGap + LAYOUT.cardH + 100;
-    const totalW = LAYOUT.width;
+    const totalW = L.width;
 
     els.stage.style.width = `${totalW}px`;
     els.stage.style.height = `${totalH}px`;
@@ -349,7 +374,7 @@
     });
 
     // Marriages & organic Bezier child stems
-    LAYOUT.marriages.forEach(([aId, bId, kids]) => {
+    (L.marriages || []).forEach(([aId, bId, kids]) => {
       const rA = personRect(aId);
       const rB = personRect(bId);
       if (!rA || !rB) return;
@@ -376,7 +401,7 @@
     });
 
     // Single-parent / candidate links
-    LAYOUT.singleLinks.forEach(([pId, cId, isSpec]) => {
+    (L.singleLinks || []).forEach(([pId, cId, isSpec]) => {
       const rP = personRect(pId);
       const rC = personRect(cId);
       if (!rP || !rC) return;
@@ -397,7 +422,7 @@
 
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = `node-plate tier-${p.tier || 'strong'}${p.portrait ? ' has-portrait' : ''}`;
+      btn.className = `node-plate tier-${p.tier || 'strong'}${p.portrait ? ' has-portrait' : ''}${p.extended ? ' is-extended' : ''}`;
       btn.dataset.id = p.id;
       btn.dataset.gen = p.gen;
       btn.style.left = `${rect.x}px`;
@@ -436,19 +461,25 @@
 
     els.nodesWrap.innerHTML = '';
     els.nodesWrap.appendChild(frag);
+    syncScopeButton();
   }
 
   /* ------------------------------------------------------------------------
      LIVE BLOODLINE ILLUMINATION & BRANCH SPOTLIGHT
      ------------------------------------------------------------------------ */
+  function isInActiveBranch(id) {
+    if (state.activeBranch === 'all') return true;
+    const p = PEOPLE[id];
+    if (state.activeBranch === 'morton') return MORTON_KEY_IDS.has(id) || (p && p.branch === 'morton');
+    if (state.activeBranch === 'davies') return DAVIES_ISAAC_IDS.has(id) || (p && p.branch === 'davies');
+    if (state.activeBranch === 'paternal') return PATERNAL_IDS.has(id) || (p && p.branch === 'paternal');
+    return true;
+  }
+
   function updateTreeHighlights() {
     const focusId = state.hoveredPerson || state.selectedPerson;
     const litSet = focusId ? computeBloodline(focusId) : null;
-
-    let branchSet = null;
-    if (state.activeBranch === 'morton') branchSet = MORTON_KEY_IDS;
-    else if (state.activeBranch === 'davies') branchSet = DAVIES_ISAAC_IDS;
-    else if (state.activeBranch === 'paternal') branchSet = PATERNAL_IDS;
+    const hasBranch = state.activeBranch !== 'all';
 
     $$('.node-plate', els.nodesWrap).forEach(el => {
       const id = el.dataset.id;
@@ -459,9 +490,10 @@
       if (litSet) {
         el.classList.toggle('is-lit', litSet.has(id));
         el.classList.toggle('is-dimmed', !litSet.has(id));
-      } else if (branchSet) {
-        el.classList.toggle('is-lit', branchSet.has(id));
-        el.classList.toggle('is-dimmed', !branchSet.has(id));
+      } else if (hasBranch) {
+        const hit = isInActiveBranch(id);
+        el.classList.toggle('is-lit', hit);
+        el.classList.toggle('is-dimmed', !hit);
       } else {
         el.classList.remove('is-lit', 'is-dimmed');
       }
@@ -482,13 +514,13 @@
         }
         path.classList.toggle('is-lit', isLit);
         path.classList.toggle('is-dimmed', !isLit);
-      } else if (branchSet) {
+      } else if (hasBranch) {
         const a = path.dataset.from || path.dataset.parentA;
         const b = path.dataset.to || path.dataset.parentB;
         const c = path.dataset.child;
         const inBranch = c
-          ? (branchSet.has(c) && (branchSet.has(a) || branchSet.has(b)))
-          : (branchSet.has(a) && branchSet.has(b));
+          ? (isInActiveBranch(c) && (isInActiveBranch(a) || isInActiveBranch(b)))
+          : (isInActiveBranch(a) && isInActiveBranch(b));
         path.classList.toggle('is-lit', inBranch);
         path.classList.toggle('is-dimmed', !inBranch);
       } else {
@@ -518,7 +550,8 @@
     const topSafe = 152;
     const bottomSafe = 118;
 
-    const members = Object.values(PEOPLE).filter(p => p.gen === g);
+    const L = getActiveLayout();
+    const members = Object.values(PEOPLE).filter(p => p.gen === g && L.positions[p.id]);
     if (!members.length) return { tx: 0, ty: 0, scale: 0.72 };
 
     let minX = Infinity, maxX = -Infinity, sumY = 0;
@@ -533,7 +566,8 @@
     const spanW = Math.max(460, (maxX - minX) + 120);
     const availW = Math.max(300, vw - leftSafe - rightSafe);
     const availH = Math.max(240, vh - topSafe - bottomSafe);
-    const sc = Math.max(0.42, Math.min(0.92, availW / spanW));
+    const minClimbSc = state.treeScope === 'extended' ? 0.16 : 0.42;
+    const sc = Math.max(minClimbSc, Math.min(0.92, availW / spanW));
     const centerX = (minX + maxX) / 2;
     const centerY = sumY / members.length;
 
@@ -738,6 +772,9 @@
   }
 
   function focusPerson(id, glide = true) {
+    if (!getActiveLayout().positions[id] && DATA.extendedLayout && DATA.extendedLayout.positions[id]) {
+      setTreeScope('extended', { keepCamera: true });
+    }
     const r = personRect(id);
     if (!r) return;
     const vw = els.viewport.clientWidth || window.innerWidth;
@@ -753,7 +790,7 @@
     els.modeFree.classList.add('is-active');
     state.climbTarget = Math.max(1, state.climbTarget);
 
-    const sc = Math.max(0.76, Math.min(1.02, state.scale));
+    const sc = Math.max(0.72, Math.min(1.02, state.scale));
     state.targetScale = sc;
     state.targetTx = leftSafe + availW / 2 - r.cx * sc;
     state.targetTy = vh * 0.50 - r.cy * sc;
@@ -769,10 +806,11 @@
   }
 
   function fitTreeToViewport(glide = true) {
+    const L = getActiveLayout();
     const vw = els.viewport.clientWidth || window.innerWidth;
     const vh = els.viewport.clientHeight || (window.innerHeight - 64);
     const totalH = LAYOUT.rowStart * 2 + 7 * LAYOUT.rowGap + LAYOUT.cardH + 60;
-    const totalW = LAYOUT.width;
+    const totalW = L.width;
     const topSafe = 132;
     const bottomSafe = 104;
     const rightSafe = 104;
@@ -780,7 +818,7 @@
 
     const sx = (vw - leftSafe - rightSafe) / totalW;
     const sy = (vh - topSafe - bottomSafe) / totalH;
-    const sc = Math.max(0.24, Math.min(0.85, Math.min(sx, sy)));
+    const sc = Math.max(0.10, Math.min(0.85, Math.min(sx, sy)));
     state.targetScale = sc;
     state.targetTx = leftSafe + (vw - leftSafe - rightSafe - totalW * sc) / 2;
     state.targetTy = topSafe + (vh - topSafe - bottomSafe - totalH * sc) / 2;
@@ -792,6 +830,29 @@
       applyStageTransform();
     }
     updateTreeHighlights();
+  }
+
+  function setTreeScope(scope, opts = {}) {
+    const next = (scope === 'extended' && DATA.extendedLayout) ? 'extended' : 'direct';
+    if (state.treeScope === next && !opts.force) return;
+    state.treeScope = next;
+
+    if (state.selectedPerson && !getActiveLayout().positions[state.selectedPerson]) {
+      closeFolio();
+    }
+
+    buildTree();
+    updateTreeHighlights();
+
+    if (!opts.keepCamera) {
+      if (state.selectedPerson && getActiveLayout().positions[state.selectedPerson]) {
+        focusPerson(state.selectedPerson, true);
+      } else if (state.treeMode === 'climb') {
+        focusGeneration(state.activeGen || 1, false);
+      } else {
+        fitTreeToViewport(true);
+      }
+    }
   }
 
   function setTreeMode(mode, opts = {}) {
@@ -852,7 +913,7 @@
         const mx = e.clientX - rect.left;
         const my = e.clientY - rect.top;
         const factor = Math.exp(-e.deltaY * 0.0014);
-        const nextScale = Math.max(0.22, Math.min(1.65, state.targetScale * factor));
+        const nextScale = Math.max(0.10, Math.min(1.65, state.targetScale * factor));
         const ratio = nextScale / state.targetScale;
         state.targetTx = mx - (mx - state.targetTx) * ratio;
         state.targetTy = my - (my - state.targetTy) * ratio;
@@ -870,6 +931,13 @@
     // Mode toggle buttons
     els.modeClimb.addEventListener('click', () => setTreeMode('climb'));
     els.modeFree.addEventListener('click', () => setTreeMode('free'));
+    if (els.toggleExtended) {
+      els.toggleExtended.addEventListener('click', () => {
+        const next = state.treeScope === 'extended' ? 'direct' : 'extended';
+        setTreeMode('free', { silent: true });
+        setTreeScope(next);
+      });
+    }
 
     // Branch spotlight buttons
     $$('.branch-link').forEach(btn => {
@@ -899,7 +967,7 @@
       setTreeMode('free', { silent: true });
       const vw = els.viewport.clientWidth / 2;
       const vh = els.viewport.clientHeight / 2;
-      const next = Math.max(0.22, state.targetScale * 0.82);
+      const next = Math.max(0.10, state.targetScale * 0.82);
       const ratio = next / state.targetScale;
       state.targetTx = vw - (vw - state.targetTx) * ratio;
       state.targetTy = vh - (vh - state.targetTy) * ratio;
@@ -938,11 +1006,21 @@
     html += `<div class="folio-meta">${esc(p.dates)} · ${esc(p.place)}</div>`;
     html += `<p class="folio-summary">${esc(p.summary)}</p>`;
 
-    // Clickable Family Connections (Parents, Spouse, Children)
+    // Clickable Family Connections (Parents, Spouse, Siblings, Children)
     const rels = [];
     (p.parents || []).forEach(pid => { if (PEOPLE[pid]) rels.push({ role: 'Parent', p: PEOPLE[pid] }); });
     if (p.spouse && PEOPLE[p.spouse]) rels.push({ role: 'Spouse', p: PEOPLE[p.spouse] });
     (p.children || []).forEach(cid => { if (PEOPLE[cid]) rels.push({ role: 'Child', p: PEOPLE[cid] }); });
+
+    // Compute siblings cleanly from parents' children lists
+    const sibIds = new Set();
+    (p.parents || []).forEach(pid => {
+      const par = PEOPLE[pid];
+      if (par && par.children) {
+        par.children.forEach(cid => { if (cid !== id && PEOPLE[cid]) sibIds.add(cid); });
+      }
+    });
+    sibIds.forEach(sid => rels.push({ role: 'Sibling', p: PEOPLE[sid] }));
 
     if (rels.length) {
       html += `<div class="folio-section-label">Connected Lineage</div><div class="folio-rel-list">`;
