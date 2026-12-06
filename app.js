@@ -1,5 +1,5 @@
 /* ==========================================================================
-   THE FAMILY ARCHIVE — SEVEN GENERATIONS (1840–PRESENT)
+   THE FAMILY ARCHIVE — EIGHT GENERATIONS (1795–PRESENT)
    Interactive Engine: Curtain, Living Climb-Up Tree, Bloodline Glow,
    Brass Magnifying Loupe, Antique-Brass Migration Map & Bound Ledger
    ========================================================================== */
@@ -17,15 +17,16 @@
   const FRONTIER = DATA.frontier || [];
   const MIGRATIONS = DATA.migrations || { places: [], routes: [] };
 
-  const ROMAN = { 1: 'I', 2: 'II', 3: 'III', 4: 'IV', 5: 'V', 6: 'VI', 7: 'VII' };
+  const ROMAN = { 1: 'I', 2: 'II', 3: 'III', 4: 'IV', 5: 'V', 6: 'VI', 7: 'VII', 8: 'VIII' };
   const GEN_ERA = {
-    1: { kicker: 'Generation I · Present', title: 'The Trunk — Today', hint: 'Scroll up to climb through seven generations · Click any name to inspect' },
-    2: { kicker: 'Generation II · Parents & Siblings', title: 'Swansea & Memory', hint: 'Andrew, Gloria, Brian, Susan (1951), Graham, Royston & David Westron · Jayne, Stuart, Claire & Christopher Morton' },
-    3: { kicker: 'Generation III · Postwar South Wales', title: 'Swansea, Cheltenham & Pontardulais', hint: 'Fred Westron (1925–83) & Betty Bray (m. 1946) · Dayton Morton & Carol Davies · Andrew, Craig, Brian & Elaine' },
-    4: { kicker: 'Generation IV · 1884 – 1995', title: 'Liverpool, Swansea & Burma', hint: 'Arthur Alexander Westron (1886) & Annie Louisa Ledster · Jimmy Morton & Violet Skyrme · L/Bdr. Gareth Davies & Rosemary Isaac' },
-    5: { kicker: 'Generation V · 1854 – 1987', title: 'Falmouth, London & Swansea', hint: 'Richard Henry Westron & Alice Davies · John Ledster · Bdr. Gordon Morton & Marjorie Newman · Trevor Skyrme & Gladys Tucker · Davies & Isaac' },
-    6: { kicker: 'Generation VI · 1825 – 1955', title: 'Cornish Artist, Leominster, Skyrme & Tinplate Valley', hint: 'Artist/Steward Richard A. Westron · Robert & Rebecca Ledster · Henry Morton & Helen Key · Thomas R. Skyrme & Margaretta Perkins · Edward Isaac' },
-    7: { kicker: 'Generation VII · 1795 – 1877 Canopy', title: 'The Earliest Verified Roots', hint: 'Richard Westron & Susanna Turner (1795 Falmouth) · Henry Morton & Sarah Atkins (1840 Burton) · Key & Virtue of Polwarth' }
+    1: { kicker: 'Generation I · The Next Generation', title: 'Louis & Poppy Morton', hint: 'Scroll up to climb through eight generations · Click any name to inspect' },
+    2: { kicker: 'Generation II · Present Anchor', title: 'James Morton & Siobhan Crompton', hint: 'Direct research anchor & spouse uniting eight documented generations (1795–Present)' },
+    3: { kicker: 'Generation III · Parents & Siblings', title: 'Swansea & Memory', hint: 'Andrew, Gloria, Brian, Susan (1951), Graham, Royston & David Westron · Jayne, Stuart, Claire & Christopher Morton' },
+    4: { kicker: 'Generation IV · Postwar South Wales', title: 'Swansea, Cheltenham & Pontardulais', hint: 'Fred Westron (1925–83) & Betty Bray (m. 1946) · Dayton Morton & Carol Davies · Andrew, Craig, Brian & Elaine' },
+    5: { kicker: 'Generation V · 1884 – 1995', title: 'Liverpool, Swansea & Burma', hint: 'Arthur Alexander Westron (1886) & Annie Louisa Ledster · Jimmy Morton & Violet Skyrme · L/Bdr. Gareth Davies & Rosemary Isaac' },
+    6: { kicker: 'Generation VI · 1854 – 1987', title: 'Falmouth, London & Swansea', hint: 'Richard Henry Westron & Alice Davies · John Ledster · Bdr. Gordon Morton & Marjorie Newman · Trevor Skyrme & Gladys Tucker · Davies & Isaac' },
+    7: { kicker: 'Generation VII · 1825 – 1955', title: 'Cornish Artist, Leominster, Skyrme & Tinplate Valley', hint: 'Artist/Steward Richard A. Westron · Robert & Rebecca Ledster · Henry Morton & Helen Key · Thomas R. Skyrme & Margaretta Perkins · Edward Isaac' },
+    8: { kicker: 'Generation VIII · 1795 – 1877 Canopy', title: 'The Earliest Verified Roots', hint: 'Richard Westron & Susanna Turner (1795 Falmouth) · Henry Morton & Sarah Atkins (1840 Burton) · Key & Virtue of Polwarth' }
   };
 
   /* ------------------------------------------------------------------------
@@ -35,8 +36,8 @@
     view: 'cover',
     theme: localStorage.getItem('archive-theme') || 'darkroom',
     treeMode: 'climb',       // 'climb' | 'free'
-    activeGen: 1,            // 1..7 (Gen 1 at bottom trunk, climbing UP to Gen 7)
-    climbPos: 0,             // Continuous 0.0 (Cover) -> 1.0 (Gen I) -> 7.0 (Gen VII)
+    activeGen: 1,            // 1..8 (Gen 1 at bottom trunk, climbing UP to Gen 8)
+    climbPos: 0,             // Continuous 0.0 (Cover) -> 1.0 (Gen I) -> 8.0 (Gen VIII)
     climbTarget: 0,
     magnetTimer: null,
     activeBranch: 'all',     // 'all' | 'morton' | 'davies' | 'paternal'
@@ -63,17 +64,20 @@
   };
 
   const DAVIES_ISAAC_IDS = new Set([
+    'louis_morton', 'poppy_morton',
     'carol', 'andrew_davies', 'craig_davies', 'brian_davies', 'elaine_davies',
     'gareth_davies', 'joan_isaac', 'thomas_arthur_davies', 'agnes_roberts',
     'arthur_isaac', 'sarah_rees', 'edward_isaac', 'sarah_roach'
   ]);
   const MORTON_KEY_IDS = new Set([
+    'louis_morton', 'poppy_morton',
     'james', 'jayne', 'stuart', 'claire', 'christian', 'dayton',
     'gordon_jimmy', 'violet', 'gordon_ll', 'marjorie', 'trevor_skyrme',
     'gladys_tucker', 'thomas_skyrme', 'margaretta_perkins',
     'henry_morton', 'helen_morton', 'henry_sarah', 'key_parents'
   ]);
   const PATERNAL_IDS = new Set([
+    'louis_morton', 'poppy_morton',
     'james', 'andrew', 'gloria_westron', 'brian_westron', 'susan_westron',
     'graham_westron', 'royston_westron', 'david_westron',
     'fred', 'betty', 'arthur', 'annie',
@@ -142,8 +146,8 @@
   }
 
   function genToRowIndex(gen) {
-    // Roots Up: Gen 7 at top (row 0) ... Gen 1 at bottom trunk (row 6)
-    return 7 - gen;
+    // Roots Up: Gen 8 at top (row 0) ... Gen 1 at bottom trunk (row 7)
+    return 8 - gen;
   }
 
   function personRect(id) {
@@ -301,7 +305,7 @@
      PEDIGREE TREE: RENDER NODES & ORGANIC GOLDEN-BRASS SVG BRANCHES
      ------------------------------------------------------------------------ */
   function buildTree() {
-    const totalH = LAYOUT.rowStart * 2 + 6 * LAYOUT.rowGap + LAYOUT.cardH + 100;
+    const totalH = LAYOUT.rowStart * 2 + 7 * LAYOUT.rowGap + LAYOUT.cardH + 100;
     const totalW = LAYOUT.width;
 
     els.stage.style.width = `${totalW}px`;
@@ -324,17 +328,18 @@
     `;
 
     // Subtle organic botanical canopy & root filigree lines (matches Darkroom mockup!)
-    const jRect = personRect('james');
-    if (jRect) {
-      const rx = jRect.cx;
-      const ry = jRect.bottom;
+    const lRect = personRect('louis_morton');
+    const pRect = personRect('poppy_morton');
+    if (lRect && pRect) {
+      const rx = (lRect.cx + pRect.cx) / 2;
+      const ry = Math.max(lRect.bottom, pRect.bottom);
       svgHtml += `
-        <path class="pedigree-filigree" d="M ${rx} ${ry} C ${rx} ${ry + 70}, ${rx - 140} ${ry + 105}, ${rx - 260} ${ry + 135}"/>
-        <path class="pedigree-filigree" d="M ${rx} ${ry} C ${rx} ${ry + 70}, ${rx + 160} ${ry + 105}, ${rx + 290} ${ry + 135}"/>
-        <path class="pedigree-filigree" d="M ${rx} ${ry} C ${rx - 20} ${ry + 55}, ${rx - 30} ${ry + 90}, ${rx - 65} ${ry + 140}"/>
+        <path class="pedigree-filigree" d="M ${lRect.cx} ${lRect.bottom} C ${lRect.cx} ${ry + 65}, ${rx - 190} ${ry + 100}, ${rx - 310} ${ry + 132}"/>
+        <path class="pedigree-filigree" d="M ${pRect.cx} ${pRect.bottom} C ${pRect.cx} ${ry + 65}, ${rx + 190} ${ry + 100}, ${rx + 310} ${ry + 132}"/>
+        <path class="pedigree-filigree" d="M ${rx} ${ry + 8} C ${rx - 18} ${ry + 55}, ${rx - 28} ${ry + 90}, ${rx - 62} ${ry + 138}"/>
       `;
     }
-    ['henry_sarah', 'key_parents', 'edward_isaac', 'sarah_roach'].forEach(topId => {
+    ['cornwall_westron', 'henry_sarah', 'key_parents', 'edward_isaac', 'sarah_roach'].forEach(topId => {
       const r = personRect(topId);
       if (!r) return;
       svgHtml += `
@@ -504,7 +509,7 @@
      60/120FPS SPRING-DAMPED CAMERA & CONTINUOUS COVER <-> TREE CLIMB ENGINE
      ------------------------------------------------------------------------ */
   function computeGenFrame(gen) {
-    const g = Math.max(1, Math.min(7, gen));
+    const g = Math.max(1, Math.min(8, gen));
     const vw = els.viewport.clientWidth || window.innerWidth;
     const vh = els.viewport.clientHeight || (window.innerHeight - 64);
     const folioOpen = els.folioDrawer.classList.contains('is-open');
@@ -557,8 +562,8 @@
       };
     }
 
-    const lo = Math.max(1, Math.min(7, Math.floor(pos)));
-    const hi = Math.max(1, Math.min(7, Math.ceil(pos)));
+    const lo = Math.max(1, Math.min(8, Math.floor(pos)));
+    const hi = Math.max(1, Math.min(8, Math.ceil(pos)));
     if (lo === hi) return computeGenFrame(lo);
     const frac = pos - lo;
     const t = frac * frac * (3 - 2 * frac); // smoothstep spline ease
@@ -653,7 +658,7 @@
       if (state.climbTarget < 1) {
         state.climbTarget = state.climbTarget < 0.36 ? 0 : 1;
       } else {
-        state.climbTarget = Math.max(1, Math.min(7, Math.round(state.climbTarget)));
+        state.climbTarget = Math.max(1, Math.min(8, Math.round(state.climbTarget)));
       }
     }, 240);
   }
@@ -662,7 +667,7 @@
     // Normalize trackpad micro-scrolls vs mouse-wheel detents smoothly
     const clamped = Math.max(-140, Math.min(140, deltaY));
     const speed = state.climbTarget < 1 ? 0.0022 : 0.0018;
-    state.climbTarget = Math.max(0, Math.min(7, state.climbTarget + clamped * speed));
+    state.climbTarget = Math.max(0, Math.min(8, state.climbTarget + clamped * speed));
     scheduleSoftMagnet();
   }
 
@@ -692,7 +697,7 @@
           state.targetTy = desired.ty;
           state.targetScale = desired.scale;
 
-          const nearestGen = Math.max(1, Math.min(7, Math.round(Math.max(1, state.climbPos))));
+          const nearestGen = Math.max(1, Math.min(8, Math.round(Math.max(1, state.climbPos))));
           if (nearestGen !== state.activeGen) {
             state.activeGen = nearestGen;
             updateEraBanner(state.activeGen);
@@ -714,7 +719,7 @@
   }
 
   function focusGeneration(gen, instant = false) {
-    const g = Math.max(1, Math.min(7, gen));
+    const g = Math.max(1, Math.min(8, gen));
     state.activeGen = g;
     state.treeMode = 'climb';
     els.modeClimb.classList.add('is-active');
@@ -766,7 +771,7 @@
   function fitTreeToViewport(glide = true) {
     const vw = els.viewport.clientWidth || window.innerWidth;
     const vh = els.viewport.clientHeight || (window.innerHeight - 64);
-    const totalH = LAYOUT.rowStart * 2 + 6 * LAYOUT.rowGap + LAYOUT.cardH + 60;
+    const totalH = LAYOUT.rowStart * 2 + 7 * LAYOUT.rowGap + LAYOUT.cardH + 60;
     const totalW = LAYOUT.width;
     const topSafe = 132;
     const bottomSafe = 104;
@@ -1860,7 +1865,7 @@
         e.preventDefault();
         openSearch();
       } else if ((state.view === 'tree' || state.view === 'cover') && state.treeMode === 'climb' && !els.searchModal.classList.contains('is-open')) {
-        if (e.key === 'ArrowUp') { e.preventDefault(); focusGeneration(Math.min(7, Math.round(state.climbTarget) + 1), false); }
+        if (e.key === 'ArrowUp') { e.preventDefault(); focusGeneration(Math.min(8, Math.round(state.climbTarget) + 1), false); }
         if (e.key === 'ArrowDown') {
           e.preventDefault();
           const next = Math.round(state.climbTarget) - 1;

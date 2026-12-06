@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Family Archive — Seven Generations (1795–Present)</title>
-  <meta name="description" content="An interactive 7-generation family heritage archive tracing fifty-one lives across Swansea, Pontardulais, Pembrey, Falmouth, Liverpool, Leominster, Warwickshire, the Scottish Borders, and Burma (1795–Present)." />
+  <title>The Family Archive — Eight Generations (1795–Present)</title>
+  <meta name="description" content="An interactive 8-generation family heritage archive tracing fifty-four lives across Swansea, Pontardulais, Pembrey, Falmouth, Liverpool, Leominster, Warwickshire, the Scottish Borders, and Burma (1795–Present)." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -64,7 +64,7 @@
   <main id="app-main" class="app-main">
 
     <!-- ================================================================
-         VIEW 0: FULL-BLEED CINEMA OPENING COVER ("SEVEN GENERATIONS")
+         VIEW 0: FULL-BLEED CINEMA OPENING COVER ("EIGHT GENERATIONS")
          ================================================================ -->
     <section id="view-cover" class="view is-active" aria-label="Opening Cover">
       <div class="cover-backdrop" aria-hidden="true">
@@ -74,8 +74,8 @@
 
       <div class="cover-content">
         <p class="cover-eyebrow">1795 — Present · Wales · Cornwall · England · Scotland · Burma</p>
-        <h1 class="cover-title">Seven Generations</h1>
-        <p class="cover-subtitle">Fifty-one lives traced through parish ink, regimental rolls, and memory.</p>
+        <h1 class="cover-title">Eight Generations</h1>
+        <p class="cover-subtitle">Fifty-four lives traced through parish ink, regimental rolls, and memory.</p>
 
         <div class="cover-actions">
           <button type="button" class="btn-brass-primary" id="btn-climb-tree">
@@ -88,7 +88,7 @@
         </div>
 
         <div class="cover-provenance">
-          <span>51 Ancestors</span>
+          <span>54 Family Members</span>
           <span class="dot-sep">·</span>
           <span>74 Primary Citations</span>
           <span class="dot-sep">·</span>
@@ -111,9 +111,9 @@
 
       <!-- Poetic Generation Era Header (updates live while climbing!) -->
       <div id="tree-era-banner" class="tree-era-banner">
-        <div id="era-kicker" class="era-kicker">Generation I · Present</div>
-        <div id="era-title" class="era-title">The Trunk — Today</div>
-        <div id="era-hint" class="era-hint">Scroll up to climb through seven generations · Click any name to inspect</div>
+        <div id="era-kicker" class="era-kicker">Generation I · The Next Generation</div>
+        <div id="era-title" class="era-title">Louis &amp; Poppy Morton</div>
+        <div id="era-hint" class="era-hint">Scroll up to climb through eight generations · Click any name to inspect</div>
       </div>
 
       <!-- Main Pan / Zoom / Climb Viewport -->
@@ -124,15 +124,16 @@
         </div>
       </div>
 
-      <!-- Right-Edge Generational Scrubber Rail (Gen VII → Gen I) -->
+      <!-- Right-Edge Generational Scrubber Rail (Gen VIII → Gen I) -->
       <aside id="gen-rail" class="gen-rail" aria-label="Jump to generation">
-        <button type="button" class="gen-rail-btn" data-gen="7"><span class="gr-num">VII</span><span class="gr-yr">1795</span></button>
-        <button type="button" class="gen-rail-btn" data-gen="6"><span class="gr-num">VI</span><span class="gr-yr">1825</span></button>
-        <button type="button" class="gen-rail-btn" data-gen="5"><span class="gr-num">V</span><span class="gr-yr">1854</span></button>
-        <button type="button" class="gen-rail-btn" data-gen="4"><span class="gr-num">IV</span><span class="gr-yr">1884</span></button>
-        <button type="button" class="gen-rail-btn" data-gen="3"><span class="gr-num">III</span><span class="gr-yr">1925</span></button>
-        <button type="button" class="gen-rail-btn" data-gen="2"><span class="gr-num">II</span><span class="gr-yr">Parents</span></button>
-        <button type="button" class="gen-rail-btn is-active" data-gen="1"><span class="gr-num">I</span><span class="gr-yr">Today</span></button>
+        <button type="button" class="gen-rail-btn" data-gen="8"><span class="gr-num">VIII</span><span class="gr-yr">1795</span></button>
+        <button type="button" class="gen-rail-btn" data-gen="7"><span class="gr-num">VII</span><span class="gr-yr">1825</span></button>
+        <button type="button" class="gen-rail-btn" data-gen="6"><span class="gr-num">VI</span><span class="gr-yr">1854</span></button>
+        <button type="button" class="gen-rail-btn" data-gen="5"><span class="gr-num">V</span><span class="gr-yr">1884</span></button>
+        <button type="button" class="gen-rail-btn" data-gen="4"><span class="gr-num">IV</span><span class="gr-yr">1925</span></button>
+        <button type="button" class="gen-rail-btn" data-gen="3"><span class="gr-num">III</span><span class="gr-yr">Parents</span></button>
+        <button type="button" class="gen-rail-btn" data-gen="2"><span class="gr-num">II</span><span class="gr-yr">Anchor</span></button>
+        <button type="button" class="gen-rail-btn is-active" data-gen="1"><span class="gr-num">I</span><span class="gr-yr">Children</span></button>
       </aside>
 
       <!-- Minimal Bottom-Left Mode & Branch Controls (matches Darkroom mockup!) -->
@@ -238,7 +239,7 @@
         <header class="ledger-header">
           <div class="ledger-eyebrow">Primary Source Registry · 1795–1995</div>
           <h2 class="ledger-title">The Archival Ledger</h2>
-          <p class="ledger-lead">Every verified General Register Office certificate reference, census folio, parish register entry, and UK National Archives military file anchoring the seven generations.</p>
+          <p class="ledger-lead">Every verified General Register Office certificate reference, census folio, parish register entry, and UK National Archives military file anchoring the eight generations.</p>
 
           <div class="ledger-controls">
             <div class="ledger-tabs" role="group" aria-label="Filter record category">

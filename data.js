@@ -5,47 +5,125 @@
 
 window.FAMILY_DATA = {
   generations: [
-    { gen: 1, roman: 'GEN I',   title: 'Present Anchor',      era: 'Living' },
-    { gen: 2, roman: 'GEN II',  title: 'Parents',             era: 'Swansea' },
-    { gen: 3, roman: 'GEN III', title: 'Grandparents',        era: '1925 – 2024' },
-    { gen: 4, roman: 'GEN IV',  title: 'Great-Grandparents',  era: '1884 – 1995' },
-    { gen: 5, roman: 'GEN V',   title: '2× Great-Grandparents', era: '1854 – 1987' },
-    { gen: 6, roman: 'GEN VI',  title: '3× Great-Grandparents', era: '1825 – 1955' },
-    { gen: 7, roman: 'GEN VII', title: '4× Great-Grandparents', era: '1795 – 1877' }
+    { gen: 1, roman: 'GEN I',    title: 'Children',              era: 'Next Generation' },
+    { gen: 2, roman: 'GEN II',   title: 'Present Anchor',        era: 'Living' },
+    { gen: 3, roman: 'GEN III',  title: 'Parents',               era: 'Swansea' },
+    { gen: 4, roman: 'GEN IV',   title: 'Grandparents',          era: '1925 – 2024' },
+    { gen: 5, roman: 'GEN V',    title: 'Great-Grandparents',    era: '1884 – 1995' },
+    { gen: 6, roman: 'GEN VI',   title: '2× Great-Grandparents', era: '1854 – 1987' },
+    { gen: 7, roman: 'GEN VII',  title: '3× Great-Grandparents', era: '1825 – 1955' },
+    { gen: 8, roman: 'GEN VIII', title: '4× Great-Grandparents', era: '1795 – 1877' }
   ],
 
   people: {
+    louis_morton: {
+      id: 'louis_morton',
+      gen: 1,
+      monogram: 'LM',
+      relationship: 'Generation I · Son',
+      name: 'Louis Morton',
+      dates: 'Living',
+      place: 'United Kingdom',
+      footnote: 'Next Generation · Morton–Crompton',
+      branch: 'self',
+      tier: 'strong',
+      tierLabel: 'Family Record',
+      parents: ['james', 'siobhan_crompton'],
+      spouse: null,
+      children: [],
+      summary: 'Son of James Morton and Siobhan Crompton, carrying forward the Morton, Westron, Davies, Isaac, Skyrme, Key, and Crompton family heritage into the eighth documented generation. Recorded under strict Privacy Mode with all living details withheld.',
+      facts: [
+        ['Status', 'Living (all private details withheld under Privacy Mode)'],
+        ['Parents', 'James Morton & Siobhan Crompton (Living)'],
+        ['Sibling', 'Poppy Morton (Living)'],
+        ['Verification Note', 'Direct family report (modern UK child birth records are not published in open online civil indexes)']
+      ],
+      sources: ['Direct family report (James Morton)']
+    },
+
+    poppy_morton: {
+      id: 'poppy_morton',
+      gen: 1,
+      monogram: 'PM',
+      relationship: 'Generation I · Daughter',
+      name: 'Poppy Morton',
+      dates: 'Living',
+      place: 'United Kingdom',
+      footnote: 'Next Generation · Morton–Crompton',
+      branch: 'self',
+      tier: 'strong',
+      tierLabel: 'Family Record',
+      parents: ['james', 'siobhan_crompton'],
+      spouse: null,
+      children: [],
+      summary: 'Daughter of James Morton and Siobhan Crompton, carrying forward the Morton, Westron, Davies, Isaac, Skyrme, Key, and Crompton family heritage into the eighth documented generation. Recorded under strict Privacy Mode with all living details withheld.',
+      facts: [
+        ['Status', 'Living (all private details withheld under Privacy Mode)'],
+        ['Parents', 'James Morton & Siobhan Crompton (Living)'],
+        ['Sibling', 'Louis Morton (Living)'],
+        ['Verification Note', 'Direct family report (modern UK child birth records are not published in open online civil indexes)']
+      ],
+      sources: ['Direct family report (James Morton)']
+    },
+
     james: {
       id: 'james',
-      gen: 1,
+      gen: 2,
       monogram: 'JM',
-      relationship: 'Generation I · Direct Anchor',
+      relationship: 'Generation II · Direct Anchor',
       name: 'James Morton',
       aka: 'formerly Andrew James Westron',
       dates: 'Living',
       place: 'United Kingdom',
-      footnote: '7 Verified Generations',
+      footnote: '8 Generations · 1795–Present',
       branch: 'self',
       tier: 'strong',
       tierLabel: 'Verified',
       parents: ['andrew', 'jayne'],
-      spouse: null,
-      children: [],
-      summary: 'Direct research anchor uniting the Swansea & Pontardulais Morton, Skyrme, Westron, Bray, Ledster, Davies, Roberts, Isaac, Rees, and Roach lines with verified 18th–19th century origins in Falmouth (Cornwall), Liverpool, Leominster (Herefordshire), Polesworth (Warwickshire), Polwarth (Scottish Borders), and Pembrey (Carmarthenshire).',
+      spouse: 'siobhan_crompton',
+      children: ['louis_morton', 'poppy_morton'],
+      summary: 'Direct research anchor uniting the Swansea & Pontardulais Morton, Skyrme, Westron, Bray, Ledster, Davies, Roberts, Isaac, Rees, and Roach lines with verified 18th–19th century origins in Falmouth (Cornwall), Liverpool, Leominster (Herefordshire), Polesworth (Warwickshire), Polwarth (Scottish Borders), and Pembrey (Carmarthenshire), alongside spouse Siobhan Crompton and children Louis and Poppy Morton.',
       facts: [
         ['Status', 'Living (exact birth date & address withheld under Privacy Mode)'],
+        ['Spouse', 'Siobhan Crompton (Living)'],
+        ['Children', 'Louis Morton & Poppy Morton (Living)'],
         ['Father', 'Andrew Westron (Living)'],
         ['Mother', 'Jayne Morton (Living)'],
-        ['Verified Depth', '7 Verified Generations back to 1795 Falmouth (Cornwall), Q4 1840 Burton upon Trent / Polesworth, and Q1 1844 Pembrey']
+        ['Archive Depth', '8 Documented Generations (7 verified ancestral generations back to 1795 Falmouth, Q4 1840 Burton upon Trent / Polesworth, and Q1 1844 Pembrey)']
       ],
       sources: ['Direct family report']
     },
 
+    siobhan_crompton: {
+      id: 'siobhan_crompton',
+      gen: 2,
+      monogram: 'SC',
+      relationship: 'Generation II · Spouse',
+      name: 'Siobhan Crompton',
+      dates: 'Living',
+      place: 'Swansea, Wales',
+      footnote: 'Spouse of James Morton',
+      branch: 'self',
+      tier: 'strong',
+      tierLabel: 'Family Record',
+      parents: [],
+      spouse: 'james',
+      children: ['louis_morton', 'poppy_morton'],
+      summary: 'Spouse of James Morton and mother of Louis Morton and Poppy Morton. Recorded under strict Privacy Mode with all living dates and private details withheld.',
+      facts: [
+        ['Status', 'Living (all private details withheld under Privacy Mode)'],
+        ['Spouse', 'James Morton (Living)'],
+        ['Children', 'Louis Morton & Poppy Morton (Living)'],
+        ['Verification Note', 'Direct family report (modern UK living records are withheld from public online civil indexes)']
+      ],
+      sources: ['Direct family report (James Morton)']
+    },
+
     andrew: {
       id: 'andrew',
-      gen: 2,
+      gen: 3,
       monogram: 'AW',
-      relationship: 'Generation II · Father',
+      relationship: 'Generation III · Father',
       name: 'Andrew Westron',
       dates: 'Living',
       place: 'Swansea, Wales',
@@ -67,9 +145,9 @@ window.FAMILY_DATA = {
 
     gloria_westron: {
       id: 'gloria_westron',
-      gen: 2,
+      gen: 3,
       monogram: 'GW',
-      relationship: 'Generation II · Paternal Aunt',
+      relationship: 'Generation III · Paternal Aunt',
       name: 'Gloria Westron',
       dates: 'Living',
       place: 'Cornwall → Swansea → Norway',
@@ -91,9 +169,9 @@ window.FAMILY_DATA = {
 
     brian_westron: {
       id: 'brian_westron',
-      gen: 2,
+      gen: 3,
       monogram: 'BW',
-      relationship: 'Generation II · Paternal Uncle',
+      relationship: 'Generation III · Paternal Uncle',
       name: 'Brian Westron',
       dates: 'Living',
       place: 'Swansea Area, Wales',
@@ -115,9 +193,9 @@ window.FAMILY_DATA = {
 
     susan_westron: {
       id: 'susan_westron',
-      gen: 2,
+      gen: 3,
       monogram: 'SW',
-      relationship: 'Generation II · Paternal Aunt',
+      relationship: 'Generation III · Paternal Aunt',
       name: 'Susan A. Westron',
       dates: 'Q1 1951 – Q1 1951',
       place: 'Swansea, Wales',
@@ -140,9 +218,9 @@ window.FAMILY_DATA = {
 
     graham_westron: {
       id: 'graham_westron',
-      gen: 2,
+      gen: 3,
       monogram: 'GW',
-      relationship: 'Generation II · Paternal Uncle',
+      relationship: 'Generation III · Paternal Uncle',
       name: 'Graham Westron',
       dates: 'Living',
       place: 'Swansea, Wales',
@@ -164,9 +242,9 @@ window.FAMILY_DATA = {
 
     royston_westron: {
       id: 'royston_westron',
-      gen: 2,
+      gen: 3,
       monogram: 'RW',
-      relationship: 'Generation II · Paternal Uncle',
+      relationship: 'Generation III · Paternal Uncle',
       name: 'Royston Westron',
       dates: 'Living',
       place: 'Swansea, Wales',
@@ -188,9 +266,9 @@ window.FAMILY_DATA = {
 
     david_westron: {
       id: 'david_westron',
-      gen: 2,
+      gen: 3,
       monogram: 'DW',
-      relationship: 'Generation II · Paternal Uncle',
+      relationship: 'Generation III · Paternal Uncle',
       name: 'David A. Westron',
       dates: 'Living',
       place: 'Swansea, Wales',
@@ -212,9 +290,9 @@ window.FAMILY_DATA = {
 
     jayne: {
       id: 'jayne',
-      gen: 2,
+      gen: 3,
       monogram: 'JM',
-      relationship: 'Generation II · Mother',
+      relationship: 'Generation III · Mother',
       name: 'Jayne Morton',
       dates: 'Living',
       place: 'Swansea, Wales',
@@ -236,9 +314,9 @@ window.FAMILY_DATA = {
 
     stuart: {
       id: 'stuart',
-      gen: 2,
+      gen: 3,
       monogram: 'SM',
-      relationship: 'Generation II · Maternal Uncle',
+      relationship: 'Generation III · Maternal Uncle',
       name: 'Stuart Morton',
       dates: 'Living',
       place: 'Swansea, Wales',
@@ -260,9 +338,9 @@ window.FAMILY_DATA = {
 
     claire: {
       id: 'claire',
-      gen: 2,
+      gen: 3,
       monogram: 'CM',
-      relationship: 'Generation II · Maternal Aunt',
+      relationship: 'Generation III · Maternal Aunt',
       name: 'Claire Morton',
       dates: 'Living',
       place: 'Swansea, Wales',
@@ -284,9 +362,9 @@ window.FAMILY_DATA = {
 
     christian: {
       id: 'christian',
-      gen: 2,
+      gen: 3,
       monogram: 'CM',
-      relationship: 'Generation II · Maternal Uncle',
+      relationship: 'Generation III · Maternal Uncle',
       name: 'Christopher Stuart Morton',
       dates: 'Q2 1968 – Q3 1968',
       place: 'West Glamorgan, Wales',
@@ -310,9 +388,9 @@ window.FAMILY_DATA = {
 
     fred: {
       id: 'fred',
-      gen: 3,
+      gen: 4,
       monogram: 'FW',
-      relationship: 'Generation III · Paternal Grandfather',
+      relationship: 'Generation IV · Paternal Grandfather',
       name: 'Frederick ("Fred") Westron',
       dates: '16 Feb 1925 – Q2 1983',
       place: 'Swansea, Wales',
@@ -337,9 +415,9 @@ window.FAMILY_DATA = {
 
     betty: {
       id: 'betty',
-      gen: 3,
+      gen: 4,
       monogram: 'BB',
-      relationship: 'Generation III · Paternal Grandmother',
+      relationship: 'Generation IV · Paternal Grandmother',
       name: 'Betty Bray',
       aka: 'married Fred Westron (Q1 1946)',
       dates: 'm. Q1 1946 · Cheltenham → Swansea',
@@ -364,9 +442,9 @@ window.FAMILY_DATA = {
 
     dayton: {
       id: 'dayton',
-      gen: 3,
+      gen: 4,
       monogram: 'DM',
-      relationship: 'Generation III · Maternal Grandfather',
+      relationship: 'Generation IV · Maternal Grandfather',
       name: 'Dayton Stuart Morton',
       dates: 'Q4 1947 – 1 Jan 2024',
       place: 'Swansea, Wales',
@@ -392,9 +470,9 @@ window.FAMILY_DATA = {
 
     carol: {
       id: 'carol',
-      gen: 3,
+      gen: 4,
       monogram: 'CD',
-      relationship: 'Generation III · Maternal Grandmother',
+      relationship: 'Generation IV · Maternal Grandmother',
       name: 'Janet Carol ("Carol") Davies',
       aka: 'married Morton (Q4 1967)',
       dates: 'Q1 1949 – d. bef. 2024',
@@ -422,9 +500,9 @@ window.FAMILY_DATA = {
 
     andrew_davies: {
       id: 'andrew_davies',
-      gen: 3,
+      gen: 4,
       monogram: 'AD',
-      relationship: 'Generation III · Maternal Great-Uncle',
+      relationship: 'Generation IV · Maternal Great-Uncle',
       name: 'Andrew Davies',
       dates: 'Living',
       place: 'Pontardulais / Swansea, Wales',
@@ -446,9 +524,9 @@ window.FAMILY_DATA = {
 
     craig_davies: {
       id: 'craig_davies',
-      gen: 3,
+      gen: 4,
       monogram: 'CD',
-      relationship: 'Generation III · Maternal Great-Uncle',
+      relationship: 'Generation IV · Maternal Great-Uncle',
       name: 'Craig Davies',
       dates: 'Living',
       place: 'Pontardulais / Swansea, Wales',
@@ -470,9 +548,9 @@ window.FAMILY_DATA = {
 
     brian_davies: {
       id: 'brian_davies',
-      gen: 3,
+      gen: 4,
       monogram: 'BD',
-      relationship: 'Generation III · Maternal Great-Uncle',
+      relationship: 'Generation IV · Maternal Great-Uncle',
       name: 'Brian Davies',
       dates: 'Living',
       place: 'Pontardulais / Swansea, Wales',
@@ -494,9 +572,9 @@ window.FAMILY_DATA = {
 
     elaine_davies: {
       id: 'elaine_davies',
-      gen: 3,
+      gen: 4,
       monogram: 'ED',
-      relationship: 'Generation III · Maternal Great-Aunt',
+      relationship: 'Generation IV · Maternal Great-Aunt',
       name: 'Elaine Davies',
       dates: 'Living',
       place: 'Pontardulais / Swansea, Wales',
@@ -518,9 +596,9 @@ window.FAMILY_DATA = {
 
     arthur: {
       id: 'arthur',
-      gen: 4,
+      gen: 5,
       monogram: 'AW',
-      relationship: 'Generation IV · Paternal Great-Grandfather',
+      relationship: 'Generation V · Paternal Great-Grandfather',
       name: 'Arthur Alexander Westron',
       aka: 'reg. Arthur Alexander W. Davies (Q1 1886)',
       dates: 'Q1 1886 – Q1 1939',
@@ -548,9 +626,9 @@ window.FAMILY_DATA = {
 
     annie: {
       id: 'annie',
-      gen: 4,
+      gen: 5,
       monogram: 'AL',
-      relationship: 'Generation IV · Paternal Great-Grandmother',
+      relationship: 'Generation V · Paternal Great-Grandmother',
       name: 'Annie Louisa Ledster',
       dates: 'Q1 1884 – Q1 1955',
       place: 'Llangyfelach & Cockett, Swansea',
@@ -576,9 +654,9 @@ window.FAMILY_DATA = {
 
     gordon_jimmy: {
       id: 'gordon_jimmy',
-      gen: 4,
+      gen: 5,
       monogram: 'GM',
-      relationship: 'Generation IV · Maternal Great-Grandfather',
+      relationship: 'Generation V · Maternal Great-Grandfather',
       name: 'Gordon James ("Jimmy") Morton',
       dates: '19 Apr 1920 – 1984',
       place: 'St Thomas & Fforestfach, Swansea',
@@ -607,9 +685,9 @@ window.FAMILY_DATA = {
 
     violet: {
       id: 'violet',
-      gen: 4,
+      gen: 5,
       monogram: 'VS',
-      relationship: 'Generation IV · Maternal Great-Grandmother',
+      relationship: 'Generation V · Maternal Great-Grandmother',
       name: 'Violet B. Skyrme',
       dates: 'b. Q1 1922 · m. Q4 1946',
       place: 'Swansea, Glamorgan',
@@ -639,9 +717,9 @@ window.FAMILY_DATA = {
 
     gareth_davies: {
       id: 'gareth_davies',
-      gen: 4,
+      gen: 5,
       monogram: 'GD',
-      relationship: 'Generation IV · Maternal Great-Grandfather',
+      relationship: 'Generation V · Maternal Great-Grandfather',
       name: 'L/Bdr. David Gareth ("Gareth") Davies',
       aka: 'known as "Gareth" / "Dats"',
       dates: '20 May 1922 – 1995',
@@ -699,9 +777,9 @@ window.FAMILY_DATA = {
 
     joan_isaac: {
       id: 'joan_isaac',
-      gen: 4,
+      gen: 5,
       monogram: 'RI',
-      relationship: 'Generation IV · Maternal Great-Grandmother',
+      relationship: 'Generation V · Maternal Great-Grandmother',
       name: 'Joan Rosemary ("Rosemary") Isaac',
       aka: 'known as Rosemary · married Davies (Q4 1946)',
       dates: '8 Feb 1924 – 1984',
@@ -729,9 +807,9 @@ window.FAMILY_DATA = {
 
     richard_henry_westron: {
       id: 'richard_henry_westron',
-      gen: 5,
+      gen: 6,
       monogram: 'RW',
-      relationship: 'Generation V · Paternal 2× Great-Grandfather',
+      relationship: 'Generation VI · Paternal 2× Great-Grandfather',
       name: 'Richard Henry Westron',
       dates: 'Q3 1858 – bef. Apr 1891',
       place: 'Falmouth → Liverpool → Swansea',
@@ -756,9 +834,9 @@ window.FAMILY_DATA = {
 
     alice_jane_davies: {
       id: 'alice_jane_davies',
-      gen: 5,
+      gen: 6,
       monogram: 'AD',
-      relationship: 'Generation V · Paternal 2× Great-Grandmother',
+      relationship: 'Generation VI · Paternal 2× Great-Grandmother',
       name: 'Alice Jane Davies',
       aka: 'married Richard Henry Westron (Q4 1886)',
       dates: 'b. c. 1859 · fl. 1900',
@@ -783,9 +861,9 @@ window.FAMILY_DATA = {
 
     john_ledster: {
       id: 'john_ledster',
-      gen: 5,
+      gen: 6,
       monogram: 'JL',
-      relationship: 'Generation V · Paternal 2× Great-Grandfather',
+      relationship: 'Generation VI · Paternal 2× Great-Grandfather',
       name: 'John Augustine Ledster',
       dates: 'Q1 1854 – Q2 1938',
       place: 'Paddington, London → Leominster → Swansea',
@@ -811,9 +889,9 @@ window.FAMILY_DATA = {
 
     elizabeth_lewis: {
       id: 'elizabeth_lewis',
-      gen: 5,
+      gen: 6,
       monogram: 'EL',
-      relationship: 'Generation V · Paternal 2× Great-Grandmother',
+      relationship: 'Generation VI · Paternal 2× Great-Grandmother',
       name: 'Elizabeth Lewis',
       aka: 'married John Augustine Ledster (Q4 1873)',
       dates: 'c. 1854 – Q4 1930',
@@ -838,9 +916,9 @@ window.FAMILY_DATA = {
 
     richard_alex_westron: {
       id: 'richard_alex_westron',
-      gen: 6,
+      gen: 7,
       monogram: 'RW',
-      relationship: 'Generation VI · Paternal 3× Great-Grandfather',
+      relationship: 'Generation VII · Paternal 3× Great-Grandfather',
       name: 'Richard Alexander Westron',
       dates: '1825 – 1872',
       place: 'Downing’s Yard, Falmouth, Cornwall',
@@ -870,9 +948,9 @@ window.FAMILY_DATA = {
 
     mary_ann_burton: {
       id: 'mary_ann_burton',
-      gen: 6,
+      gen: 7,
       monogram: 'MB',
-      relationship: 'Generation VI · Paternal 3× Great-Grandmother',
+      relationship: 'Generation VII · Paternal 3× Great-Grandmother',
       name: 'Mary Ann Burton',
       aka: 'married Richard Alexander Westron (Q4 1856)',
       dates: 'm. Q4 1856 · Helston & Falmouth',
@@ -895,9 +973,9 @@ window.FAMILY_DATA = {
 
     robert_ledster: {
       id: 'robert_ledster',
-      gen: 6,
+      gen: 7,
       monogram: 'RL',
-      relationship: 'Generation VI · Paternal 3× Great-Grandfather',
+      relationship: 'Generation VII · Paternal 3× Great-Grandfather',
       name: 'Robert Ledster',
       dates: 'c. 1829 – Q4 1888',
       place: '113 Bridge St, Leominster, Herefordshire',
@@ -921,9 +999,9 @@ window.FAMILY_DATA = {
 
     rebecca_ledster: {
       id: 'rebecca_ledster',
-      gen: 6,
+      gen: 7,
       monogram: 'RL',
-      relationship: 'Generation VI · Paternal 3× Great-Grandmother',
+      relationship: 'Generation VII · Paternal 3× Great-Grandmother',
       name: 'Rebecca [Ledster]',
       dates: 'c. 1825/29 – Q2 1897',
       place: 'Paddington, London → Leominster → Swansea',
@@ -947,9 +1025,9 @@ window.FAMILY_DATA = {
 
     cornwall_westron: {
       id: 'cornwall_westron',
-      gen: 7,
+      gen: 8,
       monogram: 'RW',
-      relationship: 'Generation VII · Paternal 4× Great-Grandparents',
+      relationship: 'Generation VIII · Paternal 4× Great-Grandparents',
       name: 'Richard Westron & Susanna Turner',
       dates: '1795–1872 · 1799–1877',
       place: 'Downing’s Yard, Falmouth & Talland, Cornwall',
@@ -966,16 +1044,16 @@ window.FAMILY_DATA = {
         ['1851 Census (FreeCEN)', 'HO107/1911, Fol 225, p. 26 — Downing’s Yard, Falmouth: Richard WESTRON (55, Cooper, b. Falmouth) & Susanna (57) with children Richard (25, Artist), Susan (23), James (18, Cooper App.), Cecilia (14)'],
         ['GRO Death Indexes', 'Richard: Jun Q 1872 Falmouth 5c/133 (age 77) · Susanna: Mar Q 1877 Falmouth 5c/138 (age 77, d. 4 Mar 1877)'],
         ['7 Children', 'Nathaniel James (1822), Richard Alexander (1825–1872, Artist), Helen Maria (1826–1862), Susan Turner (1827), John William Turner (1830–1833), James Turner (1833), Cecilia Jane (1839–1925)'],
-        ['Generation VIII Roots (1771)', 'Susanna’s documented parents: John Turner (b. c. 1771) & Susanna Lower (b. c. 1778, Talland, Cornwall)']
+        ['Generation IX Roots (1771)', 'Susanna’s documented parents: John Turner (b. c. 1771) & Susanna Lower (b. c. 1778, Talland, Cornwall)']
       ],
       sources: ['FreeBMD / GRO Death Indexes (Falmouth 5c/133 Jun 1872 & 5c/138 Mar 1877)', '1851 Census (HO107/1911, Fol 225, p. 26 — Downing’s Yard, Falmouth)', 'FamilySearch M4KB-CFP (20 attached Cornish parish & census sources)']
     },
 
     gordon_ll: {
       id: 'gordon_ll',
-      gen: 5,
+      gen: 6,
       monogram: 'GL',
-      relationship: 'Generation V · Maternal 2× Great-Grandfather',
+      relationship: 'Generation VI · Maternal 2× Great-Grandfather',
       name: 'Bdr. Gordon Llewellyn Morton',
       dates: '18 Nov 1891 – 5 Nov 1967',
       place: 'St Thomas & Fforestfach, Swansea',
@@ -1036,9 +1114,9 @@ window.FAMILY_DATA = {
 
     marjorie: {
       id: 'marjorie',
-      gen: 5,
+      gen: 6,
       monogram: 'MN',
-      relationship: 'Generation V · Maternal 2× Great-Grandmother',
+      relationship: 'Generation VI · Maternal 2× Great-Grandmother',
       name: 'Marjorie ("Margery") Newman',
       dates: '31 Mar 1891 – Q4 1974',
       place: 'Llanelly, Carmarthenshire → Swansea',
@@ -1062,9 +1140,9 @@ window.FAMILY_DATA = {
 
     trevor_skyrme: {
       id: 'trevor_skyrme',
-      gen: 5,
+      gen: 6,
       monogram: 'TS',
-      relationship: 'Generation V · Maternal 2× Great-Grandfather',
+      relationship: 'Generation VI · Maternal 2× Great-Grandfather',
       name: 'Trevor Rowland Skyrme',
       dates: 'Q2 1897 – Q4 1957',
       place: 'Swansea, Glamorgan',
@@ -1094,9 +1172,9 @@ window.FAMILY_DATA = {
 
     gladys_tucker: {
       id: 'gladys_tucker',
-      gen: 5,
+      gen: 6,
       monogram: 'GT',
-      relationship: 'Generation V · Maternal 2× Great-Grandmother',
+      relationship: 'Generation VI · Maternal 2× Great-Grandmother',
       name: 'Gladys May Tucker',
       aka: 'married Trevor Rowland Skyrme (Q3 1920)',
       dates: '14 Aug 1899 – Q1 1987',
@@ -1120,9 +1198,9 @@ window.FAMILY_DATA = {
 
     thomas_arthur_davies: {
       id: 'thomas_arthur_davies',
-      gen: 5,
+      gen: 6,
       monogram: 'TD',
-      relationship: 'Generation V · Maternal 2× Great-Grandfather',
+      relationship: 'Generation VI · Maternal 2× Great-Grandfather',
       name: 'Thomas Arthur Davies',
       dates: 'm. Q3 1917 · fl. 1945',
       place: '15 Glynhir Rd, Pontardulais',
@@ -1139,7 +1217,7 @@ window.FAMILY_DATA = {
         ['Residence (1945)', '15 Glynhir Road, Pontardulais, Swansea SA4 8LY (moved into #15 after ~1919–21 and by June 1945)'],
         ['Verified Son', 'L/Bdr. David Gareth ("Gareth" / "Dats") Davies (20 May 1922 – 1995, GRO Swansea 11a/1960, mmn Roberts)'],
         ['Birth Shortlist (Pending Cert)', 'Swansea RD births: Jun 1893 (11a/997), Jun 1894 (11a/841), Jun 1896 (11a/965) · 72-yr HMCTS Probate sweep ruled out 3 local false positives (Goat Rock Farm b. 1912, Penfilia Rd b. 1909, and Sir Harry Secombe’s grandfather m. 1897)'],
-        ['Next Jump (Gen 6)', 'Order GRO Marriage PDF Sep 1917 Swansea 11a/1785 → unlocks exact age, occupation & father’s name + check 1939 Register at 15 Glynhir Rd for any siblings of Gareth']
+        ['Next Jump (Gen 7)', 'Order GRO Marriage PDF Sep 1917 Swansea 11a/1785 → unlocks exact age, occupation & father’s name + check 1939 Register at 15 Glynhir Rd for any siblings of Gareth']
       ],
       media: [
         {
@@ -1154,9 +1232,9 @@ window.FAMILY_DATA = {
 
     agnes_roberts: {
       id: 'agnes_roberts',
-      gen: 5,
+      gen: 6,
       monogram: 'AR',
-      relationship: 'Generation V · Maternal 2× Great-Grandmother',
+      relationship: 'Generation VI · Maternal 2× Great-Grandmother',
       name: 'Agnes Roberts',
       aka: 'Mrs. Thomas Arthur Davies',
       dates: 'm. Q3 1917 · fl. 1945',
@@ -1174,16 +1252,16 @@ window.FAMILY_DATA = {
         ['Residence (1945)', '15 Glynhir Road, Pontardulais, Swansea SA4 8LY'],
         ['Verified Son', 'L/Bdr. David Gareth ("Gareth" / "Dats") Davies (20 May 1922 – 1995, GRO Swansea 11a/1960, mmn ROBERTS)'],
         ['Birth Shortlist (Pending Cert)', 'Neighboring Llanelly RD (which covers Llanedi/Hendy across the river from Pontardulais) has only 2 plain Agnes Roberts births: Sep 1892 (11a/954) and Mar 1896 (11a/1035)'],
-        ['Next Jump (Gen 6)', 'GRO Marriage PDF Sep 1917 Swansea 11a/1785 reveals Agnes’s exact age, residence, and father’s name & occupation']
+        ['Next Jump (Gen 7)', 'GRO Marriage PDF Sep 1917 Swansea 11a/1785 reveals Agnes’s exact age, residence, and father’s name & occupation']
       ],
       sources: ['FreeBMD / GRO Marriage Index Sep 1917 (Swansea 11a/1785)', 'GRO Birth Index Sep 1922 (Swansea 11a/1960, mmn ROBERTS)', 'Original family newspaper clipping: "Pontardulais Gunner’s Story" (June 1945)']
     },
 
     arthur_isaac: {
       id: 'arthur_isaac',
-      gen: 5,
+      gen: 6,
       monogram: 'AI',
-      relationship: 'Generation V · Maternal 2× Great-Grandfather',
+      relationship: 'Generation VI · Maternal 2× Great-Grandfather',
       name: 'Arthur Isaac',
       dates: 'Q3 1882 – Q4 1960',
       place: 'Oakfield Rd, Pontardulais',
@@ -1209,9 +1287,9 @@ window.FAMILY_DATA = {
 
     sarah_rees: {
       id: 'sarah_rees',
-      gen: 5,
+      gen: 6,
       monogram: 'SR',
-      relationship: 'Generation V · Maternal 2× Great-Grandmother',
+      relationship: 'Generation VI · Maternal 2× Great-Grandmother',
       name: 'Sarah J. Rees',
       aka: 'married Isaac (Q2 1922)',
       dates: 'm. Q2 1922 (prob. c. 1886–1947)',
@@ -1228,16 +1306,16 @@ window.FAMILY_DATA = {
         ['GRO Marriage Verified', 'Jun Q 1922, Swansea RD · Vol 11a, Page 2162 — REES, SARAH J ↔ ISAAC, ARTHUR (full page verified)'],
         ['Probable Death', 'Dec Q 1947, Swansea · Vol 8b, Page 684 — ISAAC, SARAH J, Age: 61 (b. c. 1886; sole Sarah J. Isaac death in Swansea/W.Glam 1924–1999)'],
         ['Children (All 4 Verified)', 'Ivor Isaac (8 Jan 1923 – Q1 1992), Joan Rosemary Isaac (8 Feb 1924 – 1984), Richard J. Isaac, and Elizabeth Isaac'],
-        ['Next Jump (Gen 6)', 'Order GRO Marriage PDF Jun 1922 Swansea 11a/2162 to unlock Sarah J. Rees’s exact father & origin']
+        ['Next Jump (Gen 7)', 'Order GRO Marriage PDF Jun 1922 Swansea 11a/2162 to unlock Sarah J. Rees’s exact father & origin']
       ],
       sources: ['FreeBMD / GRO Marriage Index Jun 1922 (Swansea 11a/2162)', 'GRO Birth Index Mar 1924 (Swansea 11a/1989, mmn REES)', 'GRO Death Index Dec 1947 (Swansea 8b/684, age 61 — probable)']
     },
 
     henry_morton: {
       id: 'henry_morton',
-      gen: 6,
+      gen: 7,
       monogram: 'HM',
-      relationship: 'Generation VI · Maternal 3× Great-Grandfather',
+      relationship: 'Generation VII · Maternal 3× Great-Grandfather',
       name: 'Henry Morton',
       dates: 'b. Q3 1846 · chr. 11 Oct 1846',
       place: 'Polesworth, Warks → St Thomas, Swansea',
@@ -1283,9 +1361,9 @@ window.FAMILY_DATA = {
 
     helen_morton: {
       id: 'helen_morton',
-      gen: 6,
+      gen: 7,
       monogram: 'HK',
-      relationship: 'Generation VI · Maternal 3× Great-Grandmother',
+      relationship: 'Generation VII · Maternal 3× Great-Grandmother',
       name: 'Helen Virtue Morton',
       aka: 'née Key · Polwarth, Scotland',
       dates: 'b. c. 1853',
@@ -1323,9 +1401,9 @@ window.FAMILY_DATA = {
 
     thomas_skyrme: {
       id: 'thomas_skyrme',
-      gen: 6,
+      gen: 7,
       monogram: 'TS',
-      relationship: 'Generation VI · Maternal 3× Great-Grandfather',
+      relationship: 'Generation VII · Maternal 3× Great-Grandfather',
       name: 'Thomas R[owland] Skyrme',
       dates: 'c. 1861 – Q3 1914',
       place: 'Pembrokeshire → Swansea, Glamorgan',
@@ -1342,7 +1420,7 @@ window.FAMILY_DATA = {
         ['GRO Death Index', 'Sep Q 1914, Swansea · Vol 11a, Page 1001 — SKYRME, THOMAS R · Age: 53 (1914 − 53 = 1861 exact match; carries exact middle initial R passed to son Trevor Rowland Skyrme!)'],
         ['Proof of Parentage', 'Sole Swansea Skyrme marriage prior to Trevor’s Q2 1897 birth; daughter Margretta Louisa (Sep Q 1901, 11a/1063) carries mother Margaretta’s rare name; death entry confirms middle initial R'],
         ['4 Verified Swansea Children', 'Trevor Rowland (Q2 1897 – Q4 1957, 11a/1002), John Cecil (Q2 1899, 11a/1020), Margretta Louisa (Q3 1901, 11a/1063), and Ethany Adeline B. (Q3 1903, 11a/1058)'],
-        ['Pembrokeshire 1871 Leads (Pending Cert)', 'Two strong 1871 FreeCEN Pembrokeshire candidates: Thomas Skyrme (age 10, b. Manorbier, at Mount Sion, Castlemartin RG10/5519, son of William & Mary) and Thomas Skyrme (age 12, b. Llangan, at Pant-dwfn Upper RG10/5496, son of James & Eliza; GRO Narberth Sep 1859 11a/652). Ordering the £8 GRO PDF of Sep 1894 Swansea 11a/1252a locks Thomas’s exact Gen VII father!']
+        ['Pembrokeshire 1871 Leads (Pending Cert)', 'Two strong 1871 FreeCEN Pembrokeshire candidates: Thomas Skyrme (age 10, b. Manorbier, at Mount Sion, Castlemartin RG10/5519, son of William & Mary) and Thomas Skyrme (age 12, b. Llangan, at Pant-dwfn Upper RG10/5496, son of James & Eliza; GRO Narberth Sep 1859 11a/652). Ordering the £8 GRO PDF of Sep 1894 Swansea 11a/1252a locks Thomas’s exact Gen VIII father!']
       ],
       links: [
         { label: 'Skyrme One-Name Study', url: 'https://www.skyrme.info/' }
@@ -1353,9 +1431,9 @@ window.FAMILY_DATA = {
 
     margaretta_perkins: {
       id: 'margaretta_perkins',
-      gen: 6,
+      gen: 7,
       monogram: 'MP',
-      relationship: 'Generation VI · Maternal 3× Great-Grandmother',
+      relationship: 'Generation VII · Maternal 3× Great-Grandmother',
       name: 'Margaretta ("Margretta") Perkins',
       aka: 'married Thomas R. Skyrme (Q3 1894)',
       dates: 'Q1 1863 – Q4 1955',
@@ -1373,7 +1451,7 @@ window.FAMILY_DATA = {
         ['GRO Marriage Verified', 'Sep Q 1894, Swansea · Vol 11a, Page 1252a — PERKINS, MARGARETTA ↔ SKYRME, THOMAS (ONLY 2 names on the entire verified GRO page!)'],
         ['GRO Death Index', 'Dec Q 1955, Swansea · Vol 8b, Page 597 — SKYRME, MARGRETTA · Age: 92 (1955 − 92 = 1863 exact match — oldest verified lifespan in the archive!)'],
         ['4 Verified Swansea Children', 'Trevor Rowland (1897–1957), John Cecil (1899), Margretta Louisa (1901 — named directly after her!), and Ethany Adeline B. (1903)'],
-        ['Next Jump (Gen 7)', 'Ordering the £8 GRO PDF of Sep 1894 Swansea 11a/1252a reveals Margaretta’s father’s name & occupation in Victorian Swansea!']
+        ['Next Jump (Gen 8)', 'Ordering the £8 GRO PDF of Sep 1894 Swansea 11a/1252a reveals Margaretta’s father’s name & occupation in Victorian Swansea!']
       ],
       history: '<strong>Archive Longevity Record (Age 92):</strong> Widowed in Q3 1914 at age 51, Margaretta lived another 41 years in Swansea — witnessing both World Wars, her grandson Richard R. Skyrme serving in the Merchant Navy, granddaughter Violet marrying Jimmy Morton (1946), and the birth of great-grandson Dayton Stuart Morton (1947)!',
       sources: ['FreeBMD / GRO Birth Index Mar 1863 (Swansea 11a/496)', 'FreeBMD / GRO Marriage Index Sep 1894 (Swansea 11a/1252a — 2-name page verified)', 'FreeBMD / GRO Death Index Dec 1955 (Swansea 8b/597, age 92)']
@@ -1381,9 +1459,9 @@ window.FAMILY_DATA = {
 
     edward_isaac: {
       id: 'edward_isaac',
-      gen: 6,
+      gen: 7,
       monogram: 'EI',
-      relationship: 'Generation VI · Maternal 3× Great-Grandfather',
+      relationship: 'Generation VII · Maternal 3× Great-Grandfather',
       name: 'Edward Isaac',
       dates: 'Q1 1844 – Q1 1914',
       place: 'Pembrey → Hendy → Pontardulais',
@@ -1402,7 +1480,7 @@ window.FAMILY_DATA = {
         ['1891 Census (FreeCEN)', 'RG12/4470, Fol 24, p. 18, Sched 107 — Oakfield Rd., Llandeilo Talybont (Pontardulais): Edward ISAAC, Head, 48, Tinworks-Assorter, b. Pembrey (bilingual Welsh & English)'],
         ['GRO Death Index', 'Mar Q 1914, Swansea RD · Vol 11a, Page 1341 — ISAAC, EDWARD, Age: 70 (1914 − 70 = 1844 exact match)'],
         ['6 Verified Children', 'Sarah Ann (Q4 1873, tinworks-rubber), Elizabeth (Q1 1877), Ivor (Q4 1879), Arthur (Q3 1882, 11a/656), Rosetta (Q3 1885), Sophia (Q2 1890)'],
-        ['Next Jump (Gen 7)', 'Order GRO Marriage PDF Sep 1869 Llanelly 11a/839 → unlocks both Edward Isaac’s and Sarah Roach’s Carmarthenshire fathers (~1810–1825)!']
+        ['Next Jump (Gen 8)', 'Order GRO Marriage PDF Sep 1869 Llanelly 11a/839 → unlocks both Edward Isaac’s and Sarah Roach’s Carmarthenshire fathers (~1810–1825)!']
       ],
       history: '<strong>Welsh Tinplate Capital of the World:</strong> Pontardulais and Llanelli were the heart of the 19th-century global tinplate trade. Both Edward Isaac (<em>Tinman → Tinworks-Assorter</em>) and his eldest daughter Sarah Ann (<em>Tinworks-Rubber</em>, age 17 in 1891) worked in the local Pontardulais / Hendy tinworks.',
       sources: ['FreeBMD / GRO Birth Index Mar 1844 (Llanelly 26/603)', 'GRO Marriage Index Sep 1869 (Llanelly 11a/839)', '1871 Census (RG10/5472, Fol 61, p. 22 — 10 Hendy Row)', '1891 Census (RG12/4470, Fol 24, p. 18 — Oakfield Rd, Pontardulais)', 'GRO Death Index Mar 1914 (Swansea 11a/1341, age 70)']
@@ -1410,9 +1488,9 @@ window.FAMILY_DATA = {
 
     sarah_roach: {
       id: 'sarah_roach',
-      gen: 6,
+      gen: 7,
       monogram: 'SR',
-      relationship: 'Generation VI · Maternal 3× Great-Grandmother',
+      relationship: 'Generation VII · Maternal 3× Great-Grandmother',
       name: 'Sarah Roach',
       aka: 'married Isaac (Q3 1869)',
       dates: 'c. 1848/49 – Q2 1922',
@@ -1437,9 +1515,9 @@ window.FAMILY_DATA = {
 
     henry_sarah: {
       id: 'henry_sarah',
-      gen: 7,
+      gen: 8,
       monogram: 'HS',
-      relationship: 'Generation VII · Maternal 4× Great-Grandparents',
+      relationship: 'Generation VIII · Maternal 4× Great-Grandparents',
       name: 'Henry Morton & Sarah Atkins',
       dates: 'm. Q4 1840 · fl. 1842–46',
       place: 'Burton upon Trent & Dordon / Polesworth',
@@ -1450,12 +1528,12 @@ window.FAMILY_DATA = {
       parents: [],
       spouse: null,
       children: ['henry_morton'],
-      summary: 'Verified Generation 7 ancestors! Married in Q4 1840 in Burton upon Trent (FreeBMD Vol 17, Page 53 — both Henry Morton and Sarah Atkins confirmed on page 53!), twelve miles north of Polesworth, Warwickshire. Resided at Dordon, Polesworth (Henry’s occupation: Labourer) where they baptised sons Thomas (9 Jan 1842) and Henry Morton (11 Oct 1846) at St Editha, Polesworth.',
+      summary: 'Verified Generation 8 ancestors! Married in Q4 1840 in Burton upon Trent (FreeBMD Vol 17, Page 53 — both Henry Morton and Sarah Atkins confirmed on page 53!), twelve miles north of Polesworth, Warwickshire. Resided at Dordon, Polesworth (Henry’s occupation: Labourer) where they baptised sons Thomas (9 Jan 1842) and Henry Morton (11 Oct 1846) at St Editha, Polesworth.',
       facts: [
         ['GRO Marriage Verified!', 'Dec Q 1840, Burton upon Trent · Vol 17, Page 53 — MORTON, HENRY ↔ ATKINS, SARAH (verified on page 53!)'],
         ['Abode & Occupation (1842)', 'Dordon, Polesworth, Warwickshire · Occupation: Labourer (St Editha Polesworth Baptism Register, Entry #14, 9 Jan 1842)'],
         ['Verified Children', 'Thomas Morton (bapt. 9 Jan 1842, St Editha, Polesworth, Entry #14) & Henry Morton (GRO Sep Q 1846 Atherstone 16/240, mmn ATKINS; chr. 11 Oct 1846, Polesworth)'],
-        ['Next Jump (Gen 8)', 'Ordering the £8 GRO PDF of the Dec 1840 Burton upon Trent marriage (17/53) reveals BOTH fathers’ full names & occupations (~1790–1815)!']
+        ['Next Jump (Gen 9)', 'Ordering the £8 GRO PDF of the Dec 1840 Burton upon Trent marriage (17/53) reveals BOTH fathers’ full names & occupations (~1790–1815)!']
       ],
       media: [
         {
@@ -1469,9 +1547,9 @@ window.FAMILY_DATA = {
 
     key_parents: {
       id: 'key_parents',
-      gen: 7,
+      gen: 8,
       monogram: 'KV',
-      relationship: 'Generation VII · Maternal 4× Great-Grandparents (Lead)',
+      relationship: 'Generation VIII · Maternal 4× Great-Grandparents (Lead)',
       name: '[?] Key & [?] Virtue',
       dates: 'fl. c. 1853',
       place: 'Polwarth, Berwickshire, Scotland',
@@ -1493,7 +1571,7 @@ window.FAMILY_DATA = {
     }
   },
 
-  /* Pedigree coordinates in a 4080px virtual canvas (Gen VII canopy to Gen I anchor) */
+  /* Pedigree coordinates in a 4080px virtual canvas (Gen VIII canopy to Gen I children) */
   layout: {
     width: 4080,
     rowStart: 64,
@@ -1502,9 +1580,13 @@ window.FAMILY_DATA = {
     cardH: 132,
     /* Exact X coordinates (left edge of each 232px bookplate) tuned for zero overlap and balanced symmetry */
     positions: {
-      // Gen 1 (centered under Andrew 1600 + Jayne 2064 → unionX = 1948, left = 1832)
+      // Gen 1 (Next Generation: Louis & Poppy centered symmetrically under James 1832 + Siobhan 2092 → unionX = 2078)
+      louis_morton:         { x: 1832 },
+      poppy_morton:         { x: 2092 },
+      // Gen 2 (Present Anchor: James centered under Andrew 1600 + Jayne 2064, joined to Siobhan Crompton)
       james:                { x: 1832 },
-      // Gen 2 (Andrew's 6 verified siblings + Andrew; Jayne + siblings Stuart, Claire & Christopher)
+      siobhan_crompton:     { x: 2092 },
+      // Gen 4 (Andrew's 6 verified siblings + Andrew; Jayne + siblings Stuart, Claire & Christopher)
       gloria_westron:       { x: 40 },
       brian_westron:        { x: 300 },
       susan_westron:        { x: 560 },
@@ -1516,7 +1598,7 @@ window.FAMILY_DATA = {
       stuart:               { x: 2324 },
       claire:               { x: 2584 },
       christian:            { x: 2844 },
-      // Gen 3 (Fred+Betty centered over 7 Westron children; Dayton+Carol; Carol's siblings fanning from Gareth+Rosemary)
+      // Gen 4 (Fred+Betty centered over 7 Westron children; Dayton+Carol; Carol's siblings fanning from Gareth+Rosemary)
       fred:                 { x: 690 },
       betty:                { x: 950 },
       dayton:               { x: 2260 },
@@ -1525,14 +1607,14 @@ window.FAMILY_DATA = {
       craig_davies:         { x: 3240 },
       brian_davies:         { x: 3500 },
       elaine_davies:        { x: 3760 },
-      // Gen 4 (Arthur+Annie over Fred; Jimmy+Violet; Gareth+Rosemary)
+      // Gen 5 (Arthur+Annie over Fred; Jimmy+Violet; Gareth+Rosemary)
       arthur:               { x: 560 },
       annie:                { x: 820 },
       gordon_jimmy:         { x: 2090 },
       violet:               { x: 2350 },
       gareth_davies:        { x: 3220 },
       joan_isaac:           { x: 3480 },
-      // Gen 5 (12 verified cards cleanly spaced)
+      // Gen 6 (12 verified cards cleanly spaced)
       richard_henry_westron:{ x: 140 },
       alice_jane_davies:    { x: 400 },
       john_ledster:         { x: 760 },
@@ -1545,7 +1627,7 @@ window.FAMILY_DATA = {
       agnes_roberts:        { x: 3200 },
       arthur_isaac:         { x: 3488 },
       sarah_rees:           { x: 3748 },
-      // Gen 6 (Falmouth Artist + Mary Ann; Robert + Rebecca Ledster; Henry+Helen; Thomas Skyrme+Margaretta Perkins; Edward+Sarah)
+      // Gen 7 (Falmouth Artist + Mary Ann; Robert + Rebecca Ledster; Henry+Helen; Thomas Skyrme+Margaretta Perkins; Edward+Sarah)
       richard_alex_westron: { x: 40 },
       mary_ann_burton:      { x: 300 },
       robert_ledster:       { x: 660 },
@@ -1556,12 +1638,13 @@ window.FAMILY_DATA = {
       margaretta_perkins:   { x: 2636 },
       edward_isaac:         { x: 3358 },
       sarah_roach:          { x: 3618 },
-      // Gen 7 (Falmouth Cooper Richard & Susanna 1795; Henry & Sarah 1840; Key & Virtue)
+      // Gen 8 (Falmouth Cooper Richard & Susanna 1795; Henry & Sarah 1840; Key & Virtue)
       cornwall_westron:     { x: 40 },
       henry_sarah:          { x: 1698 },
       key_parents:          { x: 1958 }
     },
     marriages: [
+      ['james', 'siobhan_crompton', ['louis_morton', 'poppy_morton']],
       ['andrew', 'jayne', ['james']],
       ['fred', 'betty', ['gloria_westron', 'brian_westron', 'susan_westron', 'graham_westron', 'royston_westron', 'david_westron', 'andrew']],
       ['dayton', 'carol', ['jayne', 'stuart', 'claire', 'christian']],
@@ -1618,7 +1701,7 @@ window.FAMILY_DATA = {
         lat: 51.6214, lng: -3.9436, zoom: 12,
         kicker: 'West Glamorgan · Convergence Hub',
         summary: 'Where every branch of the family converges: Margaretta Perkins was born here in Q1 1863 (living to age 92!) and married Thomas R. Skyrme in 1894; Henry Morton & Helen Virtue Key arrived by Feb 1875; Bdr. Gordon Llewellyn Morton mobilised with the 1st Welsh Howitzers (1914); and Jimmy Morton, Violet Skyrme, Dayton & Carol, and the Westron & Ledster lines all anchored here.',
-        people: ['james', 'jayne', 'dayton', 'gordon_jimmy', 'violet', 'gordon_ll', 'marjorie', 'trevor_skyrme', 'gladys_tucker', 'thomas_skyrme', 'margaretta_perkins', 'henry_morton', 'helen_morton', 'fred', 'arthur', 'annie']
+        people: ['louis_morton', 'poppy_morton', 'james', 'siobhan_crompton', 'jayne', 'dayton', 'gordon_jimmy', 'violet', 'gordon_ll', 'marjorie', 'trevor_skyrme', 'gladys_tucker', 'thomas_skyrme', 'margaretta_perkins', 'henry_morton', 'helen_morton', 'fred', 'arthur', 'annie']
       },
       {
         id: 'midlands',
@@ -1707,7 +1790,7 @@ window.FAMILY_DATA = {
       tier: 'strong',
       title: 'Henry Morton & Sarah Atkins Marry in Burton upon Trent & Settle in Dordon',
       desc: 'Verified on FreeBMD Marriages Dec Q 1840 (Burton upon Trent, Vol 17, Page 53) — both Henry Morton and Sarah Atkins confirmed on page 53. By January 1842 they reside at Dordon, Polesworth (Henry working as a Labourer), where son Thomas Morton is baptised at St Editha, Polesworth on 9 January 1842 (Entry #14).',
-      context: 'Ordering the £8 GRO PDF of Dec 1840 Burton upon Trent (17/53) reveals BOTH Generation 8 fathers’ names and occupations (~1790–1815).',
+      context: 'Ordering the £8 GRO PDF of Dec 1840 Burton upon Trent (17/53) reveals BOTH Generation 9 fathers’ names and occupations (~1790–1815).',
       people: ['henry_sarah', 'henry_morton']
     },
     {
@@ -1801,7 +1884,7 @@ window.FAMILY_DATA = {
     {
       year: '1920 – 1924',
       tier: 'strong',
-      title: 'Generation IV Born in Swansea & Pontardulais: Jimmy, Violet, Gareth & Joan',
+      title: 'Generation V Born in Swansea & Pontardulais: Jimmy, Violet, Gareth & Joan',
       desc: 'Gordon James ("Jimmy") Morton arrives 19 April 1920 (Swansea 11a/2587, mmn Newman) and Violet B. Skyrme in Q1 1922 (11a/2305, mmn Tucker). In Pontardulais, David Gareth ("Gareth" / "Dats") Davies is born 20 May 1922 (Swansea 11a/1960, mmn Roberts) to Thomas Arthur & Agnes; Arthur Isaac marries Sarah J. Rees in Q2 1922 (11a/2162), welcoming Joan Rosemary Isaac on 8 February 1924 (11a/1989).',
       context: null,
       people: ['gordon_jimmy', 'violet', 'gareth_davies', 'joan_isaac', 'arthur_isaac', 'sarah_rees']
@@ -1942,15 +2025,15 @@ window.FAMILY_DATA = {
     },
     {
       num: 'Priority 02',
-      title: 'Unlock Gen 6–7 Skyrme, Perkins, Davies & Isaac Fathers via GRO Marriage PDFs',
+      title: 'Unlock Gen 7–8 Skyrme, Perkins, Davies & Isaac Fathers via GRO Marriage PDFs',
       query: 'GRO Online (£8 PDFs) → Sep 1894 Swansea 11a/1252a (Thomas Skyrme ↔ Margaretta Perkins) · Sep 1917 Swansea 11a/1785 (Thomas A. Davies ↔ Agnes Roberts) · Jun 1922 Swansea 11a/2162 (Arthur Isaac ↔ Sarah J. Rees) · Sep 1869 Llanelly 11a/839 (Edward Isaac ↔ Sarah Roach)',
-      why: 'Locks Thomas R. Skyrme’s Pembrokeshire father (Castlemartin vs Llangan) & Margaretta Perkins’s Swansea father, unlocks Gen 6 Davies/Roberts & Rees fathers, and pushes Edward Isaac & Sarah Roach into Gen 7 Carmarthenshire (~1810–1825)!'
+      why: 'Locks Thomas R. Skyrme’s Pembrokeshire father (Castlemartin vs Llangan) & Margaretta Perkins’s Swansea father, unlocks Gen 7 Davies/Roberts & Rees fathers, and pushes Edward Isaac & Sarah Roach into Gen 8 Carmarthenshire (~1810–1825)!'
     },
     {
       num: 'Priority 03',
-      title: 'Jump Morton to Generation 8 (~1790–1815) & Pull Scottish Key Marriage (c. 1873)',
+      title: 'Jump Morton to Generation 9 (~1790–1815) & Pull Scottish Key Marriage (c. 1873)',
       query: 'GRO Online (£8 PDF) → Dec 1840 Burton upon Trent 17/53 (Henry Morton ↔ Sarah Atkins) · ScotlandsPeople → Statutory Marriages: Morton + Key (1870–1875, Berwickshire)',
-      why: 'Reveals both Gen 8 Morton & Atkins fathers (~1790–1815) and Helen Virtue Key’s Scottish Borders parents (confirming both Key father & Virtue mother!).'
+      why: 'Reveals both Gen 9 Morton & Atkins fathers (~1790–1815) and Helen Virtue Key’s Scottish Borders parents (confirming both Key father & Virtue mother!).'
     },
     {
       num: 'Priority 04',
@@ -2122,7 +2205,7 @@ window.FAMILY_DATA = {
       paragraphs: [
         '<strong>From Falmouth Artist to “Sir Walter Raleigh” Steward (1795–1872):</strong> Proven across four primary generations back to <strong>1795 Falmouth, Cornwall</strong>! Cooper <strong>Richard Westron (1795–1872)</strong> &amp; Talland-born <strong>Susanna Turner (1799–1877)</strong> raised documented Falmouth <strong>Artist Richard Alexander Westron (1825–1872)</strong> (1851 Downing’s Yard, Falmouth; <em>Cornwall Artists Index</em>). After marrying <strong>Mary Ann Burton</strong> in Helston (Q4 1856, <code>5c/389</code>) and welcoming son <strong>Richard Henry</strong> (Q3 1858, <code>5c/209</code>), the 1861 Shipping Census (<code>RG9/4492</code>, Plymouth) catches him earning steady sea wages as <strong>Steward</strong> (age 35, married) aboard the 150-ton coastal/foreign steamer <em>Sir Walter Raleigh</em> under Master Richard Libby and Seaman Richard Uren — explaining why no commercial gallery paintings survive online!',
         '<strong>Liverpool’s Rhyming <code>8b/581</code> Bridge &amp; the West London Ledsters:</strong> Son <strong>Richard Henry Westron</strong> &amp; Swansea-born <strong>Alice Jane Davies</strong> welcomed <strong>Arthur Alexander W[estron] Davies</strong> in West Derby (Liverpool) in Q1 1886 (<code>8b/581</code>) and married nine months later in West Derby (<code>8b/581</code>). Widowed by April 1891 at <strong>196 St Helens Avenue, Swansea</strong> (<code>RG12/4483</code>), Alice raised Arthur in Swansea — where he married <strong>Annie Louisa Ledster</strong> in 1910 (<code>11a/1859</code>), uniting the Cornish Westrons with <strong>John Augustine Ledster</strong> (1854 Paddington – 1938 Swansea, son of Leominster labourer <strong>Robert Ledster</strong> &amp; Paddington-born <strong>Rebecca</strong> — whose brother <strong>John Ledster</strong> at 102 South St also married a Notting Hill bride!) and <strong>Elizabeth Lewis</strong> (m. Q4 1873 Swansea <code>11a/1239</code>). Their son <strong>Fred Westron</strong> (1925–1983) &amp; <strong>Betty Bray</strong> (m. Q1 1946 Cheltenham <code>6a/913</code>) raised seven verified children: <strong>Gloria, Brian, infant Susan A. (Q1 1951), Graham, Royston, David A., and Andrew</strong>.',
-        '<strong>The Rare Skyrme–Perkins Longevity Line &amp; Merchant Navy Discovery:</strong> On the maternal tree, great-grandmother <strong>Violet B. Skyrme</strong> (b. Q1 1922, <code>11a/2305</code>; only child <strong>Dayton Stuart Morton</strong>) now connects cleanly through <strong>Trevor Rowland Skyrme</strong> (Q2 1897 – Q4 1957, aged 60, <code>8b/781</code>) &amp; <strong>Gladys May Tucker</strong> (14 Aug 1899 – Q1 1987, aged 87, <code>11a/910</code> &amp; <code>27/2324</code>) to Gen VI parents <strong>Thomas R[owland] Skyrme</strong> (c. 1861 – Q3 1914, aged 53, <code>11a/1001</code>) &amp; Swansea-born <strong>Margaretta (“Margretta”) Perkins</strong> (Q1 1863 – Q4 1955, <code>11a/496</code> &amp; <code>8b/597</code> — living to an archive-record <strong>age 92</strong>!; m. Q3 1894 Swansea <code>11a/1252a</code>, verified 2-name-only page!). Best of all, Violet’s younger brother <strong>Richard R. Skyrme (b. 16 May 1926)</strong> was uncovered in The National Archives as a British <strong>Merchant Navy Seaman</strong> (<code>BT 372 / C8320048</code>, Pouch <code>R505254</code>)!'
+        '<strong>The Rare Skyrme–Perkins Longevity Line &amp; Merchant Navy Discovery:</strong> On the maternal tree, great-grandmother <strong>Violet B. Skyrme</strong> (b. Q1 1922, <code>11a/2305</code>; only child <strong>Dayton Stuart Morton</strong>) now connects cleanly through <strong>Trevor Rowland Skyrme</strong> (Q2 1897 – Q4 1957, aged 60, <code>8b/781</code>) &amp; <strong>Gladys May Tucker</strong> (14 Aug 1899 – Q1 1987, aged 87, <code>11a/910</code> &amp; <code>27/2324</code>) to Gen VII parents <strong>Thomas R[owland] Skyrme</strong> (c. 1861 – Q3 1914, aged 53, <code>11a/1001</code>) &amp; Swansea-born <strong>Margaretta (“Margretta”) Perkins</strong> (Q1 1863 – Q4 1955, <code>11a/496</code> &amp; <code>8b/597</code> — living to an archive-record <strong>age 92</strong>!; m. Q3 1894 Swansea <code>11a/1252a</code>, verified 2-name-only page!). Best of all, Violet’s younger brother <strong>Richard R. Skyrme (b. 16 May 1926)</strong> was uncovered in The National Archives as a British <strong>Merchant Navy Seaman</strong> (<code>BT 372 / C8320048</code>, Pouch <code>R505254</code>)!'
       ],
       people: ['cornwall_westron', 'richard_alex_westron', 'richard_henry_westron', 'arthur', 'annie', 'robert_ledster', 'fred', 'betty', 'thomas_skyrme', 'margaretta_perkins', 'trevor_skyrme', 'gladys_tucker', 'violet'],
       links: [
