@@ -23,8 +23,8 @@
     2: { kicker: 'Generation II · Parents & Siblings', title: 'Swansea & Memory', hint: 'Andrew, Gloria, Brian, Susan (1951), Graham, Royston & David Westron · Jayne, Stuart, Claire & Christopher Morton' },
     3: { kicker: 'Generation III · Postwar South Wales', title: 'Swansea, Cheltenham & Pontardulais', hint: 'Fred Westron (1925–83) & Betty Bray (m. 1946) · Dayton Morton & Carol Davies · Andrew, Craig, Brian & Elaine' },
     4: { kicker: 'Generation IV · 1884 – 1995', title: 'Liverpool, Swansea & Burma', hint: 'Arthur Alexander Westron (1886) & Annie Louisa Ledster · Jimmy Morton & Violet Skyrme · L/Bdr. Gareth Davies & Rosemary Isaac' },
-    5: { kicker: 'Generation V · 1854 – 1967', title: 'Falmouth, London & Pontardulais', hint: 'Richard Henry Westron & Alice Jane Davies · John Augustine Ledster & Elizabeth Lewis · Bdr. Gordon Morton · Davies & Isaac' },
-    6: { kicker: 'Generation VI · 1825 – 1922', title: 'Cornish Artist, Leominster & Tinplate Valley', hint: 'Artist Richard Alexander Westron & Mary Ann Burton · Robert & Rebecca Ledster · Henry Morton & Helen Virtue Key · Edward Isaac' },
+    5: { kicker: 'Generation V · 1854 – 1987', title: 'Falmouth, London & Swansea', hint: 'Richard Henry Westron & Alice Davies · John Ledster · Bdr. Gordon Morton & Marjorie Newman · Trevor Skyrme & Gladys Tucker · Davies & Isaac' },
+    6: { kicker: 'Generation VI · 1825 – 1955', title: 'Cornish Artist, Leominster, Skyrme & Tinplate Valley', hint: 'Artist/Steward Richard A. Westron · Robert & Rebecca Ledster · Henry Morton & Helen Key · Thomas R. Skyrme & Margaretta Perkins · Edward Isaac' },
     7: { kicker: 'Generation VII · 1795 – 1877 Canopy', title: 'The Earliest Verified Roots', hint: 'Richard Westron & Susanna Turner (1795 Falmouth) · Henry Morton & Sarah Atkins (1840 Burton) · Key & Virtue of Polwarth' }
   };
 
@@ -70,7 +70,8 @@
   const MORTON_KEY_IDS = new Set([
     'james', 'jayne', 'stuart', 'claire', 'christian', 'dayton',
     'gordon_jimmy', 'violet', 'gordon_ll', 'marjorie', 'trevor_skyrme',
-    'gladys_tucker', 'henry_morton', 'helen_morton', 'henry_sarah', 'key_parents'
+    'gladys_tucker', 'thomas_skyrme', 'margaretta_perkins',
+    'henry_morton', 'helen_morton', 'henry_sarah', 'key_parents'
   ]);
   const PATERNAL_IDS = new Set([
     'james', 'andrew', 'gloria_westron', 'brian_westron', 'susan_westron',

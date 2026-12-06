@@ -9,8 +9,8 @@ window.FAMILY_DATA = {
     { gen: 2, roman: 'GEN II',  title: 'Parents',             era: 'Swansea' },
     { gen: 3, roman: 'GEN III', title: 'Grandparents',        era: '1925 – 2024' },
     { gen: 4, roman: 'GEN IV',  title: 'Great-Grandparents',  era: '1884 – 1995' },
-    { gen: 5, roman: 'GEN V',   title: '2× Great-Grandparents', era: '1854 – 1967' },
-    { gen: 6, roman: 'GEN VI',  title: '3× Great-Grandparents', era: '1825 – 1922' },
+    { gen: 5, roman: 'GEN V',   title: '2× Great-Grandparents', era: '1854 – 1987' },
+    { gen: 6, roman: 'GEN VI',  title: '3× Great-Grandparents', era: '1825 – 1955' },
     { gen: 7, roman: 'GEN VII', title: '4× Great-Grandparents', era: '1795 – 1877' }
   ],
 
@@ -377,12 +377,13 @@ window.FAMILY_DATA = {
       parents: ['gordon_jimmy', 'violet'],
       spouse: 'carol',
       children: ['jayne', 'stuart', 'claire', 'christian'],
-      summary: 'Born in Swansea in the final quarter of 1947 to Gordon James ("Jimmy") Morton and Violet B. Skyrme. Married Janet Carol Davies in Swansea in Q4 1967 (GRO 8B/1496) and passed away on 1 January 2024 aged 76; remembered at Ty-Hedd Chapel, Morriston.',
+      summary: 'Born in Swansea in the final quarter of 1947 — verified as the only child of Gordon James ("Jimmy") Morton and Violet B. Skyrme (sole Morton/Skyrme birth 1946–1970). Married Janet Carol Davies in Swansea in Q4 1967 (GRO 8B/1496) and passed away on 1 January 2024 aged 76; remembered at Ty-Hedd Chapel, Morriston.',
       facts: [
-        ['GRO Birth Index', 'Dec Q 1947, Swansea · Vol 8b, Page 1020 · Mother: Skyrme'],
+        ['GRO Birth Index', 'Dec Q 1947, Swansea · Vol 8b, Page 1020 · Mother: Skyrme (only child — sole Morton/Skyrme birth 1946–1970)'],
         ['GRO Marriage Index', 'Dec Q 1967, Swansea · Vol 8B, Page 1496 · Spouse: Janet C. Davies'],
         ['Death', '1 January 2024, Swansea (aged 76)'],
         ['Funeral', '18 January 2024, Ty-Hedd Chapel, Morriston, Swansea SA6 7QG'],
+        ['Parents', 'Gordon James ("Jimmy") Morton (1920–1984) & Violet B. Skyrme (b. Q1 1922, Swansea)'],
         ['Spouse', 'Janet Carol ("Carol") Davies'],
         ['Children', 'Christopher Stuart Morton (Q2–Q3 1968), Jayne, Stuart, and Claire Morton']
       ],
@@ -597,7 +598,8 @@ window.FAMILY_DATA = {
         ['Siblings', 'Hilda M. (Q1 1919, GRO 11a/1823), John D. (Q3 1927, GRO 11a/1524 — unlocked 1939 Register child), Jean C. (Q1 1931, GRO 11a/1428)'],
         ['GRO Marriage', 'Dec Q 1946, Swansea · Vol 8b, Page 1577 (aged 26)'],
         ['Spouse', 'Violet B. Skyrme (b. Q1 1922, Swansea)'],
-        ['Parents', 'Bdr. Gordon Llewellyn Morton (1891–1967) & Marjorie Newman']
+        ['Only Child', 'Dayton Stuart Morton (Q4 1947 – 1 Jan 2024, GRO Swansea 8b/1020 — sole Morton/Skyrme birth 1946–1970)'],
+        ['Parents', 'Bdr. Gordon Llewellyn Morton (1891–1967) & Marjorie ("Margery") Newman (31 Mar 1891 – Q4 1974, aged 83)']
       ],
       history: '<strong>Both Maternal Great-Grandfathers in Burma:</strong> Alongside Carol’s father <strong>L/Bdr. Gareth Davies ("Dats")</strong>, Jimmy Morton also served in the brutal Burma Campaign during WWII — and like thousands of veterans of the “Forgotten Army,” kept what he witnessed locked away, telling family simply to <em>“leave it in the past where it belongs.”</em>',
       sources: ['GRO Birth Index Jun 1920 (Swansea 11a/2587)', 'GRO Death Index 1984 (Swansea 27/2268, DoB 19 Apr 1920)', '1921 Census (5 Miers St, Swansea)', '1939 England & Wales Register (7 Llwyn Derw, Swansea)', 'GRO Marriage Index Dec 1946 (8b/1577)', 'Direct family confirmation (Jayne Morton — WWII Burma)']
@@ -609,23 +611,30 @@ window.FAMILY_DATA = {
       monogram: 'VS',
       relationship: 'Generation IV · Maternal Great-Grandmother',
       name: 'Violet B. Skyrme',
-      dates: 'b. Q1 1922',
+      dates: 'b. Q1 1922 · m. Q4 1946',
       place: 'Swansea, Glamorgan',
-      footnote: 'GRO 11a/2305 · Rare Skyrme',
+      footnote: 'GRO 11a/2305 · Rare Skyrme Line',
       branch: 'maternal',
       tier: 'strong',
-      tierLabel: 'Verified',
+      tierLabel: 'Verified · 1922',
       parents: ['trevor_skyrme', 'gladys_tucker'],
       spouse: 'gordon_jimmy',
       children: ['dayton'],
-      summary: 'The only Violet B. Skyrme registered in England and Wales. Married Gordon J. ("Jimmy") Morton in Swansea in late 1946, uniting the Morton and historic Skyrme families.',
+      summary: 'The only Violet B. Skyrme registered in England and Wales (GRO Swansea 11a/2305), eldest of three verified children of Trevor Rowland Skyrme (1897–1957) and Gladys May Tucker (1899–1987). Married Gordon James ("Jimmy") Morton in Swansea in Q4 1946 (GRO 8b/1577), welcoming only child Dayton Stuart Morton in Q4 1947 (8b/1020).',
       facts: [
-        ['GRO Birth Index', 'Mar Q 1922, Swansea · Vol 11a, Page 2305 · Mother: Tucker'],
-        ['GRO Marriage', 'Dec Q 1946, Swansea · Vol 8b, Page 1577 (aged ~24)'],
-        ['Parents', 'Trevor R. Skyrme & Gladys M. Tucker (m. Q3 1920, Swansea)']
+        ['GRO Birth Index', 'Mar Q 1922, Swansea · Vol 11a, Page 2305 — SKYRME, VIOLET B · Mother: TUCKER (unique UK match)'],
+        ['GRO Marriage', 'Dec Q 1946, Swansea · Vol 8b, Page 1577 — SKYRME, VIOLET B ↔ MORTON, GORDON J (aged ~24)'],
+        ['Only Child', 'Dayton Stuart Morton (Q4 1947 – 1 Jan 2024, GRO Swansea 8b/1020 — sole Morton/Skyrme birth 1946–1970)'],
+        ['Parents', 'Trevor Rowland Skyrme (Q2 1897 – Q4 1957, aged 60) & Gladys May Tucker (14 Aug 1899 – Q1 1987, aged 87; m. Q3 1920 Swansea 11a/2732)'],
+        ['Verified Brothers (2)', 'Kenneth Skyrme (Jun Q 1924 Swansea 11a/2007) & Merchant Navy Seaman Richard R. Skyrme (b. 16 May 1926, Swansea 11a/1860 — TNA BT 372 Seaman’s Pouch R505254 / C8320048)'],
+        ['Grandparents', 'Thomas R[owland] Skyrme (c. 1861 – Q3 1914, aged 53) & Margaretta ("Margretta") Perkins (Q1 1863 – Q4 1955, aged 92; m. Q3 1894 Swansea 11a/1252a)']
       ],
-      history: '<strong>The Skyrme Surname:</strong> One of Britain’s rarest surnames, tracked by the <a href="https://www.skyrme.info/" target="_blank" rel="noopener">Skyrme One-Name Study</a> from Lugwardine, Herefordshire (1310) through Pembrokeshire (1640s) into Swansea (SA6).',
-      sources: ['GRO Birth Index Mar 1922 (11a/2305)', 'GRO Marriage Index Dec 1946 (8b/1577)', 'Skyrme One-Name Study (skyrme.info)']
+      links: [
+        { label: 'Skyrme One-Name Study', url: 'https://www.skyrme.info/' },
+        { label: 'Brother Richard R. Skyrme — TNA Merchant Navy (C8320048)', url: 'https://discovery.nationalarchives.gov.uk/details/r/C8320048' }
+      ],
+      history: '<strong>The Rare Skyrme Line & Merchant Navy Brother:</strong> One of Britain’s rarest surnames — tracked by the <a href="https://www.skyrme.info/" target="_blank" rel="noopener">Skyrme One-Name Study</a> from Lugwardine, Herefordshire (1310) through Pembrokeshire (1640s) into Swansea — Violet’s younger brother <strong>Richard R. Skyrme (b. 16 May 1926)</strong> served in the British Merchant Navy (Seaman’s Pouch <code>R505254</code>, TNA <code>BT 372 / C8320048</code>).',
+      sources: ['GRO Birth Index Mar 1922 (Swansea 11a/2305, mmn TUCKER)', 'GRO Marriage Index Dec 1946 (Swansea 8b/1577)', 'GRO Birth Indexes 1924–26 (Swansea 11a/2007 Kenneth & 11a/1860 Richard R.)', 'TNA Discovery BT 372 (C8320048 — R505254 Richard R. Skyrme)', 'Skyrme One-Name Study (skyrme.info)']
     },
 
     gareth_davies: {
@@ -835,24 +844,28 @@ window.FAMILY_DATA = {
       name: 'Richard Alexander Westron',
       dates: '1825 – 1872',
       place: 'Downing’s Yard, Falmouth, Cornwall',
-      footnote: 'Falmouth Artist & Mariner · m. 5c/389',
+      footnote: 'Falmouth Artist & Steamer Steward · m. 5c/389',
       branch: 'paternal',
       tier: 'strong',
       tierLabel: 'Verified · Artist',
       parents: ['cornwall_westron'],
       spouse: 'mary_ann_burton',
       children: ['richard_henry_westron'],
-      summary: 'Born in Falmouth, Cornwall in 1825 to cooper Richard Westron and Susanna Turner. Documented in the Cornwall Artists Index and 1851 Census as an "Artist" (age 25, Downing’s Yard, Falmouth — HO107/1911), and aboard the vessel "Sir Walter Raleigh" at Plymouth on the 1861 Shipping Census (RG9/4492). Married Mary Ann Burton in Helston in Q4 1856 (GRO 5c/389) and passed his rare "Alexander Westron" legacy directly to Swansea.',
+      summary: 'Born in Falmouth, Cornwall in 1825 to cooper Richard Westron and Susanna Turner. Documented in the Cornwall Artists Index and 1851 Census as an unmarried "Artist" (age 25, Downing’s Yard, Falmouth — HO107/1911). After marrying Mary Ann Burton in Helston (Q4 1856, GRO 5c/389) and starting a family, he shifted to steady maritime work — recorded on the 1861 Shipping Census (RG9/4492, Plymouth) as Steward (age 35, married) aboard the 150-ton coastal/foreign steamer "Sir Walter Raleigh."',
       facts: [
         ['Lifespan', '1825, Falmouth, Cornwall – 1872'],
         ['1851 Census (FreeCEN)', 'HO107/1911, Fol 225, p. 26, Sched 102 — Downing’s Yard, Falmouth: Richard WESTRON, Son, Unm, 25, Artist, b. Falmouth (with parents Richard, 55, Cooper, & Susanna, 57)'],
         ['GRO Marriage Verified', 'Dec Q 1856, Helston, Cornwall · Vol 5c, Page 389 — WESTRON, RICHARD ALEXANDER ↔ BURTON, MARY ANN (confirmed by 1863 son Thomas John Burton Westron!)'],
-        ['1861 Shipping Census', 'RG9/4492, British Ships in Home Ports, Plymouth: Richard WESTRON (b. 1826 Falmouth) aboard the ship "Sir Walter Raleigh"'],
+        ['1861 Shipping Census (Full Roster)', 'RG9/4492, British Ships in Home Ports, Plymouth — 150-ton coastal/foreign steamer "Sir Walter Raleigh": Richard WESTRON, Crew, Married, age 35, Steward, b. Falmouth (under Master Richard Libby, 46, St Mawes; alongside Seaman Richard Uren, 39, Falmouth)'],
+        ['Art Archive Investigation', 'Exhaustive sweep of Cornwall Artists Index (built solely from his 1851 Census listing; Media/Works/Exhibitions tabs blank), Art UK, Falmouth Art Gallery, Royal Museums Greenwich, Archive.org, and auction houses (Bonhams, David Lay, Invaluable, MutualArt) found 0 surviving signed works online — his 1861 move to steamer Steward explains why he pivoted from painting to support a young family. Check Kresen Kernow / The Poly (RCPS 1843–1856 catalogues) for early amateur entries!'],
         ['Verified Falmouth Children', 'Richard Henry Westron (Q3 1858, 5c/209), Mary Jane (Q4 1860, 5c/194), and Thomas John Burton Westron (Q2 1863, 5c/218)'],
         ['Parents', 'Richard Westron (1795–1872, Cooper, Falmouth) & Susanna Turner (1799–1877, Talland, Cornwall)']
       ],
-      history: '<strong>Cornish Artist & Mariner:</strong> Recorded both in the <em>Cornwall Artists Index</em> (1851 Artist at Downing’s Yard, Falmouth) and aboard the <em>Sir Walter Raleigh</em> at Plymouth (1861), Richard Alexander Westron explains both the rare <em>Alexander Westron</em> name and the maritime port jump from Falmouth to Liverpool and Swansea.',
-      sources: ['1851 Census (HO107/1911, Fol 225, p. 26 — Downing’s Yard, Falmouth)', 'FreeBMD / GRO Marriage Index Dec 1856 (Helston 5c/389)', '1861 Shipping Census (RG9/4492 — Sir Walter Raleigh, Plymouth)', 'Cornwall Artists Index', 'FamilySearch M4KB-CFP']
+      links: [
+        { label: 'Cornwall Artists Index Profile', url: 'https://cornwallartists.org/cornwall-artists/richard-westron' }
+      ],
+      history: '<strong>From Young Cornish Artist to Steamer Steward:</strong> Listed as an unmarried 25-year-old <em>Artist</em> in Falmouth in 1851 (earning his spot in the <em>Cornwall Artists Index</em>), by April 1861 — married with two young children — Richard was earning steady wages as <strong>Steward</strong> aboard the 150-ton coastal/foreign steamer <em>Sir Walter Raleigh</em> at Plymouth alongside Cornish crewmates Richard Libby and Richard Uren. That maritime trade directly explains how his eldest son Richard Henry carried the Westron name up the coast to Liverpool and Swansea.',
+      sources: ['1851 Census (HO107/1911, Fol 225, p. 26 — Downing’s Yard, Falmouth)', 'FreeBMD / GRO Marriage Index Dec 1856 (Helston 5c/389)', '1861 Shipping Census (RG9/4492 — 150t steamer Sir Walter Raleigh, Plymouth, Steward)', 'Cornwall Artists Index (cornwallartists.org)', 'FamilySearch M4KB-CFP']
     },
 
     mary_ann_burton: {
@@ -895,14 +908,15 @@ window.FAMILY_DATA = {
       parents: [],
       spouse: 'rebecca_ledster',
       children: ['john_ledster'],
-      summary: 'Born in Leominster, Herefordshire around 1829/30 (the historic Herefordshire hub of the ultra-rare Ledster surname). Spent time in London around 1853–54 with Paddington-born wife Rebecca — where eldest son John Augustine Ledster was born — before returning to 113 Bridge Street, Leominster as a Labourer (1871 Census RG10/2715). Passed away in Leominster in Q4 1888 aged 59 (GRO 6a/319).',
+      summary: 'Born in Leominster, Herefordshire around 1829/30 (the historic Herefordshire hub of the ultra-rare Ledster surname). Spent time in West London around 1853–54 with Paddington-born wife Rebecca — where eldest son John Augustine Ledster was born — before returning to 113 Bridge Street, Leominster as a Labourer (1871 Census RG10/2715). Remarkably, his younger Leominster brother John Ledster (b. c. 1837, 102 South St) also married a West London wife (Sarah, b. Notting Hill)! Passed away in Leominster in Q4 1888 aged 59 (GRO 6a/319).',
       facts: [
         ['1871 Census (FreeCEN)', 'RG10/2715, Fol 41, p. 8, Sched 50 — 113 Bridge Street, Leominster, Herefordshire: Robert LEDSTER, Head, 41, Labourer, b. Leominster, with wife Rebecca (42, b. Paddington, London) & children Robert Wm (15), Elizabeth (11), Louisa (9), Thomas (7)'],
+        ['Verified Brother (1871 RG10/2714)', 'John Ledster (b. c. 1837 Leominster, Labourer at 102 South Street, Leominster) & wife Sarah (b. c. 1833 Notting Hill, London) with niece Fanny (13, b. Leominster) — BOTH Leominster Ledster brothers married West London wives!'],
         ['GRO Death Index', 'Dec Q 1888, Leominster, Herefordshire · Vol 6a, Page 319 — LEDSTER, ROBERT, Age: 59 (1888 − 59 = 1829 exact match)'],
         ['Spouse', 'Rebecca (b. c. 1825–29 Paddington, London · d. Q2 1897 Swansea 11a/483, aged 72)'],
         ['Children', 'John Augustine (Q1 1854 Kensington/Paddington 1a/46 – 1938 Swansea), William Robert (1856–1938 Leominster), Elizabeth Rebecca (1860), Louise (1862), Thomas Henry (1865)']
       ],
-      sources: ['1871 Census (RG10/2715, Fol 41, p. 8 — 113 Bridge St, Leominster)', 'FreeBMD / GRO Birth Index Mar 1854 (Kensington 1a/46)', 'FreeBMD / GRO Death Index Dec 1888 (Leominster 6a/319, age 59)']
+      sources: ['1871 Census (RG10/2715, Fol 41, p. 8 — 113 Bridge St, Leominster)', '1871 Census (RG10/2714 — 102 South St, Leominster: brother John & Sarah Ledster)', 'FreeBMD / GRO Birth Index Mar 1854 (Kensington 1a/46)', 'FreeBMD / GRO Death Index Dec 1888 (Leominster 6a/319, age 59)']
     },
 
     rebecca_ledster: {
@@ -920,14 +934,15 @@ window.FAMILY_DATA = {
       parents: [],
       spouse: 'robert_ledster',
       children: ['john_ledster'],
-      summary: 'Born in Paddington, London (City) around 1825–29. Raised her family with Leominster labourer Robert Ledster (1871 Census at 113 Bridge Street, Leominster) — and after Robert’s death in 1888, moved to Swansea to be near eldest son John Augustine Ledster, passing away in Swansea in Q2 1897 aged 72 (GRO 11a/483)!',
+      summary: 'Born in Paddington, London (City) around 1825–29 — alongside sister-in-law Sarah Ledster (born nearby in Notting Hill, London, wife of Robert’s brother John at 102 South St, Leominster!). Raised her family with Leominster labourer Robert Ledster (113 Bridge St, 1871) and, after Robert’s death in 1888, moved to Swansea to be near eldest son John Augustine Ledster, passing away in Swansea in Q2 1897 aged 72 (GRO 11a/483)!',
       facts: [
         ['1871 Census (FreeCEN)', 'RG10/2715, Fol 41, p. 8 — 113 Bridge St, Leominster: Rebecca LEDSTER, Wife, 42, b. London (City), Paddington'],
+        ['West London Family Pattern', 'Brother-in-law John Ledster (102 South St, Leominster, RG10/2714) also married a West London bride (Sarah, b. c. 1833 Notting Hill) — pointing to a shared Leominster ↔ Paddington/Kensington work migration in the early 1850s!'],
         ['GRO Death Index', 'Jun Q 1897, Swansea · Vol 11a, Page 483 — LEDSTER, REBECCA, Age: 72 (moved to Swansea after husband Robert died in Leominster in 1888!)'],
         ['Legacy in Names', 'Son John Augustine Ledster named his own eldest daughter Rebecca (b. Q3 1874 Swansea 11a/686) directly after her'],
         ['Next Jump', 'Ordering John Augustine Ledster’s £8 GRO birth PDF (Mar 1854 Kensington 1a/46) reveals Rebecca’s exact maiden surname!']
       ],
-      sources: ['1871 Census (RG10/2715, Fol 41, p. 8 — 113 Bridge St, Leominster)', 'FreeBMD / GRO Death Index Jun 1897 (Swansea 11a/483, age 72)']
+      sources: ['1871 Census (RG10/2715, Fol 41, p. 8 — 113 Bridge St, Leominster)', '1871 Census (RG10/2714 — 102 South St, Leominster)', 'FreeBMD / GRO Death Index Jun 1897 (Swansea 11a/483, age 72)']
     },
 
     cornwall_westron: {
@@ -1024,23 +1039,25 @@ window.FAMILY_DATA = {
       gen: 5,
       monogram: 'MN',
       relationship: 'Generation V · Maternal 2× Great-Grandmother',
-      name: 'Marjorie Newman',
-      dates: 'm. 24 Jun 1917',
-      place: 'Swansea, Glamorgan',
-      footnote: 'GRO 11a/1664 · Langley Park',
+      name: 'Marjorie ("Margery") Newman',
+      dates: '31 Mar 1891 – Q4 1974',
+      place: 'Llanelly, Carmarthenshire → Swansea',
+      footnote: 'GRO b. 11a/1018 · d. 27/2659 · Age 83',
       branch: 'maternal',
       tier: 'strong',
-      tierLabel: 'Verified',
+      tierLabel: 'Verified · 1891',
       parents: [],
       spouse: 'gordon_ll',
       children: ['gordon_jimmy'],
-      summary: 'Married Bombardier Gordon Llewellyn Morton on 24 June 1917 in Swansea during the First World War; mother of four verified Swansea children: Hilda M. (1919), Gordon James ("Jimmy", 1920), John D. (1927), and Jean C. (1931).',
+      summary: 'Born 31 March 1891 in Llanelly RD, Carmarthenshire (GRO Jun Q 1891 11a/1018, registered "Margery Newman" — sole Marjorie/Margery Newman birth in all of Wales 1890–1900!). Married WWI Bombardier Gordon Llewellyn Morton at Christ Church, Swansea on 24 June 1917 (GRO 11a/1664), raised four children at 5 Miers St and 7 Llwyn Derw, Fforestfach, and lived to age 83 (d. Q4 1974 Swansea 27/2659 — outliving Gordon by seven years).',
       facts: [
-        ['Marriage', '24 June 1917, Glamorgan / Swansea · GRO Jun 1917 Vol 11a, Page 1664'],
-        ['Address Recorded', 'Langley Park, Swansea'],
-        ['Children (All 4 Verified)', 'Hilda M. (Q1 1919, 11a/1823), Gordon James ("Jimmy", 19 Apr 1920, 11a/2587), John D. (Q3 1927, 11a/1524), and Jean C. (Q1 1931, 11a/1428)']
+        ['Exact Birth', '31 March 1891, Llanelly RD, Carmarthenshire (GRO Jun Q 1891, Vol 11a, Page 1018 — NEWMAN, MARGERY · sole Wales match 1890–1900; exact DOB proven by 1974 Death Index!)'],
+        ['Marriage', '24 June 1917, Christ Church, Swansea · GRO Jun 1917 Vol 11a, Page 1664 (Address recorded: Langley Park, Swansea)'],
+        ['Swansea Homes', '5 Miers Street, St Thomas (1921 Census) → 7 Llwyn Derw, Fforestfach, Swansea (1939 Register)'],
+        ['Exact Death', 'Dec Q 1974, Swansea (aged 83 · GRO Vol 27, Page 2659 — MORTON, MARJORIE · DOB: 31MR1891 · outlived husband Gordon by 7 years!)'],
+        ['Children (All 4 Verified)', 'Hilda M. (Q1 1919, 11a/1823), Gordon James ("Jimmy", 19 Apr 1920 – 1984, 11a/2587), John D. (Q3 1927, 11a/1524), and Jean C. (Q1 1931, 11a/1428)']
       ],
-      sources: ['Glamorgan Parish Registers (24 Jun 1917)', 'GRO Marriage Index Jun 1917 (11a/1664)']
+      sources: ['FreeBMD / GRO Birth Index Jun 1891 (Llanelly 11a/1018 — Margery Newman)', 'Glamorgan Parish Registers & GRO Marriage Index Jun 1917 (Swansea 11a/1664)', '1921 Census & 1939 Register (Swansea)', 'FreeBMD / GRO Death Index Dec 1974 (Swansea 27/2659, DOB 31 Mar 1891, age 83)']
     },
 
     trevor_skyrme: {
@@ -1049,26 +1066,30 @@ window.FAMILY_DATA = {
       monogram: 'TS',
       relationship: 'Generation V · Maternal 2× Great-Grandfather',
       name: 'Trevor Rowland Skyrme',
-      dates: 'b. Q2 1897 · m. Q3 1920',
+      dates: 'Q2 1897 – Q4 1957',
       place: 'Swansea, Glamorgan',
-      footnote: 'GRO 11a/1002 · Skyrme Line',
+      footnote: 'GRO b. 11a/1002 · d. 8b/781 · Age 60',
       branch: 'maternal',
       tier: 'strong',
-      tierLabel: 'Verified',
-      parents: [],
+      tierLabel: 'Verified · 1897',
+      parents: ['thomas_skyrme', 'margaretta_perkins'],
       spouse: 'gladys_tucker',
       children: ['violet'],
-      summary: 'Born in Swansea in Q2 1897 (GRO 11a/1002) and married Gladys M. Tucker in Swansea in Q3 1920, eighteen months before the birth of daughter Violet B. Skyrme. Connects directly into the Skyrme One-Name Study.',
+      summary: 'Born in Swansea in Q2 1897 (GRO 11a/1002), eldest child of Thomas R[owland] Skyrme (c. 1861–1914) and Swansea-born Margaretta Perkins (1863–1955, aged 92!). Married Gladys May Tucker in Swansea in Q3 1920 (GRO 11a/2732), raising three verified children — Violet B. (1922), Kenneth (1924), and Merchant Navy Seaman Richard R. Skyrme (1926) — before passing away in Swansea in Q4 1957 aged 60 (GRO 8b/781).',
       facts: [
         ['GRO Birth Index', 'Jun Q 1897, Swansea · Vol 11a, Page 1002 — SKYRME, TREVOR ROWLAND'],
-        ['GRO Marriage', 'Sep Q 1920, Swansea · Vol 11a, Page 2732'],
-        ['Spouse', 'Gladys M. Tucker'],
-        ['Known Child', 'Violet B. Skyrme (b. Q1 1922, Swansea)']
+        ['GRO Marriage', 'Sep Q 1920, Swansea · Vol 11a, Page 2732 — SKYRME, TREVOR R ↔ TUCKER, GLADYS M'],
+        ['GRO Death Index', 'Dec Q 1957, Swansea · Vol 8b, Page 781 — SKYRME, TREVOR R · Age: 60 (1957 − 60 = 1897 exact match; sole Trevor Skyrme death in England & Wales!)'],
+        ['Parents', 'Thomas R[owland] Skyrme (c. 1861 – Q3 1914, aged 53) & Margaretta ("Margretta") Perkins (Q1 1863 – Q4 1955, aged 92; m. Q3 1894 Swansea 11a/1252a)'],
+        ['Verified Siblings (Swansea)', 'John Cecil (Jun Q 1899, 11a/1020), Margretta Louisa (Sep Q 1901, 11a/1063 — named for mother Margaretta!), and Ethany Adeline B. (Sep Q 1903, 11a/1058)'],
+        ['All 3 Verified Children (MMN: Tucker)', 'Violet B. (Mar Q 1922, 11a/2305), Kenneth (Jun Q 1924, 11a/2007), and Merchant Navy Seaman Richard R. Skyrme (b. 16 May 1926, Jun Q 1926, 11a/1860 — TNA BT 372 Seaman’s Pouch R505254 / C8320048)']
       ],
       links: [
-        { label: 'Skyrme One-Name Study', url: 'https://www.skyrme.info/' }
+        { label: 'Skyrme One-Name Study', url: 'https://www.skyrme.info/' },
+        { label: 'Son Richard R. Skyrme — TNA Merchant Navy (C8320048)', url: 'https://discovery.nationalarchives.gov.uk/details/r/C8320048' }
       ],
-      sources: ['GRO Birth Index Jun 1897 (Swansea 11a/1002)', 'GRO Marriage Index Sep 1920 (11a/2732)', 'GRO Birth Index Mar 1922 (11a/2305)']
+      history: '<strong>Three Generations of Rare Skyrmes in Swansea:</strong> Carrying his father Thomas R. Skyrme’s <em>Rowland</em> middle name, Trevor links Violet directly to the historic Pembrokeshire/Herefordshire Skyrme clan (documented from 1310) — while his youngest son <strong>Richard R. Skyrme (b. 16 May 1926)</strong> went to sea in the British Merchant Navy (TNA <code>BT 372 / C8320048</code>).',
+      sources: ['FreeBMD / GRO Birth Index Jun 1897 (Swansea 11a/1002)', 'FreeBMD / GRO Marriage Index Sep 1920 (Swansea 11a/2732)', 'FreeBMD / GRO Death Index Dec 1957 (Swansea 8b/781, age 60)', 'FreeBMD / GRO Birth Indexes 1922–26 (Swansea 11a/2305, 11a/2007, 11a/1860)', 'TNA Discovery BT 372 (C8320048 — R505254 Richard R. Skyrme)']
     },
 
     gladys_tucker: {
@@ -1076,22 +1097,25 @@ window.FAMILY_DATA = {
       gen: 5,
       monogram: 'GT',
       relationship: 'Generation V · Maternal 2× Great-Grandmother',
-      name: 'Gladys M. Tucker',
-      dates: 'm. Q3 1920',
+      name: 'Gladys May Tucker',
+      aka: 'married Trevor Rowland Skyrme (Q3 1920)',
+      dates: '14 Aug 1899 – Q1 1987',
       place: 'Swansea, Glamorgan',
-      footnote: 'GRO 11a/2732',
+      footnote: 'GRO b. 11a/910 · d. 27/2324 · Age 87',
       branch: 'maternal',
       tier: 'strong',
-      tierLabel: 'Verified',
+      tierLabel: 'Verified · 1899',
       parents: [],
       spouse: 'trevor_skyrme',
       children: ['violet'],
-      summary: 'Married Trevor Rowland Skyrme in Swansea in the third quarter of 1920; mother of Violet B. Skyrme (b. Q1 1922, Swansea).',
+      summary: 'Born 14 August 1899 in Swansea (GRO Sep Q 1899 11a/910). Married Trevor Rowland Skyrme in Swansea in Q3 1920 (GRO 11a/2732), raised three verified children (Violet B., Kenneth, and Merchant Navy seaman Richard R. Skyrme), and lived to age 87 — passing away in Swansea in Q1 1987 (GRO 27/2324), thirty years after Trevor.',
       facts: [
-        ['GRO Marriage', 'Sep Q 1920, Swansea · Vol 11a, Page 2732'],
-        ['Known Child', 'Violet B. Skyrme (b. Q1 1922, Swansea)']
+        ['Exact Birth', '14 August 1899, Swansea (GRO Sep Q 1899, Vol 11a, Page 910 — TUCKER, GLADYS M · exact DOB confirmed on 1987 Death Index!)'],
+        ['GRO Marriage', 'Sep Q 1920, Swansea · Vol 11a, Page 2732 — TUCKER, GLADYS M ↔ SKYRME, TREVOR R'],
+        ['Exact Death', 'Mar Q 1987, Swansea (aged 87 · GRO Vol 27, Page 2324 — SKYRME, GLADYS MAY · DOB: 14AU1899 · outlived husband Trevor by 30 years!)'],
+        ['All 3 Verified Children', 'Violet B. Skyrme (Q1 1922, 11a/2305), Kenneth Skyrme (Q2 1924, 11a/2007), and Richard R. Skyrme (16 May 1926, 11a/1860 — Merchant Navy, TNA C8320048)']
       ],
-      sources: ['GRO Marriage Index Sep 1920 (11a/2732)']
+      sources: ['FreeBMD / GRO Birth Index Sep 1899 (Swansea 11a/910)', 'FreeBMD / GRO Marriage Index Sep 1920 (Swansea 11a/2732)', 'FreeBMD / GRO Death Index Mar 1987 (Swansea 27/2324, DOB 14 Aug 1899, age 87)']
     },
 
     thomas_arthur_davies: {
@@ -1297,6 +1321,64 @@ window.FAMILY_DATA = {
       sources: ['Official GRO Birth Index Dec 1891 (11a/930, mmn KEY)', 'FreeREG Swansea Baptisms (1875–1894)', '1901 & 1911 Censuses (St Thomas, Swansea)', 'FamilySearch Portrait Tree (Elsie Virtue Morton)']
     },
 
+    thomas_skyrme: {
+      id: 'thomas_skyrme',
+      gen: 6,
+      monogram: 'TS',
+      relationship: 'Generation VI · Maternal 3× Great-Grandfather',
+      name: 'Thomas R[owland] Skyrme',
+      dates: 'c. 1861 – Q3 1914',
+      place: 'Pembrokeshire → Swansea, Glamorgan',
+      footnote: 'GRO m. 11a/1252a · d. 11a/1001 · Age 53',
+      branch: 'maternal',
+      tier: 'strong',
+      tierLabel: 'Verified · 1894',
+      parents: [],
+      spouse: 'margaretta_perkins',
+      children: ['trevor_skyrme'],
+      summary: 'Married Swansea-born Margaretta ("Margretta") Perkins in Swansea in Q3 1894 (GRO 11a/1252a — full page verified with ONLY two names on the entire page!). Father of four Swansea children — including Trevor Rowland Skyrme (1897–1957), who inherited his middle initial "R" (Rowland) — before passing away in Swansea in Q3 1914 aged 53 (GRO 11a/1001, pointing to c. 1861 Pembrokeshire birth).',
+      facts: [
+        ['GRO Marriage Verified', 'Sep Q 1894, Swansea · Vol 11a, Page 1252a — SKYRME, THOMAS ↔ PERKINS, MARGARETTA (full page verified — ONLY 2 names on the entire page!)'],
+        ['GRO Death Index', 'Sep Q 1914, Swansea · Vol 11a, Page 1001 — SKYRME, THOMAS R · Age: 53 (1914 − 53 = 1861 exact match; carries exact middle initial R passed to son Trevor Rowland Skyrme!)'],
+        ['Proof of Parentage', 'Sole Swansea Skyrme marriage prior to Trevor’s Q2 1897 birth; daughter Margretta Louisa (Sep Q 1901, 11a/1063) carries mother Margaretta’s rare name; death entry confirms middle initial R'],
+        ['4 Verified Swansea Children', 'Trevor Rowland (Q2 1897 – Q4 1957, 11a/1002), John Cecil (Q2 1899, 11a/1020), Margretta Louisa (Q3 1901, 11a/1063), and Ethany Adeline B. (Q3 1903, 11a/1058)'],
+        ['Pembrokeshire 1871 Leads (Pending Cert)', 'Two strong 1871 FreeCEN Pembrokeshire candidates: Thomas Skyrme (age 10, b. Manorbier, at Mount Sion, Castlemartin RG10/5519, son of William & Mary) and Thomas Skyrme (age 12, b. Llangan, at Pant-dwfn Upper RG10/5496, son of James & Eliza; GRO Narberth Sep 1859 11a/652). Ordering the £8 GRO PDF of Sep 1894 Swansea 11a/1252a locks Thomas’s exact Gen VII father!']
+      ],
+      links: [
+        { label: 'Skyrme One-Name Study', url: 'https://www.skyrme.info/' }
+      ],
+      history: '<strong>The Rare Skyrme Migration into Swansea:</strong> Originating in Lugwardine, Herefordshire (1310) and settling in Pembrokeshire by the 1640s, the ultra-rare Skyrme family arrived in industrial Swansea with Thomas R. Skyrme’s 1894 wedding to Swansea-born Margaretta Perkins — confirmed by a rare two-person-only GRO marriage page (<code>11a/1252a</code>).',
+      sources: ['FreeBMD / GRO Marriage Index Sep 1894 (Swansea 11a/1252a — 2-name page verified)', 'FreeBMD / GRO Death Index Sep 1914 (Swansea 11a/1001, age 53)', 'FreeBMD / GRO Birth Indexes 1897–1903 (Swansea 11a/1002, 1020, 1063, 1058)', '1871 FreeCEN Pembrokeshire Leads (RG10/5519 Castlemartin & RG10/5496 Llangan)']
+    },
+
+    margaretta_perkins: {
+      id: 'margaretta_perkins',
+      gen: 6,
+      monogram: 'MP',
+      relationship: 'Generation VI · Maternal 3× Great-Grandmother',
+      name: 'Margaretta ("Margretta") Perkins',
+      aka: 'married Thomas R. Skyrme (Q3 1894)',
+      dates: 'Q1 1863 – Q4 1955',
+      place: 'Swansea, Glamorgan',
+      footnote: 'GRO b. 11a/496 · d. 8b/597 · Age 92!',
+      branch: 'maternal',
+      tier: 'strong',
+      tierLabel: 'Verified · Age 92',
+      parents: [],
+      spouse: 'thomas_skyrme',
+      children: ['trevor_skyrme'],
+      summary: 'Born in Swansea in Q1 1863 (GRO 11a/496 — sole Swansea Margaretta Perkins birth in 1860–1866 and one of only three in all of England & Wales!). Married Thomas R. Skyrme in Swansea in Q3 1894 (GRO 11a/1252a), raised four children, and lived to the remarkable age of 92 (d. Q4 1955 Swansea 8b/597) — outliving Thomas by 41 years and holding the longevity record of the verified archive!',
+      facts: [
+        ['GRO Birth Index', 'Mar Q 1863, Swansea · Vol 11a, Page 496 — PERKINS, MARGARETTA (sole Swansea match 1860–1866; one of only 3 in England & Wales!)'],
+        ['GRO Marriage Verified', 'Sep Q 1894, Swansea · Vol 11a, Page 1252a — PERKINS, MARGARETTA ↔ SKYRME, THOMAS (ONLY 2 names on the entire verified GRO page!)'],
+        ['GRO Death Index', 'Dec Q 1955, Swansea · Vol 8b, Page 597 — SKYRME, MARGRETTA · Age: 92 (1955 − 92 = 1863 exact match — oldest verified lifespan in the archive!)'],
+        ['4 Verified Swansea Children', 'Trevor Rowland (1897–1957), John Cecil (1899), Margretta Louisa (1901 — named directly after her!), and Ethany Adeline B. (1903)'],
+        ['Next Jump (Gen 7)', 'Ordering the £8 GRO PDF of Sep 1894 Swansea 11a/1252a reveals Margaretta’s father’s name & occupation in Victorian Swansea!']
+      ],
+      history: '<strong>Archive Longevity Record (Age 92):</strong> Widowed in Q3 1914 at age 51, Margaretta lived another 41 years in Swansea — witnessing both World Wars, her grandson Richard R. Skyrme serving in the Merchant Navy, granddaughter Violet marrying Jimmy Morton (1946), and the birth of great-grandson Dayton Stuart Morton (1947)!',
+      sources: ['FreeBMD / GRO Birth Index Mar 1863 (Swansea 11a/496)', 'FreeBMD / GRO Marriage Index Sep 1894 (Swansea 11a/1252a — 2-name page verified)', 'FreeBMD / GRO Death Index Dec 1955 (Swansea 8b/597, age 92)']
+    },
+
     edward_isaac: {
       id: 'edward_isaac',
       gen: 6,
@@ -1463,13 +1545,15 @@ window.FAMILY_DATA = {
       agnes_roberts:        { x: 3200 },
       arthur_isaac:         { x: 3488 },
       sarah_rees:           { x: 3748 },
-      // Gen 6 (Falmouth Artist + Mary Ann; Robert + Rebecca Ledster; Henry+Helen; Edward+Sarah)
+      // Gen 6 (Falmouth Artist + Mary Ann; Robert + Rebecca Ledster; Henry+Helen; Thomas Skyrme+Margaretta Perkins; Edward+Sarah)
       richard_alex_westron: { x: 40 },
       mary_ann_burton:      { x: 300 },
       robert_ledster:       { x: 660 },
       rebecca_ledster:      { x: 920 },
       henry_morton:         { x: 1698 },
       helen_morton:         { x: 1958 },
+      thomas_skyrme:        { x: 2376 },
+      margaretta_perkins:   { x: 2636 },
       edward_isaac:         { x: 3358 },
       sarah_roach:          { x: 3618 },
       // Gen 7 (Falmouth Cooper Richard & Susanna 1795; Henry & Sarah 1840; Key & Virtue)
@@ -1493,6 +1577,7 @@ window.FAMILY_DATA = {
       ['richard_alex_westron', 'mary_ann_burton', ['richard_henry_westron']],
       ['robert_ledster', 'rebecca_ledster', ['john_ledster']],
       ['henry_morton', 'helen_morton', ['gordon_ll']],
+      ['thomas_skyrme', 'margaretta_perkins', ['trevor_skyrme']],
       ['edward_isaac', 'sarah_roach', ['arthur_isaac']]
     ],
     singleLinks: [
@@ -1518,22 +1603,22 @@ window.FAMILY_DATA = {
       {
         id: 'pembrey',
         name: 'Pembrey & Llanelly',
-        era: '1844 – 1877',
+        era: '1844 – 1891',
         region: 'wales',
         lat: 51.6865, lng: -4.2740, zoom: 11,
         kicker: 'Carmarthenshire Tinplate Coast',
-        summary: 'Birthplace of Edward Isaac (Q1 1844, Llanelly 26/603) and Sarah Roach (c. 1849), who married in Llanelly in Sep 1869 (11a/839) before moving inland along the Loughor estuary to the Hendy and Pontardulais tinworks.',
-        people: ['edward_isaac', 'sarah_roach']
+        summary: 'Birthplace of Edward Isaac (Q1 1844, Llanelly 26/603), Sarah Roach (c. 1849, m. Llanelly Sep 1869 11a/839), AND Marjorie ("Margery") Newman (born 31 March 1891, Llanelly 11a/1018 — later wife of Bdr. Gordon Llewellyn Morton in Swansea!).',
+        people: ['edward_isaac', 'sarah_roach', 'marjorie']
       },
       {
         id: 'swansea',
         name: 'Swansea (St Thomas, Fforestfach & Cockett)',
-        era: '1875 – Present',
+        era: '1863 – Present',
         region: 'wales',
         lat: 51.6214, lng: -3.9436, zoom: 12,
         kicker: 'West Glamorgan · Convergence Hub',
-        summary: 'Where every branch of the family converges: Henry Morton & Helen Virtue Key arrived by Feb 1875 (Sebastopol St → 5 Miers St); Bdr. Gordon Llewellyn Morton mobilised with the 1st Welsh Howitzers (1914) and lived at 7 Llwyn Derw, Fforestfach; Jimmy Morton, Violet Skyrme, Dayton & Carol, and the Westron & Ledster lines all anchored here.',
-        people: ['james', 'jayne', 'dayton', 'gordon_jimmy', 'violet', 'gordon_ll', 'marjorie', 'trevor_skyrme', 'henry_morton', 'helen_morton', 'fred', 'arthur', 'annie']
+        summary: 'Where every branch of the family converges: Margaretta Perkins was born here in Q1 1863 (living to age 92!) and married Thomas R. Skyrme in 1894; Henry Morton & Helen Virtue Key arrived by Feb 1875; Bdr. Gordon Llewellyn Morton mobilised with the 1st Welsh Howitzers (1914); and Jimmy Morton, Violet Skyrme, Dayton & Carol, and the Westron & Ledster lines all anchored here.',
+        people: ['james', 'jayne', 'dayton', 'gordon_jimmy', 'violet', 'gordon_ll', 'marjorie', 'trevor_skyrme', 'gladys_tucker', 'thomas_skyrme', 'margaretta_perkins', 'henry_morton', 'helen_morton', 'fred', 'arthur', 'annie']
       },
       {
         id: 'midlands',
@@ -1612,9 +1697,9 @@ window.FAMILY_DATA = {
     {
       year: '1795 – 1861',
       tier: 'strong',
-      title: 'VERIFIED: Falmouth Cooper & Cornish Artist Westron Origins',
-      desc: 'Richard Westron (1795–1872, Cooper of Downing’s Yard, Falmouth) marries Talland-born Susanna Turner (1799–1877) on 26 August 1821. Their son Richard Alexander Westron (1825–1872) is recorded as a Falmouth Artist (1851) and Mariner aboard the "Sir Walter Raleigh" (1861), marrying Mary Ann Burton in Helston (Q4 1856, 5c/389) and welcoming son Richard Henry Westron in Falmouth (Q3 1858, 5c/209).',
-      context: 'Through Susanna Turner’s documented parents John Turner (b. c. 1771) and Susanna Lower (b. c. 1778, Talland), the paternal archive now reaches back to the late 18th century.',
+      title: 'VERIFIED: Falmouth Cooper, Cornish Artist & “Sir Walter Raleigh” Steward',
+      desc: 'Richard Westron (1795–1872, Cooper of Downing’s Yard, Falmouth) marries Talland-born Susanna Turner (1799–1877) on 26 August 1821. Their son Richard Alexander Westron (1825–1872) is recorded as a 25-year-old Artist (1851, Downing’s Yard) and — after marrying Mary Ann Burton in Helston (Q4 1856, 5c/389) and welcoming son Richard Henry (Q3 1858, 5c/209) — as Steward (age 35) aboard the 150-ton steamer "Sir Walter Raleigh" at Plymouth (1861, RG9/4492).',
+      context: 'Through Susanna Turner’s documented parents John Turner (b. c. 1771) and Susanna Lower (b. c. 1778, Talland), the paternal archive reaches back to the late 18th century.',
       people: ['cornwall_westron', 'richard_alex_westron', 'mary_ann_burton', 'richard_henry_westron']
     },
     {
@@ -1654,8 +1739,16 @@ window.FAMILY_DATA = {
       tier: 'strong',
       title: 'John Augustine Ledster: Paddington & Leominster to Swansea',
       desc: 'Born in Paddington/Kensington, London (Q1 1854, 1a/46) to Leominster labourer Robert Ledster (1829–1888) and Paddington-born Rebecca (d. 1897 Swansea), collier John Augustine Ledster marries Swansea-born Elizabeth Lewis in Q4 1873 (Swansea 11a/1239), raising eleven children at Turnpike Road, Penderry.',
-      context: null,
+      context: 'Remarkably, Robert’s Leominster brother John Ledster (102 South St, 1871 RG10/2714) also married a West London bride (Sarah, b. Notting Hill).',
       people: ['robert_ledster', 'rebecca_ledster', 'john_ledster', 'elizabeth_lewis', 'annie']
+    },
+    {
+      year: '1861 – 1894',
+      tier: 'strong',
+      title: 'Thomas R. Skyrme & Margaretta Perkins Unite the Skyrme Line in Swansea',
+      desc: 'Swansea-born Margaretta ("Margretta") Perkins (Q1 1863, GRO 11a/496) marries Thomas R[owland] Skyrme (c. 1861 – Q3 1914, aged 53, GRO 11a/1001) in Swansea in Q3 1894 (GRO 11a/1252a — verified 2-person-only page!). They raise four children — Trevor Rowland, John Cecil, Margretta Louisa, and Ethany Adeline B. — and Margaretta lives to age 92 (d. Q4 1955 Swansea 8b/597).',
+      context: 'Margaretta’s 92-year lifespan (1863–1955) is the longest verified life in the archive — outliving Thomas by 41 years and living to see great-grandson Dayton Stuart Morton born in 1947!',
+      people: ['thomas_skyrme', 'margaretta_perkins', 'trevor_skyrme']
     },
     {
       year: 'c. 1873 – 1875',
@@ -1674,20 +1767,20 @@ window.FAMILY_DATA = {
       people: ['richard_henry_westron', 'alice_jane_davies', 'arthur', 'annie']
     },
     {
-      year: '18 Nov 1891',
+      year: 'Mar & Nov 1891',
       tier: 'strong',
-      title: 'Gordon Llewellyn Morton Born in Swansea',
-      desc: 'Born 18 November 1891 (GRO Dec 1891 Swansea 11a/930, Mother: KEY) and baptised 6 January 1892 at St Thomas, Swansea (39 Sebastopol St). Raised at 5 Miers St, St Thomas alongside seven siblings.',
+      title: 'Marjorie ("Margery") Newman & Gordon Llewellyn Morton Born in 1891',
+      desc: 'Marjorie ("Margery") Newman is born 31 March 1891 in Llanelly RD (GRO Jun 1891 11a/1018 — living to age 83, d. Q4 1974 Swansea 27/2659). Eight months later, Gordon Llewellyn Morton is born 18 November 1891 in Swansea (GRO Dec 1891 11a/930, Mother: KEY) and baptised 6 January 1892 at St Thomas, Swansea.',
       context: null,
-      people: ['gordon_ll', 'henry_morton', 'helen_morton']
+      people: ['marjorie', 'gordon_ll', 'henry_morton', 'helen_morton']
     },
     {
-      year: 'Q2 1897',
+      year: '1897 – 1926',
       tier: 'strong',
-      title: 'Trevor Rowland Skyrme Born in Swansea',
-      desc: 'Registered Jun Q 1897 in Swansea (GRO Vol 11a, Page 1002), carrying one of Britain’s rarest surnames traced back to 1310 in Herefordshire.',
+      title: 'Trevor Rowland Skyrme, Gladys May Tucker & Merchant Navy Son Richard R. Skyrme',
+      desc: 'Trevor Rowland Skyrme (Q2 1897 – Q4 1957, aged 60, Swansea 11a/1002 & 8b/781) marries Gladys May Tucker (14 Aug 1899 – Q1 1987, aged 87, Swansea 11a/910 & 27/2324) in Q3 1920 (11a/2732). They welcome three verified Swansea children: Violet B. (1922), Kenneth (1924, 11a/2007), and Richard R. Skyrme (16 May 1926, 11a/1860 — British Merchant Navy Seaman’s Pouch R505254, TNA BT 372 / C8320048).',
       context: null,
-      people: ['trevor_skyrme']
+      people: ['trevor_skyrme', 'gladys_tucker', 'violet', 'thomas_skyrme', 'margaretta_perkins']
     },
     {
       year: 'Dec 1914',
@@ -1733,7 +1826,7 @@ window.FAMILY_DATA = {
       year: 'Q4 1946 – Q1 1949',
       tier: 'strong',
       title: 'Double Post-War Weddings (Q4 1946) & Births of Dayton & Carol',
-      desc: 'In the exact same post-war quarter (Dec Q 1946), BOTH pairs of maternal great-grandparents marry: Gordon James ("Jimmy") Morton weds Violet B. Skyrme in Swansea (GRO 8b/1577), while David Gareth Davies weds Joan Rosemary Isaac in West Glamorgan (GRO 8b/1806). Dayton Stuart Morton arrives in Q4 1947 (8b/1020), followed by Janet Carol ("Carol") Davies in Q1 1949 (W.Glamorgan 8b/1072).',
+      desc: 'In the exact same post-war quarter (Dec Q 1946), BOTH pairs of maternal great-grandparents marry: Gordon James ("Jimmy") Morton weds Violet B. Skyrme in Swansea (GRO 8b/1577), while David Gareth Davies weds Joan Rosemary Isaac in West Glamorgan (GRO 8b/1806). Dayton Stuart Morton arrives in Q4 1947 (8b/1020, only child), followed by Janet Carol ("Carol") Davies in Q1 1949 (W.Glamorgan 8b/1072).',
       context: null,
       people: ['gordon_jimmy', 'violet', 'gareth_davies', 'joan_isaac', 'dayton', 'carol']
     },
@@ -1741,17 +1834,17 @@ window.FAMILY_DATA = {
       year: 'Nov & Dec 1967',
       tier: 'strong',
       title: 'Passing of Bdr. Gordon L. Morton & Wedding of Dayton & Carol',
-      desc: 'Bombardier Gordon Llewellyn Morton passes away at 7 Llwyn Derw, Fforestfach on 5 November 1967 (aged 75). That same quarter (Dec Q 1967, Swansea 8B/1496), his grandson Dayton Stuart Morton marries 18-year-old Janet Carol ("Carol") Davies.',
+      desc: 'Bombardier Gordon Llewellyn Morton passes away at 7 Llwyn Derw, Fforestfach on 5 November 1967 (aged 75; Marjorie survives until Q4 1974 aged 83). That same quarter (Dec Q 1967, Swansea 8B/1496), his grandson Dayton Stuart Morton marries 18-year-old Janet Carol ("Carol") Davies.',
       context: null,
-      people: ['gordon_ll', 'dayton', 'carol']
+      people: ['gordon_ll', 'marjorie', 'dayton', 'carol']
     },
     {
       year: '1984 – 1995',
       tier: 'strong',
-      title: 'Passing of the WWII Generation in Swansea',
-      desc: 'Both Gordon James ("Jimmy") Morton (aged 64, GRO 27/2268) and Joan Rosemary Davies née Isaac (aged 60, GRO 27/2475) pass away in Swansea in 1984. WWII Irrawaddy gunner L/Bdr. David Gareth ("Gareth" / "Dats") Davies passes away in Swansea in 1995 aged 72/73 (Reg 8971A, Entry 107).',
+      title: 'Passing of the WWII & Skyrme Generations in Swansea',
+      desc: 'Gordon James ("Jimmy") Morton (aged 64, GRO 27/2268) and Joan Rosemary Davies née Isaac (aged 60, GRO 27/2475) pass away in 1984; Gladys May Skyrme née Tucker passes away in Q1 1987 aged 87 (GRO 27/2324); and WWII Irrawaddy gunner L/Bdr. David Gareth ("Gareth" / "Dats") Davies passes away in 1995 aged 72/73 (Reg 8971A, Entry 107).',
       context: null,
-      people: ['gordon_jimmy', 'joan_isaac', 'gareth_davies']
+      people: ['gordon_jimmy', 'joan_isaac', 'gladys_tucker', 'gareth_davies']
     },
     {
       year: '1 Jan 2024',
@@ -1769,15 +1862,20 @@ window.FAMILY_DATA = {
     { ref: 'GRO 26/603', date: 'Mar Q 1844', type: 'GRO Birth Index', personId: 'edward_isaac', detail: 'ISAAC, EDWARD · Llanelly RD (Pembrey, Carmarthenshire) · unique 1840–1846 match', tier: 'strong' },
     { ref: 'GRO 16/240', date: 'Sep Q 1846', type: 'Official GRO Birth', personId: 'henry_morton', detail: 'MORTON, HENRY · Atherstone RD (Polesworth) · Mother: ATKINS (unique 1846–50)', tier: 'strong' },
     { ref: 'FS MJJK-YVQ', date: '11 Oct 1846', type: 'Parish Christening', personId: 'henry_sarah', detail: 'Henry Morton christened Polesworth, Warks · Parents: Henry Morton & Sarah', tier: 'strong' },
+    { ref: 'GRO 11a/496', date: 'Mar Q 1863', type: 'GRO Birth Index', personId: 'margaretta_perkins', detail: 'PERKINS, MARGARETTA · Swansea RD (sole Swansea match 1860–66; matches 1955 death age 92)', tier: 'strong' },
     { ref: 'GRO 11a/839', date: 'Sep Q 1869', type: 'GRO Marriage Index', personId: 'edward_isaac', detail: 'ISAAC, EDWARD ↔ ROACH, SARAH · Llanelly RD (full 2-couple page verified)', tier: 'strong' },
     { ref: 'RG10/5472', date: '1871 Census', type: 'UK Census (FreeCEN)', personId: 'edward_isaac', detail: '10 Hendy Row, Llanedy (Pontardulais) · Edward Isaac (27, Tinman, b. Pembrey) & Sarah (22, b. Llanelly)', tier: 'strong' },
     { ref: 'FreeREG #365', date: '1875 – 1894', type: 'Swansea Parish Baptisms', personId: 'henry_morton', detail: '7 St Mary & St Thomas Swansea baptisms for Henry Morton & Helen/Ellen Virtue (incl. Gordon 6 Jan 1892)', tier: 'strong' },
     { ref: 'GRO 11a/656', date: 'Sep Q 1882', type: 'GRO Birth Index', personId: 'arthur_isaac', detail: 'ISAAC, ARTHUR · Swansea RD (Llandeilo Talybont / Pontardulais)', tier: 'strong' },
     { ref: 'RG12/4470', date: '1891 Census', type: 'UK Census (FreeCEN)', personId: 'arthur_isaac', detail: 'Oakfield Rd, Llandeilo Talybont (Pontardulais) · Edward Isaac (48, Tinworks-Assorter), Sarah (42) & 6 children incl. Arthur (8)', tier: 'strong' },
+    { ref: 'GRO 11a/1018', date: '31 Mar 1891', type: 'GRO Birth Index', personId: 'marjorie', detail: 'NEWMAN, MARGERY · Llanelly RD, Carmarthenshire (sole Wales match 1890–1900; DOB confirmed on 1974 death)', tier: 'strong' },
     { ref: 'GRO 11a/930', date: '18 Nov 1891', type: 'Official GRO Birth', personId: 'gordon_ll', detail: 'MORTON, GORDON LLEWELLYN · Swansea · Mother’s Maiden Surname: KEY', tier: 'strong' },
-    { ref: 'GRO 11a/1002', date: 'Jun Q 1897', type: 'GRO Birth Index', personId: 'trevor_skyrme', detail: 'SKYRME, TREVOR ROWLAND · Swansea', tier: 'strong' },
+    { ref: 'GRO 11a/1252a', date: 'Sep Q 1894', type: 'GRO Marriage Index', personId: 'thomas_skyrme', detail: 'SKYRME, THOMAS ↔ PERKINS, MARGARETTA · Swansea RD (ONLY 2 names on verified GRO page!)', tier: 'strong' },
+    { ref: 'GRO 11a/1002', date: 'Jun Q 1897', type: 'GRO Birth Index', personId: 'trevor_skyrme', detail: 'SKYRME, TREVOR ROWLAND · Swansea (with siblings John Cecil 1899, Margretta Louisa 1901, Ethany Adeline B. 1903)', tier: 'strong' },
+    { ref: 'GRO 11a/910', date: '14 Aug 1899', type: 'GRO Birth Index', personId: 'gladys_tucker', detail: 'TUCKER, GLADYS M (Gladys May) · Swansea RD (exact DOB 14 Aug 1899 confirmed on 1987 death)', tier: 'strong' },
     { ref: 'Census 1901–39', date: '1901 – 1939', type: 'UK Censuses & 1939 Reg', personId: 'gordon_ll', detail: '5 Miers St, St Thomas (1901/11/21) → 7 Llwyn Derw, Fforestfach (1939–67) · Master Motor Body Builder', tier: 'strong' },
     { ref: 'GRO 11a/1341', date: 'Mar Q 1914', type: 'GRO Death Index', personId: 'edward_isaac', detail: 'ISAAC, EDWARD · Swansea RD · Age: 70 (1914 − 70 = 1844 exact match)', tier: 'strong' },
+    { ref: 'GRO 11a/1001', date: 'Sep Q 1914', type: 'GRO Death Index', personId: 'thomas_skyrme', detail: 'SKYRME, THOMAS R · Swansea RD · Age: 53 (b. c. 1861; confirms middle initial R for Rowland)', tier: 'strong' },
     { ref: 'CDL 9 Dec 1914', date: '9 Dec 1914', type: 'WWI Newspaper Photo', personId: 'gordon_ll', detail: 'Cambria Daily Leader group photo · Bdr. G. L. Morton, 1st Welsh (Howitzer) Brigade RFA (5th Row, 2nd Left)', tier: 'strong' },
     { ref: 'GRO 11a/1664', date: '24 Jun 1917', type: 'Parish & GRO Marriage', personId: 'marjorie', detail: 'Gordon Llewellyn Morton & Marjorie Newman · Christ Church, Swansea (Langley Park)', tier: 'strong' },
     { ref: 'GRO 11a/1785', date: 'Sep Q 1917', type: 'GRO Marriage Index', personId: 'thomas_arthur_davies', detail: 'DAVIES, THOMAS A ↔ ROBERTS, AGNES · Swansea RD (unique South-West Wales match; full page verified)', tier: 'strong' },
@@ -1789,26 +1887,33 @@ window.FAMILY_DATA = {
     { ref: 'GRO 11a/2162', date: 'Jun Q 1922', type: 'GRO Marriage Index', personId: 'arthur_isaac', detail: 'ISAAC, ARTHUR ↔ REES, SARAH J · Swansea RD (unique male Isaac↔Rees marriage 1910–1947)', tier: 'strong' },
     { ref: 'GRO 11a/1960', date: '20 May 1922', type: 'GRO Birth Index', personId: 'gareth_davies', detail: 'DAVIES, DAVID G ("Gareth" / "Dats") · Swansea RD (Pontardulais) · Mother: ROBERTS (unique Swansea 1922)', tier: 'strong' },
     { ref: 'GRO 11a/1989', date: '8 Feb 1924', type: 'GRO Birth Index', personId: 'joan_isaac', detail: 'ISAAC, JOAN R (Joan Rosemary) · Swansea RD · Mother: REES (unique Glamorgan/CMN 1915–30)', tier: 'strong' },
+    { ref: 'GRO 11a/2007 & 1860', date: '1924 & 1926', type: 'GRO Birth Indexes (2)', personId: 'trevor_skyrme', detail: 'Violet’s brothers in Swansea (mmn TUCKER): Kenneth Skyrme (Jun Q 1924, 11a/2007) & Richard R. Skyrme (Jun Q 1926, 11a/1860)', tier: 'strong' },
+    { ref: 'TNA BT 372 C8320048', date: '16 May 1926', type: 'Merchant Navy Record', personId: 'violet', detail: 'TNA Seaman’s Pouch R505254 · SKYRME, R R · DOB: 16/05/1926 · Birthplace: Swansea (brother of Violet B. Skyrme)', tier: 'strong' },
     { ref: 'TNA WO 428/207887', date: '1939 – 1963', type: 'WWII Service Record', personId: 'gareth_davies', detail: 'Royal Artillery Other Ranks (C19744313) · D G Davies · Service No. 1131493 · DOB: 20 May 1922', tier: 'strong' },
     { ref: 'TNA WO 172', date: '1943 – 1946', type: 'WWII War Diaries', personId: 'gareth_davies', detail: '19th Indian ("Dagger") Div RA Diaries: HQ RA (WO 172/4311, 6998), 115th Field (4650, 7416; CAB 106/159), 134th Med (4745, 7487), 33rd A-Tk (4616, 7379)', tier: 'strong' },
     { ref: 'Clipping Jun 1945', date: 'June 1945', type: 'WWII Newspaper Clipping', personId: 'gareth_davies', detail: '“Pontardulais Gunner’s Story” · L/Bdr. Gareth Davies (14th Army, Irrawaddy/Mandalay) · Parents: Thomas Arthur Davies, 15 Glynhir Rd', tier: 'strong' },
     { ref: 'GRO 8b/1577', date: 'Dec Q 1946', type: 'GRO Marriage Index', personId: 'gordon_jimmy', detail: 'Gordon J. Morton & Violet B. Skyrme · Swansea', tier: 'strong' },
     { ref: 'GRO 8b/1806', date: 'Dec Q 1946', type: 'GRO Marriage Index', personId: 'joan_isaac', detail: 'DAVIES, DAVID G ↔ ISAAC, JOAN R · West Glamorgan RD (Pontardulais)', tier: 'strong' },
-    { ref: 'GRO 8b/1020', date: 'Dec Q 1947', type: 'GRO Birth Index', personId: 'dayton', detail: 'MORTON, DAYTON S. · Swansea · Mother: Skyrme', tier: 'strong' },
+    { ref: 'GRO 8b/1020', date: 'Dec Q 1947', type: 'GRO Birth Index', personId: 'dayton', detail: 'MORTON, DAYTON S. · Swansea · Mother: Skyrme (only child — sole Morton/Skyrme birth 1946–70)', tier: 'strong' },
     { ref: 'GRO 8b/1072', date: 'Mar Q 1949', type: 'GRO Birth Index', personId: 'carol', detail: 'DAVIES, JANET C ("Carol") · West Glamorgan RD · Mother: ISAAC', tier: 'strong' },
+    { ref: 'GRO 8b/597', date: 'Dec Q 1955', type: 'GRO Death Index', personId: 'margaretta_perkins', detail: 'SKYRME, MARGRETTA (née Perkins) · Swansea · Age: 92 (1955 − 92 = 1863; archive longevity record!)', tier: 'strong' },
+    { ref: 'GRO 8b/781', date: 'Dec Q 1957', type: 'GRO Death Index', personId: 'trevor_skyrme', detail: 'SKYRME, TREVOR R · Swansea · Age: 60 (1957 − 60 = 1897 exact match; sole UK Trevor Skyrme death)', tier: 'strong' },
     { ref: 'GRO 8b/815', date: 'Dec Q 1960', type: 'GRO Death Index', personId: 'arthur_isaac', detail: 'ISAAC, ARTHUR · West Glamorgan RD (Pontardulais) · Age: 78 (b. 1882)', tier: 'strong' },
     { ref: 'GRO 8B/1496', date: 'Dec Q 1967', type: 'GRO Marriage Index', personId: 'carol', detail: 'MORTON, DAYTON S ↔ DAVIES, JANET C ("Carol") · Swansea', tier: 'strong' },
     { ref: 'GRO 8B/2652', date: 'Jun Q 1968', type: 'GRO Birth Index', personId: 'christian', detail: 'MORTON, CHRISTOPHER STUART · West Glamorgan · Mother: DAVIES', tier: 'strong' },
     { ref: 'GRO 8B/686', date: 'Sep Q 1968', type: 'GRO Death Index', personId: 'christian', detail: 'MORTON, CHRISTOPHER S · West Glamorgan · Age: 0', tier: 'strong' },
+    { ref: 'GRO 27/2659', date: 'Dec Q 1974', type: 'GRO Death Index', personId: 'marjorie', detail: 'MORTON, MARJORIE (née Newman) · Swansea · Exact DoB: 31 March 1891 (aged 83)', tier: 'strong' },
     { ref: 'GRO 27/2268', date: '1984', type: 'GRO Death Index', personId: 'gordon_jimmy', detail: 'MORTON, GORDON JAMES · Swansea · Exact DoB: 19 April 1920 (aged 64)', tier: 'strong' },
     { ref: 'GRO 27/2475', date: '1984', type: 'GRO Death Index', personId: 'joan_isaac', detail: 'DAVIES, JOAN ROSEMARY (née Isaac) · Swansea · Exact DoB: 8 February 1924 (aged 60)', tier: 'strong' },
+    { ref: 'GRO 27/2324', date: 'Mar Q 1987', type: 'GRO Death Index', personId: 'gladys_tucker', detail: 'SKYRME, GLADYS MAY (née Tucker) · Swansea · Exact DoB: 14 August 1899 (aged 87)', tier: 'strong' },
     { ref: 'GRO 8971A/107', date: '1995', type: 'GRO Death Index', personId: 'gareth_davies', detail: 'DAVIES, DAVID GARETH · Swansea · Exact DoB: 20 May 1922 (aged 72/73)', tier: 'strong' },
     { ref: 'HO107/1911', date: '1851 Census', type: 'UK Census (FreeCEN)', personId: 'richard_alex_westron', detail: 'Downing’s Yard, Falmouth, Cornwall · Richard Westron (55, Cooper), Susanna (57) & son Richard (25, Artist)', tier: 'strong' },
     { ref: 'GRO 1a/46', date: 'Mar Q 1854', type: 'GRO Birth Index', personId: 'john_ledster', detail: 'LEDSTER, JOHN AUGUSTINE · Kensington RD (Paddington, London) · unique UK match', tier: 'strong' },
     { ref: 'GRO 5c/389', date: 'Dec Q 1856', type: 'GRO Marriage Index', personId: 'richard_alex_westron', detail: 'WESTRON, RICHARD ALEXANDER ↔ BURTON, MARY ANN · Helston, Cornwall (proven by 1863 son Thomas John Burton Westron)', tier: 'strong' },
     { ref: 'GRO 5c/209', date: 'Sep Q 1858', type: 'GRO Birth Index', personId: 'richard_henry_westron', detail: 'WESTRON, RICHARD HENRY · Falmouth, Cornwall (eldest son of Artist Richard Alexander Westron)', tier: 'strong' },
-    { ref: 'RG9/4492', date: '1861 Census', type: 'Shipping Census', personId: 'richard_alex_westron', detail: 'British Ships in Home Ports, Plymouth · Richard Westron (b. 1826 Falmouth) aboard "Sir Walter Raleigh"', tier: 'strong' },
+    { ref: 'RG9/4492', date: '1861 Census', type: 'Shipping Census', personId: 'richard_alex_westron', detail: '150-ton steamer "Sir Walter Raleigh", Plymouth · Richard Westron (35, Married, Steward, b. Falmouth) under Master Richard Libby & Seaman Richard Uren', tier: 'strong' },
     { ref: 'RG10/2715', date: '1871 Census', type: 'UK Census (FreeCEN)', personId: 'robert_ledster', detail: '113 Bridge St, Leominster, Herefordshire · Robert Ledster (41, Labourer, b. Leominster) & Rebecca (42, b. Paddington, London)', tier: 'strong' },
+    { ref: 'RG10/2714', date: '1871 Census', type: 'UK Census (FreeCEN)', personId: 'robert_ledster', detail: '102 South St, Leominster · Brother John Ledster (34, Labourer, b. Leominster) & wife Sarah (38, b. Notting Hill, London)', tier: 'strong' },
     { ref: 'GRO 5c/133 & 138', date: '1872 & 1877', type: 'GRO Death Indexes', personId: 'cornwall_westron', detail: 'Richard Westron (Jun 1872 Falmouth 5c/133, age 77) & Susanna Westron (Mar 1877 Falmouth 5c/138, age 77)', tier: 'strong' },
     { ref: 'GRO 11a/1239', date: 'Dec Q 1873', type: 'GRO Marriage Index', personId: 'john_ledster', detail: 'LEDSTER, JOHN ↔ LEWIS, ELIZABETH · Swansea RD (sole Elizabeth on verified 2-couple page)', tier: 'strong' },
     { ref: 'GRO 11a/681', date: 'Mar Q 1884', type: 'GRO Birth Index', personId: 'annie', detail: 'LEDSTER, ANNIE LOUISA · Swansea RD (Llangyfelach / Penderry)', tier: 'strong' },
@@ -1837,9 +1942,9 @@ window.FAMILY_DATA = {
     },
     {
       num: 'Priority 02',
-      title: 'Unlock Gen 6–7 Pontardulais & Carmarthenshire Fathers via 3 GRO Marriage PDFs',
-      query: 'GRO Online (£8 PDFs) → Sep 1917 Swansea 11a/1785 (Thomas A. Davies ↔ Agnes Roberts) · Jun 1922 Swansea 11a/2162 (Arthur Isaac ↔ Sarah J. Rees) · Sep 1869 Llanelly 11a/839 (Edward Isaac ↔ Sarah Roach)',
-      why: 'These three verified marriage certificates unlock BOTH Gen 6 Davies/Roberts & Rees fathers and push Edward Isaac & Sarah Roach into Gen 7 Carmarthenshire (~1810–1825)!'
+      title: 'Unlock Gen 6–7 Skyrme, Perkins, Davies & Isaac Fathers via GRO Marriage PDFs',
+      query: 'GRO Online (£8 PDFs) → Sep 1894 Swansea 11a/1252a (Thomas Skyrme ↔ Margaretta Perkins) · Sep 1917 Swansea 11a/1785 (Thomas A. Davies ↔ Agnes Roberts) · Jun 1922 Swansea 11a/2162 (Arthur Isaac ↔ Sarah J. Rees) · Sep 1869 Llanelly 11a/839 (Edward Isaac ↔ Sarah Roach)',
+      why: 'Locks Thomas R. Skyrme’s Pembrokeshire father (Castlemartin vs Llangan) & Margaretta Perkins’s Swansea father, unlocks Gen 6 Davies/Roberts & Rees fathers, and pushes Edward Isaac & Sarah Roach into Gen 7 Carmarthenshire (~1810–1825)!'
     },
     {
       num: 'Priority 03',
@@ -1849,9 +1954,9 @@ window.FAMILY_DATA = {
     },
     {
       num: 'Priority 04',
-      title: 'Unlock Betty Bray’s Cornish Parents, Alice Jane Davies & Rebecca Ledster’s Maiden Name',
-      query: 'GRO Online (£8 PDFs) → Mar 1946 Cheltenham 6a/913 (Fred Westron ↔ Betty Bray) · Dec 1886 W.Derby 8b/581 (Richard Henry Westron ↔ Alice Jane Davies) · Mar 1854 Kensington 1a/46 (John Augustine Ledster) · Email westglam.archives@swansea.gov.uk (1918 Absent Voters List for Gordon Morton)',
-      why: 'Fred & Betty’s marriage and the Falmouth Westron bridge are now SOLVED! Ordering these three £8 PDFs unlocks Betty Bray’s father, Alice Jane Davies’s Swansea father, and Rebecca Ledster’s London maiden surname.'
+      title: 'Unlock Betty Bray, Alice Jane Davies, Rebecca Ledster & Falmouth RCPS Art Catalogues',
+      query: 'GRO Online (£8 PDFs) → Mar 1946 Cheltenham 6a/913 (Fred Westron ↔ Betty Bray) · Dec 1886 W.Derby 8b/581 (Richard Henry Westron ↔ Alice Jane Davies) · Mar 1854 Kensington 1a/46 (John Augustine Ledster) · Kresen Kernow / The Poly (RCPS 1843–56 catalogues for Richard Alexander Westron)',
+      why: 'Unlocks Betty Bray’s Cornish father, Alice Jane Davies’s Swansea father, Rebecca Ledster’s London maiden surname, and checks whether 25-year-old Falmouth Artist Richard Alexander Westron ever entered a drawing in the Royal Cornwall Polytechnic Society annual exhibitions!'
     }
   ],
 
@@ -2010,19 +2115,20 @@ window.FAMILY_DATA = {
       links: []
     },
     {
-      kicker: 'Falmouth → Liverpool → Leominster → Swansea · 1795 – 1983 · Primary GRO & Census Proof',
+      kicker: 'Falmouth → Plymouth → Liverpool → Leominster → Swansea · 1795 – 1987 · Primary GRO & TNA Proof',
       tier: 'strong',
       tierLabel: 'Verified Breakthrough',
-      title: 'Cracked: From Falmouth Artist to Liverpool & Swansea — The Verified Westron, Ledster & Skyrme Trails',
+      title: 'Cracked: The Falmouth Artist Turned Steamer Steward, the Ledster Trail & the 92-Year Skyrme–Perkins Line',
       paragraphs: [
-        '<strong>The Falmouth Artist Bridge — 100% Proven:</strong> What began as a speculative clue over the ultra-rare middle name <em>“Alexander Westron”</em> has now been proven across four primary generations back to <strong>1795 Falmouth, Cornwall</strong>! Cooper <strong>Richard Westron (1795–1872)</strong> &amp; Talland-born <strong>Susanna Turner (1799–1877)</strong> raised documented Falmouth <strong>Artist &amp; Mariner Richard Alexander Westron (1825–1872)</strong> (1851 Downing’s Yard, Falmouth; 1861 aboard the <em>Sir Walter Raleigh</em> at Plymouth), who married <strong>Mary Ann Burton</strong> in Helston (Q4 1856, <code>5c/389</code>).',
-        '<strong>The Rhyming <code>8b/581</code> Liverpool Proof:</strong> Their eldest son <strong>Richard Henry Westron</strong> (b. Q3 1858 Falmouth, <code>5c/209</code>) travelled to Liverpool, where he and Swansea-born <strong>Alice Jane Davies</strong> welcomed son <strong>Arthur Alexander W[estron] Davies</strong> in Q1 1886 (West Derby <code>8b/581</code>) and married nine months later in West Derby (<code>8b/581</code>). Widowed by April 1891 at <strong>196 St Helens Avenue, Swansea</strong> (<code>RG12/4483</code>), Alice raised Arthur in Swansea — where he married <strong>Annie Louisa Ledster</strong> in 1910 (<code>11a/1859</code>), uniting the Cornish Westrons with <strong>John Augustine Ledster</strong> (1854 Paddington – 1938 Swansea, son of <strong>Robert &amp; Rebecca Ledster</strong> of Leominster) and <strong>Elizabeth Lewis</strong> (m. Q4 1873 Swansea <code>11a/1239</code>).',
-        '<strong>Fred &amp; Betty Bray + The Rare Skyrme Line:</strong> Their youngest son <strong>Frederick (“Fred”) Westron</strong> (16 Feb 1925 – Q2 1983, <code>11a/1899</code> / <code>27/2485</code>) married <strong>Betty Bray</strong> in Cheltenham in Q1 1946 (<code>6a/913</code>), raising seven verified children: <strong>Gloria, Brian, infant Susan A. (Q1 1951), Graham, Royston, David A., and Andrew</strong>. Meanwhile on the maternal tree, great-grandmother <strong>Violet B. Skyrme</strong> (b. Q1 1922, <code>11a/2305</code>) connects directly into the <em>Skyrme One-Name Study</em> traced back to Lugwardine, Herefordshire (1310).'
+        '<strong>From Falmouth Artist to “Sir Walter Raleigh” Steward (1795–1872):</strong> Proven across four primary generations back to <strong>1795 Falmouth, Cornwall</strong>! Cooper <strong>Richard Westron (1795–1872)</strong> &amp; Talland-born <strong>Susanna Turner (1799–1877)</strong> raised documented Falmouth <strong>Artist Richard Alexander Westron (1825–1872)</strong> (1851 Downing’s Yard, Falmouth; <em>Cornwall Artists Index</em>). After marrying <strong>Mary Ann Burton</strong> in Helston (Q4 1856, <code>5c/389</code>) and welcoming son <strong>Richard Henry</strong> (Q3 1858, <code>5c/209</code>), the 1861 Shipping Census (<code>RG9/4492</code>, Plymouth) catches him earning steady sea wages as <strong>Steward</strong> (age 35, married) aboard the 150-ton coastal/foreign steamer <em>Sir Walter Raleigh</em> under Master Richard Libby and Seaman Richard Uren — explaining why no commercial gallery paintings survive online!',
+        '<strong>Liverpool’s Rhyming <code>8b/581</code> Bridge &amp; the West London Ledsters:</strong> Son <strong>Richard Henry Westron</strong> &amp; Swansea-born <strong>Alice Jane Davies</strong> welcomed <strong>Arthur Alexander W[estron] Davies</strong> in West Derby (Liverpool) in Q1 1886 (<code>8b/581</code>) and married nine months later in West Derby (<code>8b/581</code>). Widowed by April 1891 at <strong>196 St Helens Avenue, Swansea</strong> (<code>RG12/4483</code>), Alice raised Arthur in Swansea — where he married <strong>Annie Louisa Ledster</strong> in 1910 (<code>11a/1859</code>), uniting the Cornish Westrons with <strong>John Augustine Ledster</strong> (1854 Paddington – 1938 Swansea, son of Leominster labourer <strong>Robert Ledster</strong> &amp; Paddington-born <strong>Rebecca</strong> — whose brother <strong>John Ledster</strong> at 102 South St also married a Notting Hill bride!) and <strong>Elizabeth Lewis</strong> (m. Q4 1873 Swansea <code>11a/1239</code>). Their son <strong>Fred Westron</strong> (1925–1983) &amp; <strong>Betty Bray</strong> (m. Q1 1946 Cheltenham <code>6a/913</code>) raised seven verified children: <strong>Gloria, Brian, infant Susan A. (Q1 1951), Graham, Royston, David A., and Andrew</strong>.',
+        '<strong>The Rare Skyrme–Perkins Longevity Line &amp; Merchant Navy Discovery:</strong> On the maternal tree, great-grandmother <strong>Violet B. Skyrme</strong> (b. Q1 1922, <code>11a/2305</code>; only child <strong>Dayton Stuart Morton</strong>) now connects cleanly through <strong>Trevor Rowland Skyrme</strong> (Q2 1897 – Q4 1957, aged 60, <code>8b/781</code>) &amp; <strong>Gladys May Tucker</strong> (14 Aug 1899 – Q1 1987, aged 87, <code>11a/910</code> &amp; <code>27/2324</code>) to Gen VI parents <strong>Thomas R[owland] Skyrme</strong> (c. 1861 – Q3 1914, aged 53, <code>11a/1001</code>) &amp; Swansea-born <strong>Margaretta (“Margretta”) Perkins</strong> (Q1 1863 – Q4 1955, <code>11a/496</code> &amp; <code>8b/597</code> — living to an archive-record <strong>age 92</strong>!; m. Q3 1894 Swansea <code>11a/1252a</code>, verified 2-name-only page!). Best of all, Violet’s younger brother <strong>Richard R. Skyrme (b. 16 May 1926)</strong> was uncovered in The National Archives as a British <strong>Merchant Navy Seaman</strong> (<code>BT 372 / C8320048</code>, Pouch <code>R505254</code>)!'
       ],
-      people: ['cornwall_westron', 'richard_alex_westron', 'richard_henry_westron', 'alice_jane_davies', 'arthur', 'annie', 'john_ledster', 'robert_ledster', 'fred', 'betty', 'graham_westron', 'susan_westron', 'violet'],
+      people: ['cornwall_westron', 'richard_alex_westron', 'richard_henry_westron', 'arthur', 'annie', 'robert_ledster', 'fred', 'betty', 'thomas_skyrme', 'margaretta_perkins', 'trevor_skyrme', 'gladys_tucker', 'violet'],
       links: [
-        { label: 'Skyrme One-Name Study', url: 'https://www.skyrme.info/' },
-        { label: 'Susanna Turner (1799–1877) Falmouth Archive', url: 'https://ancestors.familysearch.org/en/M4KB-CFP/susanna-turner-1799-1877' }
+        { label: 'Cornwall Artists Index — Richard Westron', url: 'https://cornwallartists.org/cornwall-artists/richard-westron' },
+        { label: 'TNA Merchant Navy — Richard R. Skyrme (C8320048)', url: 'https://discovery.nationalarchives.gov.uk/details/r/C8320048' },
+        { label: 'Skyrme One-Name Study', url: 'https://www.skyrme.info/' }
       ]
     }
   ]
