@@ -39,8 +39,6 @@
       <nav class="masthead-nav" aria-label="Primary sections">
         <button type="button" class="mnav-link" data-go-view="tree">Tree</button>
         <span class="mnav-dot" aria-hidden="true">·</span>
-        <button type="button" class="mnav-link" data-go-view="extended">Families</button>
-        <span class="mnav-dot" aria-hidden="true">·</span>
         <button type="button" class="mnav-link" data-go-view="stories">Stories</button>
         <span class="mnav-dot" aria-hidden="true">·</span>
         <button type="button" class="mnav-link" data-go-view="map">Map</button>
@@ -84,7 +82,6 @@
             <span>Climb the Tree</span>
             <span class="btn-arrow" aria-hidden="true">↑</span>
           </button>
-          <button type="button" class="btn-ghost-link" data-go-view="extended">Extended Families</button>
           <button type="button" class="btn-ghost-link" id="btn-explore-free">Explore Freely</button>
           <button type="button" class="btn-ghost-link" data-go-view="stories">Archival Stories</button>
           <button type="button" class="btn-ghost-link" data-go-view="map">Migration Map</button>
@@ -144,9 +141,9 @@
         <div class="tree-mode-group" role="group" aria-label="Tree interaction mode">
           <button type="button" id="mode-climb" class="editorial-btn is-active">Climb Up ↑</button>
           <button type="button" id="mode-free" class="editorial-btn">Explore Freely</button>
-          <button type="button" id="open-extended" class="editorial-btn btn-scope" data-go-view="extended" title="Browse all 100 verified lives organized cleanly into readable Family Households by Clan">
-            <span>Extended Families</span>
-            <span id="scope-badge" class="scope-badge">100 Lives</span>
+          <button type="button" id="toggle-expand-all" class="editorial-btn btn-scope" title="Expand or collapse all 46 verified siblings directly on this pedigree tree">
+            <span id="scope-label">Expand All Branches</span>
+            <span id="scope-badge" class="scope-badge">54 / 100</span>
           </button>
           <button type="button" class="editorial-btn" data-go-view="stories">Guided Stories</button>
         </div>
@@ -166,34 +163,6 @@
             <button type="button" id="fit-all" class="z-fit" title="View entire tree">Fit All</button>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- ================================================================
-         VIEW 1B: STRUCTURED EXTENDED FAMILY HOUSEHOLDS (100 VERIFIED LIVES)
-         Crisp, Readable Mini-Tree Cards Grouped by Clan & Generation
-         ================================================================ -->
-    <section id="view-extended" class="view" aria-label="Extended Family Households">
-      <div class="ext-wrap">
-        <header class="ext-header">
-          <div class="ext-header-top">
-            <div>
-              <div class="ledger-eyebrow">Structured Family Directory · 8 Generations · 100 Verified Lives</div>
-              <h2 class="ext-title">Extended Family Households</h2>
-              <p class="ext-lead">Every verified couple and all of their documented children — grouped cleanly by family clan so every sibling, WWI/Merchant Navy veteran, and civil record reads at full scale without zooming.</p>
-            </div>
-            <button type="button" class="editorial-btn ext-back-btn" data-go-view="tree">← Back to Pedigree Tree</button>
-          </div>
-
-          <div class="ext-toolbar">
-            <div id="ext-clan-tabs" class="ext-clan-tabs" role="group" aria-label="Filter by family clan"></div>
-            <div class="ext-toolbar-right">
-              <input id="ext-search-input" class="ledger-search ext-search" type="search" placeholder="Filter by name, place, year, or GRO ref…" aria-label="Filter extended families" />
-            </div>
-          </div>
-        </header>
-
-        <div id="ext-households" class="ext-households"></div>
       </div>
     </section>
 

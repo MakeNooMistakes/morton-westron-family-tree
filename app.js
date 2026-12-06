@@ -55,8 +55,8 @@
     stageStartX: 0,
     stageStartY: 0,
     touchStartY: null,
-    extClan: 'all',
-    extQuery: '',
+    expandedGroups: new Set(),
+    activeLayout: null,
     activeStoryIdx: 0,
     storyPhotoMode: 'full',  // 'full' | 'closeup' | 'loupe'
     activeMapPlace: 'pontardulais',
@@ -89,6 +89,294 @@
   ]);
 
   /* ------------------------------------------------------------------------
+     STRICT PLANAR TOPOLOGY FOR ALL 100 VERIFIED LIVES (ZERO CROSSINGS)
+     ------------------------------------------------------------------------ */
+  const DIRECT_W = LAYOUT.cardW || 232;
+  const EXT_W = 186;
+  const COUPLE_GAP = 22;
+  const SIB_GAP = 14;
+  const UNIT_GAP = 34;
+
+  const ALL_SIBLING_GROUPS = [
+    'arthur+annie',
+    'john_ledster+elizabeth_lewis',
+    'richard_henry_westron+alice_jane_davies',
+    'richard_alex_westron+mary_ann_burton',
+    'robert_ledster+rebecca_ledster',
+    'gordon_ll+marjorie',
+    'trevor_skyrme+gladys_tucker',
+    'arthur_isaac+sarah_rees',
+    'henry_morton+helen_morton',
+    'thomas_skyrme+margaretta_perkins',
+    'edward_isaac+sarah_roach',
+    'henry_sarah'
+  ];
+
+  const PLANAR_ROWS = {
+    8: [
+      { ids: ['cornwall_westron'] },
+      { ids: ['henry_sarah'] },
+      { ids: ['key_parents'] }
+    ],
+    7: [
+      { ids: ['richard_alex_westron', 'mary_ann_burton'] },
+      { ids: ['robert_ledster', 'rebecca_ledster'] },
+      { ids: ['thomas_morton_1842'], group: 'henry_sarah' },
+      { ids: ['henry_morton', 'helen_morton'] },
+      { ids: ['thomas_skyrme', 'margaretta_perkins'] },
+      { ids: ['edward_isaac', 'sarah_roach'] }
+    ],
+    6: [
+      { ids: ['mary_jane_westron'], group: 'richard_alex_westron+mary_ann_burton' },
+      { ids: ['thomas_john_burton_westron'], group: 'richard_alex_westron+mary_ann_burton' },
+      { ids: ['richard_henry_westron', 'alice_jane_davies'] },
+      { ids: ['william_robert_ledster'], group: 'robert_ledster+rebecca_ledster' },
+      { ids: ['elizabeth_rebecca_ledster'], group: 'robert_ledster+rebecca_ledster' },
+      { ids: ['louisa_ledster'], group: 'robert_ledster+rebecca_ledster' },
+      { ids: ['thomas_henry_ledster'], group: 'robert_ledster+rebecca_ledster' },
+      { ids: ['john_ledster', 'elizabeth_lewis'] },
+      { ids: ['george_henry_morton'], group: 'henry_morton+helen_morton' },
+      { ids: ['jessie_mary_morton'], group: 'henry_morton+helen_morton' },
+      { ids: ['james_morton_1881'], group: 'henry_morton+helen_morton' },
+      { ids: ['william_john_morton'], group: 'henry_morton+helen_morton' },
+      { ids: ['sarah_helen_morton'], group: 'henry_morton+helen_morton' },
+      { ids: ['hilda_margaret_morton'], group: 'henry_morton+helen_morton' },
+      { ids: ['elsie_virtue_morton'], group: 'henry_morton+helen_morton' },
+      { ids: ['gordon_ll', 'marjorie'] },
+      { ids: ['john_cecil_skyrme'], group: 'thomas_skyrme+margaretta_perkins' },
+      { ids: ['margretta_louisa_skyrme'], group: 'thomas_skyrme+margaretta_perkins' },
+      { ids: ['ethany_adeline_skyrme'], group: 'thomas_skyrme+margaretta_perkins' },
+      { ids: ['trevor_skyrme', 'gladys_tucker'] },
+      { ids: ['thomas_arthur_davies', 'agnes_roberts'] },
+      { ids: ['arthur_isaac', 'sarah_rees'] },
+      { ids: ['sarah_ann_isaac'], group: 'edward_isaac+sarah_roach' },
+      { ids: ['elizabeth_isaac_1877'], group: 'edward_isaac+sarah_roach' },
+      { ids: ['ivor_isaac_1879'], group: 'edward_isaac+sarah_roach' },
+      { ids: ['rosetta_isaac'], group: 'edward_isaac+sarah_roach' },
+      { ids: ['sophia_isaac'], group: 'edward_isaac+sarah_roach' }
+    ],
+    5: [
+      { ids: ['lionel_ernest_westron'], group: 'richard_henry_westron+alice_jane_davies' },
+      { ids: ['arthur', 'annie'] },
+      { ids: ['rebecca_ledster_1874'], group: 'john_ledster+elizabeth_lewis' },
+      { ids: ['elizabeth_ledster_1876'], group: 'john_ledster+elizabeth_lewis' },
+      { ids: ['mary_hannah_ledster'], group: 'john_ledster+elizabeth_lewis' },
+      { ids: ['sarah_jane_ledster'], group: 'john_ledster+elizabeth_lewis' },
+      { ids: ['frances_ledster'], group: 'john_ledster+elizabeth_lewis' },
+      { ids: ['robert_john_ledster'], group: 'john_ledster+elizabeth_lewis' },
+      { ids: ['thomas_ledster_1893'], group: 'john_ledster+elizabeth_lewis' },
+      { ids: ['william_henry_ledster'], group: 'john_ledster+elizabeth_lewis' },
+      { ids: ['eunice_rosamond_ledster'], group: 'john_ledster+elizabeth_lewis' },
+      { ids: ['john_thomas_ledster'], group: 'john_ledster+elizabeth_lewis' },
+      { ids: ['hilda_m_morton_1919'], group: 'gordon_ll+marjorie' },
+      { ids: ['john_d_morton'], group: 'gordon_ll+marjorie' },
+      { ids: ['jean_c_morton'], group: 'gordon_ll+marjorie' },
+      { ids: ['gordon_jimmy', 'violet'] },
+      { ids: ['kenneth_skyrme'], group: 'trevor_skyrme+gladys_tucker' },
+      { ids: ['richard_r_skyrme'], group: 'trevor_skyrme+gladys_tucker' },
+      { ids: ['gareth_davies', 'joan_isaac'] },
+      { ids: ['ivor_isaac_1923'], group: 'arthur_isaac+sarah_rees' },
+      { ids: ['richard_j_isaac'], group: 'arthur_isaac+sarah_rees' },
+      { ids: ['elizabeth_isaac_c1926'], group: 'arthur_isaac+sarah_rees' }
+    ],
+    4: [
+      { ids: ['alice_westron'], group: 'arthur+annie' },
+      { ids: ['ernest_westron'], group: 'arthur+annie' },
+      { ids: ['sidney_westron'], group: 'arthur+annie' },
+      { ids: ['henry_j_westron'], group: 'arthur+annie' },
+      { ids: ['beryl_westron'], group: 'arthur+annie' },
+      { ids: ['fred', 'betty'] },
+      { ids: ['dayton', 'carol'] },
+      { ids: ['andrew_davies'] },
+      { ids: ['craig_davies'] },
+      { ids: ['brian_davies'] },
+      { ids: ['elaine_davies'] }
+    ],
+    3: [
+      { ids: ['gloria_westron'] },
+      { ids: ['brian_westron'] },
+      { ids: ['susan_westron'] },
+      { ids: ['graham_westron'] },
+      { ids: ['royston_westron'] },
+      { ids: ['david_westron'] },
+      { ids: ['andrew', 'jayne'] },
+      { ids: ['stuart'] },
+      { ids: ['claire'] },
+      { ids: ['christian'] }
+    ],
+    2: [
+      { ids: ['james', 'siobhan_crompton'] }
+    ],
+    1: [
+      { ids: ['louis_morton'] },
+      { ids: ['poppy_morton'] }
+    ]
+  };
+
+  // Map each extended person id to its parent sibling-group key
+  const PERSON_GROUP_MAP = {};
+  Object.values(PLANAR_ROWS).forEach(row => {
+    row.forEach(u => {
+      if (u.group) u.ids.forEach(id => { PERSON_GROUP_MAP[id] = u.group; });
+    });
+  });
+
+  function computePlanarLayout(expandedGroups) {
+    if (!expandedGroups || expandedGroups.size === 0) {
+      return { width: LAYOUT.width, positions: LAYOUT.positions };
+    }
+
+    const rows = {};
+    const unitOf = {};
+    const visible = new Set();
+
+    for (let g = 1; g <= 8; g++) {
+      rows[g] = PLANAR_ROWS[g]
+        .filter(u => !u.group || expandedGroups.has(u.group))
+        .map((u, idx) => {
+          const isExt = Boolean(u.group);
+          const cardW = isExt ? EXT_W : DIRECT_W;
+          const w = u.ids.length === 2 ? (cardW * 2 + COUPLE_GAP) : cardW;
+          const obj = { gen: g, idx, ids: u.ids, group: u.group || null, isExt, cardW, w, x: 0 };
+          u.ids.forEach(id => { unitOf[id] = obj; visible.add(id); });
+          return obj;
+        });
+    }
+
+    function gapBetween(a, b) {
+      if (a.group && b.group && a.group === b.group) return SIB_GAP;
+      if (a.group || b.group) return 18;
+      return UNIT_GAP;
+    }
+
+    // Initial compact centered placement per row
+    const rowWidths = {};
+    let maxRowW = 0;
+    for (let g = 1; g <= 8; g++) {
+      let cur = 0;
+      rows[g].forEach((u, i) => {
+        if (i > 0) cur += gapBetween(rows[g][i - 1], u);
+        u.x = cur;
+        cur += u.w;
+      });
+      rowWidths[g] = cur;
+      if (cur > maxRowW) maxRowW = cur;
+    }
+    for (let g = 1; g <= 8; g++) {
+      const off = (maxRowW - rowWidths[g]) / 2;
+      rows[g].forEach(u => { u.x += off; });
+    }
+
+    const px = id => {
+      const u = unitOf[id];
+      if (!u) return null;
+      if (u.ids.length === 1) return u.x + u.w / 2;
+      return u.ids[0] === id ? (u.x + u.cardW / 2) : (u.x + u.cardW + COUPLE_GAP + u.cardW / 2);
+    };
+
+    // Pool Adjacent Violators isotonic projection: exact L2-optimal non-overlapping positions!
+    function solveRowPAV(row, targets) {
+      const off = [0];
+      for (let i = 1; i < row.length; i++) {
+        off[i] = off[i - 1] + row[i - 1].w + gapBetween(row[i - 1], row[i]);
+      }
+      const blocks = [];
+      for (let i = 0; i < row.length; i++) {
+        const y = (targets[i] - row[i].w / 2) - off[i];
+        blocks.push({ start: i, end: i, sum: y, count: 1 });
+        while (blocks.length >= 2) {
+          const b = blocks[blocks.length - 1];
+          const a = blocks[blocks.length - 2];
+          if (a.sum / a.count > b.sum / b.count) {
+            a.end = b.end;
+            a.sum += b.sum;
+            a.count += b.count;
+            blocks.pop();
+          } else break;
+        }
+      }
+      blocks.forEach(b => {
+        const val = b.sum / b.count;
+        for (let i = b.start; i <= b.end; i++) {
+          row[i].x = val + off[i];
+        }
+      });
+    }
+
+    for (let iter = 0; iter < 28; iter++) {
+      for (let g = 7; g >= 1; g--) {
+        const row = rows[g];
+        const targets = row.map(u => {
+          const anchors = [];
+          u.ids.forEach(id => {
+            const p = PEOPLE[id];
+            if (!p) return;
+            const visPar = (p.parents || []).filter(pid => visible.has(pid));
+            if (visPar.length) {
+              anchors.push({ val: visPar.reduce((s, pid) => s + px(pid), 0) / visPar.length, w: 2.0 });
+            }
+            const visKid = (p.children || []).filter(cid => visible.has(cid));
+            if (visKid.length) {
+              const xs = visKid.map(cid => px(cid));
+              anchors.push({ val: (Math.min(...xs) + Math.max(...xs)) / 2, w: 1.5 });
+            }
+          });
+          if (!anchors.length) return u.x + u.w / 2;
+          const wSum = anchors.reduce((s, a) => s + a.w, 0);
+          return anchors.reduce((s, a) => s + a.val * a.w, 0) / wSum;
+        });
+        solveRowPAV(row, targets);
+      }
+
+      for (let g = 2; g <= 8; g++) {
+        const row = rows[g];
+        const targets = row.map(u => {
+          const anchors = [];
+          u.ids.forEach(id => {
+            const p = PEOPLE[id];
+            if (!p) return;
+            const visKid = (p.children || []).filter(cid => visible.has(cid));
+            if (visKid.length) {
+              const xs = visKid.map(cid => px(cid));
+              anchors.push({ val: (Math.min(...xs) + Math.max(...xs)) / 2, w: 3.0 });
+            }
+            const visPar = (p.parents || []).filter(pid => visible.has(pid));
+            if (visPar.length) {
+              anchors.push({ val: visPar.reduce((s, pid) => s + px(pid), 0) / visPar.length, w: 1.2 });
+            }
+          });
+          if (!anchors.length) return u.x + u.w / 2;
+          const wSum = anchors.reduce((s, a) => s + a.w, 0);
+          return anchors.reduce((s, a) => s + a.val * a.w, 0) / wSum;
+        });
+        solveRowPAV(row, targets);
+      }
+    }
+
+    let minX = Infinity, maxX = -Infinity;
+    for (let g = 1; g <= 8; g++) {
+      rows[g].forEach(u => {
+        if (u.x < minX) minX = u.x;
+        if (u.x + u.w > maxX) maxX = u.x + u.w;
+      });
+    }
+    const shift = 120 - minX;
+    const positions = {};
+    for (let g = 1; g <= 8; g++) {
+      rows[g].forEach(u => {
+        const left = Math.round(u.x + shift);
+        if (u.ids.length === 1) {
+          positions[u.ids[0]] = { x: left, w: u.cardW };
+        } else {
+          positions[u.ids[0]] = { x: left, w: u.cardW };
+          positions[u.ids[1]] = { x: left + u.cardW + COUPLE_GAP, w: u.cardW };
+        }
+      });
+    }
+    return { width: Math.round(maxX - minX + 240), positions };
+  }
+
+  /* ------------------------------------------------------------------------
      DOM REFERENCES
      ------------------------------------------------------------------------ */
   const $ = (sel, root = document) => root.querySelector(sel);
@@ -116,11 +404,9 @@
     zoomReadout: $('#zoom-readout'),
     modeClimb: $('#mode-climb'),
     modeFree: $('#mode-free'),
+    toggleExpandAll: $('#toggle-expand-all'),
+    scopeLabel: $('#scope-label'),
     scopeBadge: $('#scope-badge'),
-    viewExtended: $('#view-extended'),
-    extClanTabs: $('#ext-clan-tabs'),
-    extHouseholds: $('#ext-households'),
-    extSearchInput: $('#ext-search-input'),
     folioDrawer: $('#folio-drawer'),
     folioGenTag: $('#folio-gen-tag'),
     folioBody: $('#folio-body'),
@@ -158,17 +444,18 @@
   }
 
   function getActiveLayout() {
-    return LAYOUT;
+    return state.activeLayout || LAYOUT;
   }
 
   function personRect(id) {
     const p = PEOPLE[id];
-    const pos = LAYOUT.positions[id];
+    const L = getActiveLayout();
+    const pos = L.positions[id];
     if (!p || !pos) return null;
     const x = pos.x;
     const y = LAYOUT.rowStart + genToRowIndex(p.gen) * LAYOUT.rowGap;
-    const w = LAYOUT.cardW;
-    const h = p.portrait ? LAYOUT.cardH + 14 : LAYOUT.cardH;
+    const w = pos.w || LAYOUT.cardW;
+    const h = p.portrait ? LAYOUT.cardH + 14 : (p.extended ? LAYOUT.cardH - 10 : LAYOUT.cardH);
     return { x, y, w, h, cx: x + w / 2, cy: y + h / 2, top: y, bottom: y + h };
   }
 
@@ -271,9 +558,6 @@
         requestAnimationFrame(() => {
           renderMigrationMap();
         });
-      } else if (viewName === 'extended') {
-        if (opts.clan) state.extClan = opts.clan;
-        renderExtendedFamilies(opts);
       }
       return;
     }
@@ -296,6 +580,7 @@
     // viewName === 'tree'
     $$('.mnav-link').forEach(b => b.classList.toggle('is-active', b.dataset.goView === 'tree'));
     if (opts.personId) {
+      ensurePersonVisible(opts.personId);
       state.climbPos = Math.max(state.climbPos, 1);
       state.climbTarget = PEOPLE[opts.personId] ? PEOPLE[opts.personId].gen : 1;
       setTreeMode('free', { silent: true });
@@ -316,41 +601,60 @@
   }
 
   /* ------------------------------------------------------------------------
-     PEDIGREE TREE: RENDER NODES & ORGANIC GOLDEN-BRASS SVG BRANCHES
+     PEDIGREE TREE: INLINE PLANAR EXPANSION & GOLDEN-BRASS SVG BRANCHES
      ------------------------------------------------------------------------ */
   function householdKeyForParents(parents) {
     if (!parents || !parents.length) return null;
     if (parents.length === 1) return parents[0];
-    // Match canonical marriage ordering in LAYOUT.marriages
     const m = LAYOUT.marriages.find(([a, b]) =>
       (a === parents[0] && b === parents[1]) || (a === parents[1] && b === parents[0])
     );
     return m ? `${m[0]}+${m[1]}` : parents.slice().sort().join('+');
   }
 
-  function hiddenExtendedSiblingCount(personId) {
+  function expandableSiblingCount(personId) {
     const p = PEOPLE[personId];
-    if (!p || !p.parents || !p.parents.length) return 0;
+    if (!p || p.extended || !p.parents || !p.parents.length) return 0;
     const set = new Set();
     p.parents.forEach(pid => {
       const par = PEOPLE[pid];
       if (par && par.children) {
         par.children.forEach(cid => {
-          if (cid !== personId && PEOPLE[cid] && !LAYOUT.positions[cid]) set.add(cid);
+          if (cid !== personId && PEOPLE[cid] && PEOPLE[cid].extended) set.add(cid);
         });
       }
     });
     return set.size;
   }
 
+  function ensurePersonVisible(id) {
+    const groupKey = PERSON_GROUP_MAP[id];
+    if (groupKey && !state.expandedGroups.has(groupKey)) {
+      state.expandedGroups.add(groupKey);
+      buildTree();
+    }
+  }
+
   function syncScopeButton() {
+    const L = getActiveLayout();
+    const visibleCount = Object.keys(L.positions).length;
+    const totalCount = Object.keys(PEOPLE).length;
+    const allOpen = state.expandedGroups.size >= ALL_SIBLING_GROUPS.length;
+
+    if (els.scopeLabel) {
+      els.scopeLabel.textContent = allOpen ? 'Collapse Extended' : 'Expand All Branches';
+    }
     if (els.scopeBadge) {
-      els.scopeBadge.textContent = `${Object.keys(PEOPLE).length} Lives`;
+      els.scopeBadge.textContent = `${visibleCount} / ${totalCount}`;
+    }
+    if (els.toggleExpandAll) {
+      els.toggleExpandAll.classList.toggle('is-active', state.expandedGroups.size > 0);
     }
   }
 
   function buildTree() {
-    const L = LAYOUT;
+    state.activeLayout = computePlanarLayout(state.expandedGroups);
+    const L = state.activeLayout;
     const totalH = LAYOUT.rowStart * 2 + 7 * LAYOUT.rowGap + LAYOUT.cardH + 100;
     const totalW = L.width;
 
@@ -373,7 +677,7 @@
       </defs>
     `;
 
-    // Subtle organic botanical canopy & root filigree lines (matches Darkroom mockup!)
+    // Subtle organic botanical canopy & root filigree lines
     const lRect = personRect('louis_morton');
     const pRect = personRect('poppy_morton');
     if (lRect && pRect) {
@@ -394,8 +698,8 @@
       `;
     });
 
-    // Marriages & organic Bezier child stems
-    (L.marriages || []).forEach(([aId, bId, kids]) => {
+    // Marriages & organic Bezier child stems (including ALL currently visible extended siblings!)
+    (LAYOUT.marriages || []).forEach(([aId, bId, kids]) => {
       const rA = personRect(aId);
       const rB = personRect(bId);
       if (!rA || !rB) return;
@@ -405,32 +709,54 @@
       const unionX = (left.cx + right.cx) / 2;
       const unionY = (left.cy + right.cy) / 2;
 
-      // Horizontal marriage bridge
       svgHtml += `<path class="pedigree-path edge-marriage" data-from="${aId}" data-to="${bId}" d="M ${left.x + left.w} ${unionY} L ${right.x} ${unionY}" />`;
       svgHtml += `<circle class="union-knot" data-from="${aId}" data-to="${bId}" cx="${unionX}" cy="${unionY}" r="3.6" />`;
 
-      // Flowing S-curve branch from union down to each child
-      kids.forEach(cId => {
+      // Collect direct + any visible extended children of this couple
+      const visibleKids = new Set(kids || []);
+      ((PEOPLE[aId] && PEOPLE[aId].children) || []).forEach(cId => visibleKids.add(cId));
+      ((PEOPLE[bId] && PEOPLE[bId].children) || []).forEach(cId => visibleKids.add(cId));
+
+      visibleKids.forEach(cId => {
         const rC = personRect(cId);
         if (!rC) return;
         const startY = unionY + 4;
         const endY = rC.top - (PEOPLE[cId].portrait ? 34 : 2);
         const midY = startY + (endY - startY) * 0.52;
         const d = `M ${unionX} ${startY} C ${unionX} ${midY}, ${rC.cx} ${midY}, ${rC.cx} ${endY}`;
-        svgHtml += `<path class="pedigree-path edge-child" data-parent-a="${aId}" data-parent-b="${bId}" data-child="${cId}" d="${d}" />`;
+        const extCls = PEOPLE[cId].extended ? ' is-extended-edge' : '';
+        svgHtml += `<path class="pedigree-path edge-child${extCls}" data-parent-a="${aId}" data-parent-b="${bId}" data-child="${cId}" d="${d}" />`;
       });
     });
 
-    // Single-parent / candidate links
-    (L.singleLinks || []).forEach(([pId, cId, isSpec]) => {
+    // Single-parent / candidate links (including visible extended children like Thomas Morton 1842)
+    const drawnSingle = new Set();
+    const singleSpecs = new Map();
+    (LAYOUT.singleLinks || []).forEach(([pId, cId, isSpec]) => {
+      singleSpecs.set(`${pId}->${cId}`, Boolean(isSpec));
+    });
+    const singleParents = new Set((LAYOUT.singleLinks || []).map(([pId]) => pId));
+    singleParents.forEach(pId => {
       const rP = personRect(pId);
-      const rC = personRect(cId);
-      if (!rP || !rC) return;
-      const startY = rP.bottom;
-      const endY = rC.top - (PEOPLE[cId].portrait ? 34 : 2);
-      const midY = startY + (endY - startY) * 0.5;
-      const d = `M ${rP.cx} ${startY} C ${rP.cx} ${midY}, ${rC.cx} ${midY}, ${rC.cx} ${endY}`;
-      svgHtml += `<path class="pedigree-path edge-child ${isSpec ? 'is-dashed' : ''}" data-parent-a="${pId}" data-parent-b="${pId}" data-child="${cId}" d="${d}" />`;
+      if (!rP) return;
+      const kids = new Set();
+      (LAYOUT.singleLinks || []).forEach(([p, c]) => { if (p === pId) kids.add(c); });
+      ((PEOPLE[pId] && PEOPLE[pId].children) || []).forEach(c => kids.add(c));
+
+      kids.forEach(cId => {
+        const key = `${pId}->${cId}`;
+        if (drawnSingle.has(key)) return;
+        drawnSingle.add(key);
+        const rC = personRect(cId);
+        if (!rC) return;
+        const isSpec = singleSpecs.get(key) || false;
+        const startY = rP.bottom;
+        const endY = rC.top - (PEOPLE[cId].portrait ? 34 : 2);
+        const midY = startY + (endY - startY) * 0.5;
+        const d = `M ${rP.cx} ${startY} C ${rP.cx} ${midY}, ${rC.cx} ${midY}, ${rC.cx} ${endY}`;
+        const extCls = PEOPLE[cId].extended ? ' is-extended-edge' : '';
+        svgHtml += `<path class="pedigree-path edge-child ${isSpec ? 'is-dashed' : ''}${extCls}" data-parent-a="${pId}" data-parent-b="${pId}" data-child="${cId}" d="${d}" />`;
+      });
     });
 
     els.edgesSvg.innerHTML = svgHtml;
@@ -441,28 +767,30 @@
       const rect = personRect(p.id);
       if (!rect) return;
 
-      const hiddenSibs = hiddenExtendedSiblingCount(p.id);
-      const hhKey = hiddenSibs > 0 ? householdKeyForParents(p.parents) : null;
+      const sibCount = expandableSiblingCount(p.id);
+      const groupKey = sibCount > 0 ? householdKeyForParents(p.parents) : null;
+      const isGroupOpen = Boolean(groupKey && state.expandedGroups.has(groupKey));
 
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = `node-plate tier-${p.tier || 'strong'}${p.portrait ? ' has-portrait' : ''}`;
+      btn.className = `node-plate tier-${p.tier || 'strong'}${p.portrait ? ' has-portrait' : ''}${p.extended ? ' is-extended' : ''}`;
       btn.dataset.id = p.id;
       btn.dataset.gen = p.gen;
       btn.style.left = `${rect.x}px`;
       btn.style.top = `${rect.y}px`;
+      btn.style.width = `${rect.w}px`;
 
       const portraitHtml = p.portrait
         ? `<div class="node-medallion"><img src="${esc(p.portrait)}" alt="${esc(p.name)}" loading="lazy" /></div>`
         : '';
 
-      const sibPillHtml = hiddenSibs > 0 && hhKey
-        ? `<span class="node-sib-pill" data-open-hh="${esc(hhKey)}" title="Inspect all ${hiddenSibs + 1} verified siblings in Extended Families">+${hiddenSibs} Sibling${hiddenSibs > 1 ? 's' : ''} ↗</span>`
+      const sibPillHtml = sibCount > 0 && groupKey
+        ? `<span class="node-sib-pill${isGroupOpen ? ' is-expanded' : ''}" data-toggle-group="${esc(groupKey)}" title="${isGroupOpen ? 'Collapse' : 'Expand'} ${sibCount} verified sibling${sibCount > 1 ? 's' : ''} right on this tree">${isGroupOpen ? `− Hide ${sibCount}` : `+${sibCount} Sibling${sibCount > 1 ? 's' : ''}`}</span>`
         : '';
 
       btn.innerHTML = `
         ${portraitHtml}
-        <div class="node-gen-mark">Gen ${ROMAN[p.gen]}</div>
+        <div class="node-gen-mark">Gen ${ROMAN[p.gen]}${p.extended ? ' · Sibling' : ''}</div>
         <div class="node-name">${esc(p.name)}</div>
         <div class="node-dates">${esc(p.dates)}</div>
         <div class="node-place">${esc(p.place)}</div>
@@ -481,9 +809,9 @@
       });
       btn.addEventListener('click', e => {
         e.stopPropagation();
-        const pill = e.target.closest('[data-open-hh]');
+        const pill = e.target.closest('[data-toggle-group]');
         if (pill) {
-          openHouseholdInExtended(pill.dataset.openHh);
+          toggleSiblingGroup(pill.dataset.toggleGroup, p.id);
           return;
         }
         openFolio(p.id);
@@ -496,6 +824,7 @@
     els.nodesWrap.innerHTML = '';
     els.nodesWrap.appendChild(frag);
     syncScopeButton();
+    updateTreeHighlights();
   }
 
   /* ------------------------------------------------------------------------
@@ -600,7 +929,7 @@
     const spanW = Math.max(460, (maxX - minX) + 120);
     const availW = Math.max(300, vw - leftSafe - rightSafe);
     const availH = Math.max(240, vh - topSafe - bottomSafe);
-    const minClimbSc = state.treeScope === 'extended' ? 0.16 : 0.42;
+    const minClimbSc = state.expandedGroups.size > 0 ? 0.16 : 0.42;
     const sc = Math.max(minClimbSc, Math.min(0.92, availW / spanW));
     const centerX = (minX + maxX) / 2;
     const centerY = sumY / members.length;
@@ -657,7 +986,7 @@
     els.eraTitle.textContent = info.title;
     els.eraHint.textContent = state.treeMode === 'climb'
       ? info.hint
-      : 'Drag to pan · Scroll to zoom · Hover any ancestor to illuminate their bloodline';
+      : 'Drag to pan · Scroll to zoom · Click +Siblings on any card or Expand All to open linked branches in place';
 
     $$('.gen-rail-btn').forEach(b => {
       b.classList.toggle('is-active', Number(b.dataset.gen) === gen);
@@ -805,13 +1134,104 @@
     updateTreeHighlights();
   }
 
-  function focusPerson(id, glide = true) {
-    if (!LAYOUT.positions[id]) {
-      const p = PEOPLE[id];
-      const hhKey = p ? householdKeyForParents(p.parents) : null;
-      openHouseholdInExtended(hhKey, id);
-      return;
+  function frameNodes(ids, glide = true, maxScale = 0.85) {
+    const rects = ids.map(id => personRect(id)).filter(Boolean);
+    if (!rects.length) return;
+
+    const vw = els.viewport.clientWidth || window.innerWidth;
+    const vh = els.viewport.clientHeight || (window.innerHeight - 64);
+    const folioOpen = els.folioDrawer.classList.contains('is-open');
+    const rightSafe = folioOpen ? 456 : 112;
+    const leftSafe = 48;
+    const topSafe = 136;
+    const bottomSafe = 114;
+
+    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    rects.forEach(r => {
+      minX = Math.min(minX, r.x);
+      maxX = Math.max(maxX, r.x + r.w);
+      minY = Math.min(minY, r.top - 36);
+      maxY = Math.max(maxY, r.bottom + 12);
+    });
+
+    const boxW = Math.max(360, (maxX - minX) + 110);
+    const boxH = Math.max(260, (maxY - minY) + 80);
+    const availW = Math.max(300, vw - leftSafe - rightSafe);
+    const availH = Math.max(240, vh - topSafe - bottomSafe);
+    const sc = Math.max(0.14, Math.min(maxScale, Math.min(availW / boxW, availH / boxH)));
+
+    const cx = (minX + maxX) / 2;
+    const cy = (minY + maxY) / 2;
+
+    state.treeMode = 'free';
+    els.modeClimb.classList.remove('is-active');
+    els.modeFree.classList.add('is-active');
+    state.climbTarget = Math.max(1, state.climbTarget);
+
+    state.targetScale = sc;
+    state.targetTx = leftSafe + availW / 2 - cx * sc;
+    state.targetTy = topSafe + availH / 2 - cy * sc;
+
+    if (!glide) {
+      state.scale = state.targetScale;
+      state.tx = state.targetTx;
+      state.ty = state.targetTy;
+      applyStageTransform();
     }
+    updateTreeHighlights();
+  }
+
+  function toggleSiblingGroup(groupKey, anchorId) {
+    if (!groupKey) return;
+    const wasOpen = state.expandedGroups.has(groupKey);
+    if (wasOpen) {
+      state.expandedGroups.delete(groupKey);
+    } else {
+      state.expandedGroups.add(groupKey);
+    }
+    buildTree();
+
+    if (wasOpen) {
+      if (anchorId && PEOPLE[anchorId]) focusPerson(anchorId, true);
+      else fitTreeToViewport(true);
+    } else {
+      // Smoothly frame the parents + all newly visible children of this expanded family!
+      const parentIds = groupKey.split('+').filter(id => PEOPLE[id]);
+      const familyIds = new Set(parentIds);
+      parentIds.forEach(pid => {
+        ((PEOPLE[pid] && PEOPLE[pid].children) || []).forEach(cid => familyIds.add(cid));
+      });
+      if (anchorId) {
+        familyIds.add(anchorId);
+        if (PEOPLE[anchorId]) state.activeGen = PEOPLE[anchorId].gen;
+      }
+      updateEraBanner(state.activeGen);
+      frameNodes([...familyIds], true, 0.84);
+    }
+  }
+
+  function toggleAllBranches() {
+    const allOpen = state.expandedGroups.size >= ALL_SIBLING_GROUPS.length;
+    if (allOpen) {
+      state.expandedGroups.clear();
+    } else {
+      ALL_SIBLING_GROUPS.forEach(g => state.expandedGroups.add(g));
+    }
+    buildTree();
+    setTreeMode('free', { silent: true });
+    updateEraBanner(state.activeGen);
+
+    if (state.activeBranch !== 'all') {
+      const L = getActiveLayout();
+      const visIds = Object.keys(L.positions).filter(id => isInActiveBranch(id));
+      frameNodes(visIds, true, 0.78);
+    } else {
+      fitTreeToViewport(true);
+    }
+  }
+
+  function focusPerson(id, glide = true) {
+    ensurePersonVisible(id);
     const r = personRect(id);
     if (!r) return;
     const vw = els.viewport.clientWidth || window.innerWidth;
@@ -843,10 +1263,11 @@
   }
 
   function fitTreeToViewport(glide = true) {
+    const L = getActiveLayout();
     const vw = els.viewport.clientWidth || window.innerWidth;
     const vh = els.viewport.clientHeight || (window.innerHeight - 64);
     const totalH = LAYOUT.rowStart * 2 + 7 * LAYOUT.rowGap + LAYOUT.cardH + 60;
-    const totalW = LAYOUT.width;
+    const totalW = L.width;
     const topSafe = 132;
     const bottomSafe = 104;
     const rightSafe = 104;
@@ -854,7 +1275,7 @@
 
     const sx = (vw - leftSafe - rightSafe) / totalW;
     const sy = (vh - topSafe - bottomSafe) / totalH;
-    const sc = Math.max(0.22, Math.min(0.85, Math.min(sx, sy)));
+    const sc = Math.max(0.12, Math.min(0.85, Math.min(sx, sy)));
     state.targetScale = sc;
     state.targetTx = leftSafe + (vw - leftSafe - rightSafe - totalW * sc) / 2;
     state.targetTy = topSafe + (vh - topSafe - bottomSafe - totalH * sc) / 2;
@@ -926,7 +1347,7 @@
         const mx = e.clientX - rect.left;
         const my = e.clientY - rect.top;
         const factor = Math.exp(-e.deltaY * 0.0014);
-        const nextScale = Math.max(0.22, Math.min(1.65, state.targetScale * factor));
+        const nextScale = Math.max(0.12, Math.min(1.65, state.targetScale * factor));
         const ratio = nextScale / state.targetScale;
         state.targetTx = mx - (mx - state.targetTx) * ratio;
         state.targetTy = my - (my - state.targetTy) * ratio;
@@ -941,20 +1362,27 @@
       });
     });
 
-    // Mode toggle buttons
+    // Mode toggle buttons & inline Expand All Branches toggle
     els.modeClimb.addEventListener('click', () => setTreeMode('climb'));
     els.modeFree.addEventListener('click', () => setTreeMode('free'));
+    if (els.toggleExpandAll) {
+      els.toggleExpandAll.addEventListener('click', toggleAllBranches);
+    }
 
-    // Branch spotlight buttons
+    // Branch spotlight buttons — highlight AND smoothly frame that entire sorted clan branch!
     $$('.branch-link').forEach(btn => {
       btn.addEventListener('click', () => {
         state.activeBranch = btn.dataset.branch;
         $$('.branch-link').forEach(b => b.classList.toggle('is-active', b === btn));
         updateTreeHighlights();
-        if (state.activeBranch === 'davies') focusPerson('gareth_davies', true);
-        else if (state.activeBranch === 'morton') focusPerson('gordon_ll', true);
-        else if (state.activeBranch === 'paternal') focusPerson('arthur', true);
-        else { setTreeMode('free', { silent: true }); fitTreeToViewport(true); }
+        if (state.activeBranch === 'all') {
+          setTreeMode('free', { silent: true });
+          fitTreeToViewport(true);
+        } else {
+          const L = getActiveLayout();
+          const visIds = Object.keys(L.positions).filter(id => isInActiveBranch(id));
+          frameNodes(visIds, true, 0.78);
+        }
       });
     });
 
@@ -973,7 +1401,7 @@
       setTreeMode('free', { silent: true });
       const vw = els.viewport.clientWidth / 2;
       const vh = els.viewport.clientHeight / 2;
-      const next = Math.max(0.22, state.targetScale * 0.82);
+      const next = Math.max(0.12, state.targetScale * 0.82);
       const ratio = next / state.targetScale;
       state.targetTx = vw - (vw - state.targetTx) * ratio;
       state.targetTy = vh - (vh - state.targetTy) * ratio;
@@ -1084,14 +1512,13 @@
     $$('[data-jump-person]', els.folioBody).forEach(b => {
       b.addEventListener('click', () => {
         const targetId = b.dataset.jumpPerson;
-        if (state.view === 'extended' || !LAYOUT.positions[targetId]) {
-          const tp = PEOPLE[targetId];
-          const hhKey = tp ? (householdKeyForParents(tp.parents) || (tp.spouse ? householdKeyForParents([tp.id, tp.spouse]) : tp.id)) : null;
-          openHouseholdInExtended(hhKey, targetId);
+        ensurePersonVisible(targetId);
+        if (state.view !== 'tree') {
+          setView('tree', { personId: targetId });
         } else {
-          openFolio(targetId);
           focusPerson(targetId, true);
         }
+        openFolio(targetId);
       });
     });
     $$('[data-lb-src]', els.folioBody).forEach(el => {
@@ -1099,9 +1526,6 @@
     });
 
     updateTreeHighlights();
-    $$('.hh-child-card, .hh-parent-chip', els.extHouseholds).forEach(el => {
-      el.classList.toggle('is-selected', el.dataset.personId === id);
-    });
   }
 
   function closeFolio() {
@@ -1110,258 +1534,6 @@
     els.folioDrawer.setAttribute('aria-hidden', 'true');
     els.genRail.classList.remove('is-shifted');
     updateTreeHighlights();
-    $$('.hh-child-card, .hh-parent-chip', els.extHouseholds).forEach(el => el.classList.remove('is-selected'));
-  }
-
-  /* ------------------------------------------------------------------------
-     VIEW 1B: STRUCTURED EXTENDED FAMILY HOUSEHOLDS (READABLE MINI-TREES)
-     Organizes all 100 verified lives cleanly into Clan Chapters & Households
-     ------------------------------------------------------------------------ */
-  const EXT_CLANS = [
-    {
-      id: 'immediate',
-      label: 'Immediate Family',
-      subtitle: 'Present Anchor, Spouse, Children & Parents · Gen I–III',
-      households: [
-        { key: 'james+siobhan_crompton', parents: ['james', 'siobhan_crompton'], marriageNote: 'Present Anchor Family' },
-        { key: 'andrew+jayne', parents: ['andrew', 'jayne'], marriageNote: 'Parents of James Morton' }
-      ]
-    },
-    {
-      id: 'westron',
-      label: 'Westron Line',
-      subtitle: 'Falmouth (1795) → Liverpool (1886) → Swansea · Paternal Branch',
-      households: [
-        { key: 'fred+betty', parents: ['fred', 'betty'], marriageNote: 'm. Mar Q 1946 Cheltenham (GRO 6a/913) · 7 Verified Children' },
-        { key: 'arthur+annie', parents: ['arthur', 'annie'], marriageNote: 'm. 1 Aug 1910 Swansea (GRO 11a/1859) · 6 Verified Children' },
-        { key: 'richard_henry_westron+alice_jane_davies', parents: ['richard_henry_westron', 'alice_jane_davies'], marriageNote: 'm. Dec Q 1886 West Derby, Liverpool (GRO 8b/581)' },
-        { key: 'richard_alex_westron+mary_ann_burton', parents: ['richard_alex_westron', 'mary_ann_burton'], marriageNote: 'm. Dec Q 1856 Helston, Cornwall (GRO 5c/389)' },
-        { key: 'cornwall_westron', parents: ['cornwall_westron'], marriageNote: 'm. 26 Aug 1821 Falmouth, Cornwall · Earliest Verified Roots (1795)' }
-      ]
-    },
-    {
-      id: 'ledster',
-      label: 'Ledster Line',
-      subtitle: 'Leominster → Paddington (1854) → Swansea · Paternal Great-Grandmother’s Line',
-      households: [
-        { key: 'john_ledster+elizabeth_lewis', parents: ['john_ledster', 'elizabeth_lewis'], marriageNote: 'm. Dec Q 1873 Swansea (GRO 11a/1239) · 11+ Verified Children' },
-        { key: 'robert_ledster+rebecca_ledster', parents: ['robert_ledster', 'rebecca_ledster'], marriageNote: '1871 Census · 113 Bridge Street, Leominster (RG10/2715)' }
-      ]
-    },
-    {
-      id: 'morton',
-      label: 'Morton & Key Line',
-      subtitle: 'Polesworth (1840) & Polwarth, Scotland → St Thomas & Fforestfach, Swansea',
-      households: [
-        { key: 'dayton+carol', parents: ['dayton', 'carol'], marriageNote: 'm. 1967 Swansea · 4 Children' },
-        { key: 'gordon_jimmy+violet', parents: ['gordon_jimmy', 'violet'], marriageNote: 'm. Dec Q 1946 Swansea (GRO 8b/1025) · Only Child Dayton' },
-        { key: 'gordon_ll+marjorie', parents: ['gordon_ll', 'marjorie'], marriageNote: 'm. 24 Jun 1917 Christ Church, Swansea (GRO 11a/1664) · 4 Verified Children' },
-        { key: 'henry_morton+helen_morton', parents: ['henry_morton', 'helen_morton'], marriageNote: 'm. c. 1873 · Railway Joiner & Scottish Borders Bride · 8 Verified Children' },
-        { key: 'henry_sarah', parents: ['henry_sarah'], marriageNote: 'm. Dec Q 1840 Burton upon Trent (GRO 17/53) · Polesworth, Warwickshire' },
-        { key: 'key_parents', parents: ['key_parents'], marriageNote: 'Polwarth, Berwickshire, Scotland · Mother’s Maiden Surname KEY' }
-      ]
-    },
-    {
-      id: 'skyrme',
-      label: 'Skyrme & Perkins Line',
-      subtitle: 'Pembrokeshire → Swansea (1861–1987) · Merchant Navy & 92-Year Longevity Line',
-      households: [
-        { key: 'trevor_skyrme+gladys_tucker', parents: ['trevor_skyrme', 'gladys_tucker'], marriageNote: 'm. Sep Q 1920 Swansea (GRO 11a/2732) · 3 Verified Children' },
-        { key: 'thomas_skyrme+margaretta_perkins', parents: ['thomas_skyrme', 'margaretta_perkins'], marriageNote: 'm. Sep Q 1894 Swansea (GRO 11a/1252a) · 4 Verified Children' }
-      ]
-    },
-    {
-      id: 'davies',
-      label: 'Davies & Isaac Line',
-      subtitle: 'Pembrey (1844) → Pontardulais → Burma (1945) → Swansea',
-      households: [
-        { key: 'gareth_davies+joan_isaac', parents: ['gareth_davies', 'joan_isaac'], marriageNote: 'm. Q3 1947 West Glamorgan · 5 Children' },
-        { key: 'thomas_arthur_davies+agnes_roberts', parents: ['thomas_arthur_davies', 'agnes_roberts'], marriageNote: 'm. Q3 1917 Swansea (GRO 11a/1557) · 15 Glynhir Rd, Pontardulais' },
-        { key: 'arthur_isaac+sarah_rees', parents: ['arthur_isaac', 'sarah_rees'], marriageNote: 'm. Jun Q 1922 Swansea (GRO 11a/2162) · 4 Verified Children' },
-        { key: 'edward_isaac+sarah_roach', parents: ['edward_isaac', 'sarah_roach'], marriageNote: 'm. Sep Q 1869 Llanelly (GRO 11a/839) · Tinworks Family · 6 Verified Children' }
-      ]
-    }
-  ];
-
-  function getHouseholdChildren(hh) {
-    const seen = new Set();
-    const list = [];
-    hh.parents.forEach(pid => {
-      const par = PEOPLE[pid];
-      if (!par || !par.children) return;
-      par.children.forEach(cid => {
-        if (!seen.has(cid) && PEOPLE[cid]) {
-          seen.add(cid);
-          list.push(PEOPLE[cid]);
-        }
-      });
-    });
-    return list;
-  }
-
-  function countClanMembers(clan) {
-    const ids = new Set();
-    clan.households.forEach(hh => {
-      hh.parents.forEach(id => { if (PEOPLE[id]) ids.add(id); });
-      getHouseholdChildren(hh).forEach(c => ids.add(c.id));
-    });
-    return ids.size;
-  }
-
-  function openHouseholdInExtended(hhKey, personId = null) {
-    // Ensure the clan filter doesn't hide the requested household
-    state.extClan = 'all';
-    state.extQuery = '';
-    if (els.extSearchInput) els.extSearchInput.value = '';
-    setView('extended', { householdKey: hhKey, personId });
-    if (personId && PEOPLE[personId]) {
-      openFolio(personId);
-    }
-  }
-
-  function renderExtendedFamilies(opts = {}) {
-    if (!els.extClanTabs || !els.extHouseholds) return;
-
-    // 1. Render Clan Filter Tabs with live member counts
-    const totalLives = Object.keys(PEOPLE).length;
-    const tabsHtml = [
-      `<button type="button" class="ext-clan-tab ${state.extClan === 'all' ? 'is-active' : ''}" data-ext-clan="all"><span>All Clans</span><span class="ext-tab-count">${totalLives}</span></button>`,
-      ...EXT_CLANS.map(cl => `
-        <button type="button" class="ext-clan-tab ${state.extClan === cl.id ? 'is-active' : ''}" data-ext-clan="${cl.id}">
-          <span>${esc(cl.label)}</span>
-          <span class="ext-tab-count">${countClanMembers(cl)}</span>
-        </button>
-      `)
-    ].join('');
-    els.extClanTabs.innerHTML = tabsHtml;
-
-    $$('[data-ext-clan]', els.extClanTabs).forEach(btn => {
-      btn.addEventListener('click', () => {
-        state.extClan = btn.dataset.extClan;
-        renderExtendedFamilies();
-      });
-    });
-
-    // 2. Render Structured Household Mini-Tree Cards grouped by Clan
-    const q = state.extQuery.trim().toLowerCase();
-    const clansToShow = state.extClan === 'all'
-      ? EXT_CLANS
-      : EXT_CLANS.filter(c => c.id === state.extClan);
-
-    let sectionsHtml = '';
-
-    clansToShow.forEach(clan => {
-      let hhCardsHtml = '';
-      clan.households.forEach(hh => {
-        const parents = hh.parents.map(id => PEOPLE[id]).filter(Boolean);
-        const kids = getHouseholdChildren(hh);
-        if (!parents.length) return;
-
-        // Filter check against search query
-        if (q) {
-          const hay = [
-            clan.label,
-            hh.marriageNote,
-            ...parents.map(p => `${p.name} ${p.dates} ${p.place} ${p.footnote || ''} ${p.summary || ''}`),
-            ...kids.map(c => `${c.name} ${c.dates} ${c.place} ${c.footnote || ''} ${c.summary || ''}`)
-          ].join(' ').toLowerCase();
-          if (!hay.includes(q)) return;
-        }
-
-        const genNum = parents[0].gen;
-        const childGenNum = kids.length ? kids[0].gen : Math.max(1, genNum - 1);
-
-        const parentsHtml = parents.map((par, idx) => `
-          ${idx > 0 ? '<div class="hh-marriage-knot" aria-hidden="true">&amp;</div>' : ''}
-          <button type="button" class="hh-parent-chip ${state.selectedPerson === par.id ? 'is-selected' : ''}" data-person-id="${esc(par.id)}">
-            <div class="hh-p-role">Gen ${ROMAN[par.gen]} · ${esc((par.relationship || '').split('·')[1]?.trim() || 'Parent')}</div>
-            <div class="hh-p-name">${esc(par.name)}</div>
-            <div class="hh-p-meta">${esc(par.dates)} · ${esc(par.place)}</div>
-          </button>
-        `).join('');
-
-        const kidsHtml = kids.map(c => {
-          const isDirect = Boolean(LAYOUT.positions[c.id]);
-          const roleText = (c.relationship || '').split('·')[1]?.trim() || 'Child';
-          return `
-            <button type="button" class="hh-child-card ${isDirect ? 'is-direct' : ''} ${state.selectedPerson === c.id ? 'is-selected' : ''}" data-person-id="${esc(c.id)}">
-              <div class="hh-c-badges">
-                <span class="hh-c-tag">${isDirect ? '★ Direct Tree · ' : ''}${esc(roleText)}</span>
-                ${c.tierLabel ? `<span class="hh-c-tier">${esc(c.tierLabel)}</span>` : ''}
-              </div>
-              <div class="hh-c-name">${esc(c.name)}</div>
-              <div class="hh-c-dates">${esc(c.dates)}</div>
-              <div class="hh-c-place">${esc(c.place)}</div>
-              ${c.footnote ? `<div class="hh-c-note">${esc(c.footnote)}</div>` : ''}
-            </button>
-          `;
-        }).join('');
-
-        hhCardsHtml += `
-          <article class="household-card" data-hh-key="${esc(hh.key)}">
-            <div class="hh-head">
-              <div class="hh-gen-label">Generation ${ROMAN[genNum]} → Generation ${ROMAN[childGenNum]} · ${esc(hh.marriageNote)}</div>
-              <button type="button" class="hh-tree-btn" data-show-on-tree="${esc(parents[0].id)}">Locate on Pedigree Tree →</button>
-            </div>
-            <div class="hh-parents-row">${parentsHtml}</div>
-            <div class="hh-branch-divider">
-              <span class="hh-branch-label">${kids.length} Documented ${kids.length === 1 ? 'Child' : 'Children'}</span>
-              <span class="hh-branch-line" aria-hidden="true"></span>
-            </div>
-            <div class="hh-children-grid">${kidsHtml}</div>
-          </article>
-        `;
-      });
-
-      if (hhCardsHtml) {
-        sectionsHtml += `
-          <section class="clan-section">
-            <div class="clan-section-head">
-              <h3 class="clan-section-title">${esc(clan.label)}</h3>
-              <span class="clan-section-sub">${esc(clan.subtitle)}</span>
-            </div>
-            <div class="household-stack">${hhCardsHtml}</div>
-          </section>
-        `;
-      }
-    });
-
-    els.extHouseholds.innerHTML = sectionsHtml || `
-      <p style="padding: 36px 0; color: var(--ink-muted); font-family: var(--serif); font-style: italic; font-size: 20px;">
-        No family households match your search filter.
-      </p>
-    `;
-
-    // Wire clicking any parent or child card -> opens full Curatorial Folio Drawer!
-    $$('[data-person-id]', els.extHouseholds).forEach(btn => {
-      btn.addEventListener('click', () => {
-        openFolio(btn.dataset.personId);
-      });
-    });
-
-    // Wire "Locate on Pedigree Tree →"
-    $$('[data-show-on-tree]', els.extHouseholds).forEach(btn => {
-      btn.addEventListener('click', () => {
-        const pid = btn.dataset.showOnTree;
-        setView('tree', { personId: pid });
-        openFolio(pid);
-      });
-    });
-
-    // If jumped here from a Tree "+N Siblings" pill or Search, smoothly scroll & highlight that exact Household!
-    if (opts.householdKey || opts.personId) {
-      requestAnimationFrame(() => {
-        const target = opts.householdKey
-          ? $(`[data-hh-key="${CSS.escape(opts.householdKey)}"]`, els.extHouseholds)
-          : $(`[data-person-id="${CSS.escape(opts.personId)}"]`, els.extHouseholds);
-        if (target) {
-          target.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          const card = target.closest('.household-card') || target;
-          card.classList.add('is-flash');
-          setTimeout(() => card.classList.remove('is-flash'), 1800);
-        }
-      });
-    }
   }
 
   /* ------------------------------------------------------------------------
@@ -2097,14 +2269,9 @@
       b.addEventListener('click', () => {
         const pid = b.dataset.srId;
         closeSearch();
-        if (LAYOUT.positions[pid]) {
-          setView('tree', { personId: pid });
-          openFolio(pid);
-        } else {
-          const p = PEOPLE[pid];
-          const hhKey = p ? householdKeyForParents(p.parents) : null;
-          openHouseholdInExtended(hhKey, pid);
-        }
+        ensurePersonVisible(pid);
+        setView('tree', { personId: pid });
+        openFolio(pid);
       });
     });
   }
@@ -2166,14 +2333,6 @@
 
     // Folio close
     els.folioClose.addEventListener('click', closeFolio);
-
-    // Extended Families live search filter
-    if (els.extSearchInput) {
-      els.extSearchInput.addEventListener('input', e => {
-        state.extQuery = e.target.value;
-        renderExtendedFamilies();
-      });
-    }
 
     // Map quick camera jumps
     $$('.map-jump-btn').forEach(btn => {
@@ -2263,7 +2422,6 @@
     initCurtain();
     buildTree();
     bindTreeInteractions();
-    renderExtendedFamilies();
     renderStoriesShell();
     renderMigrationMap();
     renderLedger();
