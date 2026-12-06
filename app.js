@@ -20,12 +20,12 @@
   const ROMAN = { 1: 'I', 2: 'II', 3: 'III', 4: 'IV', 5: 'V', 6: 'VI', 7: 'VII' };
   const GEN_ERA = {
     1: { kicker: 'Generation I · Present', title: 'The Trunk — Today', hint: 'Scroll up to climb through seven generations · Click any name to inspect' },
-    2: { kicker: 'Generation II · Parents & Siblings', title: 'Swansea & Memory', hint: 'Jayne, Stuart, Claire & Christopher Stuart Morton (1968) · Andrew Westron' },
-    3: { kicker: 'Generation III · Postwar South Wales', title: 'Swansea & Pontardulais', hint: 'Dayton Stuart Morton & Janet Carol Davies · Andrew, Craig, Brian & Elaine · Fred & Betty Westron' },
-    4: { kicker: 'Generation IV · 1920 – 1995', title: 'Two Grandfathers in Burma', hint: 'Gordon James ("Jimmy") Morton & Violet Skyrme · L/Bdr. David Gareth Davies (#1131493) & Rosemary Isaac' },
-    5: { kicker: 'Generation V · 1882 – 1967', title: 'The Swansea Gunners & Pontardulais', hint: 'Bdr. Gordon Llewellyn Morton (1914) · Thomas Arthur Davies & Agnes Roberts · Arthur Isaac & Sarah Rees' },
-    6: { kicker: 'Generation VI · 1844 – 1922', title: 'Tinplate Valley & Railway Boom', hint: 'Henry Morton (1846 Polesworth) & Helen Virtue Key (Polwarth) · Edward Isaac (1844 Pembrey) & Sarah Roach' },
-    7: { kicker: 'Generation VII · 1840 Canopy', title: 'The Earliest Proven Roots', hint: 'Henry Morton & Sarah Atkins (m. Dec 1840, Burton upon Trent) · Key & Virtue of Polwarth, Berwickshire' }
+    2: { kicker: 'Generation II · Parents & Siblings', title: 'Swansea & Memory', hint: 'Andrew, Gloria, Brian, Susan (1951), Graham, Royston & David Westron · Jayne, Stuart, Claire & Christopher Morton' },
+    3: { kicker: 'Generation III · Postwar South Wales', title: 'Swansea, Cheltenham & Pontardulais', hint: 'Fred Westron (1925–83) & Betty Bray (m. 1946) · Dayton Morton & Carol Davies · Andrew, Craig, Brian & Elaine' },
+    4: { kicker: 'Generation IV · 1884 – 1995', title: 'Liverpool, Swansea & Burma', hint: 'Arthur Alexander Westron (1886) & Annie Louisa Ledster · Jimmy Morton & Violet Skyrme · L/Bdr. Gareth Davies & Rosemary Isaac' },
+    5: { kicker: 'Generation V · 1854 – 1967', title: 'Falmouth, London & Pontardulais', hint: 'Richard Henry Westron & Alice Jane Davies · John Augustine Ledster & Elizabeth Lewis · Bdr. Gordon Morton · Davies & Isaac' },
+    6: { kicker: 'Generation VI · 1825 – 1922', title: 'Cornish Artist, Leominster & Tinplate Valley', hint: 'Artist Richard Alexander Westron & Mary Ann Burton · Robert & Rebecca Ledster · Henry Morton & Helen Virtue Key · Edward Isaac' },
+    7: { kicker: 'Generation VII · 1795 – 1877 Canopy', title: 'The Earliest Verified Roots', hint: 'Richard Westron & Susanna Turner (1795 Falmouth) · Henry Morton & Sarah Atkins (1840 Burton) · Key & Virtue of Polwarth' }
   };
 
   /* ------------------------------------------------------------------------
@@ -73,7 +73,12 @@
     'gladys_tucker', 'henry_morton', 'helen_morton', 'henry_sarah', 'key_parents'
   ]);
   const PATERNAL_IDS = new Set([
-    'james', 'andrew', 'fred', 'betty', 'arthur', 'annie', 'cornwall_westron', 'ledster_parents'
+    'james', 'andrew', 'gloria_westron', 'brian_westron', 'susan_westron',
+    'graham_westron', 'royston_westron', 'david_westron',
+    'fred', 'betty', 'arthur', 'annie',
+    'richard_henry_westron', 'alice_jane_davies', 'john_ledster', 'elizabeth_lewis',
+    'richard_alex_westron', 'mary_ann_burton', 'robert_ledster', 'rebecca_ledster',
+    'cornwall_westron'
   ]);
 
   /* ------------------------------------------------------------------------
@@ -193,7 +198,7 @@
      ------------------------------------------------------------------------ */
   function initCurtain() {
     if (!els.curtain) return;
-    const milestones = [1840, 1844, 1875, 1914, 1945, 1967, 2026];
+    const milestones = [1795, 1840, 1858, 1886, 1914, 1945, 2026];
     let step = 0;
     let dismissed = false;
 
@@ -1520,7 +1525,9 @@
       pembrey:      { dx: -14, dy: 14,  align: 'right' },
       swansea:      { dx: 14,  dy: 14,  align: 'left' },
       cornwall:     { dx: -14, dy: 6,   align: 'right' },
-      midlands:     { dx: 14,  dy: 4,   align: 'left' },
+      liverpool:    { dx: -14, dy: -4,  align: 'right' },
+      leominster:   { dx: 14,  dy: -10, align: 'left' },
+      midlands:     { dx: 14,  dy: 8,   align: 'left' },
       polwarth:     { dx: 14,  dy: 4,   align: 'left' },
       burma:        { dx: 14,  dy: 4,   align: 'left' }
     };

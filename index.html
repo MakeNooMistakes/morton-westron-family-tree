@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Family Archive — Seven Generations (1840–Present)</title>
-  <meta name="description" content="An interactive 7-generation family heritage archive tracing thirty-six lives across Swansea, Pontardulais, Pembrey, Warwickshire, the Scottish Borders, Cornwall, and Burma (1840–Present)." />
+  <title>The Family Archive — Seven Generations (1795–Present)</title>
+  <meta name="description" content="An interactive 7-generation family heritage archive tracing forty-nine lives across Swansea, Pontardulais, Pembrey, Falmouth, Liverpool, Leominster, Warwickshire, the Scottish Borders, and Burma (1795–Present)." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -19,7 +19,7 @@
   <div id="curtain" class="curtain" role="presentation" title="Click to enter">
     <div class="curtain-inner">
       <div class="curtain-eyebrow">The Family Archive</div>
-      <div id="curtain-year" class="curtain-year">1840</div>
+      <div id="curtain-year" class="curtain-year">1795</div>
       <svg class="curtain-line" viewBox="0 0 260 24" fill="none" aria-hidden="true">
         <path class="curtain-stroke" d="M 10 12 Q 70 12 130 12 T 250 12" stroke="#C9A86A" stroke-width="1" stroke-linecap="round"/>
         <circle class="curtain-dot" cx="130" cy="12" r="2.5" fill="#C9A86A"/>
@@ -33,7 +33,7 @@
     <div class="masthead-inner">
       <button type="button" class="masthead-brand" data-go-view="cover" aria-label="Return to cover">
         <span class="brand-wordmark">The Family Archive</span>
-        <span class="brand-era">1840 — Present</span>
+        <span class="brand-era">1795 — Present</span>
       </button>
 
       <nav class="masthead-nav" aria-label="Primary sections">
@@ -73,9 +73,9 @@
       </div>
 
       <div class="cover-content">
-        <p class="cover-eyebrow">1840 — Present · Wales · Scotland · England · Burma</p>
+        <p class="cover-eyebrow">1795 — Present · Wales · Cornwall · England · Scotland · Burma</p>
         <h1 class="cover-title">Seven Generations</h1>
-        <p class="cover-subtitle">Thirty-six lives traced through parish ink, regimental rolls, and memory.</p>
+        <p class="cover-subtitle">Forty-nine lives traced through parish ink, regimental rolls, and memory.</p>
 
         <div class="cover-actions">
           <button type="button" class="btn-brass-primary" id="btn-climb-tree">
@@ -88,9 +88,9 @@
         </div>
 
         <div class="cover-provenance">
-          <span>36 Ancestors</span>
+          <span>49 Ancestors</span>
           <span class="dot-sep">·</span>
-          <span>40 Primary Citations</span>
+          <span>62 Primary Citations</span>
           <span class="dot-sep">·</span>
           <span>Privacy Mode Active</span>
         </div>
@@ -126,11 +126,11 @@
 
       <!-- Right-Edge Generational Scrubber Rail (Gen VII → Gen I) -->
       <aside id="gen-rail" class="gen-rail" aria-label="Jump to generation">
-        <button type="button" class="gen-rail-btn" data-gen="7"><span class="gr-num">VII</span><span class="gr-yr">1840</span></button>
-        <button type="button" class="gen-rail-btn" data-gen="6"><span class="gr-num">VI</span><span class="gr-yr">1844</span></button>
-        <button type="button" class="gen-rail-btn" data-gen="5"><span class="gr-num">V</span><span class="gr-yr">1891</span></button>
-        <button type="button" class="gen-rail-btn" data-gen="4"><span class="gr-num">IV</span><span class="gr-yr">1920</span></button>
-        <button type="button" class="gen-rail-btn" data-gen="3"><span class="gr-num">III</span><span class="gr-yr">1947</span></button>
+        <button type="button" class="gen-rail-btn" data-gen="7"><span class="gr-num">VII</span><span class="gr-yr">1795</span></button>
+        <button type="button" class="gen-rail-btn" data-gen="6"><span class="gr-num">VI</span><span class="gr-yr">1825</span></button>
+        <button type="button" class="gen-rail-btn" data-gen="5"><span class="gr-num">V</span><span class="gr-yr">1854</span></button>
+        <button type="button" class="gen-rail-btn" data-gen="4"><span class="gr-num">IV</span><span class="gr-yr">1884</span></button>
+        <button type="button" class="gen-rail-btn" data-gen="3"><span class="gr-num">III</span><span class="gr-yr">1925</span></button>
         <button type="button" class="gen-rail-btn" data-gen="2"><span class="gr-num">II</span><span class="gr-yr">Parents</span></button>
         <button type="button" class="gen-rail-btn is-active" data-gen="1"><span class="gr-num">I</span><span class="gr-yr">Today</span></button>
       </aside>
@@ -221,7 +221,7 @@
             <span class="mf-dot" aria-hidden="true">·</span>
             <button type="button" class="map-filter-btn" data-region="midlands">Midlands &amp; Scotland</button>
             <span class="mf-dot" aria-hidden="true">·</span>
-            <button type="button" class="map-filter-btn" data-region="cornwall">Cornwall</button>
+            <button type="button" class="map-filter-btn" data-region="cornwall">Westron &amp; Ledster</button>
           </div>
         </div>
 
@@ -236,7 +236,7 @@
     <section id="view-ledger" class="view" aria-label="Bound Archival Ledger">
       <div class="ledger-wrap">
         <header class="ledger-header">
-          <div class="ledger-eyebrow">Primary Source Registry · 1840–1995</div>
+          <div class="ledger-eyebrow">Primary Source Registry · 1795–1995</div>
           <h2 class="ledger-title">The Archival Ledger</h2>
           <p class="ledger-lead">Every verified General Register Office certificate reference, census folio, parish register entry, and UK National Archives military file anchoring the seven generations.</p>
 
