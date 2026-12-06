@@ -36,7 +36,6 @@
     view: 'cover',
     theme: localStorage.getItem('archive-theme') || 'darkroom',
     treeMode: 'climb',       // 'climb' | 'free'
-    treeScope: 'direct',     // 'direct' (54 core) | 'extended' (full verified extended family)
     activeGen: 1,            // 1..8 (Gen 1 at bottom trunk, climbing UP to Gen 8)
     climbPos: 0,             // Continuous 0.0 (Cover) -> 1.0 (Gen I) -> 8.0 (Gen VIII)
     climbTarget: 0,
@@ -56,6 +55,8 @@
     stageStartX: 0,
     stageStartY: 0,
     touchStartY: null,
+    extClan: 'all',
+    extQuery: '',
     activeStoryIdx: 0,
     storyPhotoMode: 'full',  // 'full' | 'closeup' | 'loupe'
     activeMapPlace: 'pontardulais',
@@ -115,9 +116,11 @@
     zoomReadout: $('#zoom-readout'),
     modeClimb: $('#mode-climb'),
     modeFree: $('#mode-free'),
-    toggleExtended: $('#toggle-extended'),
-    scopeLabel: $('#scope-label'),
     scopeBadge: $('#scope-badge'),
+    viewExtended: $('#view-extended'),
+    extClanTabs: $('#ext-clan-tabs'),
+    extHouseholds: $('#ext-households'),
+    extSearchInput: $('#ext-search-input'),
     folioDrawer: $('#folio-drawer'),
     folioGenTag: $('#folio-gen-tag'),
     folioBody: $('#folio-body'),
@@ -155,13 +158,12 @@
   }
 
   function getActiveLayout() {
-    return (state.treeScope === 'extended' && DATA.extendedLayout) ? DATA.extendedLayout : LAYOUT;
+    return LAYOUT;
   }
 
   function personRect(id) {
     const p = PEOPLE[id];
-    const L = getActiveLayout();
-    const pos = L.positions[id];
+    const pos = LAYOUT.positions[id];
     if (!p || !pos) return null;
     const x = pos.x;
     const y = LAYOUT.rowStart + genToRowIndex(p.gen) * LAYOUT.rowGap;
@@ -269,6 +271,9 @@
         requestAnimationFrame(() => {
           renderMigrationMap();
         });
+      } else if (viewName === 'extended') {
+        if (opts.clan) state.extClan = opts.clan;
+        renderExtendedFamilies(opts);
       }
       return;
     }
@@ -313,23 +318,39 @@
   /* ------------------------------------------------------------------------
      PEDIGREE TREE: RENDER NODES & ORGANIC GOLDEN-BRASS SVG BRANCHES
      ------------------------------------------------------------------------ */
+  function householdKeyForParents(parents) {
+    if (!parents || !parents.length) return null;
+    if (parents.length === 1) return parents[0];
+    // Match canonical marriage ordering in LAYOUT.marriages
+    const m = LAYOUT.marriages.find(([a, b]) =>
+      (a === parents[0] && b === parents[1]) || (a === parents[1] && b === parents[0])
+    );
+    return m ? `${m[0]}+${m[1]}` : parents.slice().sort().join('+');
+  }
+
+  function hiddenExtendedSiblingCount(personId) {
+    const p = PEOPLE[personId];
+    if (!p || !p.parents || !p.parents.length) return 0;
+    const set = new Set();
+    p.parents.forEach(pid => {
+      const par = PEOPLE[pid];
+      if (par && par.children) {
+        par.children.forEach(cid => {
+          if (cid !== personId && PEOPLE[cid] && !LAYOUT.positions[cid]) set.add(cid);
+        });
+      }
+    });
+    return set.size;
+  }
+
   function syncScopeButton() {
-    if (!els.toggleExtended) return;
-    const directCount = Object.keys(LAYOUT.positions || {}).length;
-    const totalCount = DATA.extendedLayout ? Object.keys(DATA.extendedLayout.positions || {}).length : Object.keys(PEOPLE).length;
-    const extraCount = Math.max(0, totalCount - directCount);
-    const isExt = state.treeScope === 'extended';
-    els.toggleExtended.classList.toggle('is-active', isExt);
-    if (els.scopeLabel) {
-      els.scopeLabel.textContent = isExt ? 'Direct Pedigree' : 'Full Extended Family';
-    }
     if (els.scopeBadge) {
-      els.scopeBadge.textContent = isExt ? `${totalCount} Shown` : `+${extraCount} Relatives`;
+      els.scopeBadge.textContent = `${Object.keys(PEOPLE).length} Lives`;
     }
   }
 
   function buildTree() {
-    const L = getActiveLayout();
+    const L = LAYOUT;
     const totalH = LAYOUT.rowStart * 2 + 7 * LAYOUT.rowGap + LAYOUT.cardH + 100;
     const totalW = L.width;
 
@@ -420,9 +441,12 @@
       const rect = personRect(p.id);
       if (!rect) return;
 
+      const hiddenSibs = hiddenExtendedSiblingCount(p.id);
+      const hhKey = hiddenSibs > 0 ? householdKeyForParents(p.parents) : null;
+
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = `node-plate tier-${p.tier || 'strong'}${p.portrait ? ' has-portrait' : ''}${p.extended ? ' is-extended' : ''}`;
+      btn.className = `node-plate tier-${p.tier || 'strong'}${p.portrait ? ' has-portrait' : ''}`;
       btn.dataset.id = p.id;
       btn.dataset.gen = p.gen;
       btn.style.left = `${rect.x}px`;
@@ -432,12 +456,17 @@
         ? `<div class="node-medallion"><img src="${esc(p.portrait)}" alt="${esc(p.name)}" loading="lazy" /></div>`
         : '';
 
+      const sibPillHtml = hiddenSibs > 0 && hhKey
+        ? `<span class="node-sib-pill" data-open-hh="${esc(hhKey)}" title="Inspect all ${hiddenSibs + 1} verified siblings in Extended Families">+${hiddenSibs} Sibling${hiddenSibs > 1 ? 's' : ''} ↗</span>`
+        : '';
+
       btn.innerHTML = `
         ${portraitHtml}
         <div class="node-gen-mark">Gen ${ROMAN[p.gen]}</div>
         <div class="node-name">${esc(p.name)}</div>
         <div class="node-dates">${esc(p.dates)}</div>
         <div class="node-place">${esc(p.place)}</div>
+        ${sibPillHtml}
       `;
 
       btn.addEventListener('mouseenter', () => {
@@ -452,6 +481,11 @@
       });
       btn.addEventListener('click', e => {
         e.stopPropagation();
+        const pill = e.target.closest('[data-open-hh]');
+        if (pill) {
+          openHouseholdInExtended(pill.dataset.openHh);
+          return;
+        }
         openFolio(p.id);
         focusPerson(p.id, true);
       });
@@ -772,8 +806,11 @@
   }
 
   function focusPerson(id, glide = true) {
-    if (!getActiveLayout().positions[id] && DATA.extendedLayout && DATA.extendedLayout.positions[id]) {
-      setTreeScope('extended', { keepCamera: true });
+    if (!LAYOUT.positions[id]) {
+      const p = PEOPLE[id];
+      const hhKey = p ? householdKeyForParents(p.parents) : null;
+      openHouseholdInExtended(hhKey, id);
+      return;
     }
     const r = personRect(id);
     if (!r) return;
@@ -806,11 +843,10 @@
   }
 
   function fitTreeToViewport(glide = true) {
-    const L = getActiveLayout();
     const vw = els.viewport.clientWidth || window.innerWidth;
     const vh = els.viewport.clientHeight || (window.innerHeight - 64);
     const totalH = LAYOUT.rowStart * 2 + 7 * LAYOUT.rowGap + LAYOUT.cardH + 60;
-    const totalW = L.width;
+    const totalW = LAYOUT.width;
     const topSafe = 132;
     const bottomSafe = 104;
     const rightSafe = 104;
@@ -818,7 +854,7 @@
 
     const sx = (vw - leftSafe - rightSafe) / totalW;
     const sy = (vh - topSafe - bottomSafe) / totalH;
-    const sc = Math.max(0.10, Math.min(0.85, Math.min(sx, sy)));
+    const sc = Math.max(0.22, Math.min(0.85, Math.min(sx, sy)));
     state.targetScale = sc;
     state.targetTx = leftSafe + (vw - leftSafe - rightSafe - totalW * sc) / 2;
     state.targetTy = topSafe + (vh - topSafe - bottomSafe - totalH * sc) / 2;
@@ -830,29 +866,6 @@
       applyStageTransform();
     }
     updateTreeHighlights();
-  }
-
-  function setTreeScope(scope, opts = {}) {
-    const next = (scope === 'extended' && DATA.extendedLayout) ? 'extended' : 'direct';
-    if (state.treeScope === next && !opts.force) return;
-    state.treeScope = next;
-
-    if (state.selectedPerson && !getActiveLayout().positions[state.selectedPerson]) {
-      closeFolio();
-    }
-
-    buildTree();
-    updateTreeHighlights();
-
-    if (!opts.keepCamera) {
-      if (state.selectedPerson && getActiveLayout().positions[state.selectedPerson]) {
-        focusPerson(state.selectedPerson, true);
-      } else if (state.treeMode === 'climb') {
-        focusGeneration(state.activeGen || 1, false);
-      } else {
-        fitTreeToViewport(true);
-      }
-    }
   }
 
   function setTreeMode(mode, opts = {}) {
@@ -913,7 +926,7 @@
         const mx = e.clientX - rect.left;
         const my = e.clientY - rect.top;
         const factor = Math.exp(-e.deltaY * 0.0014);
-        const nextScale = Math.max(0.10, Math.min(1.65, state.targetScale * factor));
+        const nextScale = Math.max(0.22, Math.min(1.65, state.targetScale * factor));
         const ratio = nextScale / state.targetScale;
         state.targetTx = mx - (mx - state.targetTx) * ratio;
         state.targetTy = my - (my - state.targetTy) * ratio;
@@ -931,13 +944,6 @@
     // Mode toggle buttons
     els.modeClimb.addEventListener('click', () => setTreeMode('climb'));
     els.modeFree.addEventListener('click', () => setTreeMode('free'));
-    if (els.toggleExtended) {
-      els.toggleExtended.addEventListener('click', () => {
-        const next = state.treeScope === 'extended' ? 'direct' : 'extended';
-        setTreeMode('free', { silent: true });
-        setTreeScope(next);
-      });
-    }
 
     // Branch spotlight buttons
     $$('.branch-link').forEach(btn => {
@@ -967,7 +973,7 @@
       setTreeMode('free', { silent: true });
       const vw = els.viewport.clientWidth / 2;
       const vh = els.viewport.clientHeight / 2;
-      const next = Math.max(0.10, state.targetScale * 0.82);
+      const next = Math.max(0.22, state.targetScale * 0.82);
       const ratio = next / state.targetScale;
       state.targetTx = vw - (vw - state.targetTx) * ratio;
       state.targetTy = vh - (vh - state.targetTy) * ratio;
@@ -1078,8 +1084,14 @@
     $$('[data-jump-person]', els.folioBody).forEach(b => {
       b.addEventListener('click', () => {
         const targetId = b.dataset.jumpPerson;
-        openFolio(targetId);
-        focusPerson(targetId, true);
+        if (state.view === 'extended' || !LAYOUT.positions[targetId]) {
+          const tp = PEOPLE[targetId];
+          const hhKey = tp ? (householdKeyForParents(tp.parents) || (tp.spouse ? householdKeyForParents([tp.id, tp.spouse]) : tp.id)) : null;
+          openHouseholdInExtended(hhKey, targetId);
+        } else {
+          openFolio(targetId);
+          focusPerson(targetId, true);
+        }
       });
     });
     $$('[data-lb-src]', els.folioBody).forEach(el => {
@@ -1087,6 +1099,9 @@
     });
 
     updateTreeHighlights();
+    $$('.hh-child-card, .hh-parent-chip', els.extHouseholds).forEach(el => {
+      el.classList.toggle('is-selected', el.dataset.personId === id);
+    });
   }
 
   function closeFolio() {
@@ -1095,6 +1110,258 @@
     els.folioDrawer.setAttribute('aria-hidden', 'true');
     els.genRail.classList.remove('is-shifted');
     updateTreeHighlights();
+    $$('.hh-child-card, .hh-parent-chip', els.extHouseholds).forEach(el => el.classList.remove('is-selected'));
+  }
+
+  /* ------------------------------------------------------------------------
+     VIEW 1B: STRUCTURED EXTENDED FAMILY HOUSEHOLDS (READABLE MINI-TREES)
+     Organizes all 100 verified lives cleanly into Clan Chapters & Households
+     ------------------------------------------------------------------------ */
+  const EXT_CLANS = [
+    {
+      id: 'immediate',
+      label: 'Immediate Family',
+      subtitle: 'Present Anchor, Spouse, Children & Parents · Gen I–III',
+      households: [
+        { key: 'james+siobhan_crompton', parents: ['james', 'siobhan_crompton'], marriageNote: 'Present Anchor Family' },
+        { key: 'andrew+jayne', parents: ['andrew', 'jayne'], marriageNote: 'Parents of James Morton' }
+      ]
+    },
+    {
+      id: 'westron',
+      label: 'Westron Line',
+      subtitle: 'Falmouth (1795) → Liverpool (1886) → Swansea · Paternal Branch',
+      households: [
+        { key: 'fred+betty', parents: ['fred', 'betty'], marriageNote: 'm. Mar Q 1946 Cheltenham (GRO 6a/913) · 7 Verified Children' },
+        { key: 'arthur+annie', parents: ['arthur', 'annie'], marriageNote: 'm. 1 Aug 1910 Swansea (GRO 11a/1859) · 6 Verified Children' },
+        { key: 'richard_henry_westron+alice_jane_davies', parents: ['richard_henry_westron', 'alice_jane_davies'], marriageNote: 'm. Dec Q 1886 West Derby, Liverpool (GRO 8b/581)' },
+        { key: 'richard_alex_westron+mary_ann_burton', parents: ['richard_alex_westron', 'mary_ann_burton'], marriageNote: 'm. Dec Q 1856 Helston, Cornwall (GRO 5c/389)' },
+        { key: 'cornwall_westron', parents: ['cornwall_westron'], marriageNote: 'm. 26 Aug 1821 Falmouth, Cornwall · Earliest Verified Roots (1795)' }
+      ]
+    },
+    {
+      id: 'ledster',
+      label: 'Ledster Line',
+      subtitle: 'Leominster → Paddington (1854) → Swansea · Paternal Great-Grandmother’s Line',
+      households: [
+        { key: 'john_ledster+elizabeth_lewis', parents: ['john_ledster', 'elizabeth_lewis'], marriageNote: 'm. Dec Q 1873 Swansea (GRO 11a/1239) · 11+ Verified Children' },
+        { key: 'robert_ledster+rebecca_ledster', parents: ['robert_ledster', 'rebecca_ledster'], marriageNote: '1871 Census · 113 Bridge Street, Leominster (RG10/2715)' }
+      ]
+    },
+    {
+      id: 'morton',
+      label: 'Morton & Key Line',
+      subtitle: 'Polesworth (1840) & Polwarth, Scotland → St Thomas & Fforestfach, Swansea',
+      households: [
+        { key: 'dayton+carol', parents: ['dayton', 'carol'], marriageNote: 'm. 1967 Swansea · 4 Children' },
+        { key: 'gordon_jimmy+violet', parents: ['gordon_jimmy', 'violet'], marriageNote: 'm. Dec Q 1946 Swansea (GRO 8b/1025) · Only Child Dayton' },
+        { key: 'gordon_ll+marjorie', parents: ['gordon_ll', 'marjorie'], marriageNote: 'm. 24 Jun 1917 Christ Church, Swansea (GRO 11a/1664) · 4 Verified Children' },
+        { key: 'henry_morton+helen_morton', parents: ['henry_morton', 'helen_morton'], marriageNote: 'm. c. 1873 · Railway Joiner & Scottish Borders Bride · 8 Verified Children' },
+        { key: 'henry_sarah', parents: ['henry_sarah'], marriageNote: 'm. Dec Q 1840 Burton upon Trent (GRO 17/53) · Polesworth, Warwickshire' },
+        { key: 'key_parents', parents: ['key_parents'], marriageNote: 'Polwarth, Berwickshire, Scotland · Mother’s Maiden Surname KEY' }
+      ]
+    },
+    {
+      id: 'skyrme',
+      label: 'Skyrme & Perkins Line',
+      subtitle: 'Pembrokeshire → Swansea (1861–1987) · Merchant Navy & 92-Year Longevity Line',
+      households: [
+        { key: 'trevor_skyrme+gladys_tucker', parents: ['trevor_skyrme', 'gladys_tucker'], marriageNote: 'm. Sep Q 1920 Swansea (GRO 11a/2732) · 3 Verified Children' },
+        { key: 'thomas_skyrme+margaretta_perkins', parents: ['thomas_skyrme', 'margaretta_perkins'], marriageNote: 'm. Sep Q 1894 Swansea (GRO 11a/1252a) · 4 Verified Children' }
+      ]
+    },
+    {
+      id: 'davies',
+      label: 'Davies & Isaac Line',
+      subtitle: 'Pembrey (1844) → Pontardulais → Burma (1945) → Swansea',
+      households: [
+        { key: 'gareth_davies+joan_isaac', parents: ['gareth_davies', 'joan_isaac'], marriageNote: 'm. Q3 1947 West Glamorgan · 5 Children' },
+        { key: 'thomas_arthur_davies+agnes_roberts', parents: ['thomas_arthur_davies', 'agnes_roberts'], marriageNote: 'm. Q3 1917 Swansea (GRO 11a/1557) · 15 Glynhir Rd, Pontardulais' },
+        { key: 'arthur_isaac+sarah_rees', parents: ['arthur_isaac', 'sarah_rees'], marriageNote: 'm. Jun Q 1922 Swansea (GRO 11a/2162) · 4 Verified Children' },
+        { key: 'edward_isaac+sarah_roach', parents: ['edward_isaac', 'sarah_roach'], marriageNote: 'm. Sep Q 1869 Llanelly (GRO 11a/839) · Tinworks Family · 6 Verified Children' }
+      ]
+    }
+  ];
+
+  function getHouseholdChildren(hh) {
+    const seen = new Set();
+    const list = [];
+    hh.parents.forEach(pid => {
+      const par = PEOPLE[pid];
+      if (!par || !par.children) return;
+      par.children.forEach(cid => {
+        if (!seen.has(cid) && PEOPLE[cid]) {
+          seen.add(cid);
+          list.push(PEOPLE[cid]);
+        }
+      });
+    });
+    return list;
+  }
+
+  function countClanMembers(clan) {
+    const ids = new Set();
+    clan.households.forEach(hh => {
+      hh.parents.forEach(id => { if (PEOPLE[id]) ids.add(id); });
+      getHouseholdChildren(hh).forEach(c => ids.add(c.id));
+    });
+    return ids.size;
+  }
+
+  function openHouseholdInExtended(hhKey, personId = null) {
+    // Ensure the clan filter doesn't hide the requested household
+    state.extClan = 'all';
+    state.extQuery = '';
+    if (els.extSearchInput) els.extSearchInput.value = '';
+    setView('extended', { householdKey: hhKey, personId });
+    if (personId && PEOPLE[personId]) {
+      openFolio(personId);
+    }
+  }
+
+  function renderExtendedFamilies(opts = {}) {
+    if (!els.extClanTabs || !els.extHouseholds) return;
+
+    // 1. Render Clan Filter Tabs with live member counts
+    const totalLives = Object.keys(PEOPLE).length;
+    const tabsHtml = [
+      `<button type="button" class="ext-clan-tab ${state.extClan === 'all' ? 'is-active' : ''}" data-ext-clan="all"><span>All Clans</span><span class="ext-tab-count">${totalLives}</span></button>`,
+      ...EXT_CLANS.map(cl => `
+        <button type="button" class="ext-clan-tab ${state.extClan === cl.id ? 'is-active' : ''}" data-ext-clan="${cl.id}">
+          <span>${esc(cl.label)}</span>
+          <span class="ext-tab-count">${countClanMembers(cl)}</span>
+        </button>
+      `)
+    ].join('');
+    els.extClanTabs.innerHTML = tabsHtml;
+
+    $$('[data-ext-clan]', els.extClanTabs).forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.extClan = btn.dataset.extClan;
+        renderExtendedFamilies();
+      });
+    });
+
+    // 2. Render Structured Household Mini-Tree Cards grouped by Clan
+    const q = state.extQuery.trim().toLowerCase();
+    const clansToShow = state.extClan === 'all'
+      ? EXT_CLANS
+      : EXT_CLANS.filter(c => c.id === state.extClan);
+
+    let sectionsHtml = '';
+
+    clansToShow.forEach(clan => {
+      let hhCardsHtml = '';
+      clan.households.forEach(hh => {
+        const parents = hh.parents.map(id => PEOPLE[id]).filter(Boolean);
+        const kids = getHouseholdChildren(hh);
+        if (!parents.length) return;
+
+        // Filter check against search query
+        if (q) {
+          const hay = [
+            clan.label,
+            hh.marriageNote,
+            ...parents.map(p => `${p.name} ${p.dates} ${p.place} ${p.footnote || ''} ${p.summary || ''}`),
+            ...kids.map(c => `${c.name} ${c.dates} ${c.place} ${c.footnote || ''} ${c.summary || ''}`)
+          ].join(' ').toLowerCase();
+          if (!hay.includes(q)) return;
+        }
+
+        const genNum = parents[0].gen;
+        const childGenNum = kids.length ? kids[0].gen : Math.max(1, genNum - 1);
+
+        const parentsHtml = parents.map((par, idx) => `
+          ${idx > 0 ? '<div class="hh-marriage-knot" aria-hidden="true">&amp;</div>' : ''}
+          <button type="button" class="hh-parent-chip ${state.selectedPerson === par.id ? 'is-selected' : ''}" data-person-id="${esc(par.id)}">
+            <div class="hh-p-role">Gen ${ROMAN[par.gen]} · ${esc((par.relationship || '').split('·')[1]?.trim() || 'Parent')}</div>
+            <div class="hh-p-name">${esc(par.name)}</div>
+            <div class="hh-p-meta">${esc(par.dates)} · ${esc(par.place)}</div>
+          </button>
+        `).join('');
+
+        const kidsHtml = kids.map(c => {
+          const isDirect = Boolean(LAYOUT.positions[c.id]);
+          const roleText = (c.relationship || '').split('·')[1]?.trim() || 'Child';
+          return `
+            <button type="button" class="hh-child-card ${isDirect ? 'is-direct' : ''} ${state.selectedPerson === c.id ? 'is-selected' : ''}" data-person-id="${esc(c.id)}">
+              <div class="hh-c-badges">
+                <span class="hh-c-tag">${isDirect ? '★ Direct Tree · ' : ''}${esc(roleText)}</span>
+                ${c.tierLabel ? `<span class="hh-c-tier">${esc(c.tierLabel)}</span>` : ''}
+              </div>
+              <div class="hh-c-name">${esc(c.name)}</div>
+              <div class="hh-c-dates">${esc(c.dates)}</div>
+              <div class="hh-c-place">${esc(c.place)}</div>
+              ${c.footnote ? `<div class="hh-c-note">${esc(c.footnote)}</div>` : ''}
+            </button>
+          `;
+        }).join('');
+
+        hhCardsHtml += `
+          <article class="household-card" data-hh-key="${esc(hh.key)}">
+            <div class="hh-head">
+              <div class="hh-gen-label">Generation ${ROMAN[genNum]} → Generation ${ROMAN[childGenNum]} · ${esc(hh.marriageNote)}</div>
+              <button type="button" class="hh-tree-btn" data-show-on-tree="${esc(parents[0].id)}">Locate on Pedigree Tree →</button>
+            </div>
+            <div class="hh-parents-row">${parentsHtml}</div>
+            <div class="hh-branch-divider">
+              <span class="hh-branch-label">${kids.length} Documented ${kids.length === 1 ? 'Child' : 'Children'}</span>
+              <span class="hh-branch-line" aria-hidden="true"></span>
+            </div>
+            <div class="hh-children-grid">${kidsHtml}</div>
+          </article>
+        `;
+      });
+
+      if (hhCardsHtml) {
+        sectionsHtml += `
+          <section class="clan-section">
+            <div class="clan-section-head">
+              <h3 class="clan-section-title">${esc(clan.label)}</h3>
+              <span class="clan-section-sub">${esc(clan.subtitle)}</span>
+            </div>
+            <div class="household-stack">${hhCardsHtml}</div>
+          </section>
+        `;
+      }
+    });
+
+    els.extHouseholds.innerHTML = sectionsHtml || `
+      <p style="padding: 36px 0; color: var(--ink-muted); font-family: var(--serif); font-style: italic; font-size: 20px;">
+        No family households match your search filter.
+      </p>
+    `;
+
+    // Wire clicking any parent or child card -> opens full Curatorial Folio Drawer!
+    $$('[data-person-id]', els.extHouseholds).forEach(btn => {
+      btn.addEventListener('click', () => {
+        openFolio(btn.dataset.personId);
+      });
+    });
+
+    // Wire "Locate on Pedigree Tree →"
+    $$('[data-show-on-tree]', els.extHouseholds).forEach(btn => {
+      btn.addEventListener('click', () => {
+        const pid = btn.dataset.showOnTree;
+        setView('tree', { personId: pid });
+        openFolio(pid);
+      });
+    });
+
+    // If jumped here from a Tree "+N Siblings" pill or Search, smoothly scroll & highlight that exact Household!
+    if (opts.householdKey || opts.personId) {
+      requestAnimationFrame(() => {
+        const target = opts.householdKey
+          ? $(`[data-hh-key="${CSS.escape(opts.householdKey)}"]`, els.extHouseholds)
+          : $(`[data-person-id="${CSS.escape(opts.personId)}"]`, els.extHouseholds);
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          const card = target.closest('.household-card') || target;
+          card.classList.add('is-flash');
+          setTimeout(() => card.classList.remove('is-flash'), 1800);
+        }
+      });
+    }
   }
 
   /* ------------------------------------------------------------------------
@@ -1830,8 +2097,14 @@
       b.addEventListener('click', () => {
         const pid = b.dataset.srId;
         closeSearch();
-        setView('tree', { personId: pid });
-        openFolio(pid);
+        if (LAYOUT.positions[pid]) {
+          setView('tree', { personId: pid });
+          openFolio(pid);
+        } else {
+          const p = PEOPLE[pid];
+          const hhKey = p ? householdKeyForParents(p.parents) : null;
+          openHouseholdInExtended(hhKey, pid);
+        }
       });
     });
   }
@@ -1893,6 +2166,14 @@
 
     // Folio close
     els.folioClose.addEventListener('click', closeFolio);
+
+    // Extended Families live search filter
+    if (els.extSearchInput) {
+      els.extSearchInput.addEventListener('input', e => {
+        state.extQuery = e.target.value;
+        renderExtendedFamilies();
+      });
+    }
 
     // Map quick camera jumps
     $$('.map-jump-btn').forEach(btn => {
@@ -1982,6 +2263,7 @@
     initCurtain();
     buildTree();
     bindTreeInteractions();
+    renderExtendedFamilies();
     renderStoriesShell();
     renderMigrationMap();
     renderLedger();
