@@ -90,7 +90,7 @@
   ]);
 
   /* ------------------------------------------------------------------------
-     STRICT PLANAR TOPOLOGY FOR ALL 107 VERIFIED LIVES (ZERO CROSSINGS)
+     STRICT PLANAR TOPOLOGY FOR ALL 131 VERIFIED LIVES (ZERO CROSSINGS)
      ------------------------------------------------------------------------ */
   const DIRECT_W = LAYOUT.cardW || 232;
   const EXT_W = 186;
@@ -100,10 +100,17 @@
 
   const ALL_SIBLING_GROUPS = [
     'arthur+annie',
+    'sidney_westron',
+    'paul_westron',
+    'mark_westron',
     'john_ledster+elizabeth_lewis',
     'richard_henry_westron+alice_jane_davies',
     'richard_alex_westron+mary_ann_burton',
+    'mary_jane_westron',
+    'bessie_burton_westron',
     'cornwall_westron',
+    'helen_maria_westron',
+    'cecilia_jane_westron',
     'robert_ledster+rebecca_ledster',
     'gordon_ll+marjorie',
     'trevor_skyrme+gladys_tucker',
@@ -113,6 +120,29 @@
     'edward_isaac+sarah_roach',
     'henry_sarah'
   ];
+
+  // Nested collateral groups require their parent branch group to be expanded
+  const GROUP_PARENT_GROUP = {
+    helen_maria_westron: 'cornwall_westron',
+    cecilia_jane_westron: 'cornwall_westron',
+    mary_jane_westron: 'richard_alex_westron+mary_ann_burton',
+    bessie_burton_westron: 'richard_alex_westron+mary_ann_burton',
+    sidney_westron: 'arthur+annie',
+    paul_westron: 'sidney_westron',
+    mark_westron: 'paul_westron'
+  };
+
+  function isGroupVisible(groupKey, expandedSet) {
+    if (!groupKey) return true;
+    let cur = groupKey;
+    const seen = new Set();
+    while (cur) {
+      if (seen.has(cur) || !expandedSet.has(cur)) return false;
+      seen.add(cur);
+      cur = GROUP_PARENT_GROUP[cur] || null;
+    }
+    return true;
+  }
 
   const PLANAR_ROWS = {
     9: [
@@ -138,8 +168,20 @@
       { ids: ['edward_isaac', 'sarah_roach'] }
     ],
     6: [
+      { ids: ['robert_james_brobson'], group: 'helen_maria_westron' },
+      { ids: ['helen_m_brobson'], group: 'helen_maria_westron' },
+      { ids: ['richard_thomas_brobson'], group: 'helen_maria_westron' },
+      { ids: ['hannah_matilda_brobson'], group: 'helen_maria_westron' },
+      { ids: ['walter_john_brobson'], group: 'helen_maria_westron' },
+      { ids: ['edwin_brobson'], group: 'helen_maria_westron' },
+      { ids: ['james_frederick_horn'], group: 'cecilia_jane_westron' },
+      { ids: ['cecilia_horn'], group: 'cecilia_jane_westron' },
+      { ids: ['mary_a_horn'], group: 'cecilia_jane_westron' },
       { ids: ['mary_jane_westron'], group: 'richard_alex_westron+mary_ann_burton' },
       { ids: ['thomas_john_burton_westron'], group: 'richard_alex_westron+mary_ann_burton' },
+      { ids: ['bessie_burton_westron'], group: 'richard_alex_westron+mary_ann_burton' },
+      { ids: ['helen_turner_westron'], group: 'richard_alex_westron+mary_ann_burton' },
+      { ids: ['henrietta_nicholls_westron'], group: 'richard_alex_westron+mary_ann_burton' },
       { ids: ['richard_henry_westron', 'alice_jane_davies'] },
       { ids: ['william_robert_ledster'], group: 'robert_ledster+rebecca_ledster' },
       { ids: ['elizabeth_rebecca_ledster'], group: 'robert_ledster+rebecca_ledster' },
@@ -167,6 +209,11 @@
       { ids: ['sophia_isaac'], group: 'edward_isaac+sarah_roach' }
     ],
     5: [
+      { ids: ['ethel_homer'], group: 'mary_jane_westron' },
+      { ids: ['hattie_homer'], group: 'mary_jane_westron' },
+      { ids: ['helen_homer_pendleton'], group: 'bessie_burton_westron' },
+      { ids: ['bessie_b_pendleton'], group: 'bessie_burton_westron' },
+      { ids: ['ethel_maude_pendleton'], group: 'bessie_burton_westron' },
       { ids: ['lionel_ernest_westron'], group: 'richard_henry_westron+alice_jane_davies' },
       { ids: ['arthur', 'annie'] },
       { ids: ['rebecca_ledster_1874'], group: 'john_ledster+elizabeth_lewis' },
@@ -204,6 +251,10 @@
       { ids: ['elaine_davies'] }
     ],
     3: [
+      { ids: ['paul_westron'], group: 'sidney_westron' },
+      { ids: ['sheila_a_westron'], group: 'sidney_westron' },
+      { ids: ['eileen_m_westron'], group: 'sidney_westron' },
+      { ids: ['mary_westron'], group: 'sidney_westron' },
       { ids: ['gloria_westron'] },
       { ids: ['brian_westron'] },
       { ids: ['susan_westron'] },
@@ -216,9 +267,12 @@
       { ids: ['christian'] }
     ],
     2: [
+      { ids: ['mark_westron'], group: 'paul_westron' },
+      { ids: ['alison_westron'], group: 'paul_westron' },
       { ids: ['james', 'siobhan_crompton'] }
     ],
     1: [
+      { ids: ['kurt_aaron_westron'], group: 'mark_westron' },
       { ids: ['louis_morton'] },
       { ids: ['poppy_morton'] }
     ]
@@ -243,7 +297,7 @@
 
     for (let g = 1; g <= 9; g++) {
       rows[g] = PLANAR_ROWS[g]
-        .filter(u => !u.group || expandedGroups.has(u.group))
+        .filter(u => isGroupVisible(u.group, expandedGroups))
         .map((u, idx) => {
           const isExt = Boolean(u.group);
           const cardW = isExt ? EXT_W : DIRECT_W;
@@ -638,12 +692,25 @@
     return set.size;
   }
 
+  function expandableChildrenCount(personId) {
+    const p = PEOPLE[personId];
+    if (!p || !p.extended || !p.children || !p.children.length) return 0;
+    return p.children.filter(cid => PEOPLE[cid] && PEOPLE[cid].extended && PERSON_GROUP_MAP[cid] === personId).length;
+  }
+
   function ensurePersonVisible(id) {
-    const groupKey = PERSON_GROUP_MAP[id];
-    if (groupKey && !state.expandedGroups.has(groupKey)) {
-      state.expandedGroups.add(groupKey);
-      buildTree();
+    let cur = PERSON_GROUP_MAP[id];
+    let changed = false;
+    const seen = new Set();
+    while (cur && !seen.has(cur)) {
+      seen.add(cur);
+      if (!state.expandedGroups.has(cur)) {
+        state.expandedGroups.add(cur);
+        changed = true;
+      }
+      cur = GROUP_PARENT_GROUP[cur] || null;
     }
+    if (changed) buildTree();
   }
 
   function syncScopeButton() {
@@ -740,13 +807,18 @@
       });
     });
 
-    // Single-parent / candidate links (including visible extended children like Thomas Morton 1842)
+    // Single-parent & collateral descendant links (including Brobson, Horn, Homer, Pendleton & Sidney Westron lines!)
     const drawnSingle = new Set();
     const singleSpecs = new Map();
     (LAYOUT.singleLinks || []).forEach(([pId, cId, isSpec]) => {
       singleSpecs.set(`${pId}->${cId}`, Boolean(isSpec));
     });
     const singleParents = new Set((LAYOUT.singleLinks || []).map(([pId]) => pId));
+    Object.values(PEOPLE).forEach(p => {
+      if (p.extended && p.children && p.children.length && L.positions[p.id]) {
+        singleParents.add(p.id);
+      }
+    });
     singleParents.forEach(pId => {
       const rP = personRect(pId);
       if (!rP) return;
@@ -779,7 +851,12 @@
       if (!rect) return;
 
       const sibCount = expandableSiblingCount(p.id);
-      const groupKey = sibCount > 0 ? householdKeyForParents(p.parents) : null;
+      const childCount = expandableChildrenCount(p.id);
+      const groupKey = sibCount > 0 ? householdKeyForParents(p.parents) : (childCount > 0 ? p.id : null);
+      const pillCount = sibCount > 0 ? sibCount : childCount;
+      const pillNoun = sibCount > 0
+        ? (pillCount > 1 ? 'Siblings' : 'Sibling')
+        : (pillCount > 1 ? 'Children' : 'Child');
       const isGroupOpen = Boolean(groupKey && state.expandedGroups.has(groupKey));
 
       const btn = document.createElement('button');
@@ -795,13 +872,15 @@
         ? `<div class="node-medallion"><img src="${esc(p.portrait)}" alt="${esc(p.name)}" loading="lazy" /></div>`
         : '';
 
-      const sibPillHtml = sibCount > 0 && groupKey
-        ? `<span class="node-sib-pill${isGroupOpen ? ' is-expanded' : ''}" data-toggle-group="${esc(groupKey)}" title="${isGroupOpen ? 'Collapse' : 'Expand'} ${sibCount} verified sibling${sibCount > 1 ? 's' : ''} right on this tree">${isGroupOpen ? `− Hide ${sibCount}` : `+${sibCount} Sibling${sibCount > 1 ? 's' : ''}`}</span>`
+      const sibPillHtml = pillCount > 0 && groupKey
+        ? `<span class="node-sib-pill${isGroupOpen ? ' is-expanded' : ''}" data-toggle-group="${esc(groupKey)}" title="${isGroupOpen ? 'Collapse' : 'Expand'} ${pillCount} verified ${pillNoun.toLowerCase()} right on this tree">${isGroupOpen ? `− Hide ${pillCount}` : `+${pillCount} ${pillNoun}`}</span>`
         : '';
+
+      const extBadge = p.extended ? ` · ${esc(p.extTag || 'Sibling')}` : '';
 
       btn.innerHTML = `
         ${portraitHtml}
-        <div class="node-gen-mark">Gen ${ROMAN[p.gen]}${p.extended ? ' · Sibling' : ''}</div>
+        <div class="node-gen-mark">Gen ${ROMAN[p.gen]}${extBadge}</div>
         <div class="node-name">${esc(p.name)}</div>
         <div class="node-dates">${esc(p.dates)}</div>
         <div class="node-place">${esc(p.place)}</div>

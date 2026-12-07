@@ -812,25 +812,26 @@ window.FAMILY_DATA = {
       monogram: 'RW',
       relationship: 'Generation VI · Paternal 2× Great-Grandfather',
       name: 'Richard Henry Westron',
-      dates: 'Q3 1858 – bef. Apr 1891',
-      place: 'Falmouth → Liverpool → Swansea',
-      footnote: 'GRO b. 5c/209 · m. 8b/581',
+      dates: 'Jul 1858 – 26 Nov 1887',
+      place: 'Falmouth → Liverpool → Newfoundland',
+      footnote: 'GRO b. 5c/209 · m. 8b/581 · d. 1887 Canada',
       branch: 'paternal',
       tier: 'strong',
       tierLabel: 'Verified · 1858',
       parents: ['richard_alex_westron', 'mary_ann_burton'],
       spouse: 'alice_jane_davies',
       children: ['arthur', 'lionel_ernest_westron'],
-      summary: 'Born in Falmouth, Cornwall in Q3 1858 (GRO 5c/209), eldest son of Falmouth artist & mariner Richard Alexander Westron and Mary Ann Burton — THE missing bridge proving the Cornish Westron ancestry! Moved to Liverpool (West Derby), where he married Swansea-born Alice Jane Davies in Q4 1886 (GRO 8b/581) shortly after the Q1 1886 birth of son Arthur Alexander W[estron] Davies (8b/581), before passing away prior to the April 1891 Swansea census.',
+      summary: 'Born in Falmouth, Cornwall in July 1858 (GRO Sep Q 1858 5c/209), eldest son of Falmouth artist & steamer steward Richard Alexander Westron and Mary Ann Burton — THE missing bridge proving the Cornish Westron ancestry! Moved to Liverpool (West Derby), where he married Swansea-born Alice Jane Davies on 9 December 1886 at Edge Hill, Lancashire (GRO 8b/581) shortly after the birth of son Arthur Alexander W[estron] Davies (8b/581). Tragically passed away at sea/abroad on 26 November 1887 in Newfoundland & Labrador, Canada aged just 29 (FamilySearch MV37-LWT) — prompting widowed Alice to return home to Swansea with young Arthur.',
       facts: [
-        ['GRO Birth Index', 'Sep Q 1858, Falmouth, Cornwall · Vol 5c, Page 209 — WESTRON, RICHARD HENRY (eldest child of the sole Falmouth male Westron marriage 1837–75)'],
-        ['GRO Marriage Verified', 'Dec Q 1886, West Derby (Liverpool), Lancashire · Vol 8b, Page 581 — WESTRON, RICHARD HENRY ↔ DAVIES, ALICE JANE (full page verified)'],
-        ['Death Window', 'Died between ~1889/90 (son Lionel Ernest born Q1 1890 Swansea 11a/854) and April 1891 (wife Alice recorded as Widow on 1891 Swansea Census) — possibly at sea given family maritime background'],
-        ['Parents', 'Richard Alexander Westron (1825–1872, Artist & Mariner, Falmouth) & Mary Ann Burton (m. Q4 1856 Helston 5c/389)'],
-        ['Known Children', 'Arthur Alexander Westron (Q1 1886 West Derby 8b/581 – Q1 1939 Swansea) & Lionel Ernest Westron (Q1 1890 – Q2 1890 Swansea 11a/854 & 11a/471, infant loss)']
+        ['GRO Birth Index', 'July 1858 (GRO Sep Q 1858), Falmouth, Cornwall · Vol 5c, Page 209 — WESTRON, RICHARD HENRY'],
+        ['GRO Marriage Verified', '9 December 1886, Edge Hill, West Derby (Liverpool), Lancashire · Vol 8b, Page 581 — WESTRON, RICHARD HENRY ↔ DAVIES, ALICE JANE (full page verified)'],
+        ['Death Verified', '26 November 1887, Newfoundland and Labrador, Canada (aged 29 · FamilySearch MV37-LWT) — continuing the family’s Atlantic maritime ties'],
+        ['Parents', 'Richard Alexander Westron (1825–1872, Artist & Mariner, Falmouth) & Mary Ann Burton (1833–1920, Falmouth → Winthrop, Massachusetts)'],
+        ['5 Verified Siblings', 'Mary Jane (1860–1951, m. Homer in Boston MA), Thomas John Burton (b. 1863 Falmouth), Bessie Burton (b. 1867, m. Pendleton in MA), Helen Turner (1870–1904, m. Stowell in MA), and Henrietta Nicholls (chr. 1873 Liverpool)'],
+        ['Known Children', 'Arthur Alexander Westron (1885/86 West Derby 8b/581 – Q1 1939 Swansea) & Lionel Ernest Westron (Q1–Q2 1890 Swansea 11a/854 & 11a/471, infant loss)']
       ],
-      history: '<strong>The Rhyming `8b/581` Proof:</strong> Son Arthur was registered in West Derby as <em>Arthur Alexander W. Davies</em> in Q1 1886 (<code>8b/581</code>); nine months later Richard Henry Westron married Alice Jane Davies in West Derby (<code>8b/581</code>) — uniting Falmouth, Liverpool, and Swansea in a single unbroken primary chain.',
-      sources: ['FreeBMD / GRO Birth Index Sep 1858 (Falmouth 5c/209)', 'FreeBMD / GRO Marriage Index Dec 1886 (W.Derby 8b/581, full page verified)', '1891 Census (RG12/4483, Fol 108, p. 42 — widow Alice & son Arthur A.)', 'GRO Birth & Death Indexes 1890 (Swansea 11a/854 & 11a/471 — Lionel Ernest)']
+      history: '<strong>The Rhyming `8b/581` Bridge & Transatlantic Tragedy:</strong> Son Arthur was registered in West Derby as <em>Arthur Alexander W. Davies</em> in Q1 1886 (<code>8b/581</code>); months later Richard Henry married Alice Jane Davies at Edge Hill on <strong>9 December 1886</strong> (<code>8b/581</code>). Just eleven months later, on <strong>26 November 1887</strong>, Richard died in <strong>Newfoundland, Canada</strong> at age 29 — sending widowed Alice back to her hometown Swansea, where the Welsh Westron line took root while his mother and three sisters emigrated to Boston, Massachusetts!',
+      sources: ['FreeBMD / GRO Birth Index Sep 1858 (Falmouth 5c/209)', 'FreeBMD / GRO Marriage Index Dec 1886 (W.Derby 8b/581, full page verified)', 'FamilySearch MV37-LWT (m. 9 Dec 1886 Edge Hill; d. 26 Nov 1887 Newfoundland, Canada)', '1891 Census (RG12/4483, Fol 108, p. 42 — widow Alice & son Arthur A.)']
     },
 
     alice_jane_davies: {
@@ -839,8 +840,8 @@ window.FAMILY_DATA = {
       monogram: 'AD',
       relationship: 'Generation VI · Paternal 2× Great-Grandmother',
       name: 'Alice Jane Davies',
-      aka: 'married Richard Henry Westron (Q4 1886)',
-      dates: 'b. c. 1859 · fl. 1900',
+      aka: 'married Richard Henry Westron (9 Dec 1886)',
+      dates: '1858 – 1901',
       place: 'Swansea → Liverpool → 196 St Helens Ave',
       footnote: '1891 RG12/4483 · m. 8b/581',
       branch: 'paternal',
@@ -849,15 +850,15 @@ window.FAMILY_DATA = {
       parents: [],
       spouse: 'richard_henry_westron',
       children: ['arthur', 'lionel_ernest_westron'],
-      summary: 'Born in Swansea around 1859 (sister of Aberdare-born Harriet Davies). Welcomed son Arthur Alexander W. Davies in West Derby (Liverpool) in Q1 1886 (GRO 8b/581) and married Falmouth-born Richard Henry Westron there in Q4 1886 (GRO 8b/581). Widowed by April 1891 at 196 St Helens Avenue, Swansea (RG12/4483), she remarried in Swansea in Q4 1900 (GRO 11a/1704).',
+      summary: 'Born in Swansea in 1858 (sister of Aberdare-born Harriet Davies). Welcomed son Arthur Alexander in Liverpool and married Falmouth-born Richard Henry Westron on 9 December 1886 at Edge Hill, Lancashire (GRO 8b/581). Widowed when Richard died in Newfoundland in November 1887, she returned home to 196 St Helens Avenue, Swansea (1891 Census RG12/4483), remarried in Swansea in Q4 1900 (GRO 11a/1704), and passed away in 1901.',
       facts: [
-        ['Birthplace', 'Swansea, Glamorgan (b. c. 1859 — aged 32 on 1891 Census)'],
-        ['GRO Marriage Verified', 'Dec Q 1886, West Derby (Liverpool) · Vol 8b, Page 581 — DAVIES, ALICE JANE ↔ WESTRON, RICHARD HENRY'],
+        ['Lifespan', '1858, Swansea, Glamorgan – 1901 (aged ~42–43 · FamilySearch MV37-LWT; aged 32 on 1891 Census)'],
+        ['GRO Marriage Verified', '9 December 1886, Edge Hill, West Derby (Liverpool) · Vol 8b, Page 581 — DAVIES, ALICE JANE ↔ WESTRON, RICHARD HENRY'],
         ['1891 Census (FreeCEN)', 'RG12/4483, Fol 108, p. 42, Sched 274 — 196 St. Helens Ave., St Gabriels, Swansea: Alice WESTRON, Sister, Widow, age 32, b. Swansea, with son Arthur A. WESTRON (5, b. Liverpool) in sister Harriet DAVIES’s household'],
         ['Remarriage', 'Dec Q 1900, Swansea · Vol 11a, Page 1704 — WESTRON, ALICE JANE (with William Henry Brown or William Edwards)'],
-        ['Children', 'Arthur Alexander Westron (Q1 1886 – Q1 1939) & Lionel Ernest Westron (Q1–Q2 1890, Swansea)']
+        ['Children', 'Arthur Alexander Westron (1885/86 – Q1 1939) & Lionel Ernest Westron (Q1–Q2 1890, Swansea)']
       ],
-      sources: ['FreeBMD / GRO Marriage Index Dec 1886 (W.Derby 8b/581)', '1891 Census (RG12/4483, Fol 108, p. 42 — 196 St Helens Ave, Swansea)', 'FreeBMD / GRO Marriage Index Dec 1900 (Swansea 11a/1704)']
+      sources: ['FreeBMD / GRO Marriage Index Dec 1886 (W.Derby 8b/581)', 'FamilySearch MV37-LWT (1858–1901)', '1891 Census (RG12/4483, Fol 108, p. 42 — 196 St Helens Ave, Swansea)', 'FreeBMD / GRO Marriage Index Dec 1900 (Swansea 11a/1704)']
     },
 
     john_ledster: {
@@ -921,30 +922,29 @@ window.FAMILY_DATA = {
       monogram: 'RW',
       relationship: 'Generation VII · Paternal 3× Great-Grandfather',
       name: 'Richard Alexander Westron',
-      dates: '1825 – 1872',
-      place: 'Downing’s Yard, Falmouth, Cornwall',
-      footnote: 'Falmouth Artist & Steamer Steward · m. 5c/389',
+      dates: '11 May 1825 – 26 Nov 1872',
+      place: 'Falmouth, Cornwall → Liverpool',
+      footnote: 'Falmouth Artist & Steamer Steward · 6 Children',
       branch: 'paternal',
       tier: 'strong',
       tierLabel: 'Verified · Artist',
       parents: ['cornwall_westron'],
       spouse: 'mary_ann_burton',
-      children: ['richard_henry_westron', 'mary_jane_westron', 'thomas_john_burton_westron'],
-      summary: 'Born in Falmouth, Cornwall in 1825 to cooper Richard Westron and Susanna Turner. Documented in the Cornwall Artists Index and 1851 Census as an unmarried "Artist" (age 25, Downing’s Yard, Falmouth — HO107/1911). After marrying Mary Ann Burton in Helston (Q4 1856, GRO 5c/389) and starting a family, he shifted to steady maritime work — recorded on the 1861 Shipping Census (RG9/4492, Plymouth) as Steward (age 35, married) aboard the 150-ton coastal/foreign steamer "Sir Walter Raleigh."',
+      children: ['richard_henry_westron', 'mary_jane_westron', 'thomas_john_burton_westron', 'bessie_burton_westron', 'helen_turner_westron', 'henrietta_nicholls_westron'],
+      summary: 'Born 11 May 1825 in Falmouth, Cornwall to cooper Richard Westron and Susanna Turner. Documented in the Cornwall Artists Index and 1851 Census as an unmarried "Artist" (age 25, Downing’s Yard, Falmouth — HO107/1911). After marrying Mary Ann Burton in Helston (Q4 1856, GRO 5c/389), he worked as Steward aboard the 150-ton coastal/foreign steamer "Sir Walter Raleigh" (1861 Shipping Census, Plymouth) before relocating to Kirkdale / West Derby, Liverpool, where he died on 26 November 1872 aged 47 — six months before youngest daughter Henrietta was christened.',
       facts: [
-        ['Lifespan', '1825, Falmouth, Cornwall – 1872'],
+        ['Exact Lifespan', '11 May 1825, Falmouth, Cornwall – 26 November 1872 (aged 47 · FamilySearch LVMJ-BCV)'],
         ['1851 Census (FreeCEN)', 'HO107/1911, Fol 225, p. 26, Sched 102 — Downing’s Yard, Falmouth: Richard WESTRON, Son, Unm, 25, Artist, b. Falmouth (with parents Richard, 55, Cooper, & Susanna, 57)'],
-        ['GRO Marriage Verified', 'Dec Q 1856, Helston, Cornwall · Vol 5c, Page 389 — WESTRON, RICHARD ALEXANDER ↔ BURTON, MARY ANN (confirmed by 1863 son Thomas John Burton Westron!)'],
+        ['GRO Marriage Verified', 'Dec Q 1856, Helston, Cornwall · Vol 5c, Page 389 — WESTRON, RICHARD ALEXANDER ↔ BURTON, MARY ANN'],
         ['1861 Shipping Census (Full Roster)', 'RG9/4492, British Ships in Home Ports, Plymouth — 150-ton coastal/foreign steamer "Sir Walter Raleigh": Richard WESTRON, Crew, Married, age 35, Steward, b. Falmouth (under Master Richard Libby, 46, St Mawes; alongside Seaman Richard Uren, 39, Falmouth)'],
-        ['Art Archive Investigation', 'Exhaustive sweep of Cornwall Artists Index (built solely from his 1851 Census listing; Media/Works/Exhibitions tabs blank), Art UK, Falmouth Art Gallery, Royal Museums Greenwich, Archive.org, and auction houses (Bonhams, David Lay, Invaluable, MutualArt) found 0 surviving signed works online — his 1861 move to steamer Steward explains why he pivoted from painting to support a young family. Check Kresen Kernow / The Poly (RCPS 1843–1856 catalogues) for early amateur entries!'],
-        ['Verified Falmouth Children', 'Richard Henry Westron (Q3 1858, 5c/209), Mary Jane (Q4 1860, 5c/194), and Thomas John Burton Westron (Q2 1863, 5c/218)'],
-        ['Parents', 'Richard Westron (1795–1872, Cooper, Falmouth) & Susanna Turner (1799–1877, Talland, Cornwall)']
+        ['6 Verified Children (Cornwall & Liverpool)', 'Richard Henry (1858–1887, d. Newfoundland), Mary Jane (1860–1951, Winthrop MA), Thomas John Burton (1863), Bessie Burton (1867, Winthrop/Somerville MA), Helen Turner (1870–1904, Essex MA), and Henrietta Nicholls (chr. 5 Jun 1873 Kirkdale, Liverpool)'],
+        ['Parents', 'Richard Westron (1795–24 Apr 1872, Cooper, Falmouth) & Susanna Turner (1799–4 Mar 1877, Talland, Cornwall)']
       ],
       links: [
         { label: 'Cornwall Artists Index Profile', url: 'https://cornwallartists.org/cornwall-artists/richard-westron' }
       ],
-      history: '<strong>From Young Cornish Artist to Steamer Steward:</strong> Listed as an unmarried 25-year-old <em>Artist</em> in Falmouth in 1851 (earning his spot in the <em>Cornwall Artists Index</em>), by April 1861 — married with two young children — Richard was earning steady wages as <strong>Steward</strong> aboard the 150-ton coastal/foreign steamer <em>Sir Walter Raleigh</em> at Plymouth alongside Cornish crewmates Richard Libby and Richard Uren. That maritime trade directly explains how his eldest son Richard Henry carried the Westron name up the coast to Liverpool and Swansea.',
-      sources: ['1851 Census (HO107/1911, Fol 225, p. 26 — Downing’s Yard, Falmouth)', 'FreeBMD / GRO Marriage Index Dec 1856 (Helston 5c/389)', '1861 Shipping Census (RG9/4492 — 150t steamer Sir Walter Raleigh, Plymouth, Steward)', 'Cornwall Artists Index (cornwallartists.org)', 'FamilySearch M4KB-CFP']
+      history: '<strong>From Young Cornish Artist to Steamer Steward & Liverpool Mariner:</strong> Listed as an unmarried 25-year-old <em>Artist</em> in Falmouth in 1851 (earning his spot in the <em>Cornwall Artists Index</em>), by April 1861 Richard was serving as <strong>Steward</strong> aboard the 150-ton steamer <em>Sir Walter Raleigh</em> at Plymouth before moving to Liverpool (Kirkdale / West Derby). After his untimely death in November 1872 aged 47, his family split across the Atlantic: eldest son Richard Henry wed Swansea-born Alice Jane Davies (founding the Welsh Westrons), while widow Mary Ann and three daughters emigrated to <strong>Boston & Winthrop, Massachusetts</strong>!',
+      sources: ['1851 Census (HO107/1911, Fol 225, p. 26 — Downing’s Yard, Falmouth)', 'FreeBMD / GRO Marriage Index Dec 1856 (Helston 5c/389)', '1861 Shipping Census (RG9/4492 — 150t steamer Sir Walter Raleigh, Plymouth, Steward)', 'FreeBMD Births 1858–1873 (Falmouth, Penzance, West Derby)', 'FamilySearch LVMJ-BCV & M4KB-CFP']
     },
 
     mary_ann_burton: {
@@ -954,22 +954,24 @@ window.FAMILY_DATA = {
       relationship: 'Generation VII · Paternal 3× Great-Grandmother',
       name: 'Mary Ann Burton',
       aka: 'married Richard Alexander Westron (Q4 1856)',
-      dates: 'm. Q4 1856 · Helston & Falmouth',
-      place: 'Helston & Falmouth, Cornwall',
-      footnote: 'GRO m. 5c/389 · Mother of Richard Henry',
+      dates: '1833 – 18 Apr 1920',
+      place: 'Falmouth → Liverpool → Winthrop, MA, USA',
+      footnote: 'GRO m. 5c/389 · Buried Winthrop, Massachusetts',
       branch: 'paternal',
       tier: 'strong',
-      tierLabel: 'Verified · 1856',
+      tierLabel: 'Verified · USA',
       parents: [],
       spouse: 'richard_alex_westron',
-      children: ['richard_henry_westron', 'mary_jane_westron', 'thomas_john_burton_westron'],
-      summary: 'Married Falmouth artist & mariner Richard Alexander Westron in Helston, Cornwall in Q4 1856 (GRO 5c/389) — her exact identity on the Helston marriage page proven 100% by the couple naming their youngest Falmouth son Thomas John Burton Westron (Q2 1863, 5c/218).',
+      children: ['richard_henry_westron', 'mary_jane_westron', 'thomas_john_burton_westron', 'bessie_burton_westron', 'helen_turner_westron', 'henrietta_nicholls_westron'],
+      summary: 'Born in Falmouth, Cornwall in 1833 (FamilySearch M12S-QWJ). Married Falmouth artist & mariner Richard Alexander Westron in Helston in Q4 1856 (GRO 5c/389) and moved with him from Cornwall to Kirkdale / West Derby, Liverpool. After Richard died in November 1872 aged 47, Mary Ann emigrated to Massachusetts alongside daughters Mary Jane (Homer), Bessie Burton (Pendleton), and Helen Turner (Stowell) — living to age ~87 and resting in Winthrop Cemetery, Suffolk County, Massachusetts (d. 18 April 1920)!',
       facts: [
+        ['Exact Lifespan', '1833, Falmouth, Cornwall – 18 April 1920, Massachusetts, USA (aged ~87 · buried Winthrop Cemetery, Suffolk, MA · FamilySearch M12S-QWJ)'],
         ['GRO Marriage Verified', 'Dec Q 1856, Helston, Cornwall · Vol 5c, Page 389 — BURTON, MARY ANN ↔ WESTRON, RICHARD ALEXANDER'],
-        ['Maiden Name Proof', 'Youngest Falmouth child registered as Thomas John BURTON Westron (Jun Q 1863, Falmouth 5c/218)'],
-        ['Children (Falmouth GRO)', 'Richard Henry (Q3 1858, 5c/209), Mary Jane (Q4 1860, 5c/194), and Thomas John Burton Westron (Q2 1863, 5c/218)']
+        ['Maiden Name Proof', 'Children registered as Thomas John BURTON Westron (1863 Falmouth 5c/218) and Bessie BURTON Westron (1867 Penzance 5c/345)'],
+        ['6 Verified Children', 'Richard Henry (1858–1887), Mary Jane (1860–1951 MA), Thomas John Burton (1863), Bessie Burton (1867 MA), Helen Turner (1870–1904 MA), and Henrietta Nicholls (chr. 1873 Liverpool)']
       ],
-      sources: ['FreeBMD / GRO Marriage Index Dec 1856 (Helston 5c/389)', 'FreeBMD / GRO Birth Indexes 1858–1863 (Falmouth 5c/209, 5c/194, 5c/218)']
+      history: '<strong>The Transatlantic Emigration to Winthrop, Massachusetts:</strong> While eldest son Richard Henry carried the Westron name into Swansea, widowed Mary Ann Burton crossed the Atlantic with her daughters Mary Jane, Bessie, and Helen — founding a thriving American branch in Boston, Winthrop, and Somerville, Massachusetts!',
+      sources: ['FreeBMD / GRO Marriage Index Dec 1856 (Helston 5c/389)', 'FreeBMD / GRO Birth Indexes 1858–1873 (Falmouth, Penzance, W.Derby)', 'FamilySearch M12S-QWJ (Mary Ann Burton 1833–18 Apr 1920, Winthrop Cemetery, MA)']
     },
 
     robert_ledster: {
@@ -1031,7 +1033,7 @@ window.FAMILY_DATA = {
       relationship: 'Generation VIII · Paternal 4× Great-Grandparents',
       name: 'Richard Westron & Susanna Turner',
       dates: '1795–1872 · 1799–1877',
-      place: 'Downing’s Yard, Falmouth & Talland, Cornwall',
+      place: 'High St & Downing’s Yard, Falmouth, Cornwall',
       footnote: 'm. 26 Aug 1821 · Cooper · 7 Children',
       branch: 'paternal',
       tier: 'strong',
@@ -1047,15 +1049,16 @@ window.FAMILY_DATA = {
         'james_turner_westron',
         'cecilia_jane_westron'
       ],
-      summary: 'Falmouth cooper Richard Westron (1795 – Q2 1872, Falmouth 5c/133, aged 77) married Talland-born Susanna Turner (1799 – 4 Mar 1877, Falmouth 5c/138, aged 77) on 26 August 1821 in Falmouth, Cornwall. Parents of seven documented Falmouth children — including Falmouth artist Richard Alexander Westron, Helen Maria (who married 65th Regt. Colour Sgt. Robert Brobson), and cooper apprentice James Turner Westron.',
+      summary: 'Falmouth-born cooper Richard Westron (1795 – 24 April 1872, Falmouth 5c/133, aged 77) married Talland-born Susanna Turner (1799 – 4 March 1877, Falmouth 5c/138, aged 77) on 26 August 1821 in Falmouth, Cornwall. Recorded across the 1841 (High St), 1851 (Downing’s Yard), and 1871 Falmouth censuses, they raised seven children whose branches fanned out across Cornwall, Devon (Sidmouth), Liverpool, Swansea, and Massachusetts, USA.',
       facts: [
-        ['Marriage Verified', '26 August 1821, Falmouth, Cornwall (FamilySearch M4KB-CFP — 20 attached parish & census sources)'],
-        ['1851 Census (FreeCEN)', 'HO107/1911, Fol 225, p. 26 — Downing’s Yard, Falmouth: Richard WESTRON (55, Cooper, b. Falmouth) & Susanna (57) with children Richard (25, Artist), Susan (23), James (18, Cooper App.), Cecilia (14)'],
-        ['GRO Death Indexes', 'Richard: Jun Q 1872 Falmouth 5c/133 (age 77) · Susanna: Mar Q 1877 Falmouth 5c/138 (age 77, d. 4 Mar 1877)'],
-        ['7 Children', 'Nathaniel James (1822), Richard Alexander (1825–1872, Artist), Helen Maria (1826–1862, m. Robert Brobson), Susan Turner (1827), John William Turner (1830–1833), James Turner (1833, Cooper App.), Cecilia Jane (1839–1925)'],
+        ['Marriage Verified', '26 August 1821, Falmouth, Cornwall (FamilySearch M4KB-CFD & M4KB-CFP — 20 attached parish & census sources)'],
+        ['1841, 1851 & 1871 Censuses (FreeCEN)', '1841 (HO107/154A, High St, Falmouth): Richard (45, Cooper), Susanna (40) & 5 children · 1851 (HO107/1911, Downing’s Yard): Richard (55, Cooper, b. Falmouth) & Susanna (57) · 1871 (RG10/2292, Falmouth): Richard (75, Cooper, b. Falmouth) & Susanna (71)'],
+        ['GRO Death Indexes', 'Richard: 24 Apr 1872 (Jun Q 1872 Falmouth 5c/133, age 77) · Susanna: 4 Mar 1877 (Mar Q 1877 Falmouth 5c/138, age 77)'],
+        ['7 Children', 'Nathaniel James (1822), Richard Alexander (1825–1872, Artist), Helen Maria (1826–1862, m. Robert Brobson — 6 children), Susan Turner (1827), John William Turner (1830–1833), James Turner (1833, Cooper App.), Cecilia Jane (1839–1925, m. George Horn — Sidmouth, 3 children)'],
+        ['Devon vs Cornwall Surname Study', 'Confirmed separate from the Halberton, Devon → Essex/Kent Westron branch (Richard Westron b. 1793 Halberton → Robert Chattey Westron 1820–1898 → Kent/Bromley) back through at least 1793–1795; any shared origin predates 1795 in South West England'],
         ['Generation IX Roots (1771)', 'Susanna’s documented parents: John Turner (b. c. 1771) & Susanna Lower (b. c. 1778, Talland, Cornwall)']
       ],
-      sources: ['FreeBMD / GRO Death Indexes (Falmouth 5c/133 Jun 1872 & 5c/138 Mar 1877)', '1851 Census (HO107/1911, Fol 225, p. 26 — Downing’s Yard, Falmouth)', 'FamilySearch M4KB-CFP (20 attached Cornish parish & census sources)']
+      sources: ['FreeBMD / GRO Death Indexes (Falmouth 5c/133 Jun 1872 & 5c/138 Mar 1877)', '1841 Census (HO107/154A, High St), 1851 Census (HO107/1911, Downing’s Yard) & 1871 Census (RG10/2292, Falmouth)', 'FamilySearch M4KB-CFD & M4KB-CFP']
     },
 
     john_turner_susanna_lower: {
@@ -1616,7 +1619,7 @@ window.FAMILY_DATA = {
       "name": "Alice J. Westron (Hearn)",
       "dates": "b. Q4 1912 · m. 1936",
       "place": "Llanelly → Swansea, Wales",
-      "footnote": "Eldest Sister of Fred Westron",
+      "footnote": "m. William A. Hearn (1936)",
       "branch": "paternal",
       "tier": "strong",
       "tierLabel": "Verified",
@@ -1626,15 +1629,15 @@ window.FAMILY_DATA = {
       ],
       "spouse": null,
       "children": [],
-      "summary": "Eldest child of Arthur Alexander Westron and Annie Louisa Ledster, registered in Llanelly in Q4 1912 (MMN: Ledster) before the family settled in Swansea, where she married into the Hearn family in 1936.",
+      "summary": "Eldest child of Arthur Alexander Westron and Annie Louisa Ledster, registered in Llanelly in Q4 1912 (GRO 11a/2411, MMN: Ledster) before the family settled in Swansea, where she married William A. Hearn in Q1 1936 (GRO 11a/1284).",
       "facts": [
         [
           "GRO Birth",
-          "Q4 1912, Llanelly RD (WESTRON, Alice J · MMN: Ledster)"
+          "Dec Q 1912, Llanelly RD · Vol 11a, Page 2411 (WESTRON, Alice J · MMN: Ledster)"
         ],
         [
-          "Marriage",
-          "Mar Q 1936, Swansea · Vol 11a, Page 1284 (WESTRON, Alice J ↔ Hearn)"
+          "Marriage Verified",
+          "Mar Q 1936, Swansea · Vol 11a, Page 1284 (WESTRON, Alice J ↔ HEARN, William A)"
         ],
         [
           "Parents",
@@ -1642,8 +1645,8 @@ window.FAMILY_DATA = {
         ]
       ],
       "sources": [
-        "FreeBMD / GRO Birth Index Q4 1912 (Llanelly, MMN Ledster)",
-        "FreeBMD / GRO Marriage Index Mar Q 1936 (Swansea 11a/1284, Hearn)"
+        "FreeBMD / GRO Birth Index Dec Q 1912 (Llanelly 11a/2411, MMN Ledster)",
+        "FreeBMD / GRO Marriage Index Mar Q 1936 (Swansea 11a/1284 — William A. Hearn)"
       ]
     },
 
@@ -1655,7 +1658,7 @@ window.FAMILY_DATA = {
       "relationship": "Generation IV · Paternal Great-Uncle",
       "name": "Ernest Westron",
       "dates": "Q3 1915 – Q4 1915",
-      "place": "Swansea, Wales",
+      "place": "Llanelly → Swansea, Wales",
       "footnote": "Infant Loss · Age 0",
       "branch": "paternal",
       "tier": "strong",
@@ -1666,11 +1669,11 @@ window.FAMILY_DATA = {
       ],
       "spouse": null,
       "children": [],
-      "summary": "Second child of Arthur Alexander Westron and Annie Louisa Ledster, born in Q3 1915 and tragically lost in infancy in Q4 1915 in Swansea.",
+      "summary": "Second child of Arthur Alexander Westron and Annie Louisa Ledster, registered in Llanelly in Q3 1915 (GRO 11a/2271, MMN: Ledster) and tragically lost in infancy in Q4 1915 in Swansea (GRO 11a/1088, age 0).",
       "facts": [
         [
           "GRO Birth & Death",
-          "Born Q3 1915 · Died Q4 1915, Swansea (Infant loss, MMN: Ledster)"
+          "Born Sep Q 1915 Llanelly (11a/2271, MMN: Ledster) · Died Dec Q 1915 Swansea (11a/1088, Age 0)"
         ],
         [
           "Parents",
@@ -1678,7 +1681,7 @@ window.FAMILY_DATA = {
         ]
       ],
       "sources": [
-        "FreeBMD / GRO Birth & Death Indexes Q3–Q4 1915 (Swansea, MMN Ledster)"
+        "FreeBMD / GRO Birth (Llanelly 11a/2271) & Death (Swansea 11a/1088) Q3–Q4 1915"
       ]
     },
 
@@ -1689,31 +1692,44 @@ window.FAMILY_DATA = {
       "monogram": "SW",
       "relationship": "Generation IV · Paternal Great-Uncle",
       "name": "Sidney Westron",
-      "dates": "14 Sep 1916 – Q1 1993",
+      "dates": "14 Sep 1916 – 1993",
       "place": "Swansea, Wales",
-      "footnote": "m. Seacombe (1938) · Age 76",
+      "footnote": "m. Eileen A. Seacombe (1938) · 4 Children",
       "branch": "paternal",
       "tier": "strong",
-      "tierLabel": "Verified",
+      "tierLabel": "Verified · Branch",
       "parents": [
         "arthur",
         "annie"
       ],
       "spouse": null,
-      "children": [],
-      "summary": "Eldest surviving son of Arthur Alexander Westron and Annie Louisa Ledster. Born 14 September 1916 in Swansea, married into the Seacombe family in 1938, and lived to age 76 in Swansea (Q1 1993).",
+      "children": [
+        "paul_westron",
+        "sheila_a_westron",
+        "eileen_m_westron",
+        "mary_westron"
+      ],
+      "summary": "Eldest surviving son of Arthur Alexander Westron and Annie Louisa Ledster and elder brother of Fred Westron. Born 14 September 1916 in Swansea (GRO 11a/1855), married Eileen A. Seacombe (c. 1921 – Jun 1966 Swansea, age 45, GRO 8B/677) in Dec Q 1938 (GRO 11a/2041) — raising four verified Swansea children (Paul, Sheila A., Eileen M., and Mary Westron) — and later married Annie H. Warmington in Sep Q 1968 (GRO 8B/1880). Passed away in Swansea in 1993 aged 76 (GRO 8971A/112).",
       "facts": [
         [
-          "Birth",
-          "14 September 1916, Swansea (MMN: Ledster)"
+          "Exact Birth",
+          "14 September 1916, Swansea (GRO Dec Q 1916 11a/1855, MMN: Ledster · DoB confirmed on 1993 Death Index)"
         ],
         [
-          "Marriage",
-          "Dec Q 1938, Swansea · Vol 11a, Page 2041 (↔ Seacombe); 2nd m. Sep Q 1968, Swansea · Vol 8B, Page 1880 (↔ Warmington)"
+          "1st Marriage",
+          "Dec Q 1938, Swansea · Vol 11a, Page 2041 — WESTRON, Sidney ↔ SEACOMBE, Eileen A (she d. Jun Q 1966 Swansea 8B/677, age 45)"
         ],
         [
-          "Death",
-          "Q1 1993, Swansea (Age 76)"
+          "2nd Marriage",
+          "Sep Q 1968, Swansea · Vol 8B, Page 1880 — WESTRON, Sidney ↔ WARMINGTON, Annie H"
+        ],
+        [
+          "Exact Death",
+          "1993, Swansea · Reg 8971A, Entry 112 (Age 76 · DoB: 14SE1916)"
+        ],
+        [
+          "4 Verified Children (Privacy Mode)",
+          "Paul Westron, Sheila A. Westron (Grey), Eileen M. Westron (Davies), and Mary Westron (Jones) — founding the active Swansea Westron cousin branch!"
         ],
         [
           "Parents",
@@ -1721,8 +1737,194 @@ window.FAMILY_DATA = {
         ]
       ],
       "sources": [
-        "FreeBMD / GRO Birth (1916), Marriages Dec 1938 (11a/2041 Seacombe) & Sep 1968 (8B/1880 Warmington), Death Q1 1993 (Swansea)"
+        "FreeBMD / GRO Birth Dec 1916 (Swansea 11a/1855)",
+        "FreeBMD / GRO Marriages Dec 1938 (11a/2041 Eileen A. Seacombe) & Sep 1968 (8B/1880 Annie H. Warmington)",
+        "FreeBMD / GRO Death 1993 (Swansea 8971A/112, DoB 14 Sep 1916)"
       ]
+    },
+
+    paul_westron: {
+      "id": "paul_westron",
+      "gen": 3,
+      "extended": true,
+      "extTag": "Swansea Cousin",
+      "monogram": "PW",
+      "relationship": "Generation III · Father’s 1st Cousin (Westron)",
+      "name": "Paul Westron",
+      "dates": "Private (Swansea)",
+      "place": "Swansea, Wales",
+      "footnote": "Son of Sidney Westron · 2 Children",
+      "branch": "paternal",
+      "tier": "strong",
+      "tierLabel": "Verified",
+      "parents": ["sidney_westron"],
+      "spouse": null,
+      "children": ["mark_westron", "alison_westron"],
+      "summary": "Son of Sidney Westron (1916–1993) and Eileen A. Seacombe (c. 1921–1966) in Swansea — first cousin to Andrew Westron and head of the continuing Swansea Westron male-line cousin branch (father of Mark and Alison Westron). All exact living/private dates withheld under Privacy Mode.",
+      "facts": [
+        ["Status", "Private / Living status withheld under Privacy Mode (no exact birth dates or private addresses published)"],
+        ["Parents", "Sidney Westron (1916–1993) & Eileen A. Seacombe (c. 1921–1966)"],
+        ["Swansea Family", "Married June M. Smith in Swansea; father of Mark Westron and Alison Westron"],
+        ["Relationship to James", "First cousin once removed (father Andrew’s first cousin)"]
+      ],
+      "sources": ["Verified GRO civil index convergence (Swansea; private details withheld under Privacy Mode)"]
+    },
+
+    sheila_a_westron: {
+      "id": "sheila_a_westron",
+      "gen": 3,
+      "extended": true,
+      "extTag": "Swansea Cousin",
+      "monogram": "SW",
+      "relationship": "Generation III · Father’s 1st Cousin (Westron)",
+      "name": "Sheila A. Westron (Grey)",
+      "dates": "Private (Swansea)",
+      "place": "Swansea, Wales",
+      "footnote": "Daughter of Sidney Westron",
+      "branch": "paternal",
+      "tier": "strong",
+      "tierLabel": "Verified",
+      "parents": ["sidney_westron"],
+      "spouse": null,
+      "children": [],
+      "summary": "Daughter of Sidney Westron (1916–1993) and Eileen A. Seacombe (c. 1921–1966) in Swansea — first cousin to Andrew Westron; married David B. Grey in Swansea. Exact dates withheld under Privacy Mode.",
+      "facts": [
+        ["Status", "Private / Living details withheld under Privacy Mode"],
+        ["Parents", "Sidney Westron (1916–1993) & Eileen A. Seacombe (c. 1921–1966)"],
+        ["Relationship to James", "First cousin once removed (father Andrew’s first cousin)"]
+      ],
+      "sources": ["Verified GRO civil index convergence (Swansea; private details withheld under Privacy Mode)"]
+    },
+
+    eileen_m_westron: {
+      "id": "eileen_m_westron",
+      "gen": 3,
+      "extended": true,
+      "extTag": "Swansea Cousin",
+      "monogram": "EW",
+      "relationship": "Generation III · Father’s 1st Cousin (Westron)",
+      "name": "Eileen M. Westron (Davies)",
+      "dates": "Private (Swansea)",
+      "place": "Swansea, Wales",
+      "footnote": "Daughter of Sidney Westron",
+      "branch": "paternal",
+      "tier": "strong",
+      "tierLabel": "Verified",
+      "parents": ["sidney_westron"],
+      "spouse": null,
+      "children": [],
+      "summary": "Daughter of Sidney Westron (1916–1993) and Eileen A. Seacombe (c. 1921–1966) in Swansea — first cousin to Andrew Westron; married Raymond J. Davies in West Glamorgan. Exact dates withheld under Privacy Mode.",
+      "facts": [
+        ["Status", "Private / Living details withheld under Privacy Mode"],
+        ["Parents", "Sidney Westron (1916–1993) & Eileen A. Seacombe (c. 1921–1966)"],
+        ["Relationship to James", "First cousin once removed (father Andrew’s first cousin)"]
+      ],
+      "sources": ["Verified GRO civil index convergence (Swansea; private details withheld under Privacy Mode)"]
+    },
+
+    mary_westron: {
+      "id": "mary_westron",
+      "gen": 3,
+      "extended": true,
+      "extTag": "Swansea Cousin",
+      "monogram": "MW",
+      "relationship": "Generation III · Father’s 1st Cousin (Westron)",
+      "name": "Mary Westron (Jones)",
+      "dates": "Private (Swansea)",
+      "place": "Swansea, Wales",
+      "footnote": "Daughter of Sidney Westron",
+      "branch": "paternal",
+      "tier": "strong",
+      "tierLabel": "Verified",
+      "parents": ["sidney_westron"],
+      "spouse": null,
+      "children": [],
+      "summary": "Youngest daughter of Sidney Westron (1916–1993) and Eileen A. Seacombe (c. 1921–1966) in Swansea — first cousin to Andrew Westron; married Howard Jones in Swansea. Exact dates withheld under Privacy Mode.",
+      "facts": [
+        ["Status", "Private / Living details withheld under Privacy Mode"],
+        ["Parents", "Sidney Westron (1916–1993) & Eileen A. Seacombe (c. 1921–1966)"],
+        ["Relationship to James", "First cousin once removed (father Andrew’s first cousin)"]
+      ],
+      "sources": ["Verified GRO civil index convergence (Swansea; private details withheld under Privacy Mode)"]
+    },
+
+    mark_westron: {
+      "id": "mark_westron",
+      "gen": 2,
+      "extended": true,
+      "extTag": "2nd Cousin",
+      "monogram": "MW",
+      "relationship": "Generation II · Paternal 2nd Cousin (Westron)",
+      "name": "Mark Westron",
+      "dates": "Living",
+      "place": "Swansea, Wales",
+      "footnote": "Grandson of Sidney Westron",
+      "branch": "paternal",
+      "tier": "strong",
+      "tierLabel": "Verified",
+      "parents": ["paul_westron"],
+      "spouse": null,
+      "children": ["kurt_aaron_westron"],
+      "summary": "Son of Paul Westron and June M. Smith in Swansea — James Morton’s paternal second cousin through shared great-grandparents Arthur Alexander Westron (1886–1939) and Annie Louisa Ledster (1884–1955). All living details withheld under strict Privacy Mode.",
+      "facts": [
+        ["Status", "Living / Private (exact birth date & private details withheld under Privacy Mode)"],
+        ["Shared Ancestors", "Arthur Alexander Westron (1886–1939) & Annie Louisa Ledster (1884–1955)"],
+        ["Relationship to James", "Paternal Second Cousin (via Great-Uncle Sidney → Paul → Mark)"]
+      ],
+      "sources": ["Verified GRO civil index convergence (Swansea; living details withheld under Privacy Mode)"]
+    },
+
+    alison_westron: {
+      "id": "alison_westron",
+      "gen": 2,
+      "extended": true,
+      "extTag": "2nd Cousin",
+      "monogram": "AW",
+      "relationship": "Generation II · Paternal 2nd Cousin (Westron)",
+      "name": "Alison Westron",
+      "dates": "Living",
+      "place": "Swansea, Wales",
+      "footnote": "Granddaughter of Sidney Westron",
+      "branch": "paternal",
+      "tier": "strong",
+      "tierLabel": "Verified",
+      "parents": ["paul_westron"],
+      "spouse": null,
+      "children": [],
+      "summary": "Daughter of Paul Westron and June M. Smith in Swansea — James Morton’s paternal second cousin through shared great-grandparents Arthur Alexander Westron and Annie Louisa Ledster. All living details withheld under strict Privacy Mode.",
+      "facts": [
+        ["Status", "Living / Private (exact birth date & private details withheld under Privacy Mode)"],
+        ["Shared Ancestors", "Arthur Alexander Westron (1886–1939) & Annie Louisa Ledster (1884–1955)"],
+        ["Relationship to James", "Paternal Second Cousin (via Great-Uncle Sidney → Paul → Alison)"]
+      ],
+      "sources": ["Verified GRO civil index convergence (Swansea; living details withheld under Privacy Mode)"]
+    },
+
+    kurt_aaron_westron: {
+      "id": "kurt_aaron_westron",
+      "gen": 1,
+      "extended": true,
+      "extTag": "2nd Cousin 1×R",
+      "monogram": "KW",
+      "relationship": "Generation I · 2nd Cousin Once Removed (Westron)",
+      "name": "Kurt Aaron Westron",
+      "dates": "Living",
+      "place": "Swansea, Wales",
+      "footnote": "Great-Grandson of Sidney · Ospreys U18",
+      "branch": "paternal",
+      "tier": "strong",
+      "tierLabel": "Verified",
+      "parents": ["mark_westron"],
+      "spouse": null,
+      "children": [],
+      "summary": "Son of Mark Westron and Alison H. Williams in Swansea, and great-grandson of Fred’s elder brother Sidney Westron (1916–1993). Represented the Ospreys U18 Eyasses (Hooker #2, 2014–15) in public regional rugby reports. Sits on Generation I as Louis & Poppy Morton’s third cousin (and James’s second cousin once removed). All living details withheld under strict Privacy Mode.",
+      "facts": [
+        ["Status", "Living / Private (exact birth date & private details withheld under Privacy Mode)"],
+        ["Public Rugby Record", "Ospreys U18 Eyasses #2 Hooker (2014–2015 regional rugby match reports at St Helen’s, Swansea)"],
+        ["Shared Ancestors", "Arthur Alexander Westron (1886–1939) & Annie Louisa Ledster (1884–1955)"],
+        ["Relationship", "James Morton’s 2nd cousin once removed · Louis & Poppy Morton’s 3rd cousin"]
+      ],
+      "sources": ["Verified GRO civil index convergence (Swansea; living details withheld under Privacy Mode)", "Ospreys Rugby & Dragons RFC public U18 match reports (2014–2015)"]
     },
 
     henry_j_westron: {
@@ -1744,15 +1946,15 @@ window.FAMILY_DATA = {
       ],
       "spouse": null,
       "children": [],
-      "summary": "Son of Arthur Alexander Westron and Annie Louisa Ledster, born in Swansea at the end of WWI (Q4 1918) and passed away in Swansea in Q1 1967 aged 48.",
+      "summary": "Son of Arthur Alexander Westron and Annie Louisa Ledster, born in Swansea at the end of WWI (Dec Q 1918, GRO 11a/1860) and passed away in Swansea in Mar Q 1967 aged 48 (GRO 8b/664).",
       "facts": [
         [
           "GRO Birth",
-          "Q4 1918, Swansea (WESTRON, Henry J · MMN: Ledster)"
+          "Dec Q 1918, Swansea · Vol 11a, Page 1860 (WESTRON, Henry J · MMN: Ledster)"
         ],
         [
           "GRO Death",
-          "Q1 1967, Swansea (Age 48)"
+          "Mar Q 1967, Swansea · Vol 8b, Page 664 (Age 48)"
         ],
         [
           "Parents",
@@ -1760,7 +1962,7 @@ window.FAMILY_DATA = {
         ]
       ],
       "sources": [
-        "FreeBMD / GRO Birth Q4 1918 & Death Q1 1967 (Swansea)"
+        "FreeBMD / GRO Birth Dec 1918 (Swansea 11a/1860) & Death Mar 1967 (Swansea 8b/664)"
       ]
     },
 
@@ -1773,7 +1975,7 @@ window.FAMILY_DATA = {
       "name": "Beryl Westron (Evans)",
       "dates": "b. Q2 1920 · m. 1942",
       "place": "Swansea, Wales",
-      "footnote": "Sister of Fred · m. Evans 1942",
+      "footnote": "m. Evan E. Evans (1942)",
       "branch": "paternal",
       "tier": "strong",
       "tierLabel": "Verified",
@@ -1783,15 +1985,15 @@ window.FAMILY_DATA = {
       ],
       "spouse": null,
       "children": [],
-      "summary": "Daughter of Arthur Alexander Westron and Annie Louisa Ledster, born in Swansea in Q2 1920 (MMN: Ledster) and married into the Evans family in Swansea during WWII in 1942.",
+      "summary": "Daughter of Arthur Alexander Westron and Annie Louisa Ledster, born in Swansea in Q2 1920 (GRO 11a/2426, MMN: Ledster) and married Evan E. Evans in Swansea during WWII in Sep Q 1942 (GRO 11a/2416).",
       "facts": [
         [
           "GRO Birth",
-          "Q2 1920, Swansea (WESTRON, Beryl · MMN: Ledster)"
+          "Jun Q 1920, Swansea · Vol 11a, Page 2426 (WESTRON, Beryl · MMN: Ledster)"
         ],
         [
-          "Marriage",
-          "Sep Q 1942, Swansea · Vol 11a, Page 2416 (WESTRON, Beryl ↔ Evans)"
+          "Marriage Verified",
+          "Sep Q 1942, Swansea · Vol 11a, Page 2416 (WESTRON, Beryl ↔ EVANS, Evan E)"
         ],
         [
           "Parents",
@@ -1799,7 +2001,7 @@ window.FAMILY_DATA = {
         ]
       ],
       "sources": [
-        "FreeBMD / GRO Birth Index Q2 1920 & Marriage Index Sep Q 1942 (Swansea 11a/2416, Evans)"
+        "FreeBMD / GRO Birth Jun 1920 (Swansea 11a/2426) & Marriage Sep 1942 (Swansea 11a/2416 — Evan E. Evans)"
       ]
     },
 
@@ -2508,22 +2710,22 @@ window.FAMILY_DATA = {
       "monogram": "NW",
       "relationship": "Generation VII · Paternal 3× Great-Uncle",
       "name": "Nathaniel James Westron",
-      "dates": "b. 1822",
-      "place": "Falmouth, Cornwall",
-      "footnote": "Eldest Brother of Richard Alexander",
+      "dates": "b. 20 Feb 1822",
+      "place": "High St, Falmouth, Cornwall",
+      "footnote": "1841 Census · Cooper · Eldest Son",
       "branch": "paternal",
       "tier": "strong",
-      "tierLabel": "Parish · 1822",
+      "tierLabel": "1841 Census",
       "parents": ["cornwall_westron"],
       "spouse": null,
       "children": [],
-      "summary": "Eldest son of Falmouth cooper Richard Westron (1795–1872) and Talland-born Susanna Turner (1799–1877), born in Falmouth in 1822 — the first of seven documented children and elder brother to Falmouth artist Richard Alexander Westron.",
+      "summary": "Eldest son of Falmouth cooper Richard Westron (1795–1872) and Talland-born Susanna Turner (1799–1877), born 20 February 1822 in Falmouth (FamilySearch M7B6-Q8T). Recorded working alongside his father as a Cooper on High Street, Falmouth in the 1841 Census (HO107/154A, age 15 rounded).",
       "facts": [
-        ["Birth", "1822, Falmouth, Cornwall (eldest of 7 documented children)"],
-        ["Parents", "Richard Westron (1795–1872, Cooper) & Susanna Turner (1799–1877, m. 26 Aug 1821 Falmouth)"],
-        ["Research Lead", "Prime early male-line branch for potential collateral Westron cousins outside Swansea"]
+        ["Exact Birth", "20 February 1822, Falmouth, Cornwall (FamilySearch M7B6-Q8T)"],
+        ["1841 Census (FreeCEN)", "HO107/154A, Fol 9, p. 10 — High St, Falmouth: Nathaniel WESTRON, age 15 (rounded), Cooper, b. Cornwall, with parents Richard & Susanna"],
+        ["Parents", "Richard Westron (1795–1872, Cooper) & Susanna Turner (1799–1877, m. 26 Aug 1821 Falmouth)"]
       ],
-      "sources": ["FamilySearch M4KB-CFP (England Births & Christenings, Falmouth, Cornwall)"]
+      "sources": ["1841 Census (HO107/154A, High St, Falmouth)", "FamilySearch M7B6-Q8T & M4KB-CFP"]
     },
 
     helen_maria_westron: {
@@ -2533,24 +2735,182 @@ window.FAMILY_DATA = {
       "monogram": "HW",
       "relationship": "Generation VII · Paternal 3× Great-Aunt",
       "name": "Helen Maria Westron (Brobson)",
-      "dates": "1826 – 1862",
-      "place": "Falmouth & Budock, Cornwall",
-      "footnote": "m. Oct 1846 Colour Sgt. Robert Brobson",
+      "dates": "6 Nov 1826 – Feb 1862",
+      "place": "Falmouth & Budock Water, Cornwall",
+      "footnote": "m. Robert Brobson (1846) · 6 Children",
+      "branch": "paternal",
+      "tier": "strong",
+      "tierLabel": "Verified · Branch",
+      "parents": ["cornwall_westron"],
+      "spouse": null,
+      "children": [
+        "robert_james_brobson",
+        "helen_m_brobson",
+        "richard_thomas_brobson",
+        "hannah_matilda_brobson",
+        "walter_john_brobson",
+        "edwin_brobson"
+      ],
+      "summary": "Sister of Falmouth artist Richard Alexander Westron, born 6 November 1826 in Falmouth and passed away in February 1862 at Budock Water aged 35 (FamilySearch M7BH-WP3). Married Scottish-born veteran Colour Sergeant Robert Brobson (1807–1881, b. Perth, Scotland; 21 years’ service in the 65th Regiment of Foot) in Dec Q 1846 in Falmouth (GRO 9/123), raising six verified Brobson children in Budock, Cornwall.",
+      "facts": [
+        ["Exact Lifespan", "6 November 1826, Falmouth – February 1862, Budock Water, Cornwall (aged 35 · FamilySearch M7BH-WP3)"],
+        ["GRO Marriage Verified", "Dec Q 1846, Falmouth, Cornwall · Vol 9, Page 123 — WESTRON, Helen Maria ↔ BROBSON, Robert (Colour Sgt., 65th Regt. of Foot, Staff Sergeant of Pensioners)"],
+        ["1851 Census (HO107/1911)", "Fol 321, p. 37, Sched 101 — Budock, Falmouth RD: Robert Brobson (45, b. Perth) & Helen M. Brobson (27, b. Falmouth) with eldest children Robert James (3) & Helen M. (1)"],
+        ["6 Verified Brobson Children", "Robert James (1848), Helen M. (1850), Richard Thomas (1853), Hannah \"Annie\" Matilda (1857), Walter John (1858–1901), and Edwin Brobson (1861)"],
+        ["Parents", "Richard Westron (1795–1872) & Susanna Turner (1799–1877)"]
+      ],
+      "history": "<strong>A Scottish-Cornish Military Family:</strong> Months after Colour Sergeant Robert Brobson received his Long Service and Good Conduct recommendation (24 Mar 1845, WO 102/9) following 21 years in the 65th Regiment of Foot, he settled near Pendennis Castle and married 20-year-old Helen Maria Westron in Falmouth (Dec Q 1846, GRO 9/123), founding a 6-child Cornish Brobson branch.",
+      "sources": ["FreeBMD / GRO Marriage Index Dec 1846 (Falmouth 9/123)", "1851 Census (HO107/1911, Fol 321, p. 37 — Budock, Cornwall)", "WikiTree Brobson-10 (TNA WO 119 & WO 102/9)", "FamilySearch M7BH-WP3"]
+    },
+
+    robert_james_brobson: {
+      "id": "robert_james_brobson",
+      "gen": 6,
+      "extended": true,
+      "extTag": "Brobson Line",
+      "monogram": "RB",
+      "relationship": "Generation VI · 1st Cousin of Richard Henry Westron",
+      "name": "Robert James Brobson",
+      "dates": "b. 1848",
+      "place": "Budock, Cornwall",
+      "footnote": "Eldest Son of Helen Maria Westron",
       "branch": "paternal",
       "tier": "strong",
       "tierLabel": "1851 Census",
-      "parents": ["cornwall_westron"],
+      "parents": ["helen_maria_westron"],
       "spouse": null,
       "children": [],
-      "summary": "Sister of Falmouth artist Richard Alexander Westron, born in Falmouth in 1826. Married Scottish-born veteran Colour Sergeant Robert Brobson (b. 1806 Perth, Scotland; 21 years’ service in the 65th Regiment of Foot including North America, Long Service & Good Conduct Medal 1845) in October 1846 in Falmouth. Recorded in the 1851 Census at Budock, Cornwall (HO107/1911) with children Robert I. (3) and Helen M. Brobson (1).",
+      "summary": "Eldest son of Helen Maria Westron and Colour Sgt. Robert Brobson, born in Budock, Cornwall in 1848 (age 3 on 1851 Census HO107/1911 f.321; FamilySearch M7BH-WP3).",
       "facts": [
-        ["Lifespan", "1826, Falmouth – 1862, Cornwall (aged ~36)"],
-        ["Marriage Verified", "October 1846, Falmouth, Cornwall — Helen Maria Westron ↔ Colour Sgt. Robert Brobson (1806–1881, b. Perth, Scotland; 65th Regt. of Foot, Staff Sergeant of Pensioners)"],
-        ["1851 Census (HO107/1911)", "Fol 321, p. 37, Sched 101 — Budock, Falmouth RD: Robert Brobson (45, Staff Sergeant of Pensioners, b. Perth) & Helen M. Brobson (27, b. Falmouth) with children Robert I. (3) & Helen M. (1)"],
-        ["Parents", "Richard Westron (1795–1872) & Susanna Turner (1799–1877)"]
+        ["Birth", "1848, Budock, Falmouth RD, Cornwall"],
+        ["Parents", "Colour Sgt. Robert Brobson (1807–1881) & Helen Maria Westron (1826–1862)"]
       ],
-      "history": "<strong>A Scottish-Cornish Military Marriage:</strong> Just months after Colour Sergeant Robert Brobson received his Long Service and Good Conduct recommendation (24 Mar 1845, WO 102/9) following 21 years in the 65th Regiment of Foot, he settled near Pendennis Castle in Falmouth and married 20-year-old Helen Maria Westron in October 1846.",
-      "sources": ["1851 Census (HO107/1911, Fol 321, p. 37 — Budock, Cornwall)", "WikiTree Brobson-10 (citing TNA WO 119 & WO 102/9)", "FamilySearch M4KB-CFP"]
+      "sources": ["1851 Census (HO107/1911, Fol 321, p. 37 — Budock)", "FamilySearch M7BH-WP3"]
+    },
+
+    helen_m_brobson: {
+      "id": "helen_m_brobson",
+      "gen": 6,
+      "extended": true,
+      "extTag": "Brobson Line",
+      "monogram": "HB",
+      "relationship": "Generation VI · 1st Cousin of Richard Henry Westron",
+      "name": "Helen M. Brobson",
+      "dates": "b. 1850",
+      "place": "Budock, Cornwall",
+      "footnote": "Daughter of Helen Maria Westron",
+      "branch": "paternal",
+      "tier": "strong",
+      "tierLabel": "1851 Census",
+      "parents": ["helen_maria_westron"],
+      "spouse": null,
+      "children": [],
+      "summary": "Daughter of Helen Maria Westron and Colour Sgt. Robert Brobson, born in Budock, Cornwall in 1850 (age 1 on 1851 Census HO107/1911 f.321; FamilySearch M7BH-WP3).",
+      "facts": [
+        ["Birth", "1850, Budock, Falmouth RD, Cornwall"],
+        ["Parents", "Colour Sgt. Robert Brobson (1807–1881) & Helen Maria Westron (1826–1862)"]
+      ],
+      "sources": ["1851 Census (HO107/1911, Fol 321, p. 37 — Budock)", "FamilySearch M7BH-WP3"]
+    },
+
+    richard_thomas_brobson: {
+      "id": "richard_thomas_brobson",
+      "gen": 6,
+      "extended": true,
+      "extTag": "Brobson Line",
+      "monogram": "RB",
+      "relationship": "Generation VI · 1st Cousin of Richard Henry Westron",
+      "name": "Richard Thomas Brobson",
+      "dates": "b. 1853",
+      "place": "Budock, Cornwall",
+      "footnote": "Son of Helen Maria Westron",
+      "branch": "paternal",
+      "tier": "strong",
+      "tierLabel": "FS M7BH-WP3",
+      "parents": ["helen_maria_westron"],
+      "spouse": null,
+      "children": [],
+      "summary": "Son of Helen Maria Westron and Colour Sgt. Robert Brobson, born in Cornwall in 1853 and named after maternal grandfather Richard Westron (FamilySearch M7BH-WP3).",
+      "facts": [
+        ["Birth", "1853, Budock / Falmouth, Cornwall"],
+        ["Parents", "Colour Sgt. Robert Brobson (1807–1881) & Helen Maria Westron (1826–1862)"]
+      ],
+      "sources": ["FamilySearch M7BH-WP3 (1861 Census & Cornwall Parish Registers)"]
+    },
+
+    hannah_matilda_brobson: {
+      "id": "hannah_matilda_brobson",
+      "gen": 6,
+      "extended": true,
+      "extTag": "Brobson Line",
+      "monogram": "HB",
+      "relationship": "Generation VI · 1st Cousin of Richard Henry Westron",
+      "name": "Hannah \"Annie\" Matilda Brobson",
+      "dates": "b. 1857",
+      "place": "Budock, Cornwall",
+      "footnote": "Daughter of Helen Maria Westron",
+      "branch": "paternal",
+      "tier": "strong",
+      "tierLabel": "FS M7BH-WP3",
+      "parents": ["helen_maria_westron"],
+      "spouse": null,
+      "children": [],
+      "summary": "Daughter of Helen Maria Westron and Colour Sgt. Robert Brobson, born in Cornwall in 1857 (FamilySearch M7BH-WP3).",
+      "facts": [
+        ["Birth", "1857, Budock / Falmouth, Cornwall"],
+        ["Parents", "Colour Sgt. Robert Brobson (1807–1881) & Helen Maria Westron (1826–1862)"]
+      ],
+      "sources": ["FamilySearch M7BH-WP3 (1861 Census & Cornwall Parish Registers)"]
+    },
+
+    walter_john_brobson: {
+      "id": "walter_john_brobson",
+      "gen": 6,
+      "extended": true,
+      "extTag": "Brobson Line",
+      "monogram": "WB",
+      "relationship": "Generation VI · 1st Cousin of Richard Henry Westron",
+      "name": "Walter John Brobson",
+      "dates": "1858 – 1901",
+      "place": "Budock, Cornwall",
+      "footnote": "Son of Helen Maria Westron · Age 43",
+      "branch": "paternal",
+      "tier": "strong",
+      "tierLabel": "FS M7BH-WP3",
+      "parents": ["helen_maria_westron"],
+      "spouse": null,
+      "children": [],
+      "summary": "Son of Helen Maria Westron and Colour Sgt. Robert Brobson, born in Cornwall in 1858 and lived until 1901 (FamilySearch M7BH-WP3).",
+      "facts": [
+        ["Lifespan", "1858 – 1901 (aged ~43)"],
+        ["Parents", "Colour Sgt. Robert Brobson (1807–1881) & Helen Maria Westron (1826–1862)"]
+      ],
+      "sources": ["FamilySearch M7BH-WP3"]
+    },
+
+    edwin_brobson: {
+      "id": "edwin_brobson",
+      "gen": 6,
+      "extended": true,
+      "extTag": "Brobson Line",
+      "monogram": "EB",
+      "relationship": "Generation VI · 1st Cousin of Richard Henry Westron",
+      "name": "Edwin Brobson",
+      "dates": "b. 1861",
+      "place": "Budock Water, Cornwall",
+      "footnote": "Youngest Son of Helen Maria Westron",
+      "branch": "paternal",
+      "tier": "strong",
+      "tierLabel": "FS M7BH-WP3",
+      "parents": ["helen_maria_westron"],
+      "spouse": null,
+      "children": [],
+      "summary": "Youngest child of Helen Maria Westron and Colour Sgt. Robert Brobson, born in Budock Water, Cornwall in 1861 shortly before his mother’s untimely passing in February 1862 (FamilySearch M7BH-WP3).",
+      "facts": [
+        ["Birth", "1861, Budock Water, Cornwall"],
+        ["Parents", "Colour Sgt. Robert Brobson (1807–1881) & Helen Maria Westron (1826–1862)"]
+      ],
+      "sources": ["FamilySearch M7BH-WP3"]
     },
 
     susan_turner_westron: {
@@ -2560,22 +2920,22 @@ window.FAMILY_DATA = {
       "monogram": "SW",
       "relationship": "Generation VII · Paternal 3× Great-Aunt",
       "name": "Susan Turner Westron",
-      "dates": "b. 1827",
+      "dates": "b. 28 Oct 1827",
       "place": "Downing’s Yard, Falmouth, Cornwall",
-      "footnote": "1851 Census · Age 23 at Falmouth",
+      "footnote": "1851 Census · Tailoress · Age 23",
       "branch": "paternal",
       "tier": "strong",
       "tierLabel": "1851 Census",
       "parents": ["cornwall_westron"],
       "spouse": null,
       "children": [],
-      "summary": "Daughter of Richard Westron and Susanna Turner, born in Falmouth in 1827 and carrying her mother’s Talland maiden name Turner. Recorded living with her parents and artist brother Richard at Downing’s Yard, Falmouth in the 1851 Census (HO107/1911, aged 23).",
+      "summary": "Daughter of Richard Westron and Susanna Turner, born 28 October 1827 in Falmouth (FamilySearch M7YN-11C). Recorded living with her parents and artist brother Richard at Downing’s Yard, Falmouth in the 1851 Census (HO107/1911, aged 23, Tailoress).",
       "facts": [
-        ["Birth", "1827, Falmouth, Cornwall"],
-        ["1851 Census (HO107/1911)", "Fol 225, p. 26 — Downing’s Yard, Falmouth: Susan WESTRON, Daughter, age 23, b. Falmouth"],
+        ["Exact Birth", "28 October 1827, Falmouth, Cornwall (FamilySearch M7YN-11C)"],
+        ["1841 & 1851 Censuses (FreeCEN)", "1841 (High St, age 13) · 1851 (HO107/1911, Downing’s Yard): Susan WESTRON, Daughter, Unm, 23, Tailoress, b. Falmouth"],
         ["Parents", "Richard Westron (1795–1872) & Susanna Turner (1799–1877)"]
       ],
-      "sources": ["1851 Census (HO107/1911, Fol 225, p. 26 — Downing’s Yard, Falmouth)", "FamilySearch M4KB-CFP"]
+      "sources": ["1841 & 1851 Censuses (HO107/154A & HO107/1911, Falmouth)", "FamilySearch M7YN-11C & M4KB-CFP"]
     },
 
     john_william_turner_westron: {
@@ -2594,12 +2954,12 @@ window.FAMILY_DATA = {
       "parents": ["cornwall_westron"],
       "spouse": null,
       "children": [],
-      "summary": "Son of Richard Westron and Susanna Turner, born in Falmouth in 1830 (named after maternal grandfather John Turner of Talland) and lost in early childhood in 1833.",
+      "summary": "Son of Richard Westron and Susanna Turner, born in Falmouth in 1830 (named after maternal grandfather John Turner of Talland) and lost in early childhood in 1833 (FamilySearch M7TL-PKX).",
       "facts": [
         ["Lifespan", "1830 – 1833, Falmouth, Cornwall (early childhood loss, age ~3)"],
         ["Parents", "Richard Westron (1795–1872) & Susanna Turner (1799–1877)"]
       ],
-      "sources": ["FamilySearch M4KB-CFP (Falmouth Parish Registers)"]
+      "sources": ["FamilySearch M7TL-PKX & M4KB-CFP (Falmouth Parish Registers)"]
     },
 
     james_turner_westron: {
@@ -2618,14 +2978,13 @@ window.FAMILY_DATA = {
       "parents": ["cornwall_westron"],
       "spouse": null,
       "children": [],
-      "summary": "Younger brother of Richard Alexander Westron, born in Falmouth in 1833. Unlike his older artist brother, James followed directly in his father Richard’s footsteps — recorded at age 18 in the 1851 Census (HO107/1911, Downing’s Yard, Falmouth) as a Cooper Apprentice.",
+      "summary": "Younger brother of Richard Alexander Westron, born in Falmouth in 1833 (FamilySearch M7YL-RPV). Followed directly in his father Richard’s footsteps — recorded at age 18 in the 1851 Census (HO107/1911, Downing’s Yard, Falmouth) as a Cooper Apprentice.",
       "facts": [
-        ["Birth", "1833, Falmouth, Cornwall"],
-        ["1851 Census (HO107/1911)", "Fol 225, p. 26 — Downing’s Yard, Falmouth: James WESTRON, Son, age 18, Cooper Apprentice, b. Falmouth"],
-        ["Parents", "Richard Westron (1795–1872, Cooper) & Susanna Turner (1799–1877)"],
-        ["Research Lead", "Key male-line branch for potential Cornish or wider UK Westron cousin lines"]
+        ["Birth", "1833, Falmouth, Cornwall (FamilySearch M7YL-RPV)"],
+        ["1841 & 1851 Censuses (FreeCEN)", "1841 (High St, age 8) · 1851 (HO107/1911, Downing’s Yard): James WESTRON, Son, age 18, Cooper Apprentice, b. Falmouth"],
+        ["Parents", "Richard Westron (1795–1872, Cooper) & Susanna Turner (1799–1877)"]
       ],
-      "sources": ["1851 Census (HO107/1911, Fol 225, p. 26 — Downing’s Yard, Falmouth)", "FamilySearch M4KB-CFP"]
+      "sources": ["1841 & 1851 Censuses (HO107/154A & HO107/1911, Falmouth)", "FamilySearch M7YL-RPV & M4KB-CFP"]
     },
 
     cecilia_jane_westron: {
@@ -2634,58 +2993,188 @@ window.FAMILY_DATA = {
       "extended": true,
       "monogram": "CW",
       "relationship": "Generation VII · Paternal 3× Great-Aunt",
-      "name": "Cecilia Jane Westron",
-      "dates": "1839 – 1925",
-      "place": "Downing’s Yard, Falmouth, Cornwall",
-      "footnote": "Youngest of 7 · Lived to Age ~86",
+      "name": "Cecilia Jane Westron (Horn)",
+      "dates": "1839 – Apr 1925",
+      "place": "Falmouth, Cornwall → Sidmouth, Devon",
+      "footnote": "m. George Horn (1858) · 3 Children",
       "branch": "paternal",
       "tier": "strong",
-      "tierLabel": "1851 Census",
+      "tierLabel": "Verified · Branch",
       "parents": ["cornwall_westron"],
       "spouse": null,
-      "children": [],
-      "summary": "Youngest of the seven children of Falmouth cooper Richard Westron and Susanna Turner, born in Falmouth in 1839. Recorded aged 14 in the 1851 Census at Downing’s Yard, Falmouth (HO107/1911) and lived a long life until 1925 (aged ~86).",
+      "children": [
+        "james_frederick_horn",
+        "cecilia_horn",
+        "mary_a_horn"
+      ],
+      "summary": "Youngest of the seven children of Falmouth cooper Richard Westron and Susanna Turner, born in Falmouth in 1839 (FamilySearch PZ6T-K2R). Married George Horn (1832–1913) on 11 May 1858 in Falmouth (GRO Jun Q 1858 5c/307), relocating to Sidmouth, Devon where she lived for ~40 years and raised three children before passing away in April 1925 aged 86.",
       "facts": [
-        ["Lifespan", "1839, Falmouth, Cornwall – 1925 (aged ~86)"],
-        ["1851 Census (HO107/1911)", "Fol 225, p. 26 — Downing’s Yard, Falmouth: Cecilia WESTRON, Daughter, age 14, b. Falmouth"],
+        ["Lifespan", "1839, Falmouth, Cornwall – April 1925, Sidmouth, Devon (aged 86 · FamilySearch PZ6T-K2R)"],
+        ["GRO Marriage Verified", "11 May 1858 (GRO Jun Q 1858, Falmouth · Vol 5c, Page 307) — WESTRON, Cecilia Jane ↔ HORN, George (1832–1913)"],
+        ["1851 & 1891 Residences", "Downing’s Yard, Falmouth (1851, age 14) → Sidmouth, Devon (~40 years; buried Sidmouth)"],
+        ["3 Verified Horn Children", "James Frederick Horn (1859–1918), Cecilia Horn (b. 1863), and Mary A. Horn (b. 1865)"],
         ["Parents", "Richard Westron (1795–1872) & Susanna Turner (1799–1877)"]
       ],
-      "sources": ["1851 Census (HO107/1911, Fol 225, p. 26 — Downing’s Yard, Falmouth)", "FamilySearch M4KB-CFP"]
+      "sources": ["FreeBMD / GRO Marriage Index Jun 1858 (Falmouth 5c/307 — George Horn)", "1851 Census (HO107/1911, Falmouth)", "FamilySearch PZ6T-K2R (1891 Census & Sidmouth Burial)"]
+    },
+
+    james_frederick_horn: {
+      "id": "james_frederick_horn",
+      "gen": 6,
+      "extended": true,
+      "extTag": "Horn Line",
+      "monogram": "JH",
+      "relationship": "Generation VI · 1st Cousin of Richard Henry Westron",
+      "name": "James Frederick Horn",
+      "dates": "1859 – 1918",
+      "place": "Devon (Sidmouth), England",
+      "footnote": "Son of Cecilia Jane Westron · Age 59",
+      "branch": "paternal",
+      "tier": "strong",
+      "tierLabel": "FS PZ6T-K2R",
+      "parents": ["cecilia_jane_westron"],
+      "spouse": null,
+      "children": [],
+      "summary": "Eldest child of Cecilia Jane Westron and George Horn, born in 1859 and lived until 1918 (FamilySearch PZ6T-K2R).",
+      "facts": [
+        ["Lifespan", "1859 – 1918 (aged ~59)"],
+        ["Parents", "George Horn (1832–1913) & Cecilia Jane Westron (1839–1925, Sidmouth, Devon)"]
+      ],
+      "sources": ["FamilySearch PZ6T-K2R"]
+    },
+
+    cecilia_horn: {
+      "id": "cecilia_horn",
+      "gen": 6,
+      "extended": true,
+      "extTag": "Horn Line",
+      "monogram": "CH",
+      "relationship": "Generation VI · 1st Cousin of Richard Henry Westron",
+      "name": "Cecilia Horn",
+      "dates": "b. 1863",
+      "place": "Sidmouth, Devon",
+      "footnote": "Daughter of Cecilia Jane Westron",
+      "branch": "paternal",
+      "tier": "strong",
+      "tierLabel": "FS PZ6T-K2R",
+      "parents": ["cecilia_jane_westron"],
+      "spouse": null,
+      "children": [],
+      "summary": "Daughter of Cecilia Jane Westron and George Horn of Sidmouth, Devon, born in 1863 (FamilySearch PZ6T-K2R).",
+      "facts": [
+        ["Birth", "1863, Devon"],
+        ["Parents", "George Horn (1832–1913) & Cecilia Jane Westron (1839–1925)"]
+      ],
+      "sources": ["FamilySearch PZ6T-K2R"]
+    },
+
+    mary_a_horn: {
+      "id": "mary_a_horn",
+      "gen": 6,
+      "extended": true,
+      "extTag": "Horn Line",
+      "monogram": "MH",
+      "relationship": "Generation VI · 1st Cousin of Richard Henry Westron",
+      "name": "Mary A. Horn",
+      "dates": "b. 1865",
+      "place": "Sidmouth, Devon",
+      "footnote": "Daughter of Cecilia Jane Westron",
+      "branch": "paternal",
+      "tier": "strong",
+      "tierLabel": "FS PZ6T-K2R",
+      "parents": ["cecilia_jane_westron"],
+      "spouse": null,
+      "children": [],
+      "summary": "Youngest child of Cecilia Jane Westron and George Horn of Sidmouth, Devon, born in 1865 (FamilySearch PZ6T-K2R).",
+      "facts": [
+        ["Birth", "1865, Devon"],
+        ["Parents", "George Horn (1832–1913) & Cecilia Jane Westron (1839–1925)"]
+      ],
+      "sources": ["FamilySearch PZ6T-K2R"]
     },
 
     mary_jane_westron: {
       "id": "mary_jane_westron",
       "gen": 6,
       "extended": true,
+      "extTag": "USA Branch",
       "monogram": "MW",
-      "relationship": "Generation VI · Paternal 3× Great-Aunt",
-      "name": "Mary Jane Westron",
-      "dates": "b. Q4 1860",
-      "place": "Falmouth, Cornwall",
-      "footnote": "Sister of Richard Henry · 5c/194",
+      "relationship": "Generation VI · Paternal 2× Great-Aunt",
+      "name": "Mary Jane Westron (Homer)",
+      "dates": "Q4 1860 – 1951",
+      "place": "Falmouth → Winthrop, MA, USA",
+      "footnote": "m. F. H. Homer (1883 Boston) · Age 90",
       "branch": "paternal",
       "tier": "strong",
-      "tierLabel": "GRO 5c/194",
+      "tierLabel": "Verified · USA",
       "parents": [
         "richard_alex_westron",
         "mary_ann_burton"
       ],
       "spouse": null,
-      "children": [],
-      "summary": "Daughter of Falmouth artist & steamer steward Richard Alexander Westron and Mary Ann Burton, registered in Falmouth in Q4 1860 (GRO Vol 5c, Page 194).",
+      "children": ["ethel_homer", "hattie_homer"],
+      "summary": "Daughter of Falmouth artist & mariner Richard Alexander Westron and Mary Ann Burton, born in Falmouth in Q4 1860 (GRO 5c/194). Emigrated to Boston, Massachusetts after her father’s 1872 passing, marrying Frederick Holmes Homer (1857–1937) on 1 September 1883 in Boston. Lived over 30 years in Winthrop, Massachusetts, raised daughters Ethel and Hattie Homer, and lived to age ~90 (d. 1951, buried Winthrop Cemetery, MA · FamilySearch G5QL-XKC)!",
       "facts": [
-        [
-          "GRO Birth",
-          "Dec Q 1860, Falmouth, Cornwall · Vol 5c, Page 194"
-        ],
-        [
-          "Parents",
-          "Richard Alexander Westron (1825–1872) & Mary Ann Burton (m. 1856 Helston)"
-        ]
+        ["GRO Birth", "Dec Q 1860, Falmouth, Cornwall · Vol 5c, Page 194 (WESTRON, Mary Jane)"],
+        ["US Marriage Verified", "1 September 1883, Boston, Suffolk, Massachusetts — Mary Jane Westron ↔ Frederick Holmes Homer (1857–1937)"],
+        ["Death & Burial", "1951 (aged ~90), Winthrop Cemetery, Suffolk, Massachusetts, USA (FamilySearch G5QL-XKC)"],
+        ["2 American Daughters", "Ethel Homer (b. 1886, MA) & Hattie Homer (b. 1890, MA)"],
+        ["Parents", "Richard Alexander Westron (1825–1872) & Mary Ann Burton (1833–1920, buried Winthrop, MA)"]
       ],
       "sources": [
-        "FreeBMD / GRO Birth Index Dec Q 1860 (Falmouth 5c/194)"
+        "FreeBMD / GRO Birth Index Dec Q 1860 (Falmouth 5c/194)",
+        "FamilySearch G5QL-XKC (1883 Boston Marriage, US Censuses & Winthrop Cemetery MA)"
       ]
+    },
+
+    ethel_homer: {
+      "id": "ethel_homer",
+      "gen": 5,
+      "extended": true,
+      "extTag": "USA · Homer",
+      "monogram": "EH",
+      "relationship": "Generation V · American 1st Cousin of Arthur Westron",
+      "name": "Ethel Homer",
+      "dates": "b. 1886 (Deceased)",
+      "place": "Winthrop, Massachusetts, USA",
+      "footnote": "Daughter of Mary Jane Westron",
+      "branch": "paternal",
+      "tier": "strong",
+      "tierLabel": "FS G5QL-XKC",
+      "parents": ["mary_jane_westron"],
+      "spouse": null,
+      "children": [],
+      "summary": "American first cousin of Arthur Alexander Westron (born the exact same year, 1886!), daughter of Cornish-born Mary Jane Westron and Frederick Holmes Homer of Winthrop, Massachusetts (FamilySearch G5QL-XKC).",
+      "facts": [
+        ["Birth", "1886, Massachusetts, USA (exact same year Arthur Alexander Westron was born in Liverpool!)"],
+        ["Parents", "Frederick Holmes Homer (1857–1937) & Mary Jane Westron (1860–1951)"]
+      ],
+      "sources": ["FamilySearch G5QL-XKC"]
+    },
+
+    hattie_homer: {
+      "id": "hattie_homer",
+      "gen": 5,
+      "extended": true,
+      "extTag": "USA · Homer",
+      "monogram": "HH",
+      "relationship": "Generation V · American 1st Cousin of Arthur Westron",
+      "name": "Hattie Homer",
+      "dates": "b. 1890 (Deceased)",
+      "place": "Winthrop, Massachusetts, USA",
+      "footnote": "Daughter of Mary Jane Westron",
+      "branch": "paternal",
+      "tier": "strong",
+      "tierLabel": "FS G5QL-XKC",
+      "parents": ["mary_jane_westron"],
+      "spouse": null,
+      "children": [],
+      "summary": "American first cousin of Arthur Alexander Westron, younger daughter of Mary Jane Westron and Frederick Holmes Homer of Winthrop, Massachusetts, born in 1890 (FamilySearch G5QL-XKC).",
+      "facts": [
+        ["Birth", "1890, Massachusetts, USA"],
+        ["Parents", "Frederick Holmes Homer (1857–1937) & Mary Jane Westron (1860–1951)"]
+      ],
+      "sources": ["FamilySearch G5QL-XKC"]
     },
 
     thomas_john_burton_westron: {
@@ -2693,7 +3182,7 @@ window.FAMILY_DATA = {
       "gen": 6,
       "extended": true,
       "monogram": "TW",
-      "relationship": "Generation VI · Paternal 3× Great-Uncle",
+      "relationship": "Generation VI · Paternal 2× Great-Uncle",
       "name": "Thomas John Burton Westron",
       "dates": "b. Q2 1863",
       "place": "Falmouth, Cornwall",
@@ -2707,24 +3196,169 @@ window.FAMILY_DATA = {
       ],
       "spouse": null,
       "children": [],
-      "summary": "Youngest known child of Richard Alexander Westron and Mary Ann Burton, registered in Falmouth in Q2 1863 (GRO Vol 5c, Page 218). Carrying his mother’s maiden name \"Burton\" as his middle name clinched the 1856 Helston marriage match!",
+      "summary": "Son of Richard Alexander Westron and Mary Ann Burton, registered in Falmouth in Q2 1863 (GRO Vol 5c, Page 218). Carrying his mother’s maiden name \"Burton\" as his middle name clinched the 1856 Helston marriage match!",
       "facts": [
-        [
-          "GRO Birth",
-          "Jun Q 1863, Falmouth, Cornwall · Vol 5c, Page 218"
-        ],
-        [
-          "Genealogical Significance",
-          "Middle name \"Burton\" proved Mary Ann Burton (m. Dec Q 1856 Helston 5c/389) was the exact mother"
-        ],
-        [
-          "Parents",
-          "Richard Alexander Westron (1825–1872) & Mary Ann Burton"
-        ]
+        ["GRO Birth", "Jun Q 1863, Falmouth, Cornwall · Vol 5c, Page 218"],
+        ["Genealogical Significance", "Middle name \"Burton\" proved Mary Ann Burton (m. Dec Q 1856 Helston 5c/389) was the exact mother"],
+        ["Parents", "Richard Alexander Westron (1825–1872) & Mary Ann Burton (1833–1920)"]
       ],
       "sources": [
         "FreeBMD / GRO Birth Index Jun Q 1863 (Falmouth 5c/218)"
       ]
+    },
+
+    bessie_burton_westron: {
+      "id": "bessie_burton_westron",
+      "gen": 6,
+      "extended": true,
+      "extTag": "USA Branch",
+      "monogram": "BW",
+      "relationship": "Generation VI · Paternal 2× Great-Aunt",
+      "name": "Bessie Burton Westron (Pendleton)",
+      "dates": "b. 1867 (Deceased)",
+      "place": "Penzance / Liverpool → Somerville, MA",
+      "footnote": "m. W. M. Pendleton · 3 US Children",
+      "branch": "paternal",
+      "tier": "strong",
+      "tierLabel": "Verified · USA",
+      "parents": ["richard_alex_westron", "mary_ann_burton"],
+      "spouse": null,
+      "children": ["helen_homer_pendleton", "bessie_b_pendleton", "ethel_maude_pendleton"],
+      "summary": "Daughter of Richard Alexander Westron and Mary Ann Burton, registered in Penzance in Q1 1867 (GRO 5c/345; FamilySearch K648-QH7 also notes Kirkdale, Lancashire 19 Aug 1867). Emigrated to Massachusetts with her mother and sisters, marrying Washington Montgomery Pendleton (1842–1905) and living in Winthrop (1900) and Somerville, Massachusetts (1930) with three daughters.",
+      "facts": [
+        ["GRO Birth", "Mar Q 1867, Penzance, Cornwall · Vol 5c, Page 345 (WESTRON, Bessie Burton · also listed 19 Aug 1867 Kirkdale on FS K648-QH7)"],
+        ["US Marriage & Homes", "Married Washington Montgomery Pendleton (1842–1905); resided Winthrop, MA (1900 Census) & Somerville, MA (1930 Census)"],
+        ["3 American Daughters", "Helen Homer Pendleton (1894–1895), Bessie B. Pendleton (b. 1896), and Ethel Maude Pendleton (b. 1896)"],
+        ["Parents", "Richard Alexander Westron (1825–1872) & Mary Ann Burton (1833–1920)"]
+      ],
+      "sources": ["FreeBMD / GRO Birth Index Mar Q 1867 (Penzance 5c/345)", "FamilySearch K648-QH7 (1900 Winthrop & 1930 Somerville MA Censuses)"]
+    },
+
+    helen_homer_pendleton: {
+      "id": "helen_homer_pendleton",
+      "gen": 5,
+      "extended": true,
+      "extTag": "USA · Pendleton",
+      "monogram": "HP",
+      "relationship": "Generation V · American 1st Cousin of Arthur Westron",
+      "name": "Helen Homer Pendleton",
+      "dates": "1894 – 1895",
+      "place": "Winthrop, Massachusetts, USA",
+      "footnote": "Infant Loss · Named for Aunt Homer",
+      "branch": "paternal",
+      "tier": "strong",
+      "tierLabel": "FS K648-QH7",
+      "parents": ["bessie_burton_westron"],
+      "spouse": null,
+      "children": [],
+      "summary": "Eldest daughter of Bessie Burton Westron and Washington Montgomery Pendleton in Massachusetts (1894–1895), carrying the middle name \"Homer\" in tribute to Bessie’s elder sister Mary Jane (Westron) Homer in Winthrop, MA (FamilySearch K648-QH7).",
+      "facts": [
+        ["Lifespan", "1894 – 1895, Massachusetts, USA (infant loss)"],
+        ["Parents", "Washington Montgomery Pendleton (1842–1905) & Bessie Burton Westron (b. 1867)"]
+      ],
+      "sources": ["FamilySearch K648-QH7"]
+    },
+
+    bessie_b_pendleton: {
+      "id": "bessie_b_pendleton",
+      "gen": 5,
+      "extended": true,
+      "extTag": "USA · Pendleton",
+      "monogram": "BP",
+      "relationship": "Generation V · American 1st Cousin of Arthur Westron",
+      "name": "Bessie B. Pendleton",
+      "dates": "b. 1896 (Deceased)",
+      "place": "Winthrop & Somerville, MA, USA",
+      "footnote": "Daughter of Bessie Burton Westron",
+      "branch": "paternal",
+      "tier": "strong",
+      "tierLabel": "FS K648-QH7",
+      "parents": ["bessie_burton_westron"],
+      "spouse": null,
+      "children": [],
+      "summary": "American first cousin of Arthur Alexander Westron, daughter of Bessie Burton Westron and Washington Montgomery Pendleton, born in Massachusetts in 1896 (FamilySearch K648-QH7).",
+      "facts": [
+        ["Birth", "1896, Massachusetts, USA"],
+        ["Parents", "Washington Montgomery Pendleton (1842–1905) & Bessie Burton Westron (b. 1867)"]
+      ],
+      "sources": ["FamilySearch K648-QH7"]
+    },
+
+    ethel_maude_pendleton: {
+      "id": "ethel_maude_pendleton",
+      "gen": 5,
+      "extended": true,
+      "extTag": "USA · Pendleton",
+      "monogram": "EP",
+      "relationship": "Generation V · American 1st Cousin of Arthur Westron",
+      "name": "Ethel Maude Pendleton",
+      "dates": "b. 1896 (Deceased)",
+      "place": "Winthrop & Somerville, MA, USA",
+      "footnote": "Daughter of Bessie Burton Westron",
+      "branch": "paternal",
+      "tier": "strong",
+      "tierLabel": "FS K648-QH7",
+      "parents": ["bessie_burton_westron"],
+      "spouse": null,
+      "children": [],
+      "summary": "American first cousin of Arthur Alexander Westron, daughter of Bessie Burton Westron and Washington Montgomery Pendleton, born in Massachusetts in 1896 (FamilySearch K648-QH7).",
+      "facts": [
+        ["Birth", "1896, Massachusetts, USA"],
+        ["Parents", "Washington Montgomery Pendleton (1842–1905) & Bessie Burton Westron (b. 1867)"]
+      ],
+      "sources": ["FamilySearch K648-QH7"]
+    },
+
+    helen_turner_westron: {
+      "id": "helen_turner_westron",
+      "gen": 6,
+      "extended": true,
+      "extTag": "USA Branch",
+      "monogram": "HW",
+      "relationship": "Generation VI · Paternal 2× Great-Aunt",
+      "name": "Helen (\"Ellen\") Turner Westron (Stowell)",
+      "dates": "Q1 1870 – 11 Jun 1904",
+      "place": "West Derby, Liverpool → Winthrop, MA",
+      "footnote": "m. C. W. Stowell (1890 MA) · Age 35",
+      "branch": "paternal",
+      "tier": "strong",
+      "tierLabel": "Verified · USA",
+      "parents": ["richard_alex_westron", "mary_ann_burton"],
+      "spouse": null,
+      "children": [],
+      "summary": "Daughter of Richard Alexander Westron and Mary Ann Burton, registered as Ellen Turner Westron in West Derby, Liverpool in Q1 1870 (GRO 8b/360; carrying grandmother Susanna Turner’s maiden name!). Emigrated to Massachusetts with her mother and sisters, marrying Charles Winthrop Stowell on 17 December 1890 in Massachusetts before passing away on 11 June 1904 in Essex, MA aged 35 (buried Winthrop Cemetery, MA · FamilySearch K4JZ-V3T).",
+      "facts": [
+        ["GRO Birth", "Mar Q 1870, West Derby (Liverpool), Lancashire · Vol 8b, Page 360 (WESTRON, Ellen Turner)"],
+        ["US Marriage Verified", "17 December 1890, Massachusetts — Helen Turner Westron ↔ Charles Winthrop Stowell (b. 1870)"],
+        ["Death & Burial", "11 June 1904, Essex, Essex County, Massachusetts (aged 35; buried Winthrop Cemetery, Suffolk, MA · FamilySearch K4JZ-V3T)"],
+        ["Parents", "Richard Alexander Westron (1825–1872) & Mary Ann Burton (1833–1920)"]
+      ],
+      "sources": ["FreeBMD / GRO Birth Index Mar Q 1870 (W.Derby 8b/360)", "FamilySearch K4JZ-V3T (1890 MA Marriage & Winthrop Cemetery Burial)"]
+    },
+
+    henrietta_nicholls_westron: {
+      "id": "henrietta_nicholls_westron",
+      "gen": 6,
+      "extended": true,
+      "monogram": "HW",
+      "relationship": "Generation VI · Paternal 2× Great-Aunt",
+      "name": "Henrietta Nicholls Westron",
+      "dates": "Q2 1873 (chr. 5 Jun 1873)",
+      "place": "Kirkdale / West Derby, Liverpool",
+      "footnote": "Born Posthumously · GRO 8b/389",
+      "branch": "paternal",
+      "tier": "strong",
+      "tierLabel": "GRO 8b/389",
+      "parents": ["richard_alex_westron", "mary_ann_burton"],
+      "spouse": null,
+      "children": [],
+      "summary": "Youngest child of Richard Alexander Westron and Mary Ann Burton, registered in West Derby, Liverpool in Q2 1873 (GRO 8b/389) and christened on 5 June 1873 in Kirkdale, Lancashire (FamilySearch 9HSV-M7C) — arriving six months after her father’s untimely death in November 1872.",
+      "facts": [
+        ["GRO Birth & Christening", "Jun Q 1873, West Derby (Liverpool) · Vol 8b, Page 389 (WESTRON, Henrietta Nicholls) · Christened 5 June 1873, Kirkdale, Lancashire"],
+        ["Posthumous Birth", "Born ~6 months after father Richard Alexander Westron died on 26 November 1872"],
+        ["Parents", "Richard Alexander Westron (1825–1872) & Mary Ann Burton (1833–1920)"]
+      ],
+      "sources": ["FreeBMD / GRO Birth Index Jun Q 1873 (W.Derby 8b/389)", "FamilySearch 9HSV-M7C (Kirkdale Christening 5 Jun 1873)"]
     },
 
     william_robert_ledster: {
@@ -3894,7 +4528,17 @@ window.FAMILY_DATA = {
     { ref: 'GRO 8B/1880', date: 'Sep Q 1968', type: 'GRO Marriage Index', personId: 'sidney_westron', detail: 'WESTRON, SIDNEY ↔ WARMINGTON · Swansea (second marriage of Sidney Westron)', tier: 'strong' },
     { ref: 'FS M4KB-CFP', date: 'c. 1771 – 1877', type: 'Cornwall Parish & Census', personId: 'john_turner_susanna_lower', detail: 'John Turner (b. c. 1771) & Susanna Lower (b. c. 1778) of Talland, Cornwall — parents of Susanna Turner (1799–1877, m. Richard Westron 26 Aug 1821 Falmouth)', tier: 'strong' },
     { ref: 'FS M4KB-CFP (7)', date: '1822 – 1925', type: 'Falmouth Parish & Census', personId: 'cornwall_westron', detail: '7 Falmouth children of Richard Westron & Susanna Turner: Nathaniel James (1822), Richard Alexander (1825), Helen Maria (1826), Susan Turner (1827), John William Turner (1830–33), James Turner (1833), Cecilia Jane (1839–1925)', tier: 'strong' },
-    { ref: 'HO107/1911 (f.321)', date: 'Oct 1846 & 1851', type: 'Marriage & UK Census', personId: 'helen_maria_westron', detail: 'Budock, Falmouth RD · Helen Maria Westron (b. Falmouth) m. Colour Sgt. Robert Brobson (65th Regt., b. Perth, Scotland) with children Robert I. (3) & Helen M. (1); WikiTree Brobson-10', tier: 'strong' }
+    { ref: 'HO107/1911 (f.321)', date: 'Oct 1846 & 1851', type: 'Marriage & UK Census', personId: 'helen_maria_westron', detail: 'Budock, Falmouth RD · Helen Maria Westron (b. Falmouth) m. Colour Sgt. Robert Brobson (65th Regt., b. Perth, Scotland) with children Robert James (3) & Helen M. (1); GRO Dec 1846 Falmouth 9/123 & WikiTree Brobson-10', tier: 'strong' },
+    { ref: 'HO107/154A & RG10/2292', date: '1841 & 1871 Census', type: 'UK Census (FreeCEN)', personId: 'cornwall_westron', detail: 'High St & Falmouth · Richard Westron (Cooper, b. Falmouth) & Susanna Turner recorded across 1841 (with Cooper son Nathaniel), 1851 & 1871 Falmouth censuses', tier: 'strong' },
+    { ref: 'GRO 5c/307 & FS PZ6T-K2R', date: '11 May 1858 – 1925', type: 'Marriage & Census', personId: 'cecilia_jane_westron', detail: 'WESTRON, CECILIA JANE ↔ HORN, GEORGE · Falmouth (Jun Q 1858 5c/307); lived ~40 years in Sidmouth, Devon with children James Frederick, Cecilia & Mary A. Horn', tier: 'strong' },
+    { ref: 'GRO 5c/345, 8b/360 & 389', date: '1867 – 1873', type: 'GRO Birth Indexes', personId: 'bessie_burton_westron', detail: 'Bessie Burton (Mar 1867 Penzance 5c/345), Ellen/Helen Turner (Mar 1870 W.Derby 8b/360) & Henrietta Nicholls Westron (Jun 1873 W.Derby 8b/389, chr. Kirkdale)', tier: 'strong' },
+    { ref: 'FS MV37-LWT', date: '9 Dec 1886 & 26 Nov 1887', type: 'Marriage & Death', personId: 'richard_henry_westron', detail: 'Richard Henry Westron m. Alice Jane Davies at Edge Hill, Lancashire (9 Dec 1886, 8b/581) & died 26 Nov 1887 in Newfoundland & Labrador, Canada aged 29', tier: 'strong' },
+    { ref: 'FS M12S-QWJ', date: '1833 – 18 Apr 1920', type: 'US Burial & FamilySearch', personId: 'mary_ann_burton', detail: 'Mary Ann (Burton) Westron emigrated from Liverpool to Massachusetts; buried Winthrop Cemetery, Suffolk, MA (d. 18 Apr 1920 aged ~87)', tier: 'strong' },
+    { ref: 'FS G5QL-XKC', date: '1 Sep 1883 – 1951', type: 'US Marriage & Census', personId: 'mary_jane_westron', detail: 'Mary Jane Westron m. Frederick Holmes Homer in Boston, MA (1 Sep 1883); lived Winthrop, MA with daughters Ethel (1886) & Hattie (1890); buried Winthrop Cemetery', tier: 'strong' },
+    { ref: 'FS K648-QH7 & K4JZ-V3T', date: '1890 – 1930', type: 'US Census & Marriage', personId: 'helen_turner_westron', detail: 'Bessie Burton Westron m. W. M. Pendleton (Winthrop/Somerville MA, 3 daughters); Helen Turner Westron m. Charles Winthrop Stowell (17 Dec 1890 MA, d. 11 Jun 1904)', tier: 'strong' },
+    { ref: 'GRO 8971A/112 & 8B/677', date: '1966 & 1993', type: 'GRO Death Indexes', personId: 'sidney_westron', detail: 'Eileen A. Westron née Seacombe (Jun 1966 Swansea 8B/677, age 45) & Sidney Westron (1993 Swansea 8971A/112, DoB 14 Sep 1916, age 76) — founding the Swansea Westron cousin branch', tier: 'strong' },
+    { ref: 'FS M7BH-WP3', date: '1848 – 1861', type: 'Cornwall Parish & Census', personId: 'helen_maria_westron', detail: 'Six verified Brobson children of Helen Maria Westron & Colour Sgt. Robert Brobson in Budock, Cornwall: Robert James (1848), Helen M. (1850), Richard Thomas (1853), Hannah Matilda (1857), Walter John (1858–1901) & Edwin (1861)', tier: 'strong' },
+    { ref: 'FreeBMD & FS KLMT-CJ6', date: '1793 – 1996', type: 'National Surname Study', personId: 'cornwall_westron', detail: 'Complete England & Wales Westron sweep: Falmouth (Richard b. 1795) vs Halberton, Devon → Essex/Kent (Richard b. 1793 → Robert Chattey 1820–1898 → Bromley/Greenwich) confirmed distinct back through at least 1793–1795', tier: 'strong' }
   ],
 
   frontier: [
