@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Family Archive — Eight Generations (1795–Present)</title>
-  <meta name="description" content="An interactive 8-generation family heritage archive tracing fifty-four lives across Swansea, Pontardulais, Pembrey, Falmouth, Liverpool, Leominster, Warwickshire, the Scottish Borders, and Burma (1795–Present)." />
+  <title>The Family Archive — Nine Generations (1771–Present)</title>
+  <meta name="description" content="An interactive 9-generation family heritage archive tracing 107 verified lives across Talland, Falmouth, Swansea, Pontardulais, Pembrey, Liverpool, Leominster, Warwickshire, the Scottish Borders, and Burma (1771–Present)." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -19,7 +19,7 @@
   <div id="curtain" class="curtain" role="presentation" title="Click to enter">
     <div class="curtain-inner">
       <div class="curtain-eyebrow">The Family Archive</div>
-      <div id="curtain-year" class="curtain-year">1795</div>
+      <div id="curtain-year" class="curtain-year">1771</div>
       <svg class="curtain-line" viewBox="0 0 260 24" fill="none" aria-hidden="true">
         <path class="curtain-stroke" d="M 10 12 Q 70 12 130 12 T 250 12" stroke="#C9A86A" stroke-width="1" stroke-linecap="round"/>
         <circle class="curtain-dot" cx="130" cy="12" r="2.5" fill="#C9A86A"/>
@@ -33,7 +33,7 @@
     <div class="masthead-inner">
       <button type="button" class="masthead-brand" data-go-view="cover" aria-label="Return to cover">
         <span class="brand-wordmark">The Family Archive</span>
-        <span class="brand-era">1795 — Present</span>
+        <span class="brand-era">1771 — Present</span>
       </button>
 
       <nav class="masthead-nav" aria-label="Primary sections">
@@ -64,7 +64,7 @@
   <main id="app-main" class="app-main">
 
     <!-- ================================================================
-         VIEW 0: FULL-BLEED CINEMA OPENING COVER ("EIGHT GENERATIONS")
+         VIEW 0: FULL-BLEED CINEMA OPENING COVER ("NINE GENERATIONS")
          ================================================================ -->
     <section id="view-cover" class="view is-active" aria-label="Opening Cover">
       <div class="cover-backdrop" aria-hidden="true">
@@ -73,9 +73,9 @@
       </div>
 
       <div class="cover-content">
-        <p class="cover-eyebrow">1795 — Present · Wales · Cornwall · England · Scotland · Burma</p>
-        <h1 class="cover-title">Eight Generations</h1>
-        <p class="cover-subtitle">One hundred lives traced through parish ink, regimental rolls, and memory.</p>
+        <p class="cover-eyebrow">1771 — Present · Wales · Cornwall · England · Scotland · Burma</p>
+        <h1 class="cover-title">Nine Generations</h1>
+        <p class="cover-subtitle">One hundred and seven lives traced through parish ink, regimental rolls, and memory.</p>
 
         <div class="cover-actions">
           <button type="button" class="btn-brass-primary" id="btn-climb-tree">
@@ -88,9 +88,9 @@
         </div>
 
         <div class="cover-provenance">
-          <span>54 Direct · 100 Extended</span>
+          <span>55 Direct · 107 Extended</span>
           <span class="dot-sep">·</span>
-          <span>78 Primary Citations</span>
+          <span>81 Primary Citations</span>
           <span class="dot-sep">·</span>
           <span>Privacy Mode Active</span>
         </div>
@@ -113,7 +113,7 @@
       <div id="tree-era-banner" class="tree-era-banner">
         <div id="era-kicker" class="era-kicker">Generation I · The Next Generation</div>
         <div id="era-title" class="era-title">Louis &amp; Poppy Morton</div>
-        <div id="era-hint" class="era-hint">Scroll up to climb through eight generations · Click any name to inspect</div>
+        <div id="era-hint" class="era-hint">Scroll up to climb through nine generations · Click any name to inspect</div>
       </div>
 
       <!-- Main Pan / Zoom / Climb Viewport -->
@@ -124,8 +124,9 @@
         </div>
       </div>
 
-      <!-- Right-Edge Generational Scrubber Rail (Gen VIII → Gen I) -->
+      <!-- Right-Edge Generational Scrubber Rail (Gen IX → Gen I) -->
       <aside id="gen-rail" class="gen-rail" aria-label="Jump to generation">
+        <button type="button" class="gen-rail-btn" data-gen="9"><span class="gr-num">IX</span><span class="gr-yr">1771</span></button>
         <button type="button" class="gen-rail-btn" data-gen="8"><span class="gr-num">VIII</span><span class="gr-yr">1795</span></button>
         <button type="button" class="gen-rail-btn" data-gen="7"><span class="gr-num">VII</span><span class="gr-yr">1825</span></button>
         <button type="button" class="gen-rail-btn" data-gen="6"><span class="gr-num">VI</span><span class="gr-yr">1854</span></button>
@@ -141,9 +142,9 @@
         <div class="tree-mode-group" role="group" aria-label="Tree interaction mode">
           <button type="button" id="mode-climb" class="editorial-btn is-active">Climb Up ↑</button>
           <button type="button" id="mode-free" class="editorial-btn">Explore Freely</button>
-          <button type="button" id="toggle-expand-all" class="editorial-btn btn-scope" title="Expand or collapse all 46 verified siblings directly on this pedigree tree">
+          <button type="button" id="toggle-expand-all" class="editorial-btn btn-scope" title="Expand or collapse all 52 verified siblings directly on this pedigree tree">
             <span id="scope-label">Expand All Branches</span>
-            <span id="scope-badge" class="scope-badge">54 / 100</span>
+            <span id="scope-badge" class="scope-badge">55 / 107</span>
           </button>
           <button type="button" class="editorial-btn" data-go-view="stories">Guided Stories</button>
         </div>

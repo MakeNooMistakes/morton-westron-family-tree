@@ -12,7 +12,8 @@ window.FAMILY_DATA = {
     { gen: 5, roman: 'GEN V',    title: 'Great-Grandparents',    era: '1884 – 1995' },
     { gen: 6, roman: 'GEN VI',   title: '2× Great-Grandparents', era: '1854 – 1987' },
     { gen: 7, roman: 'GEN VII',  title: '3× Great-Grandparents', era: '1825 – 1955' },
-    { gen: 8, roman: 'GEN VIII', title: '4× Great-Grandparents', era: '1795 – 1877' }
+    { gen: 8, roman: 'GEN VIII', title: '4× Great-Grandparents', era: '1795 – 1877' },
+    { gen: 9, roman: 'GEN IX',   title: '5× Great-Grandparents', era: 'c. 1771 – 1800s' }
   ],
 
   people: {
@@ -31,7 +32,7 @@ window.FAMILY_DATA = {
       parents: ['james', 'siobhan_crompton'],
       spouse: null,
       children: [],
-      summary: 'Son of James Morton and Siobhan Crompton, carrying forward the Morton, Westron, Davies, Isaac, Skyrme, Key, and Crompton family heritage into the eighth documented generation. Recorded under strict Privacy Mode with all living details withheld.',
+      summary: 'Son of James Morton and Siobhan Crompton, carrying forward the Morton, Westron, Davies, Isaac, Skyrme, Key, and Crompton family heritage into the ninth documented generation. Recorded under strict Privacy Mode with all living details withheld.',
       facts: [
         ['Status', 'Living (all private details withheld under Privacy Mode)'],
         ['Parents', 'James Morton & Siobhan Crompton (Living)'],
@@ -56,7 +57,7 @@ window.FAMILY_DATA = {
       parents: ['james', 'siobhan_crompton'],
       spouse: null,
       children: [],
-      summary: 'Daughter of James Morton and Siobhan Crompton, carrying forward the Morton, Westron, Davies, Isaac, Skyrme, Key, and Crompton family heritage into the eighth documented generation. Recorded under strict Privacy Mode with all living details withheld.',
+      summary: 'Daughter of James Morton and Siobhan Crompton, carrying forward the Morton, Westron, Davies, Isaac, Skyrme, Key, and Crompton family heritage into the ninth documented generation. Recorded under strict Privacy Mode with all living details withheld.',
       facts: [
         ['Status', 'Living (all private details withheld under Privacy Mode)'],
         ['Parents', 'James Morton & Siobhan Crompton (Living)'],
@@ -75,21 +76,21 @@ window.FAMILY_DATA = {
       aka: 'formerly Andrew James Westron',
       dates: 'Living',
       place: 'United Kingdom',
-      footnote: '8 Generations · 1795–Present',
+      footnote: '9 Generations · 1771–Present',
       branch: 'self',
       tier: 'strong',
       tierLabel: 'Verified',
       parents: ['andrew', 'jayne'],
       spouse: 'siobhan_crompton',
       children: ['louis_morton', 'poppy_morton'],
-      summary: 'Direct research anchor uniting the Swansea & Pontardulais Morton, Skyrme, Westron, Bray, Ledster, Davies, Roberts, Isaac, Rees, and Roach lines with verified 18th–19th century origins in Falmouth (Cornwall), Liverpool, Leominster (Herefordshire), Polesworth (Warwickshire), Polwarth (Scottish Borders), and Pembrey (Carmarthenshire), alongside spouse Siobhan Crompton and children Louis and Poppy Morton.',
+      summary: 'Direct research anchor uniting the Swansea & Pontardulais Morton, Skyrme, Westron, Bray, Ledster, Davies, Roberts, Isaac, Rees, and Roach lines with verified 18th–19th century origins in Talland & Falmouth (Cornwall), Liverpool, Leominster (Herefordshire), Polesworth (Warwickshire), Polwarth (Scottish Borders), and Pembrey (Carmarthenshire), alongside spouse Siobhan Crompton and children Louis and Poppy Morton.',
       facts: [
         ['Status', 'Living (exact birth date & address withheld under Privacy Mode)'],
         ['Spouse', 'Siobhan Crompton (Living)'],
         ['Children', 'Louis Morton & Poppy Morton (Living)'],
         ['Father', 'Andrew Westron (Living)'],
         ['Mother', 'Jayne Morton (Living)'],
-        ['Archive Depth', '8 Documented Generations (7 verified ancestral generations back to 1795 Falmouth, Q4 1840 Burton upon Trent / Polesworth, and Q1 1844 Pembrey)']
+        ['Archive Depth', '9 Documented Generations (back to c. 1771 Talland & 1795 Falmouth, Q4 1840 Burton upon Trent / Polesworth, and Q1 1844 Pembrey)']
       ],
       sources: ['Direct family report']
     },
@@ -1031,22 +1032,55 @@ window.FAMILY_DATA = {
       name: 'Richard Westron & Susanna Turner',
       dates: '1795–1872 · 1799–1877',
       place: 'Downing’s Yard, Falmouth & Talland, Cornwall',
-      footnote: 'm. 26 Aug 1821 · Cooper · Verified!',
+      footnote: 'm. 26 Aug 1821 · Cooper · 7 Children',
       branch: 'paternal',
       tier: 'strong',
       tierLabel: 'Verified · 1795',
-      parents: [],
+      parents: ['john_turner_susanna_lower'],
       spouse: null,
-      children: ['richard_alex_westron'],
-      summary: 'PROMOTED FROM CANDIDATE TO VERIFIED GEN VII! Falmouth cooper Richard Westron (1795 – Q2 1872, Falmouth 5c/133, aged 77) married Talland-born Susanna Turner (1799 – 4 Mar 1877, Falmouth 5c/138, aged 77) on 26 August 1821 in Falmouth, Cornwall — parents of Falmouth artist Richard Alexander Westron and now the earliest verified ancestors in the entire archive (extending via Susanna’s parents John Turner & Susanna Lower to 1771 Talland)!',
+      children: [
+        'nathaniel_james_westron',
+        'richard_alex_westron',
+        'helen_maria_westron',
+        'susan_turner_westron',
+        'john_william_turner_westron',
+        'james_turner_westron',
+        'cecilia_jane_westron'
+      ],
+      summary: 'Falmouth cooper Richard Westron (1795 – Q2 1872, Falmouth 5c/133, aged 77) married Talland-born Susanna Turner (1799 – 4 Mar 1877, Falmouth 5c/138, aged 77) on 26 August 1821 in Falmouth, Cornwall. Parents of seven documented Falmouth children — including Falmouth artist Richard Alexander Westron, Helen Maria (who married 65th Regt. Colour Sgt. Robert Brobson), and cooper apprentice James Turner Westron.',
       facts: [
         ['Marriage Verified', '26 August 1821, Falmouth, Cornwall (FamilySearch M4KB-CFP — 20 attached parish & census sources)'],
         ['1851 Census (FreeCEN)', 'HO107/1911, Fol 225, p. 26 — Downing’s Yard, Falmouth: Richard WESTRON (55, Cooper, b. Falmouth) & Susanna (57) with children Richard (25, Artist), Susan (23), James (18, Cooper App.), Cecilia (14)'],
         ['GRO Death Indexes', 'Richard: Jun Q 1872 Falmouth 5c/133 (age 77) · Susanna: Mar Q 1877 Falmouth 5c/138 (age 77, d. 4 Mar 1877)'],
-        ['7 Children', 'Nathaniel James (1822), Richard Alexander (1825–1872, Artist), Helen Maria (1826–1862), Susan Turner (1827), John William Turner (1830–1833), James Turner (1833), Cecilia Jane (1839–1925)'],
+        ['7 Children', 'Nathaniel James (1822), Richard Alexander (1825–1872, Artist), Helen Maria (1826–1862, m. Robert Brobson), Susan Turner (1827), John William Turner (1830–1833), James Turner (1833, Cooper App.), Cecilia Jane (1839–1925)'],
         ['Generation IX Roots (1771)', 'Susanna’s documented parents: John Turner (b. c. 1771) & Susanna Lower (b. c. 1778, Talland, Cornwall)']
       ],
       sources: ['FreeBMD / GRO Death Indexes (Falmouth 5c/133 Jun 1872 & 5c/138 Mar 1877)', '1851 Census (HO107/1911, Fol 225, p. 26 — Downing’s Yard, Falmouth)', 'FamilySearch M4KB-CFP (20 attached Cornish parish & census sources)']
+    },
+
+    john_turner_susanna_lower: {
+      id: 'john_turner_susanna_lower',
+      gen: 9,
+      monogram: 'JT',
+      relationship: 'Generation IX · Paternal 5× Great-Grandparents',
+      name: 'John Turner & Susanna Lower',
+      dates: 'b. c. 1771 · b. c. 1778',
+      place: 'Talland, Cornwall',
+      footnote: 'Parents of Susanna Turner · 12 Children',
+      branch: 'paternal',
+      tier: 'strong',
+      tierLabel: 'Verified · 1771',
+      parents: [],
+      spouse: null,
+      children: ['cornwall_westron'],
+      summary: 'Earliest verified ancestors in the entire archive! John Turner (b. c. 1771) and Susanna Lower (b. c. 1778) of Talland, Cornwall raised a large coastal Cornish family of twelve documented children — including daughter Susanna Turner (1799–1877), who married Falmouth cooper Richard Westron on 26 August 1821.',
+      facts: [
+        ['Parish Origin', 'Talland, south-east Cornwall (between Looe and Polperro)'],
+        ['Documented Ages at Susanna’s 1799 Birth', 'Father John Turner aged 28 (b. c. 1771) · Mother Susanna Lower aged 21 (b. c. 1778)'],
+        ['Family Size', '12 documented children in Talland parish registers (including Susanna, Anthony, John, and Mary Turner)'],
+        ['Connection to Tree', 'Daughter Susanna Turner (1799–1877) married Richard Westron (1795–1872) on 26 Aug 1821 in Falmouth, Cornwall']
+      ],
+      sources: ['FamilySearch M4KB-CFP (Susanna Turner 1799–1877 · England Births & Christenings 1538–1975, Talland, Cornwall)']
     },
 
     gordon_ll: {
@@ -2467,6 +2501,158 @@ window.FAMILY_DATA = {
       ]
     },
 
+    nathaniel_james_westron: {
+      "id": "nathaniel_james_westron",
+      "gen": 7,
+      "extended": true,
+      "monogram": "NW",
+      "relationship": "Generation VII · Paternal 3× Great-Uncle",
+      "name": "Nathaniel James Westron",
+      "dates": "b. 1822",
+      "place": "Falmouth, Cornwall",
+      "footnote": "Eldest Brother of Richard Alexander",
+      "branch": "paternal",
+      "tier": "strong",
+      "tierLabel": "Parish · 1822",
+      "parents": ["cornwall_westron"],
+      "spouse": null,
+      "children": [],
+      "summary": "Eldest son of Falmouth cooper Richard Westron (1795–1872) and Talland-born Susanna Turner (1799–1877), born in Falmouth in 1822 — the first of seven documented children and elder brother to Falmouth artist Richard Alexander Westron.",
+      "facts": [
+        ["Birth", "1822, Falmouth, Cornwall (eldest of 7 documented children)"],
+        ["Parents", "Richard Westron (1795–1872, Cooper) & Susanna Turner (1799–1877, m. 26 Aug 1821 Falmouth)"],
+        ["Research Lead", "Prime early male-line branch for potential collateral Westron cousins outside Swansea"]
+      ],
+      "sources": ["FamilySearch M4KB-CFP (England Births & Christenings, Falmouth, Cornwall)"]
+    },
+
+    helen_maria_westron: {
+      "id": "helen_maria_westron",
+      "gen": 7,
+      "extended": true,
+      "monogram": "HW",
+      "relationship": "Generation VII · Paternal 3× Great-Aunt",
+      "name": "Helen Maria Westron (Brobson)",
+      "dates": "1826 – 1862",
+      "place": "Falmouth & Budock, Cornwall",
+      "footnote": "m. Oct 1846 Colour Sgt. Robert Brobson",
+      "branch": "paternal",
+      "tier": "strong",
+      "tierLabel": "1851 Census",
+      "parents": ["cornwall_westron"],
+      "spouse": null,
+      "children": [],
+      "summary": "Sister of Falmouth artist Richard Alexander Westron, born in Falmouth in 1826. Married Scottish-born veteran Colour Sergeant Robert Brobson (b. 1806 Perth, Scotland; 21 years’ service in the 65th Regiment of Foot including North America, Long Service & Good Conduct Medal 1845) in October 1846 in Falmouth. Recorded in the 1851 Census at Budock, Cornwall (HO107/1911) with children Robert I. (3) and Helen M. Brobson (1).",
+      "facts": [
+        ["Lifespan", "1826, Falmouth – 1862, Cornwall (aged ~36)"],
+        ["Marriage Verified", "October 1846, Falmouth, Cornwall — Helen Maria Westron ↔ Colour Sgt. Robert Brobson (1806–1881, b. Perth, Scotland; 65th Regt. of Foot, Staff Sergeant of Pensioners)"],
+        ["1851 Census (HO107/1911)", "Fol 321, p. 37, Sched 101 — Budock, Falmouth RD: Robert Brobson (45, Staff Sergeant of Pensioners, b. Perth) & Helen M. Brobson (27, b. Falmouth) with children Robert I. (3) & Helen M. (1)"],
+        ["Parents", "Richard Westron (1795–1872) & Susanna Turner (1799–1877)"]
+      ],
+      "history": "<strong>A Scottish-Cornish Military Marriage:</strong> Just months after Colour Sergeant Robert Brobson received his Long Service and Good Conduct recommendation (24 Mar 1845, WO 102/9) following 21 years in the 65th Regiment of Foot, he settled near Pendennis Castle in Falmouth and married 20-year-old Helen Maria Westron in October 1846.",
+      "sources": ["1851 Census (HO107/1911, Fol 321, p. 37 — Budock, Cornwall)", "WikiTree Brobson-10 (citing TNA WO 119 & WO 102/9)", "FamilySearch M4KB-CFP"]
+    },
+
+    susan_turner_westron: {
+      "id": "susan_turner_westron",
+      "gen": 7,
+      "extended": true,
+      "monogram": "SW",
+      "relationship": "Generation VII · Paternal 3× Great-Aunt",
+      "name": "Susan Turner Westron",
+      "dates": "b. 1827",
+      "place": "Downing’s Yard, Falmouth, Cornwall",
+      "footnote": "1851 Census · Age 23 at Falmouth",
+      "branch": "paternal",
+      "tier": "strong",
+      "tierLabel": "1851 Census",
+      "parents": ["cornwall_westron"],
+      "spouse": null,
+      "children": [],
+      "summary": "Daughter of Richard Westron and Susanna Turner, born in Falmouth in 1827 and carrying her mother’s Talland maiden name Turner. Recorded living with her parents and artist brother Richard at Downing’s Yard, Falmouth in the 1851 Census (HO107/1911, aged 23).",
+      "facts": [
+        ["Birth", "1827, Falmouth, Cornwall"],
+        ["1851 Census (HO107/1911)", "Fol 225, p. 26 — Downing’s Yard, Falmouth: Susan WESTRON, Daughter, age 23, b. Falmouth"],
+        ["Parents", "Richard Westron (1795–1872) & Susanna Turner (1799–1877)"]
+      ],
+      "sources": ["1851 Census (HO107/1911, Fol 225, p. 26 — Downing’s Yard, Falmouth)", "FamilySearch M4KB-CFP"]
+    },
+
+    john_william_turner_westron: {
+      "id": "john_william_turner_westron",
+      "gen": 7,
+      "extended": true,
+      "monogram": "JW",
+      "relationship": "Generation VII · Paternal 3× Great-Uncle",
+      "name": "John William Turner Westron",
+      "dates": "1830 – 1833",
+      "place": "Falmouth, Cornwall",
+      "footnote": "Childhood Loss · Age ~3",
+      "branch": "paternal",
+      "tier": "strong",
+      "tierLabel": "Parish · 1830",
+      "parents": ["cornwall_westron"],
+      "spouse": null,
+      "children": [],
+      "summary": "Son of Richard Westron and Susanna Turner, born in Falmouth in 1830 (named after maternal grandfather John Turner of Talland) and lost in early childhood in 1833.",
+      "facts": [
+        ["Lifespan", "1830 – 1833, Falmouth, Cornwall (early childhood loss, age ~3)"],
+        ["Parents", "Richard Westron (1795–1872) & Susanna Turner (1799–1877)"]
+      ],
+      "sources": ["FamilySearch M4KB-CFP (Falmouth Parish Registers)"]
+    },
+
+    james_turner_westron: {
+      "id": "james_turner_westron",
+      "gen": 7,
+      "extended": true,
+      "monogram": "JW",
+      "relationship": "Generation VII · Paternal 3× Great-Uncle",
+      "name": "James Turner Westron",
+      "dates": "b. 1833",
+      "place": "Downing’s Yard, Falmouth, Cornwall",
+      "footnote": "1851 Census · Cooper Apprentice",
+      "branch": "paternal",
+      "tier": "strong",
+      "tierLabel": "1851 Census",
+      "parents": ["cornwall_westron"],
+      "spouse": null,
+      "children": [],
+      "summary": "Younger brother of Richard Alexander Westron, born in Falmouth in 1833. Unlike his older artist brother, James followed directly in his father Richard’s footsteps — recorded at age 18 in the 1851 Census (HO107/1911, Downing’s Yard, Falmouth) as a Cooper Apprentice.",
+      "facts": [
+        ["Birth", "1833, Falmouth, Cornwall"],
+        ["1851 Census (HO107/1911)", "Fol 225, p. 26 — Downing’s Yard, Falmouth: James WESTRON, Son, age 18, Cooper Apprentice, b. Falmouth"],
+        ["Parents", "Richard Westron (1795–1872, Cooper) & Susanna Turner (1799–1877)"],
+        ["Research Lead", "Key male-line branch for potential Cornish or wider UK Westron cousin lines"]
+      ],
+      "sources": ["1851 Census (HO107/1911, Fol 225, p. 26 — Downing’s Yard, Falmouth)", "FamilySearch M4KB-CFP"]
+    },
+
+    cecilia_jane_westron: {
+      "id": "cecilia_jane_westron",
+      "gen": 7,
+      "extended": true,
+      "monogram": "CW",
+      "relationship": "Generation VII · Paternal 3× Great-Aunt",
+      "name": "Cecilia Jane Westron",
+      "dates": "1839 – 1925",
+      "place": "Downing’s Yard, Falmouth, Cornwall",
+      "footnote": "Youngest of 7 · Lived to Age ~86",
+      "branch": "paternal",
+      "tier": "strong",
+      "tierLabel": "1851 Census",
+      "parents": ["cornwall_westron"],
+      "spouse": null,
+      "children": [],
+      "summary": "Youngest of the seven children of Falmouth cooper Richard Westron and Susanna Turner, born in Falmouth in 1839. Recorded aged 14 in the 1851 Census at Downing’s Yard, Falmouth (HO107/1911) and lived a long life until 1925 (aged ~86).",
+      "facts": [
+        ["Lifespan", "1839, Falmouth, Cornwall – 1925 (aged ~86)"],
+        ["1851 Census (HO107/1911)", "Fol 225, p. 26 — Downing’s Yard, Falmouth: Cecilia WESTRON, Daughter, age 14, b. Falmouth"],
+        ["Parents", "Richard Westron (1795–1872) & Susanna Turner (1799–1877)"]
+      ],
+      "sources": ["1851 Census (HO107/1911, Fol 225, p. 26 — Downing’s Yard, Falmouth)", "FamilySearch M4KB-CFP"]
+    },
+
     mary_jane_westron: {
       "id": "mary_jane_westron",
       "gen": 6,
@@ -3326,7 +3512,9 @@ window.FAMILY_DATA = {
       // Gen 8 (Falmouth Cooper Richard & Susanna 1795; Henry & Sarah 1840; Key & Virtue)
       cornwall_westron:     { x: 40 },
       henry_sarah:          { x: 1698 },
-      key_parents:          { x: 1958 }
+      key_parents:          { x: 1958 },
+      // Gen 9 (Talland, Cornwall 1771: John Turner & Susanna Lower — parents of Susanna Turner)
+      john_turner_susanna_lower: { x: 40 }
     },
     marriages: [
       ['james', 'siobhan_crompton', ['louis_morton', 'poppy_morton']],
@@ -3349,6 +3537,7 @@ window.FAMILY_DATA = {
       ['edward_isaac', 'sarah_roach', ['arthur_isaac']]
     ],
     singleLinks: [
+      ['john_turner_susanna_lower', 'cornwall_westron', false],
       ['cornwall_westron', 'richard_alex_westron', false],
       ['henry_sarah', 'henry_morton', false],
       ['key_parents', 'helen_morton', true]
@@ -3702,7 +3891,10 @@ window.FAMILY_DATA = {
     { ref: 'GRO 11a/1284', date: 'Mar Q 1936', type: 'GRO Marriage Index', personId: 'alice_westron', detail: 'WESTRON, ALICE J ↔ HEARN · Swansea (eldest sister of Fred Westron)', tier: 'strong' },
     { ref: 'GRO 11a/2041', date: 'Dec Q 1938', type: 'GRO Marriage Index', personId: 'sidney_westron', detail: 'WESTRON, SIDNEY ↔ SEACOMBE · Swansea (elder brother of Fred Westron)', tier: 'strong' },
     { ref: 'GRO 11a/2416', date: 'Sep Q 1942', type: 'GRO Marriage Index', personId: 'beryl_westron', detail: 'WESTRON, BERYL ↔ EVANS · Swansea (sister of Fred Westron)', tier: 'strong' },
-    { ref: 'GRO 8B/1880', date: 'Sep Q 1968', type: 'GRO Marriage Index', personId: 'sidney_westron', detail: 'WESTRON, SIDNEY ↔ WARMINGTON · Swansea (second marriage of Sidney Westron)', tier: 'strong' }
+    { ref: 'GRO 8B/1880', date: 'Sep Q 1968', type: 'GRO Marriage Index', personId: 'sidney_westron', detail: 'WESTRON, SIDNEY ↔ WARMINGTON · Swansea (second marriage of Sidney Westron)', tier: 'strong' },
+    { ref: 'FS M4KB-CFP', date: 'c. 1771 – 1877', type: 'Cornwall Parish & Census', personId: 'john_turner_susanna_lower', detail: 'John Turner (b. c. 1771) & Susanna Lower (b. c. 1778) of Talland, Cornwall — parents of Susanna Turner (1799–1877, m. Richard Westron 26 Aug 1821 Falmouth)', tier: 'strong' },
+    { ref: 'FS M4KB-CFP (7)', date: '1822 – 1925', type: 'Falmouth Parish & Census', personId: 'cornwall_westron', detail: '7 Falmouth children of Richard Westron & Susanna Turner: Nathaniel James (1822), Richard Alexander (1825), Helen Maria (1826), Susan Turner (1827), John William Turner (1830–33), James Turner (1833), Cecilia Jane (1839–1925)', tier: 'strong' },
+    { ref: 'HO107/1911 (f.321)', date: 'Oct 1846 & 1851', type: 'Marriage & UK Census', personId: 'helen_maria_westron', detail: 'Budock, Falmouth RD · Helen Maria Westron (b. Falmouth) m. Colour Sgt. Robert Brobson (65th Regt., b. Perth, Scotland) with children Robert I. (3) & Helen M. (1); WikiTree Brobson-10', tier: 'strong' }
   ],
 
   frontier: [

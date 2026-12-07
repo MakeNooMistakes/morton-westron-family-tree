@@ -17,16 +17,17 @@
   const FRONTIER = DATA.frontier || [];
   const MIGRATIONS = DATA.migrations || { places: [], routes: [] };
 
-  const ROMAN = { 1: 'I', 2: 'II', 3: 'III', 4: 'IV', 5: 'V', 6: 'VI', 7: 'VII', 8: 'VIII' };
+  const ROMAN = { 1: 'I', 2: 'II', 3: 'III', 4: 'IV', 5: 'V', 6: 'VI', 7: 'VII', 8: 'VIII', 9: 'IX' };
   const GEN_ERA = {
-    1: { kicker: 'Generation I · The Next Generation', title: 'Louis & Poppy Morton', hint: 'Scroll up to climb through eight generations · Click any name to inspect' },
-    2: { kicker: 'Generation II · Present Anchor', title: 'James Morton & Siobhan Crompton', hint: 'Direct research anchor & spouse uniting eight documented generations (1795–Present)' },
+    1: { kicker: 'Generation I · The Next Generation', title: 'Louis & Poppy Morton', hint: 'Scroll up to climb through nine generations · Click any name to inspect' },
+    2: { kicker: 'Generation II · Present Anchor', title: 'James Morton & Siobhan Crompton', hint: 'Direct research anchor & spouse uniting nine documented generations (1771–Present)' },
     3: { kicker: 'Generation III · Parents & Siblings', title: 'Swansea & Memory', hint: 'Andrew, Gloria, Brian, Susan (1951), Graham, Royston & David Westron · Jayne, Stuart, Claire & Christopher Morton' },
     4: { kicker: 'Generation IV · Postwar South Wales', title: 'Swansea, Cheltenham & Pontardulais', hint: 'Fred Westron (1925–83) & Betty Bray (m. 1946) · Dayton Morton & Carol Davies · Andrew, Craig, Brian & Elaine' },
     5: { kicker: 'Generation V · 1884 – 1995', title: 'Liverpool, Swansea & Burma', hint: 'Arthur Alexander Westron (1886) & Annie Louisa Ledster · Jimmy Morton & Violet Skyrme · L/Bdr. Gareth Davies & Rosemary Isaac' },
     6: { kicker: 'Generation VI · 1854 – 1987', title: 'Falmouth, London & Swansea', hint: 'Richard Henry Westron & Alice Davies · John Ledster · Bdr. Gordon Morton & Marjorie Newman · Trevor Skyrme & Gladys Tucker · Davies & Isaac' },
-    7: { kicker: 'Generation VII · 1825 – 1955', title: 'Cornish Artist, Leominster, Skyrme & Tinplate Valley', hint: 'Artist/Steward Richard A. Westron · Robert & Rebecca Ledster · Henry Morton & Helen Key · Thomas R. Skyrme & Margaretta Perkins · Edward Isaac' },
-    8: { kicker: 'Generation VIII · 1795 – 1877 Canopy', title: 'The Earliest Verified Roots', hint: 'Richard Westron & Susanna Turner (1795 Falmouth) · Henry Morton & Sarah Atkins (1840 Burton) · Key & Virtue of Polwarth' }
+    7: { kicker: 'Generation VII · 1822 – 1955', title: 'Cornish Artist, Leominster, Skyrme & Tinplate Valley', hint: 'Artist/Steward Richard A. Westron & 6 Falmouth Siblings · Robert & Rebecca Ledster · Henry Morton & Helen Key · Thomas R. Skyrme & Edward Isaac' },
+    8: { kicker: 'Generation VIII · 1795 – 1877', title: 'Falmouth, Polesworth & Polwarth', hint: 'Richard Westron & Susanna Turner (1795 Falmouth) · Henry Morton & Sarah Atkins (1840 Burton) · Key & Virtue of Polwarth' },
+    9: { kicker: 'Generation IX · c. 1771 Canopy', title: 'John Turner & Susanna Lower · Talland, Cornwall', hint: 'Earliest verified ancestors in the archive — parents of Susanna Turner (1799–1877) of Talland & Falmouth, Cornwall' }
   };
 
   /* ------------------------------------------------------------------------
@@ -85,11 +86,11 @@
     'fred', 'betty', 'arthur', 'annie',
     'richard_henry_westron', 'alice_jane_davies', 'john_ledster', 'elizabeth_lewis',
     'richard_alex_westron', 'mary_ann_burton', 'robert_ledster', 'rebecca_ledster',
-    'cornwall_westron'
+    'cornwall_westron', 'john_turner_susanna_lower'
   ]);
 
   /* ------------------------------------------------------------------------
-     STRICT PLANAR TOPOLOGY FOR ALL 100 VERIFIED LIVES (ZERO CROSSINGS)
+     STRICT PLANAR TOPOLOGY FOR ALL 107 VERIFIED LIVES (ZERO CROSSINGS)
      ------------------------------------------------------------------------ */
   const DIRECT_W = LAYOUT.cardW || 232;
   const EXT_W = 186;
@@ -102,6 +103,7 @@
     'john_ledster+elizabeth_lewis',
     'richard_henry_westron+alice_jane_davies',
     'richard_alex_westron+mary_ann_burton',
+    'cornwall_westron',
     'robert_ledster+rebecca_ledster',
     'gordon_ll+marjorie',
     'trevor_skyrme+gladys_tucker',
@@ -113,12 +115,21 @@
   ];
 
   const PLANAR_ROWS = {
+    9: [
+      { ids: ['john_turner_susanna_lower'] }
+    ],
     8: [
       { ids: ['cornwall_westron'] },
       { ids: ['henry_sarah'] },
       { ids: ['key_parents'] }
     ],
     7: [
+      { ids: ['nathaniel_james_westron'], group: 'cornwall_westron' },
+      { ids: ['helen_maria_westron'], group: 'cornwall_westron' },
+      { ids: ['susan_turner_westron'], group: 'cornwall_westron' },
+      { ids: ['john_william_turner_westron'], group: 'cornwall_westron' },
+      { ids: ['james_turner_westron'], group: 'cornwall_westron' },
+      { ids: ['cecilia_jane_westron'], group: 'cornwall_westron' },
       { ids: ['richard_alex_westron', 'mary_ann_burton'] },
       { ids: ['robert_ledster', 'rebecca_ledster'] },
       { ids: ['thomas_morton_1842'], group: 'henry_sarah' },
@@ -230,7 +241,7 @@
     const unitOf = {};
     const visible = new Set();
 
-    for (let g = 1; g <= 8; g++) {
+    for (let g = 1; g <= 9; g++) {
       rows[g] = PLANAR_ROWS[g]
         .filter(u => !u.group || expandedGroups.has(u.group))
         .map((u, idx) => {
@@ -252,7 +263,7 @@
     // Initial compact centered placement per row
     const rowWidths = {};
     let maxRowW = 0;
-    for (let g = 1; g <= 8; g++) {
+    for (let g = 1; g <= 9; g++) {
       let cur = 0;
       rows[g].forEach((u, i) => {
         if (i > 0) cur += gapBetween(rows[g][i - 1], u);
@@ -262,7 +273,7 @@
       rowWidths[g] = cur;
       if (cur > maxRowW) maxRowW = cur;
     }
-    for (let g = 1; g <= 8; g++) {
+    for (let g = 1; g <= 9; g++) {
       const off = (maxRowW - rowWidths[g]) / 2;
       rows[g].forEach(u => { u.x += off; });
     }
@@ -304,7 +315,7 @@
     }
 
     for (let iter = 0; iter < 28; iter++) {
-      for (let g = 7; g >= 1; g--) {
+      for (let g = 8; g >= 1; g--) {
         const row = rows[g];
         const targets = row.map(u => {
           const anchors = [];
@@ -328,7 +339,7 @@
         solveRowPAV(row, targets);
       }
 
-      for (let g = 2; g <= 8; g++) {
+      for (let g = 2; g <= 9; g++) {
         const row = rows[g];
         const targets = row.map(u => {
           const anchors = [];
@@ -354,7 +365,7 @@
     }
 
     let minX = Infinity, maxX = -Infinity;
-    for (let g = 1; g <= 8; g++) {
+    for (let g = 1; g <= 9; g++) {
       rows[g].forEach(u => {
         if (u.x < minX) minX = u.x;
         if (u.x + u.w > maxX) maxX = u.x + u.w;
@@ -362,7 +373,7 @@
     }
     const shift = 120 - minX;
     const positions = {};
-    for (let g = 1; g <= 8; g++) {
+    for (let g = 1; g <= 9; g++) {
       rows[g].forEach(u => {
         const left = Math.round(u.x + shift);
         if (u.ids.length === 1) {
@@ -439,8 +450,8 @@
   }
 
   function genToRowIndex(gen) {
-    // Roots Up: Gen 8 at top (row 0) ... Gen 1 at bottom trunk (row 7)
-    return 8 - gen;
+    // Roots Up: Gen 9 at top (row 0) ... Gen 1 at bottom trunk (row 8)
+    return 9 - gen;
   }
 
   function getActiveLayout() {
@@ -501,7 +512,7 @@
      ------------------------------------------------------------------------ */
   function initCurtain() {
     if (!els.curtain) return;
-    const milestones = [1795, 1840, 1858, 1886, 1914, 1945, 2026];
+    const milestones = [1771, 1795, 1840, 1858, 1886, 1914, 1945, 2026];
     let step = 0;
     let dismissed = false;
 
@@ -655,7 +666,7 @@
   function buildTree() {
     state.activeLayout = computePlanarLayout(state.expandedGroups);
     const L = state.activeLayout;
-    const totalH = LAYOUT.rowStart * 2 + 7 * LAYOUT.rowGap + LAYOUT.cardH + 100;
+    const totalH = LAYOUT.rowStart * 2 + 8 * LAYOUT.rowGap + LAYOUT.cardH + 100;
     const totalW = L.width;
 
     els.stage.style.width = `${totalW}px`;
@@ -689,7 +700,7 @@
         <path class="pedigree-filigree" d="M ${rx} ${ry + 8} C ${rx - 18} ${ry + 55}, ${rx - 28} ${ry + 90}, ${rx - 62} ${ry + 138}"/>
       `;
     }
-    ['cornwall_westron', 'henry_sarah', 'key_parents', 'edward_isaac', 'sarah_roach'].forEach(topId => {
+    ['john_turner_susanna_lower', 'henry_sarah', 'key_parents', 'edward_isaac', 'sarah_roach'].forEach(topId => {
       const r = personRect(topId);
       if (!r) return;
       svgHtml += `
@@ -904,7 +915,7 @@
      60/120FPS SPRING-DAMPED CAMERA & CONTINUOUS COVER <-> TREE CLIMB ENGINE
      ------------------------------------------------------------------------ */
   function computeGenFrame(gen) {
-    const g = Math.max(1, Math.min(8, gen));
+    const g = Math.max(1, Math.min(9, gen));
     const vw = els.viewport.clientWidth || window.innerWidth;
     const vh = els.viewport.clientHeight || (window.innerHeight - 64);
     const folioOpen = els.folioDrawer.classList.contains('is-open');
@@ -959,8 +970,8 @@
       };
     }
 
-    const lo = Math.max(1, Math.min(8, Math.floor(pos)));
-    const hi = Math.max(1, Math.min(8, Math.ceil(pos)));
+    const lo = Math.max(1, Math.min(9, Math.floor(pos)));
+    const hi = Math.max(1, Math.min(9, Math.ceil(pos)));
     if (lo === hi) return computeGenFrame(lo);
     const frac = pos - lo;
     const t = frac * frac * (3 - 2 * frac); // smoothstep spline ease
@@ -1055,7 +1066,7 @@
       if (state.climbTarget < 1) {
         state.climbTarget = state.climbTarget < 0.36 ? 0 : 1;
       } else {
-        state.climbTarget = Math.max(1, Math.min(8, Math.round(state.climbTarget)));
+        state.climbTarget = Math.max(1, Math.min(9, Math.round(state.climbTarget)));
       }
     }, 240);
   }
@@ -1064,7 +1075,7 @@
     // Normalize trackpad micro-scrolls vs mouse-wheel detents smoothly
     const clamped = Math.max(-140, Math.min(140, deltaY));
     const speed = state.climbTarget < 1 ? 0.0022 : 0.0018;
-    state.climbTarget = Math.max(0, Math.min(8, state.climbTarget + clamped * speed));
+    state.climbTarget = Math.max(0, Math.min(9, state.climbTarget + clamped * speed));
     scheduleSoftMagnet();
   }
 
@@ -1094,7 +1105,7 @@
           state.targetTy = desired.ty;
           state.targetScale = desired.scale;
 
-          const nearestGen = Math.max(1, Math.min(8, Math.round(Math.max(1, state.climbPos))));
+          const nearestGen = Math.max(1, Math.min(9, Math.round(Math.max(1, state.climbPos))));
           if (nearestGen !== state.activeGen) {
             state.activeGen = nearestGen;
             updateEraBanner(state.activeGen);
@@ -1116,7 +1127,7 @@
   }
 
   function focusGeneration(gen, instant = false) {
-    const g = Math.max(1, Math.min(8, gen));
+    const g = Math.max(1, Math.min(9, gen));
     state.activeGen = g;
     state.treeMode = 'climb';
     els.modeClimb.classList.add('is-active');
@@ -1266,7 +1277,7 @@
     const L = getActiveLayout();
     const vw = els.viewport.clientWidth || window.innerWidth;
     const vh = els.viewport.clientHeight || (window.innerHeight - 64);
-    const totalH = LAYOUT.rowStart * 2 + 7 * LAYOUT.rowGap + LAYOUT.cardH + 60;
+    const totalH = LAYOUT.rowStart * 2 + 8 * LAYOUT.rowGap + LAYOUT.cardH + 60;
     const totalW = L.width;
     const topSafe = 132;
     const bottomSafe = 104;
@@ -2383,7 +2394,7 @@
         e.preventDefault();
         openSearch();
       } else if ((state.view === 'tree' || state.view === 'cover') && state.treeMode === 'climb' && !els.searchModal.classList.contains('is-open')) {
-        if (e.key === 'ArrowUp') { e.preventDefault(); focusGeneration(Math.min(8, Math.round(state.climbTarget) + 1), false); }
+        if (e.key === 'ArrowUp') { e.preventDefault(); focusGeneration(Math.min(9, Math.round(state.climbTarget) + 1), false); }
         if (e.key === 'ArrowDown') {
           e.preventDefault();
           const next = Math.round(state.climbTarget) - 1;
