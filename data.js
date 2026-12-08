@@ -922,29 +922,30 @@ window.FAMILY_DATA = {
       monogram: 'RW',
       relationship: 'Generation VII · Paternal 3× Great-Grandfather',
       name: 'Richard Alexander Westron',
-      dates: '11 May 1825 – 26 Nov 1872',
+      dates: '26 Oct 1825 – 26 Nov 1872',
       place: 'Falmouth, Cornwall → Liverpool',
-      footnote: 'Falmouth Artist & Steamer Steward · 6 Children',
+      footnote: 'Falmouth Artist & Mariner · m. 20 Nov 1856',
       branch: 'paternal',
       tier: 'strong',
       tierLabel: 'Verified · Artist',
       parents: ['cornwall_westron'],
       spouse: 'mary_ann_burton',
       children: ['richard_henry_westron', 'mary_jane_westron', 'thomas_john_burton_westron', 'bessie_burton_westron', 'helen_turner_westron', 'henrietta_nicholls_westron'],
-      summary: 'Born 11 May 1825 in Falmouth, Cornwall to cooper Richard Westron and Susanna Turner. Documented in the Cornwall Artists Index and 1851 Census as an unmarried "Artist" (age 25, Downing’s Yard, Falmouth — HO107/1911). After marrying Mary Ann Burton in Helston (Q4 1856, GRO 5c/389), he worked as Steward aboard the 150-ton coastal/foreign steamer "Sir Walter Raleigh" (1861 Shipping Census, Plymouth) before relocating to Kirkdale / West Derby, Liverpool, where he died on 26 November 1872 aged 47 — six months before youngest daughter Henrietta was christened.',
+      summary: 'Born 26 October 1825 and baptized 24 November 1825 at King Charles the Martyr, Falmouth, Cornwall (Cornwall OPC Film 5750458) to cooper Richard Westron and Susanna Turner. Documented in the Cornwall Artists Index and 1851 Census as an unmarried "Artist" (age 25, Downing’s Yard, Falmouth — HO107/1911). Married Mary Ann Burton (daughter of hawker Henry Burton) on 20 November 1856 at Helston (occupation: Mariner; Film 1595566), served as Steward aboard the 150-ton steamer "Sir Walter Raleigh" (1861 Shipping Census), and moved to Kirkdale / West Derby, Liverpool before dying on 26 November 1872 aged 47.',
       facts: [
-        ['Exact Lifespan', '11 May 1825, Falmouth, Cornwall – 26 November 1872 (aged 47 · FamilySearch LVMJ-BCV)'],
-        ['1851 Census (FreeCEN)', 'HO107/1911, Fol 225, p. 26, Sched 102 — Downing’s Yard, Falmouth: Richard WESTRON, Son, Unm, 25, Artist, b. Falmouth (with parents Richard, 55, Cooper, & Susanna, 57)'],
-        ['GRO Marriage Verified', 'Dec Q 1856, Helston, Cornwall · Vol 5c, Page 389 — WESTRON, RICHARD ALEXANDER ↔ BURTON, MARY ANN'],
-        ['1861 Shipping Census (Full Roster)', 'RG9/4492, British Ships in Home Ports, Plymouth — 150-ton coastal/foreign steamer "Sir Walter Raleigh": Richard WESTRON, Crew, Married, age 35, Steward, b. Falmouth (under Master Richard Libby, 46, St Mawes; alongside Seaman Richard Uren, 39, Falmouth)'],
+        ['Exact Parish Birth & Baptism', 'Born 26 October 1825 · Baptized 24 November 1825, King Charles the Martyr, Falmouth (Cornwall OPC Film 5750458 Exeter BTs & FreeREG line 2481 · son of Richard Westron, Cooper, & Susanna)'],
+        ['1851 Census (FreeCEN)', 'HO107/1911, Fol 225, p. 26, Sched 102 — Downing’s Yard, Falmouth: Richard WESTRON, Son, Unm, 25, Artist, b. Falmouth'],
+        ['Parish Marriage Verified', '20 November 1856, Helston, Cornwall (Cornwall OPC Film 1595566 & GRO Dec Q 1856 5c/389) — Richard Alexander WESTRON (Mariner, s/o Richard Westron, Cooper) ↔ Mary Ann BURTON (d/o Henry Burton, Hawker); Witnesses: Rich Westron, Eliza Jane Westron'],
+        ['1861 Shipping Census (Full Roster)', 'RG9/4492, British Ships in Home Ports, Plymouth — 150-ton coastal/foreign steamer "Sir Walter Raleigh": Richard WESTRON, Crew, Married, age 35, Steward, b. Falmouth (under Master Richard Libby & Seaman Richard Uren)'],
+        ['Death', '26 November 1872 (aged 47 · FamilySearch LVMJ-BCV; six months before youngest daughter Henrietta was christened in Kirkdale, Liverpool)'],
         ['6 Verified Children (Cornwall & Liverpool)', 'Richard Henry (1858–1887, d. Newfoundland), Mary Jane (1860–1951, Winthrop MA), Thomas John Burton (1863), Bessie Burton (1867, Winthrop/Somerville MA), Helen Turner (1870–1904, Essex MA), and Henrietta Nicholls (chr. 5 Jun 1873 Kirkdale, Liverpool)'],
-        ['Parents', 'Richard Westron (1795–24 Apr 1872, Cooper, Falmouth) & Susanna Turner (1799–4 Mar 1877, Talland, Cornwall)']
+        ['Parents', 'Richard Westron (10 May 1795 – 24 Apr 1872, Cooper, Falmouth) & Susanna Turner (1799 – 4 Mar 1877, Talland, Cornwall)']
       ],
       links: [
         { label: 'Cornwall Artists Index Profile', url: 'https://cornwallartists.org/cornwall-artists/richard-westron' }
       ],
-      history: '<strong>From Young Cornish Artist to Steamer Steward & Liverpool Mariner:</strong> Listed as an unmarried 25-year-old <em>Artist</em> in Falmouth in 1851 (earning his spot in the <em>Cornwall Artists Index</em>), by April 1861 Richard was serving as <strong>Steward</strong> aboard the 150-ton steamer <em>Sir Walter Raleigh</em> at Plymouth before moving to Liverpool (Kirkdale / West Derby). After his untimely death in November 1872 aged 47, his family split across the Atlantic: eldest son Richard Henry wed Swansea-born Alice Jane Davies (founding the Welsh Westrons), while widow Mary Ann and three daughters emigrated to <strong>Boston & Winthrop, Massachusetts</strong>!',
-      sources: ['1851 Census (HO107/1911, Fol 225, p. 26 — Downing’s Yard, Falmouth)', 'FreeBMD / GRO Marriage Index Dec 1856 (Helston 5c/389)', '1861 Shipping Census (RG9/4492 — 150t steamer Sir Walter Raleigh, Plymouth, Steward)', 'FreeBMD Births 1858–1873 (Falmouth, Penzance, West Derby)', 'FamilySearch LVMJ-BCV & M4KB-CFP']
+      history: '<strong>From Young Cornish Artist to Steamer Steward & Liverpool Mariner:</strong> Listed as an unmarried 25-year-old <em>Artist</em> in Falmouth in 1851 (earning his spot in the <em>Cornwall Artists Index</em>), by his <strong>20 November 1856</strong> Helston wedding he was already recorded as a <strong>Mariner</strong>, and by April 1861 served as <strong>Steward</strong> aboard the 150-ton steamer <em>Sir Walter Raleigh</em> at Plymouth before moving to Liverpool (Kirkdale / West Derby). After his untimely death in November 1872 aged 47, eldest son Richard Henry founded the Welsh Westron line in Swansea while widow Mary Ann and three daughters emigrated to <strong>Boston & Winthrop, Massachusetts</strong>!',
+      sources: ['Cornwall OPC / Exeter BTs (Film 5750458 — b. 26 Oct 1825, bap. 24 Nov 1825 Falmouth)', '1851 Census (HO107/1911, Fol 225, p. 26 — Downing’s Yard, Falmouth)', 'Cornwall OPC Marriage (Film 1595566 — 20 Nov 1856 Helston) & GRO Dec 1856 5c/389', '1861 Shipping Census (RG9/4492 — Sir Walter Raleigh, Plymouth, Steward)', 'FamilySearch LVMJ-BCV']
     },
 
     mary_ann_burton: {
@@ -953,25 +954,49 @@ window.FAMILY_DATA = {
       monogram: 'MB',
       relationship: 'Generation VII · Paternal 3× Great-Grandmother',
       name: 'Mary Ann Burton',
-      aka: 'married Richard Alexander Westron (Q4 1856)',
+      aka: 'married Richard Alexander Westron (20 Nov 1856)',
       dates: '1833 – 18 Apr 1920',
       place: 'Falmouth → Liverpool → Winthrop, MA, USA',
-      footnote: 'GRO m. 5c/389 · Buried Winthrop, Massachusetts',
+      footnote: 'd/o Henry Burton · Buried Winthrop, MA',
       branch: 'paternal',
       tier: 'strong',
       tierLabel: 'Verified · USA',
-      parents: [],
+      parents: ['henry_burton'],
       spouse: 'richard_alex_westron',
       children: ['richard_henry_westron', 'mary_jane_westron', 'thomas_john_burton_westron', 'bessie_burton_westron', 'helen_turner_westron', 'henrietta_nicholls_westron'],
-      summary: 'Born in Falmouth, Cornwall in 1833 (FamilySearch M12S-QWJ). Married Falmouth artist & mariner Richard Alexander Westron in Helston in Q4 1856 (GRO 5c/389) and moved with him from Cornwall to Kirkdale / West Derby, Liverpool. After Richard died in November 1872 aged 47, Mary Ann emigrated to Massachusetts alongside daughters Mary Jane (Homer), Bessie Burton (Pendleton), and Helen Turner (Stowell) — living to age ~87 and resting in Winthrop Cemetery, Suffolk County, Massachusetts (d. 18 April 1920)!',
+      summary: 'Born in Falmouth, Cornwall in 1833 (FamilySearch M12S-QWJ), daughter of Cornish hawker Henry Burton (proven by her 20 November 1856 Helston marriage register, Film 1595566). Married Falmouth artist & mariner Richard Alexander Westron in Helston (GRO 5c/389) and moved with him from Cornwall to Kirkdale / West Derby, Liverpool. After Richard died in November 1872 aged 47, Mary Ann emigrated to Massachusetts alongside daughters Mary Jane (Homer), Bessie Burton (Pendleton), and Helen Turner (Stowell) — living to age ~87 and resting in Winthrop Cemetery, Suffolk County, Massachusetts (d. 18 April 1920)!',
       facts: [
         ['Exact Lifespan', '1833, Falmouth, Cornwall – 18 April 1920, Massachusetts, USA (aged ~87 · buried Winthrop Cemetery, Suffolk, MA · FamilySearch M12S-QWJ)'],
-        ['GRO Marriage Verified', 'Dec Q 1856, Helston, Cornwall · Vol 5c, Page 389 — BURTON, MARY ANN ↔ WESTRON, RICHARD ALEXANDER'],
+        ['Parish Father Verified (Gen VIII)', 'Henry Burton, Hawker (recorded directly on 20 Nov 1856 Helston parish marriage register, Cornwall OPC Film 1595566!)'],
+        ['Parish & GRO Marriage Verified', '20 November 1856, Helston, Cornwall (Banns called 26 Oct, 2 Nov, 9 Nov 1856 · Film 1595566 & GRO Dec Q 1856 5c/389) — BURTON, MARY ANN ↔ WESTRON, RICHARD ALEXANDER'],
         ['Maiden Name Proof', 'Children registered as Thomas John BURTON Westron (1863 Falmouth 5c/218) and Bessie BURTON Westron (1867 Penzance 5c/345)'],
         ['6 Verified Children', 'Richard Henry (1858–1887), Mary Jane (1860–1951 MA), Thomas John Burton (1863), Bessie Burton (1867 MA), Helen Turner (1870–1904 MA), and Henrietta Nicholls (chr. 1873 Liverpool)']
       ],
       history: '<strong>The Transatlantic Emigration to Winthrop, Massachusetts:</strong> While eldest son Richard Henry carried the Westron name into Swansea, widowed Mary Ann Burton crossed the Atlantic with her daughters Mary Jane, Bessie, and Helen — founding a thriving American branch in Boston, Winthrop, and Somerville, Massachusetts!',
-      sources: ['FreeBMD / GRO Marriage Index Dec 1856 (Helston 5c/389)', 'FreeBMD / GRO Birth Indexes 1858–1873 (Falmouth, Penzance, W.Derby)', 'FamilySearch M12S-QWJ (Mary Ann Burton 1833–18 Apr 1920, Winthrop Cemetery, MA)']
+      sources: ['Cornwall OPC Marriage (Film 1595566 — 20 Nov 1856 Helston, father Henry Burton) & GRO Dec 1856 5c/389', 'FreeBMD / GRO Birth Indexes 1858–1873 (Falmouth, Penzance, W.Derby)', 'FamilySearch M12S-QWJ (Mary Ann Burton 1833–18 Apr 1920, Winthrop Cemetery, MA)']
+    },
+
+    henry_burton: {
+      id: 'henry_burton',
+      gen: 8,
+      monogram: 'HB',
+      relationship: 'Generation VIII · Paternal 4× Great-Grandfather',
+      name: 'Henry Burton',
+      dates: 'fl. 1833 – 1856',
+      place: 'Helston & Falmouth, Cornwall',
+      footnote: 'Hawker · Father of Mary Ann Burton',
+      branch: 'paternal',
+      tier: 'strong',
+      tierLabel: 'Parish · 1856',
+      parents: [],
+      spouse: null,
+      children: ['mary_ann_burton'],
+      summary: 'Cornish hawker (travelling trader) unlocked directly from the 20 November 1856 Helston parish marriage register (Cornwall OPC Film 1595566), where he is named as father of bride Mary Ann Burton (1833–1920, later buried in Winthrop, Massachusetts) upon her marriage to Falmouth mariner Richard Alexander Westron.',
+      facts: [
+        ['Parish Marriage Record', '20 November 1856, Helston, Cornwall (Cornwall OPC Film 1595566): Mary Ann BURTON, full age, spinster, res. Helston · Father: Henry BURTON, Hawker'],
+        ['Daughter', 'Mary Ann Burton (1833 Falmouth – 18 Apr 1920 Winthrop, Massachusetts, USA · m. Richard Alexander Westron)']
+      ],
+      sources: ['Cornwall OPC Parish Marriage Register (Helston, 20 Nov 1856, Film 1595566)']
     },
 
     robert_ledster: {
@@ -1032,13 +1057,13 @@ window.FAMILY_DATA = {
       monogram: 'RW',
       relationship: 'Generation VIII · Paternal 4× Great-Grandparents',
       name: 'Richard Westron & Susanna Turner',
-      dates: '1795–1872 · 1799–1877',
+      dates: '10 May 1795 – 1872 · 1799–1877',
       place: 'High St & Downing’s Yard, Falmouth, Cornwall',
-      footnote: 'm. 26 Aug 1821 · Cooper · 7 Children',
+      footnote: 'bap. 11 May 1795 · Cooper · 7 Children',
       branch: 'paternal',
       tier: 'strong',
       tierLabel: 'Verified · 1795',
-      parents: ['john_turner_susanna_lower'],
+      parents: ['nathanael_westron_anna_warren', 'john_turner_susanna_lower'],
       spouse: null,
       children: [
         'nathaniel_james_westron',
@@ -1049,16 +1074,44 @@ window.FAMILY_DATA = {
         'james_turner_westron',
         'cecilia_jane_westron'
       ],
-      summary: 'Falmouth-born cooper Richard Westron (1795 – 24 April 1872, Falmouth 5c/133, aged 77) married Talland-born Susanna Turner (1799 – 4 March 1877, Falmouth 5c/138, aged 77) on 26 August 1821 in Falmouth, Cornwall. Recorded across the 1841 (High St), 1851 (Downing’s Yard), and 1871 Falmouth censuses, they raised seven children whose branches fanned out across Cornwall, Devon (Sidmouth), Liverpool, Swansea, and Massachusetts, USA.',
+      summary: 'Born 10 May 1795 and baptized 11 May 1795 at King Charles the Martyr, Falmouth (Cornwall OPC Film 5749273) to Nathanael Westron and Anna Maria Warren. After his father died young, his widowed mother remarried Falmouth cooper Samuel Thomas (7 Jun 1801) — passing the Cooper trade down to young Richard! Married Talland-born Susanna Turner (1799 – 4 Mar 1877) on 26 August 1821 in Falmouth (both signed the register; witnesses John Turner & Mary Rolling/Kelly), raising seven Falmouth children whose branches spanned Cornwall, Sidmouth (Devon), Liverpool, Swansea, and Massachusetts, USA.',
       facts: [
-        ['Marriage Verified', '26 August 1821, Falmouth, Cornwall (FamilySearch M4KB-CFD & M4KB-CFP — 20 attached parish & census sources)'],
-        ['1841, 1851 & 1871 Censuses (FreeCEN)', '1841 (HO107/154A, High St, Falmouth): Richard (45, Cooper), Susanna (40) & 5 children · 1851 (HO107/1911, Downing’s Yard): Richard (55, Cooper, b. Falmouth) & Susanna (57) · 1871 (RG10/2292, Falmouth): Richard (75, Cooper, b. Falmouth) & Susanna (71)'],
+        ['Exact Parish Birth & Baptism', 'Born 10 May 1795 · Baptized 11 May 1795, King Charles the Martyr, Falmouth (Cornwall OPC Film 5749273 Exeter BTs & FreeREG line 846) — son of Nathaniel WESTRON & Anna Maria (née Warren)'],
+        ['How Richard Became a Cooper', 'Widowed mother Anna Maria Westron remarried Falmouth Cooper Samuel Thomas on 7 June 1801 (Licence, Film 5749273) — raising Richard in the cooperage trade and naming Richard’s half-sister Jane Wistron Thomas (b. 7 Feb 1808)!'],
+        ['Marriage Verified', '26 August 1821, King Charles the Martyr, Falmouth (CRO P63/1/57 & Film 5750457) — Richard Westron (bachelor, signed) ↔ Susanna Turner (spinster, signed); Witnesses: John Turner & Mary Rolling/Kelly'],
+        ['1841, 1851 & 1871 Censuses (FreeCEN)', '1841 (HO107/154A, High St): Richard (45, Cooper), Susanna (40) & 5 children · 1851 (HO107/1911, Downing’s Yard): Richard (55, Cooper, b. Falmouth) & Susanna (57) · 1871 (RG10/2292, Falmouth): Richard (75, Cooper, b. Falmouth) & Susanna (71)'],
         ['GRO Death Indexes', 'Richard: 24 Apr 1872 (Jun Q 1872 Falmouth 5c/133, age 77) · Susanna: 4 Mar 1877 (Mar Q 1877 Falmouth 5c/138, age 77)'],
-        ['7 Children', 'Nathaniel James (1822), Richard Alexander (1825–1872, Artist), Helen Maria (1826–1862, m. Robert Brobson — 6 children), Susan Turner (1827), John William Turner (1830–1833), James Turner (1833, Cooper App.), Cecilia Jane (1839–1925, m. George Horn — Sidmouth, 3 children)'],
-        ['Devon vs Cornwall Surname Study', 'Confirmed separate from the Halberton, Devon → Essex/Kent Westron branch (Richard Westron b. 1793 Halberton → Robert Chattey Westron 1820–1898 → Kent/Bromley) back through at least 1793–1795; any shared origin predates 1795 in South West England'],
-        ['Generation IX Roots (1771)', 'Susanna’s documented parents: John Turner (b. c. 1771) & Susanna Lower (b. c. 1778, Talland, Cornwall)']
+        ['7 Children', 'Nathaniel James (1822, named for Richard’s father!), Helen Maria (1823–1862, m. Brobson), Richard Alexander (1825–1872, Artist), Susan Turner (1827), John William Turner (1830–1833), James Turner (1833, Cooper App.), Cecilia Jane (1839–1925, m. Horn — Sidmouth)'],
+        ['Generation IX Parents (Both Sides!)', 'Richard’s parents: Nathanael Westron & Anna Maria Warren (m. 18 Feb 1795 Falmouth) · Susanna’s parents: John Turner (b. c. 1771) & Susanna Lower (b. c. 1778, Talland)']
       ],
-      sources: ['FreeBMD / GRO Death Indexes (Falmouth 5c/133 Jun 1872 & 5c/138 Mar 1877)', '1841 Census (HO107/154A, High St), 1851 Census (HO107/1911, Downing’s Yard) & 1871 Census (RG10/2292, Falmouth)', 'FamilySearch M4KB-CFD & M4KB-CFP']
+      history: '<strong>The Trade Passed Through a Stepfather:</strong> When Richard’s father <strong>Nathanael Westron</strong> died before 1801, his mother <strong>Anna Maria</strong> remarried Falmouth cooper <strong>Samuel Thomas</strong> on 7 June 1801. Richard learned the cooper’s trade from his stepfather and passed it to his own sons Nathaniel and James — while Anna Maria honoured her late first husband by naming her 1808 daughter <em>Jane Wistron Thomas</em>.',
+      sources: ['Cornwall OPC / Exeter BTs (Film 5749273 — b. 10 May 1795, bap. 11 May 1795 Falmouth)', 'FreeREG King Charles the Martyr, Falmouth (1795–1833)', 'FreeBMD / GRO Death Indexes (Falmouth 5c/133 & 5c/138)', '1841, 1851 & 1871 Censuses (Falmouth)', 'FamilySearch M4KB-CFD & M4KB-CFP']
+    },
+
+    nathanael_westron_anna_warren: {
+      id: 'nathanael_westron_anna_warren',
+      gen: 9,
+      monogram: 'NW',
+      relationship: 'Generation IX · Paternal 5× Great-Grandparents',
+      name: 'Nathanael Westron & Anna Maria Warren',
+      dates: 'm. 18 Feb 1795 · d. bef. 1801',
+      place: 'Falmouth, Cornwall (← Cullompton / Halberton, Devon?)',
+      footnote: 'Parents of Richard Westron · Cullompton Clan Clue',
+      branch: 'paternal',
+      tier: 'strong',
+      tierLabel: 'Parish · 1795',
+      parents: [],
+      spouse: null,
+      children: ['cornwall_westron'],
+      summary: 'Earliest verified Westron male-line ancestors! Nathanael ("Nathaniel") Westron married Anna Maria Warren by Banns on 18 February 1795 at King Charles the Martyr, Falmouth (Cornwall OPC Film 5749273, Image 51 & FreeREG line 678) — the VERY FIRST Westron record in Falmouth across the entire 18th century! They welcomed son Richard Westron on 10 May 1795 before Nathanael passed away prior to 7 June 1801, when widow Anna Maria remarried Falmouth cooper Samuel Thomas.',
+      facts: [
+        ['Parish Marriage Verified', '18 February 1795, King Charles the Martyr, Falmouth, Cornwall (Cornwall OPC Film 5749273 Image 51 Exeter BTs & FreeREG line 678) — Nathanael WESTRON (otp, bachelor) ↔ Anna Maria WARREN (otp, spinster), by Banns'],
+        ['Son Verified', 'Richard Westron — born 10 May 1795, baptized 11 May 1795, Falmouth (Film 5749273 · named his own eldest son Nathaniel James Westron in 1822!)'],
+        ['Anna Maria’s 2nd Marriage', '7 June 1801, Falmouth (Licence, Film 5749273 Image 138): Anna Maria WESTRON (widow) ↔ Samuel THOMAS (bachelor, Cooper) — children included Samuel (d. 1824 age 21, churchyard MI), Jane Wistron Thomas (b. 7 Feb 1808) & Caroline Anna Thomas (b. 10 Jul 1809)'],
+        ['Devon Cullompton–Halberton Bloodline Breakthrough', 'Zero Westrons existed in Falmouth before Feb 1795, and zero "Nathaniel Westrons" existed in Somerset (0 of 63 FreeREG entries). Across all of England, "Nathaniel Westron" is the signature family name of the Cullompton & Halberton, Devon Westron dynasty (1726–1809, incl. Nathaniel bap. 18 Mar 1753 Cullompton & Nathaniel & Sarah in Halberton 1777–1809) — the EXACT SAME parish where the Kent/Bromley Westron line originated (Richard Westron "of Cullumpton" m. Jane Webber 7 Jun 1792 Halberton → Robert Chattey Westron → Bromley/Kent)!']
+      ],
+      history: '<strong>The Cullompton–Halberton Smoking Gun:</strong> Nathanael Westron arrived at Falmouth port as the town’s very first Westron right before February 1795, carrying the signature <em>Nathaniel</em> given name unique to the <strong>Cullompton &amp; Halberton, Devon</strong> Westron clan — the exact same Devon village where the Kent/Bromley Westrons (<em>Richard Westron of Cullumpton</em>, m. 1792 Halberton) originated! While 18th-century marriage registers did not list fathers’ names (so the exact pre-1795 father link awaits Devon parish wills/baptisms or DNA), this strongly points to a shared mid-1700s Devon root between the Swansea and Kent Westron lines.',
+      sources: ['Cornwall OPC / Exeter BTs (Film 5749273 Image 51 & 138 — Falmouth 1795 & 1801 marriages, 1795 baptism)', 'FreeREG King Charles the Martyr, Falmouth (lines 678, 846, 1108)', 'FreeREG Devon (St Andrew Cullompton 1726–1799 & St Andrew Halberton 1774–1816 — Nathaniel & Richard Westron)']
     },
 
     john_turner_susanna_lower: {
@@ -2735,7 +2788,7 @@ window.FAMILY_DATA = {
       "monogram": "HW",
       "relationship": "Generation VII · Paternal 3× Great-Aunt",
       "name": "Helen Maria Westron (Brobson)",
-      "dates": "6 Nov 1826 – Feb 1862",
+      "dates": "22 Sep 1823 – Feb 1862",
       "place": "Falmouth & Budock Water, Cornwall",
       "footnote": "m. Robert Brobson (1846) · 6 Children",
       "branch": "paternal",
@@ -2751,16 +2804,17 @@ window.FAMILY_DATA = {
         "walter_john_brobson",
         "edwin_brobson"
       ],
-      "summary": "Sister of Falmouth artist Richard Alexander Westron, born 6 November 1826 in Falmouth and passed away in February 1862 at Budock Water aged 35 (FamilySearch M7BH-WP3). Married Scottish-born veteran Colour Sergeant Robert Brobson (1807–1881, b. Perth, Scotland; 21 years’ service in the 65th Regiment of Foot) in Dec Q 1846 in Falmouth (GRO 9/123), raising six verified Brobson children in Budock, Cornwall.",
+      "summary": "Elder sister of Falmouth artist Richard Alexander Westron, born 22 September 1823 and baptized 6 November 1823 at King Charles the Martyr, Falmouth (Cornwall OPC Film 5750457 — matching her exact age 27 on the 1851 Census!). Married Scottish-born veteran Colour Sergeant Robert Brobson (1807–1881, 65th Regiment of Foot) in Dec Q 1846 in Falmouth (GRO 9/123), raising six verified Brobson children in Budock, Cornwall before passing away in February 1862 aged 38.",
       "facts": [
-        ["Exact Lifespan", "6 November 1826, Falmouth – February 1862, Budock Water, Cornwall (aged 35 · FamilySearch M7BH-WP3)"],
+        ["Exact Parish Birth & Baptism", "Born 22 September 1823 · Baptized 6 November 1823, King Charles the Martyr, Falmouth (Cornwall OPC Film 5750457 Exeter BTs & FreeREG line 2088 · matches 1851 age 27!)"],
+        ["Death", "February 1862, Budock Water, Cornwall (aged 38 · FamilySearch M7BH-WP3)"],
         ["GRO Marriage Verified", "Dec Q 1846, Falmouth, Cornwall · Vol 9, Page 123 — WESTRON, Helen Maria ↔ BROBSON, Robert (Colour Sgt., 65th Regt. of Foot, Staff Sergeant of Pensioners)"],
         ["1851 Census (HO107/1911)", "Fol 321, p. 37, Sched 101 — Budock, Falmouth RD: Robert Brobson (45, b. Perth) & Helen M. Brobson (27, b. Falmouth) with eldest children Robert James (3) & Helen M. (1)"],
         ["6 Verified Brobson Children", "Robert James (1848), Helen M. (1850), Richard Thomas (1853), Hannah \"Annie\" Matilda (1857), Walter John (1858–1901), and Edwin Brobson (1861)"],
         ["Parents", "Richard Westron (1795–1872) & Susanna Turner (1799–1877)"]
       ],
-      "history": "<strong>A Scottish-Cornish Military Family:</strong> Months after Colour Sergeant Robert Brobson received his Long Service and Good Conduct recommendation (24 Mar 1845, WO 102/9) following 21 years in the 65th Regiment of Foot, he settled near Pendennis Castle and married 20-year-old Helen Maria Westron in Falmouth (Dec Q 1846, GRO 9/123), founding a 6-child Cornish Brobson branch.",
-      "sources": ["FreeBMD / GRO Marriage Index Dec 1846 (Falmouth 9/123)", "1851 Census (HO107/1911, Fol 321, p. 37 — Budock, Cornwall)", "WikiTree Brobson-10 (TNA WO 119 & WO 102/9)", "FamilySearch M7BH-WP3"]
+      "history": "<strong>A Scottish-Cornish Military Family:</strong> Months after Colour Sergeant Robert Brobson received his Long Service and Good Conduct recommendation (24 Mar 1845, WO 102/9) following 21 years in the 65th Regiment of Foot, he settled near Pendennis Castle and married 23-year-old Helen Maria Westron in Falmouth (Dec Q 1846, GRO 9/123), founding a 6-child Cornish Brobson branch.",
+      "sources": ["Cornwall OPC / Exeter BTs (Film 5750457 — b. 22 Sep 1823, bap. 6 Nov 1823 Falmouth)", "FreeBMD / GRO Marriage Index Dec 1846 (Falmouth 9/123)", "1851 Census (HO107/1911, Fol 321, p. 37 — Budock, Cornwall)", "WikiTree Brobson-10 (TNA WO 119 & WO 102/9)", "FamilySearch M7BH-WP3"]
     },
 
     robert_james_brobson: {
@@ -2945,21 +2999,22 @@ window.FAMILY_DATA = {
       "monogram": "JW",
       "relationship": "Generation VII · Paternal 3× Great-Uncle",
       "name": "John William Turner Westron",
-      "dates": "1830 – 1833",
+      "dates": "10 Nov 1830 – Dec 1833",
       "place": "Falmouth, Cornwall",
-      "footnote": "Childhood Loss · Age ~3",
+      "footnote": "Bur. 27 Dec 1833 · Age 3y 2m",
       "branch": "paternal",
       "tier": "strong",
       "tierLabel": "Parish · 1830",
       "parents": ["cornwall_westron"],
       "spouse": null,
       "children": [],
-      "summary": "Son of Richard Westron and Susanna Turner, born in Falmouth in 1830 (named after maternal grandfather John Turner of Talland) and lost in early childhood in 1833 (FamilySearch M7TL-PKX).",
+      "summary": "Son of Falmouth cooper Richard Westron and Susanna Turner, born 10 November 1830 and baptized Christmas Day (25 December 1830) at King Charles the Martyr, Falmouth (Cornwall OPC Film 5750459). Sadly lost in early childhood and buried in Falmouth on 27 December 1833 aged 3 years 2 months (CRO P63/1/59).",
       "facts": [
-        ["Lifespan", "1830 – 1833, Falmouth, Cornwall (early childhood loss, age ~3)"],
-        ["Parents", "Richard Westron (1795–1872) & Susanna Turner (1799–1877)"]
+        ["Exact Parish Birth & Baptism", "Born 10 November 1830 · Baptized 25 December 1830, King Charles the Martyr, Falmouth (Cornwall OPC Film 5750459 Exeter BTs & FreeREG line 3348)"],
+        ["Exact Parish Burial", "27 December 1833, King Charles the Martyr, Falmouth — Age 3y 2m (CRO Ref P63/1/59 & Film 5750459 Image 291)"],
+        ["Parents", "Richard Westron (1795–1872, Cooper) & Susanna Turner (1799–1877)"]
       ],
-      "sources": ["FamilySearch M7TL-PKX & M4KB-CFP (Falmouth Parish Registers)"]
+      "sources": ["Cornwall OPC / Exeter BTs (Film 5750459 — bap. 25 Dec 1830 & bur. 27 Dec 1833 age 3y 2m)", "FreeREG King Charles the Martyr, Falmouth"]
     },
 
     james_turner_westron: {
@@ -2969,7 +3024,7 @@ window.FAMILY_DATA = {
       "monogram": "JW",
       "relationship": "Generation VII · Paternal 3× Great-Uncle",
       "name": "James Turner Westron",
-      "dates": "b. 1833",
+      "dates": "bap. 29 May 1833",
       "place": "Downing’s Yard, Falmouth, Cornwall",
       "footnote": "1851 Census · Cooper Apprentice",
       "branch": "paternal",
@@ -2978,13 +3033,13 @@ window.FAMILY_DATA = {
       "parents": ["cornwall_westron"],
       "spouse": null,
       "children": [],
-      "summary": "Younger brother of Richard Alexander Westron, born in Falmouth in 1833 (FamilySearch M7YL-RPV). Followed directly in his father Richard’s footsteps — recorded at age 18 in the 1851 Census (HO107/1911, Downing’s Yard, Falmouth) as a Cooper Apprentice.",
+      "summary": "Younger brother of Richard Alexander Westron, baptized 29 May 1833 at King Charles the Martyr, Falmouth (Cornwall OPC Film 5750459). Followed directly in his father Richard’s footsteps — recorded at age 18 in the 1851 Census (HO107/1911, Downing’s Yard, Falmouth) as a Cooper Apprentice.",
       "facts": [
-        ["Birth", "1833, Falmouth, Cornwall (FamilySearch M7YL-RPV)"],
+        ["Parish Baptism", "29 May 1833, King Charles the Martyr, Falmouth (Cornwall OPC Film 5750459 Exeter BTs & FreeREG line 3811 · son of Richard Westron, Cooper, & Susanna)"],
         ["1841 & 1851 Censuses (FreeCEN)", "1841 (High St, age 8) · 1851 (HO107/1911, Downing’s Yard): James WESTRON, Son, age 18, Cooper Apprentice, b. Falmouth"],
         ["Parents", "Richard Westron (1795–1872, Cooper) & Susanna Turner (1799–1877)"]
       ],
-      "sources": ["1841 & 1851 Censuses (HO107/154A & HO107/1911, Falmouth)", "FamilySearch M7YL-RPV & M4KB-CFP"]
+      "sources": ["Cornwall OPC / Exeter BTs (Film 5750459 — bap. 29 May 1833 Falmouth)", "1841 & 1851 Censuses (HO107/154A & HO107/1911, Falmouth)", "FamilySearch M7YL-RPV"]
     },
 
     cecilia_jane_westron: {
@@ -4143,12 +4198,14 @@ window.FAMILY_DATA = {
       margaretta_perkins:   { x: 2636 },
       edward_isaac:         { x: 3358 },
       sarah_roach:          { x: 3618 },
-      // Gen 8 (Falmouth Cooper Richard & Susanna 1795; Henry & Sarah 1840; Key & Virtue)
+      // Gen 8 (Falmouth Cooper Richard & Susanna 1795; Henry Burton; Henry & Sarah 1840; Key & Virtue)
       cornwall_westron:     { x: 40 },
+      henry_burton:         { x: 300 },
       henry_sarah:          { x: 1698 },
       key_parents:          { x: 1958 },
-      // Gen 9 (Talland, Cornwall 1771: John Turner & Susanna Lower — parents of Susanna Turner)
-      john_turner_susanna_lower: { x: 40 }
+      // Gen 9 (Falmouth 1795: Nathanael Westron & Anna Maria Warren; Talland 1771: John Turner & Susanna Lower)
+      nathanael_westron_anna_warren: { x: 40 },
+      john_turner_susanna_lower: { x: 300 }
     },
     marriages: [
       ['james', 'siobhan_crompton', ['louis_morton', 'poppy_morton']],
@@ -4171,8 +4228,10 @@ window.FAMILY_DATA = {
       ['edward_isaac', 'sarah_roach', ['arthur_isaac']]
     ],
     singleLinks: [
+      ['nathanael_westron_anna_warren', 'cornwall_westron', false],
       ['john_turner_susanna_lower', 'cornwall_westron', false],
       ['cornwall_westron', 'richard_alex_westron', false],
+      ['henry_burton', 'mary_ann_burton', false],
       ['henry_sarah', 'henry_morton', false],
       ['key_parents', 'helen_morton', true]
     ]
@@ -4538,7 +4597,12 @@ window.FAMILY_DATA = {
     { ref: 'FS K648-QH7 & K4JZ-V3T', date: '1890 – 1930', type: 'US Census & Marriage', personId: 'helen_turner_westron', detail: 'Bessie Burton Westron m. W. M. Pendleton (Winthrop/Somerville MA, 3 daughters); Helen Turner Westron m. Charles Winthrop Stowell (17 Dec 1890 MA, d. 11 Jun 1904)', tier: 'strong' },
     { ref: 'GRO 8971A/112 & 8B/677', date: '1966 & 1993', type: 'GRO Death Indexes', personId: 'sidney_westron', detail: 'Eileen A. Westron née Seacombe (Jun 1966 Swansea 8B/677, age 45) & Sidney Westron (1993 Swansea 8971A/112, DoB 14 Sep 1916, age 76) — founding the Swansea Westron cousin branch', tier: 'strong' },
     { ref: 'FS M7BH-WP3', date: '1848 – 1861', type: 'Cornwall Parish & Census', personId: 'helen_maria_westron', detail: 'Six verified Brobson children of Helen Maria Westron & Colour Sgt. Robert Brobson in Budock, Cornwall: Robert James (1848), Helen M. (1850), Richard Thomas (1853), Hannah Matilda (1857), Walter John (1858–1901) & Edwin (1861)', tier: 'strong' },
-    { ref: 'FreeBMD & FS KLMT-CJ6', date: '1793 – 1996', type: 'National Surname Study', personId: 'cornwall_westron', detail: 'Complete England & Wales Westron sweep: Falmouth (Richard b. 1795) vs Halberton, Devon → Essex/Kent (Richard b. 1793 → Robert Chattey 1820–1898 → Bromley/Greenwich) confirmed distinct back through at least 1793–1795', tier: 'strong' }
+    { ref: 'FreeBMD & FS KLMT-CJ6', date: '1793 – 1996', type: 'National Surname Study', personId: 'cornwall_westron', detail: 'Complete England & Wales Westron sweep: Falmouth (Richard b. 1795) vs Halberton, Devon → Essex/Kent (Richard b. 1793 → Robert Chattey 1820–1898 → Bromley/Greenwich)', tier: 'strong' },
+    { ref: 'Cornwall OPC 5749273 (m)', date: '18 Feb 1795', type: 'Parish Marriage (Exeter BT)', personId: 'nathanael_westron_anna_warren', detail: 'King Charles the Martyr, Falmouth (Image 51 & FreeREG line 678) · Nathanael WESTRON (otp, bachelor) ↔ Anna Maria WARREN (otp, spinster), by Banns — very first Westron record in Falmouth', tier: 'strong' },
+    { ref: 'Cornwall OPC 5749273 (b)', date: '10–11 May 1795', type: 'Parish Baptism (Exeter BT)', personId: 'cornwall_westron', detail: 'King Charles the Martyr, Falmouth (FreeREG line 846) · Richd. WESTRON, son of Nathanl. & Anna Maria (born 10 May, baptized 11 May 1795)', tier: 'strong' },
+    { ref: 'Cornwall OPC 5749273 (m2)', date: '7 Jun 1801', type: 'Parish Marriage (Licence)', personId: 'nathanael_westron_anna_warren', detail: 'King Charles the Martyr, Falmouth (Image 138) · Anna Maria WESTRON (widow) ↔ Samuel THOMAS (Cooper) — stepfather who passed the Cooper trade to young Richard Westron; daughter Jane Wistron Thomas b. 7 Feb 1808', tier: 'strong' },
+    { ref: 'Cornwall OPC 1595566', date: '20 Nov 1856', type: 'Parish Marriage Register', personId: 'henry_burton', detail: 'Helston, Cornwall · Richard Alexander WESTRON (Mariner, s/o Richard Westron, Cooper) ↔ Mary Ann BURTON (d/o Henry BURTON, Hawker); Witnesses: Rich Westron & Eliza Jane Westron', tier: 'strong' },
+    { ref: 'FreeREG Devon (Cullompton/Halberton)', date: '1726 – 1816', type: 'Parish Registers (Devon)', personId: 'nathanael_westron_anna_warren', detail: 'Cullompton & Halberton St Andrew · Multi-generation Nathaniel Westron clan (1726–1809, incl. Nathaniel bap. 18 Mar 1753 Cullompton) in the exact parish of Richard Westron "of Cullumpton" (m. Jane Webber 7 Jun 1792 Halberton → Kent/Bromley line)', tier: 'strong' }
   ],
 
   frontier: [

@@ -26,8 +26,8 @@
     5: { kicker: 'Generation V · 1884 – 1995', title: 'Liverpool, Swansea & Burma', hint: 'Arthur Alexander Westron (1886) & Annie Louisa Ledster · Jimmy Morton & Violet Skyrme · L/Bdr. Gareth Davies & Rosemary Isaac' },
     6: { kicker: 'Generation VI · 1854 – 1987', title: 'Falmouth, London & Swansea', hint: 'Richard Henry Westron & Alice Davies · John Ledster · Bdr. Gordon Morton & Marjorie Newman · Trevor Skyrme & Gladys Tucker · Davies & Isaac' },
     7: { kicker: 'Generation VII · 1822 – 1955', title: 'Cornish Artist, Leominster, Skyrme & Tinplate Valley', hint: 'Artist/Steward Richard A. Westron & 6 Falmouth Siblings · Robert & Rebecca Ledster · Henry Morton & Helen Key · Thomas R. Skyrme & Edward Isaac' },
-    8: { kicker: 'Generation VIII · 1795 – 1877', title: 'Falmouth, Polesworth & Polwarth', hint: 'Richard Westron & Susanna Turner (1795 Falmouth) · Henry Morton & Sarah Atkins (1840 Burton) · Key & Virtue of Polwarth' },
-    9: { kicker: 'Generation IX · c. 1771 Canopy', title: 'John Turner & Susanna Lower · Talland, Cornwall', hint: 'Earliest verified ancestors in the archive — parents of Susanna Turner (1799–1877) of Talland & Falmouth, Cornwall' }
+    8: { kicker: 'Generation VIII · 1795 – 1877', title: 'Falmouth, Helston, Polesworth & Polwarth', hint: 'Richard Westron & Susanna Turner (1795 Falmouth) · Henry Burton (Helston) · Henry Morton & Sarah Atkins (1840) · Key & Virtue' },
+    9: { kicker: 'Generation IX · 1771 – 1795 Canopy', title: 'Nathanael Westron & Anna Maria Warren · John Turner & Susanna Lower', hint: 'Earliest verified ancestors — Falmouth 1795 Westron marriage (Cullompton/Halberton Devon clan clue) & Talland 1771 Turners' }
   };
 
   /* ------------------------------------------------------------------------
@@ -86,11 +86,11 @@
     'fred', 'betty', 'arthur', 'annie',
     'richard_henry_westron', 'alice_jane_davies', 'john_ledster', 'elizabeth_lewis',
     'richard_alex_westron', 'mary_ann_burton', 'robert_ledster', 'rebecca_ledster',
-    'cornwall_westron', 'john_turner_susanna_lower'
+    'cornwall_westron', 'henry_burton', 'nathanael_westron_anna_warren', 'john_turner_susanna_lower'
   ]);
 
   /* ------------------------------------------------------------------------
-     STRICT PLANAR TOPOLOGY FOR ALL 131 VERIFIED LIVES (ZERO CROSSINGS)
+     STRICT PLANAR TOPOLOGY FOR ALL 133 VERIFIED LIVES (ZERO CROSSINGS)
      ------------------------------------------------------------------------ */
   const DIRECT_W = LAYOUT.cardW || 232;
   const EXT_W = 186;
@@ -146,10 +146,12 @@
 
   const PLANAR_ROWS = {
     9: [
+      { ids: ['nathanael_westron_anna_warren'] },
       { ids: ['john_turner_susanna_lower'] }
     ],
     8: [
       { ids: ['cornwall_westron'] },
+      { ids: ['henry_burton'] },
       { ids: ['henry_sarah'] },
       { ids: ['key_parents'] }
     ],
@@ -767,7 +769,7 @@
         <path class="pedigree-filigree" d="M ${rx} ${ry + 8} C ${rx - 18} ${ry + 55}, ${rx - 28} ${ry + 90}, ${rx - 62} ${ry + 138}"/>
       `;
     }
-    ['john_turner_susanna_lower', 'henry_sarah', 'key_parents', 'edward_isaac', 'sarah_roach'].forEach(topId => {
+    ['nathanael_westron_anna_warren', 'john_turner_susanna_lower', 'henry_burton', 'henry_sarah', 'key_parents', 'edward_isaac', 'sarah_roach'].forEach(topId => {
       const r = personRect(topId);
       if (!r) return;
       svgHtml += `
